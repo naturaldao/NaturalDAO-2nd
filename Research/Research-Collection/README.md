@@ -1,0 +1,20 @@
+# 研究资料汇总
+
+这里按研究问题收录外部论文和配套调研。专题日期对应资料的采集时间，方便后续追踪引用、复现与代码发布情况。
+
+## 2026-12-02 · 语言模型的初始权重能由程序生成吗？
+
+Youngseong Kim 在预印本 *A Language Model Architecture Whose Initial Weights an LLM Can Write as Code* 中，让大语言模型编写一个编译器，将语料中的统计量写入冻结表，再训练一个读取这些表的 Transformer。论文另设编辑层，用于在训练后更新个别事实。[论文原文（PDF）](2026-12-02-weights-as-code/paper-original.pdf) · [预印本 v1](https://doi.org/10.20944/preprints202611.3172.v1)
+
+| 想了解的问题 | 阅读入口 |
+|---|---|
+| 论文做了什么，哪些结论仍待验证？ | [调研总报告](2026-12-02-weights-as-code/README.md) |
+| 冻结统计表、权重空间编程与已有知识编辑方法有何联系？ | [技术谱系与术语表](2026-12-02-weights-as-code/lineage.md) |
+| 当时公开了哪些代码与权重，有人独立复现吗？ | [引用、复现与发布时间线](2026-12-02-weights-as-code/followups.md) · [作者代码仓库](https://github.com/Kim-Ai-gpu/wtable-lm) |
+| 社区如何解读“97%”与“11%”这两个数字？ | [社区讨论与争议](2026-12-02-weights-as-code/community.md) |
+| 冻结表的存储开销和编辑层的使用条件是什么？ | [应用场景与工程成本](2026-12-02-weights-as-code/market.md) |
+| 如何定位论文里的表格、指标和实验条件？ | [可检索全文](2026-12-02-weights-as-code/paper.txt) · [原版 PDF](2026-12-02-weights-as-code/paper-original.pdf) |
+
+**引用时请保留指标口径。** 论文中的 97% 指冻结表占模型存储字节的比例。11% 指在留出的 FineWeb-Edu 文档上，相对于可训练参数量相当的无表模型，词级困惑度从 52.1 降至 46.4。比较两种模型的资源需求时，还需计入 7.96 GiB 冻结表。[论文表 2](2026-12-02-weights-as-code/paper-original.pdf)
+
+**材料状态。** 实验数字来自作者的预印本。五份中文报告是 AI 辅助调研，引用数、仓库热度和复现状态均按 2026 年 12 月 2 日的检索范围理解。此次归档未重跑实验。论文按原文所示的 Creative Commons CC BY 许可收录。[原资料包清单](2026-12-02-weights-as-code/打包说明.txt)

@@ -1,0 +1,1977 @@
+<<<PAGE 1>>>
+
+A
+r
+t
+i
+c
+l
+e
+
+N
+o
+t
+
+p
+e
+e
+r
+-
+r
+e
+v
+i
+e
+w
+e
+d
+
+v
+e
+r
+s
+i
+o
+n
+
+A
+
+L
+a
+n
+g
+u
+a
+g
+e
+
+M
+o
+d
+e
+l
+
+A
+r
+c
+h
+i
+t
+e
+c
+t
+u
+r
+e
+
+W
+h
+o
+s
+e
+
+I
+n
+i
+t
+i
+a
+l
+
+W
+e
+i
+g
+h
+t
+s
+
+a
+n
+
+L
+L
+M
+
+C
+a
+n
+
+W
+r
+i
+t
+e
+
+a
+s
+
+C
+o
+d
+e
+
+Y
+o
+u
+n
+g
+s
+e
+o
+n
+g
+
+K
+i
+m
+
+*
+
+P
+o
+s
+t
+e
+d
+
+D
+a
+t
+e
+:
+
+3
+0
+
+N
+o
+v
+e
+m
+b
+e
+r
+
+2
+0
+2
+6
+
+K
+e
+y
+w
+o
+r
+d
+s
+:
+
+w
+e
+i
+g
+h
+t
+-
+s
+p
+a
+c
+e
+
+p
+r
+o
+g
+r
+a
+m
+m
+i
+n
+g
+;
+
+l
+a
+n
+g
+u
+a
+g
+e
+
+m
+o
+d
+e
+l
+s
+;
+
+s
+p
+a
+r
+s
+e
+
+n
+-
+g
+r
+a
+m
+
+t
+a
+b
+l
+e
+s
+;
+
+c
+o
+r
+p
+u
+s
+
+s
+t
+a
+t
+i
+s
+t
+i
+c
+s
+;
+
+c
+o
+n
+d
+i
+t
+i
+o
+n
+a
+l
+
+m
+e
+m
+o
+r
+y
+;
+
+k
+n
+o
+w
+l
+e
+d
+g
+e
+
+e
+d
+i
+t
+i
+n
+g
+;
+
+l
+i
+f
+e
+l
+o
+n
+g
+
+k
+n
+o
+w
+l
+e
+d
+g
+e
+
+e
+d
+i
+t
+i
+n
+g
+;
+
+t
+r
+a
+i
+n
+i
+n
+g
+-
+f
+r
+e
+e
+
+e
+d
+i
+t
+i
+n
+g
+
+P
+r
+e
+p
+r
+i
+n
+t
+s
+.
+o
+r
+g
+
+i
+s
+
+a
+
+f
+r
+e
+e
+
+m
+u
+l
+t
+i
+d
+i
+s
+c
+i
+p
+l
+i
+n
+a
+r
+y
+
+p
+l
+a
+t
+f
+o
+r
+m
+
+p
+r
+o
+v
+i
+d
+i
+n
+g
+
+p
+r
+e
+p
+r
+i
+n
+t
+
+s
+e
+r
+v
+i
+c
+e
+
+t
+h
+a
+t
+
+i
+s
+
+d
+e
+d
+i
+c
+a
+t
+e
+d
+
+t
+o
+
+m
+a
+k
+i
+n
+g
+
+e
+a
+r
+l
+y
+
+v
+e
+r
+s
+i
+o
+n
+s
+
+o
+f
+
+r
+e
+s
+e
+a
+r
+c
+h
+
+o
+u
+t
+p
+u
+t
+s
+
+p
+e
+r
+m
+a
+n
+e
+n
+t
+l
+y
+
+a
+v
+a
+i
+l
+a
+b
+l
+e
+
+a
+n
+d
+
+c
+i
+t
+a
+b
+l
+e
+.
+
+P
+r
+e
+p
+r
+i
+n
+t
+s
+
+p
+o
+s
+t
+e
+d
+
+a
+t
+
+P
+r
+e
+p
+r
+i
+n
+t
+s
+.
+o
+r
+g
+
+a
+p
+p
+e
+a
+r
+
+i
+n
+
+W
+e
+b
+
+o
+f
+
+S
+c
+i
+e
+n
+c
+e
+,
+
+C
+r
+o
+s
+s
+r
+e
+f
+,
+
+G
+o
+o
+g
+l
+e
+
+S
+c
+h
+o
+l
+a
+r
+,
+
+S
+c
+i
+l
+i
+t
+,
+
+E
+u
+r
+o
+p
+e
+
+P
+M
+C
+,
+
+O
+p
+e
+n
+A
+l
+e
+x
+.
+
+C
+o
+p
+y
+r
+i
+g
+h
+t
+:
+
+T
+h
+i
+s
+
+o
+p
+e
+n
+
+a
+c
+c
+e
+s
+s
+
+a
+r
+t
+i
+c
+l
+e
+
+i
+s
+
+p
+u
+b
+l
+i
+s
+h
+e
+d
+
+u
+n
+d
+e
+r
+
+a
+
+
+C
+r
+e
+a
+t
+i
+v
+e
+
+C
+o
+m
+m
+o
+n
+s
+
+C
+C
+
+B
+Y
+
+4
+.
+0
+
+l
+i
+c
+e
+n
+s
+e
+
+,
+
+w
+h
+i
+c
+h
+
+p
+e
+r
+m
+i
+t
+
+t
+h
+e
+
+f
+r
+e
+e
+
+d
+o
+w
+n
+l
+o
+a
+d
+,
+
+d
+i
+s
+t
+r
+i
+b
+u
+t
+i
+o
+n
+,
+
+a
+n
+d
+
+r
+e
+u
+s
+e
+,
+
+p
+r
+o
+v
+i
+d
+e
+d
+
+t
+h
+a
+t
+
+t
+h
+e
+
+a
+u
+t
+h
+o
+r
+
+a
+n
+d
+
+p
+r
+e
+p
+r
+i
+n
+t
+
+a
+r
+e
+
+c
+i
+t
+e
+d
+
+i
+n
+
+a
+n
+y
+
+r
+e
+u
+s
+e
+.
+<<<PAGE 2>>>
+
+Article
+A Language Model Architecture Whose Initial Weights
+an LLM Can Write as Code
+Youngseong Kim
+Independent Researcher; dafaafafaf33@gmail.com
+Abstract
+Weight-space programming (WSP) is the idea that a frontier LLM can read and write the weights of a
+neural network directly, without gradient descent. So far, however, WSP has been limited to small
+networks or to sparse edits of existing models, and it has not been used to build a language model
+from scratch. We instead have an LLM write a compiler that builds the model’s initial weights. The
+compiler turns 31.8B tokens of corpus statistics into a 7.96 GiB bank of sparse tables, over 97% of the
+model’s stored bytes, without a single gradient step. Gradient descent then trains a 103M-parameter
+network on top of the frozen tables. After pretraining, an external edit layer adds new facts without
+any training, enabling continual knowledge updates. Trained on 10B tokens on a single GPU, the table
+model reaches a word-level perplexity of 46.4 on held-out FineWeb-Edu documents, 11% lower than a
+parameter-matched model without tables (52.1), comparable under standard parameter scaling laws
+to making the network about 1.5 times larger, and raises mean zero-shot accuracy on ten tasks by 1.2
+points. Over 10,000 sequential WikiBigEdit edits, the edit layer answers 99.9% of the edited questions
+and 97.4% of their paraphrases, leaves 98.2% of unrelated answers unchanged, and changes perplexity
+by only 0.003%, at 12 ms per fact with no gradient step. Fine-tuning and LoRA, by comparison,
+recall at most 36.3% of the edits and push perplexity above 1,000. Code and results are available at
+https://github.com/Kim-Ai-gpu/wtable-lm.
+Keywords: weight-space programming; language models; sparse n-gram tables; corpus statistics;
+conditional memory; knowledge editing; lifelong knowledge editing; training-free editing
+
+1. Introduction
+Weight-space programming (WSP) is the idea that a frontier LLM can read and write the weights
+of a neural network directly, without gradient descent [
+1
+]. So far, however, WSP has been limited to
+small networks or to sparse edits of existing models, and it has not been used to build a language
+model from scratch. We instead have an LLM write the code that builds a model’s initial weights. Prior
+work shows that frozen n-gram statistics help language models [
+2
+,
+3
+], but the statistic is fixed by hand
+to n-grams, and fact-level editing after pretraining has not been demonstrated.
+Our approach combines the two ideas. An LLM designs a compiler that turns 31.8B tokens of
+FineWeb-Edu into a 7.96 GiB bank of sparse tables with 18 channels. Besides n-grams, the channels
+count skip-grams, synonym and concept clusters, and patterns within the current document, and two
+rule channels can be swapped at run time. The tables make up over 97% of the model’s stored bytes
+and never receive a gradient. Gradient descent then trains a 103M-parameter Transformer on top
+of the frozen tables, and the network learns how much to trust each channel at each position. After
+pretraining, an external edit layer adds facts without any training. Each fact is stored as a short record
+of subject tokens, a hidden-state key and answer tokens, which a person or an LLM can write, and the
+layer acts only when the subject appears in the context and the hidden state matches the key.
+Our contributions are as follows.
+
+Preprints.org  |  NOT PEER-REVIEWED  |  Posted: 30 November 2026
+
+https://doi.org/10.20944/preprints202611.3172.v1
+
+Disclaimer/Publishers Note: The statements, opinions, and data contained in all publications are solely those of the individual author(s) and
+contributor(s) and not of MDPI and/or the editor(s). MDPI and/or the editor(s) disclaim responsibility for any injury to people or property resulting
+from any ideas, methods, instructions, or products referred to in the content.
+
+ 2026 by the author(s). Distributed under a
+
+Creative Commons CC BY
+
+ license.
+<<<PAGE 3>>>
+
+2 of 12
+•
+WSP for a language model. To our knowledge, this is the first language model whose initial
+weights were written by an LLM as code, here a program that computes them from corpus
+statistics, and then combined with gradient-descent training.
+•
+A sparse-table language model. With the same 103M-parameter backbone and 10B training
+tokens, the tables lower word-level perplexity on held-out FineWeb-Edu documents from 52.1 to
+46.4, an 11% reduction, and raise mean zero-shot accuracy on ten tasks by 1.2 points.
+•
+A training-free external edit layer. Over 10,000 sequential WikiBigEdit edits, it answers 99.9% of
+the edited questions and 97.4% of their paraphrases, leaves 98.2% of unrelated answers unchanged,
+and changes perplexity by only 0.003%, at 12 ms per fact. We also find that writing facts directly
+into table rows, as suggested for count-based memories [2], fails, and we explain why.
+2. Preliminaries
+Weight-space programming.
+Weight-space programming (WSP) treats the weights of a neural network as a program that a
+frontier LLM can read and write, rather than as values that only an optimizer can set [
+1
+]. We use WSP
+in the following form. Given a text corpus
+D
+, an LLM writes a program
+P
+, and running
+P
+on the
+corpus produces a set of weights
+T = P(D). (1)
+No gradient step is involved in producing
+T
+. The LLM decides how the weights are computed, while
+the values themselves are statistics of D.
+Programmed and learned weights.
+A model in our setting has two kinds of weights. The programmed weights
+T
+are frozen tensors
+that are stored in the checkpoint, read on every forward pass and fixed before training starts, so they
+act as an initialization that is never updated. The learned weights
+θ
+belong to a neural network that
+reads
+T
+and is trained with gradient descent while
+T
+stays fixed. In our model,
+T
+is a bank of sparse
+tables (Section 4) that makes up over 97% of the stored bytes, and
+θ
+is a 103M-parameter Transformer
+(Section 3).
+Language modeling and perplexity.
+For a token sequence
+x
+1
+,
+. . .
+,
+x
+n
+, the model defines next-token probabilities
+p
+θ,T
+(x
+t
+| x
+<t
+)
+, and
+θ
+is
+trained to minimize the negative log-likelihood
+L = −
+∑
+t
+log p
+θ,T
+(x
+t
+| x
+<t
+) (2)
+on a training corpus that is disjoint from
+D
+. We evaluate the model by word-level perplexity on
+held-out documents,
+PPL = exp
+(
+L/N
+w
+)
+, (3)
+where
+L
+is summed over every token of the evaluation documents, including end-of-document tokens,
+and
+N
+w
+is the number of whitespace-separated words, counted as in the word perplexity of the LM
+Evaluation Harness [
+4
+]. Normalizing by words rather than tokens makes the value independent of the
+tokenizer.
+Continual knowledge editing.
+After pretraining, facts arrive as a stream of edits
+e
+1
+,
+e
+2
+,
+. . .
+,
+e
+N
+. Each edit
+e
+i
+= (s
+i
+,
+q
+i
+,
+a
+i
+)
+consists of
+a subject
+s
+i
+, a question
+q
+i
+about it and its new answer
+a
+i
+. Edits are applied in batches, in order, and are
+never undone. After each batch, the model should answer the edited questions and their paraphrases,
+keep its answers to unrelated questions, and keep its perplexity. We call an editing method training-free
+if applying an edit takes no gradient step. The benchmark and metrics are described in Section 6.3.
+
+Preprints.org  |  NOT PEER-REVIEWED  |  Posted: 30 November 2026
+
+https://doi.org/10.20944/preprints202611.3172.v1
+
+ 2026 by the author(s). Distributed under a
+
+Creative Commons CC BY
+
+ license.
+<<<PAGE 4>>>
+
+3 of 12
+3. Sparse-Table Language Model
+We use a 12-layer decoder-only Transformer as the backbone, with hidden size 768 and a context
+of 1,024 tokens (Figure 1). The tables are organized into 18 channels, and every channel answers a
+query in the same form, a short list of next-token candidates
+w
+with scores
+s
+c
+(w)
+for channel
+c
+. The
+structure of the tables and how they are built are described in Section 4.
+
+Figure 1. Overview of the architecture whose initial weights an LLM can write as code. An LLM writes a program
+P
+that compiles a text corpus
+D
+into frozen sparse tables
+T = P(D)
+, with no gradient step. The Transformer
+reads the tables at every position, through an Engram block after its fourth layer and through gated fusion with
+its output logits, and only the network is trained. After pretraining, an external edit layer (dashed) adds facts
+without any training.
+This shared interface keeps the design flexible in three ways. First, the network never needs to
+know what a channel counts. Adding or removing a statistic only adds or removes a lookup and one
+entry of the gate network, and the rest of the model stays the same. Second, sources of very different
+kinds enter through the same path. Fourteen channels are read from the precomputed tables, two of
+which hold rules that can be rewritten at run time, and the other four are computed from the current
+document while the model reads it. Third, the candidates are tokens of the model’s own vocabulary.
+Their scores can therefore be added directly to the output logits, and their embeddings can be taken
+from the model’s own embedding matrix, so no channel needs an embedding table of its own. The
+same property lets us trace how much each channel contributed to a prediction.
+Gated logit fusion.
+Let
+h
+t
+be the final hidden state at position
+t
+and
+E
+the embedding matrix, which is shared with
+the output layer. On its own, the network would predict the soft-capped logits
+z
+t
+=
+30
+tanh(Eh
+t
+/
+30
+)
+.
+We add the table scores to these logits,
+ℓ
+t
+(w) = z
+t
+(w) +
+18
+∑
+c=1
+g
+t,c
+s
+t,c
+(w), (4)
+where s
+t,c
+(w) is zero for tokens that channel c does not propose. The gates
+g
+t
+= softplus
+(︁
+MLP([h
+t
+; m
+t
+])
+)︁
+(5)
+
+Preprints.org  |  NOT PEER-REVIEWED  |  Posted: 30 November 2026
+
+https://doi.org/10.20944/preprints202611.3172.v1
+
+ 2026 by the author(s). Distributed under a
+
+Creative Commons CC BY
+
+ license.
+<<<PAGE 5>>>
+
+4 of 12
+are computed from the hidden state and a binary vector
+m
+t
+that marks which channels found a match,
+so the network decides at every position how much to trust each channel. Two kinds of gates are
+constrained. The gate of the repetition channel is negative, so that channel can only penalize tokens,
+and the gates of the rule channels are zero whenever no rule matches.
+Engram block.
+After the fourth layer, an Engram block writes the table hits back into the hidden stream. It follows
+the gating and short convolution of Engram [
+5
+], but it reads candidates from the frozen tables instead
+of learned n-gram embeddings. All channels except the repetition channel, 17 in total, are grouped
+into four streams (n-gram and skip-gram, synonym and concept, rule, and the remaining in-context
+channels). For each stream we take the two highest-scoring candidates, average their embeddings
+with weights proportional to their scores, and project the result. Concatenating the four streams gives
+a memory vector u
+t
+that summarizes what the tables suggest at position t.
+The block then decides how much of this suggestion to use. From
+u
+t
+it forms a key
+k
+t
+= W
+k
+u
+t
+and
+a value v
+t
+= W
+v
+u
+t
+, and compares the key with the current hidden state x
+t
+,
+α
+t
+= σ
+(︃
+⟨RMSNorm(x
+t
+), RMSNorm(k
+t
+)⟩
+
+√
+
+d
+)︃
+, (6)
+where
+σ
+is the sigmoid and
+d =
+768. The gate
+α
+t
+is close to one when the table hits agree with what the
+network has inferred from the context and close to zero when they do not, so irrelevant hits are largely
+ignored. The gated values are then mixed over a short window and added to the residual stream,
+x
+t
+← x
+t
++ W
+o
+3
+∑
+j=0
+a
+j
+⊙ α
+t−j
+v
+t−j
+, (7)
+where
+a
+0
+,
+. . .
+,
+a
+3
+are learned per-dimension weights and
+⊙
+is the elementwise product. This short
+causal convolution lets a hit at one position also inform the next few positions, which suits table entries
+that describe multi-token phrases.
+Training.
+We train only the network (103M parameters) and keep the tables frozen. The tables need no
+gradients or optimizer state, so training costs about as much as training a 103M-parameter model,
+plus the table lookups. During training, whole channels other than the rule channels are dropped at
+random with probability 0.12, which makes the network robust to missing or replaced channels.
+4. Sparse Tables
+The compiler that builds the tables was designed by an LLM, Gemini 4 Neon [
+6
+]. Rather than writing
+weight values one by one, Gemini 4 Neon used corpus statistics as the initial weights, and it proposed a
+set of complementary channels, each capturing a different kind of regularity in text (Table 1).
+All table channels are counted on 31.8B tokens of FineWeb-Edu that are disjoint from the network’s
+training data, and together they occupy 7.96 GiB.
+Table 1. The 18 channels designed by the LLM. The in-context channels are computed from the current document,
+and the others are stored in the tables.
+
+Group Predicts from #
+
+n-gram the last 1 to 5 tokens 5
+Skip-gram earlier tokens, with gaps 3
+Synonym synonym clusters of recent tokens 2
+Concept associations between concepts 2
+Rule explicit phrase and fact rules 2
+
+In-context the current document 4
+
+Preprints.org  |  NOT PEER-REVIEWED  |  Posted: 30 November 2026
+
+https://doi.org/10.20944/preprints202611.3172.v1
+
+ 2026 by the author(s). Distributed under a
+
+Creative Commons CC BY
+
+ license.
+<<<PAGE 6>>>
+
+5 of 12
+5. External Edit Layer
+Why not write facts into the tables.
+Since the tables already map contexts to next tokens, the most direct way to add a fact would be
+to write it into a table row, as suggested for count-based memories [
+2
+]. This works poorly for questions.
+When the model is about to answer, the last few tokens of the prompt are almost always the same
+question template, so a key built from a short history is shared by nearly every fact and new answers
+collide. A single new fact is also outweighed by the counts accumulated over billions of tokens. We
+therefore keep facts outside the tables, in a separate layer that acts on the output logits (Figure 1).
+Edit records.
+For each edit
+e
+i
+= (s
+i
+,
+q
+i
+,
+a
+i
+)
+the layer stores a record of three parts, the token sequence of the
+subject
+s
+i
+, a key
+k
+i
+, and the token sequence of the answer
+a
+i
+. The key is the model’s final hidden state
+at the last token of a question prompt built from
+q
+i
+, so it describes the situation in which the answer
+should be given. Creating a record takes a single forward pass, about 12 ms per fact on one T4 GPU,
+and no gradient step. Because a record is plain data, a person or an LLM can write, inspect or remove
+it directly. A new edit for the same subject and relation replaces the old record, and deleting a record
+removes the fact immediately.
+Trigger.
+At position
+t
+the layer considers record
+i
+only if the subject
+s
+i
+appears verbatim among the last 64
+tokens of the current document. Because the tokenizer splits a word differently with and without a
+preceding space, each record stores the subject span in both forms, and a match is rejected if it starts or
+ends inside a longer word. The layer then fires only if the current hidden state matches the key,
+cos(h
+t
+, k
+i
+) ≥ τ. (8)
+When several records qualify, the one with the highest cosine is used. The subject test makes the layer
+silent on text that does not mention the subject, and the key test keeps it from firing on sentences that
+mention the subject without asking for the edited fact. The cosine is computed on the raw hidden
+states, without subtracting the mean state of the question template, so the layer needs no statistics
+beyond the records themselves. We use τ = 0.93, selected on a development split (Section 6.3).
+Output.
+When record i fires, the layer raises the logit of the first answer token above all others,
+ℓ
+t
+(a
+i,1
+) ← max
+w
+ℓ
+t
+(w) + δ, (9)
+with margin
+δ =
+1.5. If that token is generated, the layer pushes the next answer token in the same
+way at the following step, until the answer ends with a newline. If the model generates a different
+token, the layer stops.
+6. Experiments
+6.1. Setup
+Data.
+All data come from the sample-100BT release of FineWeb-Edu [
+7
+]. The tables are compiled from
+the first 31.8B tokens, and the network is trained on 10B tokens taken from later shards, so the two
+never overlap. We hold out 2,000 validation and 2,000 test documents and remove them from both by
+hashing. All models share a 32K-token BPE vocabulary.
+
+Preprints.org  |  NOT PEER-REVIEWED  |  Posted: 30 November 2026
+
+https://doi.org/10.20944/preprints202611.3172.v1
+
+ 2026 by the author(s). Distributed under a
+
+Creative Commons CC BY
+
+ license.
+<<<PAGE 7>>>
+
+6 of 12
+Models and training.
+The table model T is the model of Section 3, with 103.25M trained parameters and 7.96 GiB of
+frozen tables. The baseline B has the same backbone without tables, Engram block or gates, and its
+MLPs are widened so that it has the same number of parameters (103.34M). Both models start from
+the same embedding initialization and follow the same schedule of 10B tokens with 196,608 tokens
+per step. Matrix parameters are trained with Muon [
+8
+] and the remaining parameters with AdamW.
+The learning rate warms up over 1,000 steps, stays constant, and decays to zero over the last 15% of
+training. T trains on a single A100 GPU in 23.6 hours.
+Evaluation.
+We report word-level perplexity (Equation (3)) on the 2,000 test documents with a context of
+1,024 tokens. For downstream tasks we measure zero-shot accuracy with the LM Evaluation Har-
+ness [
+4
+], using length-normalized accuracy where it is available. The main table covers SciQ [
+9
+],
+ARC-Easy [
+10
+], PIQA [
+11
+], HellaSwag [
+12
+], WinoGrande [
+13
+], OpenBookQA [
+14
+], BLiMP [
+15
+], ART [
+16
+],
+CommonsenseQA in cloze form [
+17
+] and the named-entity part of CBT [
+18
+]. All design choices and
+hyperparameters were selected on the validation documents and on nine development tasks (dev-9),
+and the test documents were used only for reporting.
+6.2. Pretraining Results
+Perplexity.
+With the same number of trained parameters and the same 10B training tokens, the tables lower
+test perplexity from 52.11 to 46.41, an 11% reduction (Table 2). In cross-entropy per token, this lowers
+the loss from 2.883 to 2.799 nats. Under the parameter scaling law of Kaplan et al.
+[19]
+, in which the
+loss falls as
+N
+−0.076
+with the number of non-embedding parameters
+N
+, the same reduction would
+require a network about 1.5 times larger. The gain comes at little extra training cost, because the tables
+receive no gradients and are compiled once on CPUs.
+Table 2. Word-level perplexity on 2,000 held-out FineWeb-Edu test documents (context 1024). T and B are trained
+on the same 10B tokens with the same schedule.
+
+Model Parameters Test PPL ↓
+
+T (tables) 103.25M + 7.96 GiB tables 46.41
+B (no tables) 103.34M 52.11
+
+Downstream accuracy.
+T improves mean zero-shot accuracy on the ten tasks from 54.87 to 56.11 (Table 3). The largest
+gains appear on tasks that reward common associations between words and events, namely SciQ (
++
+3.4),
+ART (
++
+2.5), CommonsenseQA (
++
+2.0), CBT-NE (
++
+1.6) and PIQA (
++
+1.5). Results on all evaluated tasks
+are in Section A.
+Table 3. Zero-shot accuracy (%, lm-eval 0.4.13; acc_norm where available, otherwise acc). Results on all 21
+evaluated tasks are in Section A.
+†
+Also used for model selection during development (dev-9).
+
+Task T B T−B
+
+SciQ 77.3 73.9 +3.4
+ARC-Easy 51.1 51.3 −0.3
+PIQA 65.1 63.5 +1.5
+HellaSwag 36.5 35.8 +0.7
+WinoGrande 50.7 50.4 +0.3
+OpenBookQA 31.2 31.2 0.0
+BLiMP 80.9 80.1 +0.7
+ART
+†
+56.5 54.0 +2.5
+CSQA (cloze)
+†
+31.7 29.7 +2.0
+CBT-NE
+†
+80.2 78.6 +1.6
+
+Mean 56.11 54.87 +1.24
+
+Preprints.org  |  NOT PEER-REVIEWED  |  Posted: 30 November 2026
+
+https://doi.org/10.20944/preprints202611.3172.v1
+
+ 2026 by the author(s). Distributed under a
+
+Creative Commons CC BY
+
+ license.
+<<<PAGE 8>>>
+
+7 of 12
+Table size.
+To see how the gain depends on table size, we keep only the most frequent fraction
+F
+of entries
+in every hashed channel of the trained model, without retraining. Validation perplexity improves
+steadily from 50.78 at
+F =
+1
+/
+8 to 49.57, 48.27, 47.63 and 47.18 at
+F =
+1
+/
+4, 1
+/
+2, 3
+/
+4 and 1, and shows
+no sign of saturating (Figure 2a), while dev-9 accuracy stays nearly flat (51.60 to 51.69). Larger tables
+therefore mainly improve language modeling.
+
+Figure 2. (a) Validation perplexity of the trained table model when only the most frequent fraction
+F
+of table
+entries is kept, without retraining. (b) Update accuracy and (c) validation perplexity over a stream of 10,000
+WikiBigEdit edits. The edit layer runs on T, and the weight-editing baselines run on T and B.
+6.3. Continual Knowledge Editing
+Benchmark.
+We use the first time step of WikiBigEdit [
+20
+], whose facts come from changes in Wikidata. After
+filtering, we shuffle the facts once and split them into 500 development facts, a stream of 10,000 test
+facts, and 15,734 remaining facts. Edits are applied in order, in batches of 10 up to the first 100 edits
+and of 100 after that, and are never undone. We evaluate after 10, 100, 1,000 and 10,000 edits.
+Metrics.
+The model answers each question by greedy decoding of up to 16 tokens, and answers are scored
+by exact match after SQuAD normalization [
+21
+]. Update measures the edited questions themselves,
+Rephrase measures paraphrases of them, and Persona measures the same questions rewritten in a
+different style. Loc keep is the share of unrelated questions whose answer does not change, which
+measures interference rather than correctness. We also track validation perplexity and dev-9 accuracy.
+Baselines and selection.
+We compare the edit layer on T with full fine-tuning of T and B, LoRA [
+22
+] on B, LoRA merged
+into the weights after every batch, and writing the facts as rules into the tables of T. Every method
+selects its hyperparameters on the 500 development facts. For the edit layer, the development facts
+are mixed into 9,500 other edits, so that selection sees as many facts about the same subject as the test
+stream does.
+Results.
+After 10,000 edits, the edit layer answers 99.9% of the edited questions, 97.4% of their paraphrases
+and 89.9% of the persona questions, and leaves 98.2% of unrelated answers unchanged (Table 4).
+Validation perplexity moves from 47.188 to 47.190, a change of 0.003%, and dev-9 accuracy changes
+by one question. Facts from the first 10% of the stream are still answered correctly 99.6% of the time
+at the end. Weight editing behaves very differently. Fine-tuning answers every edited question after
+
+Preprints.org  |  NOT PEER-REVIEWED  |  Posted: 30 November 2026
+
+https://doi.org/10.20944/preprints202611.3172.v1
+
+ 2026 by the author(s). Distributed under a
+
+Creative Commons CC BY
+
+ license.
+<<<PAGE 9>>>
+
+8 of 12
+the first 10 edits, but its update accuracy falls to 72% after 100 edits, 58% after 1,000 and 34% after
+10,000 (Figure 2b,c), while unrelated answers change almost completely and perplexity rises above
+1,400. LoRA and merged LoRA fare worse, and writing rules into the tables reaches only 4.8%, as
+expected from Section 5. The edit layer is also the cheapest editor, at 12 ms per fact with no gradient
+step, compared with 25 to 28 ms for fine-tuning and about 175 ms for LoRA on the same GPU.
+Table 4. Continual editing on WikiBigEdit T1 after 10,000 sequential edits. EM is SQuAD-normalized exact match
+(%). Loc keep is the share of unrelated questions whose answer did not change. PPL is word-level perplexity on
+2,000 FineWeb-Edu validation documents after all edits (47.19 for T and 52.58 for B before editing). dev-9 is the
+mean accuracy over nine development tasks (51.69 for T and 51.33 for B before editing). Time is the editing cost
+per fact on one T4 GPU. Hyperparameters were selected on a separate 500-fact dev split.
+
+Method
+Update Rephrase Persona
+Loc keep PPL ↓ dev-9
+ms/fact
+
+T + edit layer (ours) 99.9 97.4 89.9 98.2 47.19 51.68 12.0
+T, full fine-tuning 34.3 23.8 17.6 0.0 1,490 41.47 25.5
+T, rules in tables 4.8 2.1 0.8 0.3 63.81 50.03 8.8
+
+B, full fine-tuning 36.3 27.4 16.8 0.4 5,108 39.23 28.1
+B, LoRA 23.9 16.0 9.4 0.4 18,371 33.07 173.5
+B, LoRA merged per batch 22.6 15.5 8.6 0.5
+713,084
+29.96 175.4
+
+7. Related Work
+Weight-space programming.
+Takehi et al.
+[1]
+show that a frontier LLM can read and write neural network weights directly,
+without gradient descent. It writes small networks of up to about 1.5M weights from scratch and
+repairs a 0.8B-parameter language model by changing 0.016% of its weights. Mehta et al.
+[23]
+build
+on this idea with an iterative method in which an LLM agent programs weights and features in
+code to build compact, interpretable models, such as small transformers for arithmetic and sentiment
+classification. In both cases the LLM sets the network weights by reasoning rather than estimating
+them from data, and Mehta et al.
+[23]
+explicitly check that none of their rebuilt networks computes
+its weights through training or corpus statistics. Previous WSP work therefore does not use corpus
+statistics, and it has no direct way to capture the statistical regularities that language modeling depends
+on. Our approach combines WSP with statistical learning. The LLM writes a program that fills the
+weights with corpus statistics such as n-gram, skip-gram and concept co-occurrence counts, and
+gradient descent then trains a network on top of them.
+Frozen n-gram statistics in neural language models.
+COUNT [
+2
+] counts n-grams up to order six over the pretraining corpus, keeps the table frozen,
+and adds a score-weighted sum of output embeddings to the input of the network, which improves
+models from 60M to 1B parameters and allows training-free domain adaptation by swapping the table.
+Li et al.
+[3]
+train a neural language model to fit the residual between an n-gram model and the data
+distribution, and likewise adapt to new domains by switching the n-gram model. Both approaches are
+limited to plain n-gram statistics designed by hand, and neither demonstrates fact-level editing. Our
+approach instead combines 18 complementary channels, 14 stored in tables and 4 computed in context,
+with an external edit layer for knowledge added after pretraining.
+Conditional memory.
+Engram [
+5
+] adds hashed n-gram embeddings, learned by gradient descent, to the hidden stream
+through a gate that compares each retrieved embedding with the current hidden state. Our Engram
+block follows this gating. Instead of trainable embeddings, it reads next-token candidates from the
+fixed tables.
+
+Preprints.org  |  NOT PEER-REVIEWED  |  Posted: 30 November 2026
+
+https://doi.org/10.20944/preprints202611.3172.v1
+
+ 2026 by the author(s). Distributed under a
+
+Creative Commons CC BY
+
+ license.
+<<<PAGE 10>>>
+
+9 of 12
+Knowledge editing.
+Locate-then-edit methods such as ROME [
+24
+] and MEMIT [
+25
+] rewrite the MLP weights that store
+a fact, but they collapse early in long sequences of edits [
+20
+]. UltraEdit [
+26
+] makes lifelong weight
+editing more stable with closed-form updates, and EngramEdit [
+27
+] edits the n-gram embeddings of
+an Engram memory instead of the backbone. Retrieval-based editors keep edits outside the original
+weights. GRACE [
+28
+] stores a codebook of hidden-state keys and learned replacement values at
+one layer, WISE [
+29
+] routes queries to a side copy of an MLP, and BiSpace [
+30
+] retrieves a learned
+value vector for each edit with a sentence encoder. On the WikiBigEdit benchmark, simple retrieval
+augmentation outperforms the specialized editors at scale [
+20
+]. Our edit layer belongs to the retrieval
+family, but it trains nothing per edit, stores the answer as tokens rather than as hidden vectors or
+weights, and fires only when the subject appears verbatim and the hidden state matches the stored key.
+Unlike EngramEdit, it keeps facts outside the n-gram memory, because in our model writing them into
+the tables fails (Section 5).
+8. Limitations
+Reasoning.
+The tables do not improve reasoning. Their gains concentrate in perplexity and in association-style
+tasks, with no gain on multi-step reasoning, and a larger table lowers perplexity while dev accuracy
+stays flat (Section 6.2). This suggests that multi-step reasoning depends mainly on the network itself,
+that is, on its size and the amount of data it is trained on, rather than on corpus statistics.
+Edit layer.
+The edit layer matches subjects verbatim, so it misses aliases and other ways of referring to the
+same entity. It emits the stored answer verbatim, without adapting it to the question, and it cannot
+answer reverse or multi-hop questions from an edit. Its keys come from a question template, so it
+rarely fires in free text. After 10,000 edits it fired 65 times on the 2,000 validation documents.
+Scope.
+We demonstrate our approach at one model scale, on one corpus and with one LLM-designed
+compiler. The tables are kept in GPU memory, where they take 7.96 GiB and compete with the network
+for capacity, which also limits how large they can grow. Finally, the baseline is matched in parameters
+and training compute but not in data, since the tables summarize 31.8B tokens that the baseline never
+sees.
+9. Conclusions
+We introduced an architecture in which an LLM writes most of a language model’s initial weights
+as code, and gradient descent trains the rest. The architecture also has an external edit layer that
+enables fact-level editing after pretraining, without any costly retraining.
+Several directions remain open. One is to design channels or tables that also improve reasoning.
+Another is a more flexible edit layer that recognizes aliases, adapts answers to the context, works in
+free text and supports multi-hop questions. A third is to measure latency when the tables are offloaded
+to CPU memory or disk, which would let them grow beyond the capacity of a GPU.
+Appendix A. Full Benchmark Results
+Table A1 lists the eleven zero-shot tasks that are not shown in Table 3, evaluated with the same
+protocol. They cover LAMBADA [
+31
+], ARC-Challenge [
+10
+], the English part of xStoryCloze [
+32
+],
+the common-noun part of CBT [
+18
+], the natural-science questions of ScienceQA [
+33
+], Social IQa [
+34
+],
+CODAH [
+35
+], QASC [
+36
+], the WikiData QA task of BIG-bench [
+37
+], definite pronoun resolution
+(DPR) [38] and MMLU [39] in continuation form.
+
+Preprints.org  |  NOT PEER-REVIEWED  |  Posted: 30 November 2026
+
+https://doi.org/10.20944/preprints202611.3172.v1
+
+ 2026 by the author(s). Distributed under a
+
+Creative Commons CC BY
+
+ license.
+<<<PAGE 11>>>
+
+10 of 12
+Table A1. The remaining 11 zero-shot tasks (%, acc_norm where available, otherwise acc).
+†
+dev-9 task.
+
+Task T B T−B
+
+LAMBADA (OpenAI) 32.3 32.1 +0.3
+ARC-Challenge 26.5 25.7 +0.8
+xStoryCloze (en)
+†
+58.2 58.4 −0.2
+CBT-CN
+†
+87.6 87.4 +0.3
+ScienceQA (natural)
+†
+51.0 54.1 −3.1
+Social IQa
+†
+39.3 38.5 +0.8
+CODAH
+†
+36.8 36.7 +0.1
+QASC
+†
+28.7 28.5 +0.2
+WikiData QA 5.2 7.6 −2.4
+DPR 69.5 70.0 −0.5
+MMLU (continuation) 26.9 27.5 −0.6
+
+Mean (these 11) 42.00 42.40 −0.41
+Mean (all 21) 48.72 48.34 +0.38
+
+On these eleven tasks the two models are close, and T is ahead on six of them. The largest
+differences are on ScienceQA (
+−
+3.1) and WikiData QA (
+−
+2.4), which require multi-step scientific
+reasoning and recall of rare entity facts, respectively. Over all 21 tasks, the mean accuracy is 48.72 for T
+and 48.34 for B.
+References
+1.
+Takehi, R.; Teoh, J.; Zhang, A.; Khattab, O. Sparks of Weight-Space Programming: LLMs Can Natively Read
+& Write Neural Network Weights. https://rikiyat.github.io/blog/weight-space-programming/, 2026. Blog
+post.
+2.
+Magnusson, I.; Smith, N.A.; Koh, P.W. The COUNT: Counting N-grams Unlocks Scaling on Host Memory
+and Training-Free Adaptation. arXiv preprint arXiv:2610.20456 2026.
+3.
+Li, H.; Cai, D.; Xu, J.; Watanabe, T. Residual Learning of Neural Text Generation with
+n
+-gram Language
+Model. In Proceedings of the Findings of the Association for Computational Linguistics: EMNLP 2022, 2022,
+pp. 1523–1533.
+4. Gao, L.; Tow, J.; Abbasi, B.; Biderman, S.; Black, S.; DiPofi, A.; Foster, C.; Golding, L.; Hsu, J.; Le Noac’h, A.;
+et al. The Language Model Evaluation Harness. https://zenodo.org/records/12608602, 2024. Version
+0.4.13 used in this work, https://doi.org/10.5281/zenodo.12608602.
+5.
+Cheng, X.; Tian, R.; Zeng, W.; Dai, D.; et al. Conditional Memory via Scalable Lookup: A New Axis of
+Sparsity for Large Language Models. arXiv preprint arXiv:2601.07372 2026.
+6.
+Google DeepMind. Gemini 4 Neon Model Card. https://deepmind.google/models/model-cards/gemini-
+4-neon/, 2026. Accessed 2026-11-28.
+7.
+Penedo, G.; Kydlíˇcek, H.; Ben Allal, L.; Lozhkov, A.; Mitchell, M.; Raffel, C.; Von Werra, L.; Wolf, T. The
+FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale. In Proceedings of the Advances in
+Neural Information Processing Systems Datasets and Benchmarks Track, 2024.
+8.
+Jordan, K.; Jin, Y.; Boza, V.; You, J.; Cesista, F.; Newhouse, L.; Bernstein, J. Muon: An Optimizer for Hidden
+Layers in Neural Networks. https://kellerjordan.github.io/posts/muon/, 2024.
+9.
+Welbl, J.; Liu, N.F.; Gardner, M. Crowdsourcing Multiple Choice Science Questions. In Proceedings of the
+Proceedings of the 3rd Workshop on Noisy User-generated Text, 2017.
+10.
+Clark, P.; Cowhey, I.; Etzioni, O.; Khot, T.; Sabharwal, A.; Schoenick, C.; Tafjord, O. Think You Have Solved
+Question Answering? Try ARC, the AI2 Reasoning Challenge. arXiv preprint arXiv:1803.05457 2018.
+11.
+Bisk, Y.; Zellers, R.; Le Bras, R.; Gao, J.; Choi, Y. PIQA: Reasoning about Physical Commonsense in Natural
+Language. In Proceedings of the Proceedings of the AAAI Conference on Artificial Intelligence, 2020.
+12.
+Zellers, R.; Holtzman, A.; Bisk, Y.; Farhadi, A.; Choi, Y. HellaSwag: Can a Machine Really Finish Your Sen-
+tence? In Proceedings of the Proceedings of the 57th Annual Meeting of the Association for Computational
+Linguistics, 2019.
+
+Preprints.org  |  NOT PEER-REVIEWED  |  Posted: 30 November 2026
+
+https://doi.org/10.20944/preprints202611.3172.v1
+
+ 2026 by the author(s). Distributed under a
+
+Creative Commons CC BY
+
+ license.
+<<<PAGE 12>>>
+
+11 of 12
+13.
+Sakaguchi, K.; Le Bras, R.; Bhagavatula, C.; Choi, Y. WinoGrande: An Adversarial Winograd Schema
+Challenge at Scale. In Proceedings of the Proceedings of the AAAI Conference on Artificial Intelligence,
+2020.
+14.
+Mihaylov, T.; Clark, P.; Khot, T.; Sabharwal, A. Can a Suit of Armor Conduct Electricity? A New Dataset for
+Open Book Question Answering. In Proceedings of the Proceedings of the 2018 Conference on Empirical
+Methods in Natural Language Processing, 2018.
+15.
+Warstadt, A.; Parrish, A.; Liu, H.; Mohananey, A.; Peng, W.; Wang, S.F.; Bowman, S.R. BLiMP: The Benchmark
+of Linguistic Minimal Pairs for English. Transactions of the Association for Computational Linguistics 2020, 8.
+16.
+Bhagavatula, C.; Le Bras, R.; Malaviya, C.; Sakaguchi, K.; Holtzman, A.; Rashkin, H.; Downey, D.; Yih, W.t.;
+Choi, Y. Abductive Commonsense Reasoning. In Proceedings of the International Conference on Learning
+Representations, 2020.
+17.
+Talmor, A.; Herzig, J.; Lourie, N.; Berant, J. CommonsenseQA: A Question Answering Challenge Targeting
+Commonsense Knowledge. In Proceedings of the Proceedings of the 2019 Conference of the North American
+Chapter of the Association for Computational Linguistics, 2019.
+18.
+Hill, F.; Bordes, A.; Chopra, S.; Weston, J. The Goldilocks Principle: Reading Children’s Books with Explicit
+Memory Representations. In Proceedings of the International Conference on Learning Representations,
+2016.
+19.
+Kaplan, J.; McCandlish, S.; Henighan, T.; Brown, T.B.; Chess, B.; Child, R.; Gray, S.; Radford, A.; Wu, J.;
+Amodei, D. Scaling Laws for Neural Language Models. arXiv preprint arXiv:2001.08361 2020.
+20.
+Thede, L.; Roth, K.; Bethge, M.; Akata, Z.; Hartvigsen, T. Understanding the Limits of Lifelong Knowledge
+Editing in LLMs. In Proceedings of the International Conference on Machine Learning, 2025.
+21.
+Rajpurkar, P.; Zhang, J.; Lopyrev, K.; Liang, P. SQuAD: 100,000+ Questions for Machine Comprehension of
+Text. In Proceedings of the Proceedings of the 2016 Conference on Empirical Methods in Natural Language
+Processing, 2016.
+22.
+Hu, E.J.; Shen, Y.; Wallis, P.; Allen-Zhu, Z.; Li, Y.; Wang, S.; Wang, L.; Chen, W. LoRA: Low-Rank Adaptation
+of Large Language Models. In Proceedings of the International Conference on Learning Representations,
+2022.
+23.
+Mehta, Y.; Singh, C.; Xu, W.; Antonello, R.J.; Flinker, A.; Mesgarani, N.; Bonner, M.F.; Jojic, N.; Gao, J.
+Interpretable Weight-Space Programming Builds Transparent Transformers and Brain Encoding Models.
+arXiv preprint arXiv:2611.18114 2026.
+24.
+Meng, K.; Bau, D.; Andonian, A.; Belinkov, Y. Locating and Editing Factual Associations in GPT. In
+Proceedings of the Advances in Neural Information Processing Systems, 2022.
+25.
+Meng, K.; Sharma, A.S.; Andonian, A.; Belinkov, Y.; Bau, D. Mass-Editing Memory in a Transformer. In
+Proceedings of the International Conference on Learning Representations, 2023.
+26.
+Gu, X.; Huang, Z.; Gu, J.C.; Zhang, K. UltraEdit: Training-, Subject-, and Memory-Free Lifelong Editing in
+Language Models. Transactions on Machine Learning Research 2026.
+27.
+Cai, H.; Wei, R.; Wang, W.; Wu, C.; Song, N.; Li, Y.; Li, W. EngramEdit: Decoupled Knowledge Updates in
+LLMs through Conditional Memory. arXiv preprint arXiv:2610.10533 2026.
+28.
+Hartvigsen, T.; Sankaranarayanan, S.; Palangi, H.; Kim, Y.; Ghassemi, M. Aging with GRACE: Lifelong
+Model Editing with Discrete Key-Value Adaptors. In Proceedings of the Advances in Neural Information
+Processing Systems, 2023.
+29.
+Wang, P.; Li, Z.; Zhang, N.; Xu, Z.; Yao, Y.; Jiang, Y.; Xie, P.; Huang, F.; Chen, H. WISE: Rethinking the
+Knowledge Memory for Lifelong Model Editing of Large Language Models. In Proceedings of the Advances
+in Neural Information Processing Systems, 2024.
+30.
+Che, Y.; Wang, J.; Guoyi, C.; Wu, Y.; Ran, X.; Xu, M. Decoupled Knowledge Retrieval and Compact Memory
+Enable Reliable Lifelong Model Editing. arXiv preprint arXiv:2611.25861 2026.
+31.
+Paperno, D.; Kruszewski, G.; Lazaridou, A.; Pham, Q.N.; Bernardi, R.; Pezzelle, S.; Baroni, M.; Boleda,
+G.; Fernández, R. The LAMBADA Dataset: Word Prediction Requiring a Broad Discourse Context. In
+Proceedings of the Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics,
+2016.
+32.
+Lin, X.V.; Mihaylov, T.; Artetxe, M.; Wang, T.; Chen, S.; Simig, D.; Ott, M.; Goyal, N.; et al. Few-shot Learning
+with Multilingual Language Models. In Proceedings of the Proceedings of the 2022 Conference on Empirical
+Methods in Natural Language Processing, 2022.
+
+Preprints.org  |  NOT PEER-REVIEWED  |  Posted: 30 November 2026
+
+https://doi.org/10.20944/preprints202611.3172.v1
+
+ 2026 by the author(s). Distributed under a
+
+Creative Commons CC BY
+
+ license.
+<<<PAGE 13>>>
+
+12 of 12
+33.
+Lu, P.; Mishra, S.; Xia, T.; Qiu, L.; Chang, K.W.; Zhu, S.C.; Tafjord, O.; Clark, P.; Kalyan, A. Learn to Explain:
+Multimodal Reasoning via Thought Chains for Science Question Answering. In Proceedings of the Advances
+in Neural Information Processing Systems, 2022.
+34.
+Sap, M.; Rashkin, H.; Chen, D.; Le Bras, R.; Choi, Y. SocialIQA: Commonsense Reasoning about Social
+Interactions. In Proceedings of the Proceedings of the 2019 Conference on Empirical Methods in Natural
+Language Processing, 2019.
+35.
+Chen, M.; D’Arcy, M.; Liu, A.; Fernandez, J.; Downey, D. CODAH: An Adversarially Authored Question-
+Answer Dataset for Common Sense. In Proceedings of the Proceedings of the 3rd Workshop on Evaluating
+Vector Space Representations for NLP, 2019.
+36.
+Khot, T.; Clark, P.; Guerquin, M.; Jansen, P.; Sabharwal, A. QASC: A Dataset for Question Answering via
+Sentence Composition. In Proceedings of the Proceedings of the AAAI Conference on Artificial Intelligence,
+2020.
+37.
+Srivastava, A.; Rastogi, A.; Rao, A.; et al. Beyond the Imitation Game: Quantifying and Extrapolating the
+Capabilities of Language Models. Transactions on Machine Learning Research 2023.
+38.
+Rahman, A.; Ng, V. Resolving Complex Cases of Definite Pronouns: The Winograd Schema Challenge. In
+Proceedings of the Proceedings of the 2012 Joint Conference on Empirical Methods in Natural Language
+Processing and Computational Natural Language Learning, 2012.
+39.
+Hendrycks, D.; Burns, C.; Basart, S.; Zou, A.; Mazeika, M.; Song, D.; Steinhardt, J. Measuring Massive Multi-
+task Language Understanding. In Proceedings of the International Conference on Learning Representations,
+2021.
+Disclaimer/Publisher’s Note: The statements, opinions and data contained in all publications are solely those
+of the individual author(s) and contributor(s) and not of MDPI and/or the editor(s). MDPI and/or the editor(s)
+disclaim responsibility for any injury to people or property resulting from any ideas, methods, instructions or
+products referred to in the content.
+
+Preprints.org  |  NOT PEER-REVIEWED  |  Posted: 30 November 2026
+
+https://doi.org/10.20944/preprints202611.3172.v1
+
+ 2026 by the author(s). Distributed under a
+
+Creative Commons CC BY
+
+ license.

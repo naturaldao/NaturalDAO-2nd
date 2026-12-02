@@ -1,0 +1,14 @@
+生态调研资料包（2026-12-02 快照）
+
+README.md           综合生态调研总报告（入口，先读这个）
+lineage.md          技术谱系与论文定位（含 mermaid 谱系图、术语表）
+followups.md        引用/复现/代码生态追踪与完整时间线
+community.md        社区反响（HN/博客/中文社区 + 正反论点表）
+market.md           应用场景、工具生态、工程经济与许可分析
+paper.txt           论文全文提取文本（供复核）
+paper-original.pdf  论文原始 PDF
+
+关键链接：
+- 论文 DOI: https://doi.org/10.20944/preprints202611.3172.v1
+- 项目主页: https://weights-as-code.pages.dev/
+- 代码仓库: https://github.com/Kim-Ai-gpu/wtable-lm
