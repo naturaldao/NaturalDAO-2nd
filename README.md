@@ -70,7 +70,6 @@ Main branch updates from the past seven days, grouped by contributor and day (UT
 | 序号<br>No. | 时间（UTC+8）<br>Time (UTC+8) | 更新人<br>Contributor | 更新详情<br>Update details |
 | ---: | --- | --- | --- |
 | 1 | 12-07 13:53 | [@naturaldao](https://github.com/naturaldao) | <strong>13:53 · 新增：电脑静态壁纸（12张图片）</strong><br>　　[README.md](https://github.com/naturaldao/NaturalDAO-2nd/blob/19b9905a8099e70af07926158f215cbe129f83d9/README.md) · [详情 / Details](https://github.com/naturaldao/NaturalDAO-2nd/commit/19b9905a8099e70af07926158f215cbe129f83d9) |
-| 2 | 12-03 00:07 | [@shentonyan](https://github.com/shentonyan) | <strong>00:07 · 收录权重空间编程调研并建立研究资料汇总目录</strong><br>　　[community.md](https://github.com/naturaldao/NaturalDAO-2nd/blob/09d25f2ce4127c8f0fb73f50e4b8a15c0b9ce70e/Research/Research-Collection/2026-12-02-weights-as-code/community.md) · [详情 / Details](https://github.com/naturaldao/NaturalDAO-2nd/commit/09d25f2ce4127c8f0fb73f50e4b8a15c0b9ce70e) |
 
 <!-- readme-activity:end -->
 
