@@ -4,7 +4,7 @@
 
 ## 2026-12-10 · 汉娜·阿伦特所说的“平庸之恶”指什么？
 
-[阅读专题材料](2026-12-10-arendt-banality-of-evil/README.md)。从艾希曼的讯问记录和法院判决出发，讨论“无思”、服从与个人责任，并对读阿根廷谈话材料和幸存者证词。材料为 AI 辅助整理的中文阅读指南，文内附原始出处与读书会问题。
+[阅读专题材料](2026-12-10-arendt-banality-of-evil/README.md)。从艾希曼案出发，梳理阿伦特原作、法庭档案、中外研究及历史案例。专题附[原始资料](2026-12-10-arendt-banality-of-evil/primary-sources.md)、[案例比较](2026-12-10-arendt-banality-of-evil/cases.md)和[可筛选的 DOI 书目](2026-12-10-arendt-banality-of-evil/crossref-title-index.csv)。材料由 AI 辅助整理。
 
 ## 2026-12-02 · 语言模型的初始权重能由程序生成吗？
 
