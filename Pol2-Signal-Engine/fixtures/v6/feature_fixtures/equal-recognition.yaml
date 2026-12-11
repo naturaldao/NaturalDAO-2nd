@@ -1,0 +1,280 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-EQUAL-RECOGNITION
+decision_table_id: DT-EQUAL-RECOGNITION-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-RECOGNITION-NA-001
+  row_id: RECOGNITION-NA-001
+  description: RECOGNITION-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts: []
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - RECOGNITION-NA-001
+    support_row_ids:
+    - RECOGNITION-NA-001
+    required_fact_paths:
+    - recognition.decision_event
+    - recognition.allocation_event
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-RECOGNITION-C-001
+  row_id: RECOGNITION-C-001
+  description: RECOGNITION-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - recognition.decision_event
+    - recognition.equal_access
+    - recognition.unequal_access
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - RECOGNITION-C-001
+    support_row_ids:
+    - RECOGNITION-C-001
+    required_fact_paths:
+    - recognition.decision_event
+    - recognition.allocation_event
+    - recognition.equal_access
+    - recognition.unequal_access
+    review_required: true
+    conflict_code: RECOGNITION-ACCESS-CONFLICT
+    runtime_coverage: unknown
+- fixture_id: FIX-RECOGNITION-P-001
+  row_id: RECOGNITION-P-001
+  description: RECOGNITION-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - recognition.comparables
+    - recognition.decision_event
+    - recognition.equal_access
+    - recognition.equal_state
+    - recognition.recognition_action
+    - recognition.resource_known
+    - recognition.target_known
+    - recognition.voice_access
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - RECOGNITION-P-001
+    support_row_ids:
+    - RECOGNITION-P-001
+    required_fact_paths:
+    - recognition.comparables
+    - recognition.target_known
+    - recognition.recognition_action
+    - recognition.voice_access
+    - recognition.decision_event
+    - recognition.allocation_event
+    - recognition.resource_known
+    - recognition.equal_access
+    - recognition.equal_state
+    - recognition.unequal_access
+    - recognition.discriminatory_action
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-RECOGNITION-P-002
+  row_id: RECOGNITION-P-002
+  description: RECOGNITION-P-002 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - recognition.comparables
+    - recognition.decision_event
+    - recognition.reason_record
+    - recognition.recognition_action
+    - recognition.target_known
+    - recognition.unequal_access
+    - recognition.voice_access
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - RECOGNITION-P-002
+    support_row_ids:
+    - RECOGNITION-P-002
+    required_fact_paths:
+    - recognition.comparables
+    - recognition.target_known
+    - recognition.recognition_action
+    - recognition.voice_access
+    - recognition.decision_event
+    - recognition.allocation_event
+    - recognition.unequal_access
+    - recognition.reason_record
+    - recognition.discriminatory_action
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-RECOGNITION-N-001
+  row_id: RECOGNITION-N-001
+  description: RECOGNITION-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - recognition.decision_event
+    - recognition.discriminatory_action
+    - recognition.unequal_access
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - RECOGNITION-N-001
+    support_row_ids:
+    - RECOGNITION-N-001
+    required_fact_paths:
+    - recognition.discriminatory_action
+    - recognition.unequal_access
+    - recognition.decision_event
+    - recognition.allocation_event
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-RECOGNITION-N-002
+  row_id: RECOGNITION-N-002
+  description: RECOGNITION-N-002 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - recognition.decision_event
+    - recognition.power_asymmetry
+    - recognition.voice_denial
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - RECOGNITION-N-002
+    support_row_ids:
+    - RECOGNITION-N-002
+    required_fact_paths:
+    - recognition.voice_denial
+    - recognition.decision_event
+    - recognition.power_asymmetry
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-RECOGNITION-U-001
+  row_id: RECOGNITION-U-001
+  description: RECOGNITION-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - recognition.decision_event
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - RECOGNITION-U-001
+    support_row_ids:
+    - RECOGNITION-U-001
+    required_fact_paths:
+    - recognition.decision_event
+    - recognition.allocation_event
+    - recognition.comparables
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-RECOGNITION-U-002
+  row_id: RECOGNITION-U-002
+  description: RECOGNITION-U-002 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - recognition.comparables
+    - recognition.decision_event
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - RECOGNITION-U-002
+    support_row_ids:
+    - RECOGNITION-U-002
+    required_fact_paths:
+    - recognition.comparables
+    - recognition.decision_event
+    - recognition.allocation_event
+    - recognition.equal_access
+    - recognition.unequal_access
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-RECOGNITION-U-003
+  row_id: RECOGNITION-U-003
+  description: RECOGNITION-U-003 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - recognition.decision_event
+    - recognition.unequal_access
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - RECOGNITION-U-003
+    support_row_ids:
+    - RECOGNITION-U-003
+    required_fact_paths:
+    - recognition.decision_event
+    - recognition.allocation_event
+    - recognition.unequal_access
+    - recognition.reason_record
+    - recognition.discriminatory_action
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-RECOGNITION-D-001
+  row_id: RECOGNITION-D-001
+  description: RECOGNITION-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts: []
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - RECOGNITION-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - recognition.relationship_context
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

@@ -1,0 +1,27 @@
+version: 1
+default_profile: generic-openai-compatible
+
+profiles:
+  generic-openai-compatible:
+    provider: openai-compatible
+    endpoint: https://your-openai-compatible-endpoint.example/v1/chat/completions
+    request_model: your-model-name
+    response_model: your-model-name
+    model_id: your-model-name
+    approved_response_models:
+      - your-model-name
+    api_key_env: POL2_MODEL_API_KEY
+    timeout_seconds: 90
+
+  # Optional example. Replace the endpoint and model before enabling it.
+  deepseek-example:
+    provider: deepseek
+    endpoint: https://your-deepseek-endpoint.example/v1/chat/completions
+    request_model: your-deepseek-model-name
+    response_model: your-deepseek-model-name
+    model_id: your-deepseek-model-name
+    approved_response_models:
+      - your-deepseek-model-name
+    api_key_env: DEEPSEEK_API_KEY
+    timeout_seconds: 90
+    disable_thinking: true

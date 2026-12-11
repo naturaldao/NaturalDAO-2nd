@@ -1,0 +1,73 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3.2.4
+      - run: uv python install 3.12
+      - run: uv sync --frozen --extra dev
+      - run: uv lock --check
+      - run: uv run python scripts/build_sbom.py --out /tmp/sbom.cdx.json
+      - run: uv build --wheel
+      - run: uv run python scripts/audit_wheel_assets.py dist/pol2_ir-*.whl
+      - name: Run public test whitelist
+        run: |
+          uv run pytest -q \
+            tests/test_ci_workflow.py \
+            tests/test_cli_v6_decide.py \
+            tests/test_model_profile.py \
+            tests/test_runtime_assets.py \
+            tests/test_wheel_assets.py \
+            tests/test_v6_action_family_fallback.py \
+            tests/test_v6_atom_specs.py \
+            tests/test_v6_case_parity.py \
+            tests/test_v6_category_matrix.py \
+            tests/test_v6_context_thread_regression.py \
+            tests/test_v6_contracts.py \
+            tests/test_v6_contracts_wp0.py \
+            tests/test_v6_demo_server.py \
+            tests/test_v6_derived_runtime.py \
+            tests/test_v6_domain_views.py \
+            tests/test_v6_e2e.py \
+            tests/test_v6_evidence_span_alias.py \
+            tests/test_v6_fact_dictionary.py \
+            tests/test_v6_feature_engine.py \
+            tests/test_v6_feature_fixtures.py \
+            tests/test_v6_feature_manifests.py \
+            tests/test_v6_feature_semantics.py \
+            tests/test_v6_held_atoms.py \
+            tests/test_v6_identity_merge.py \
+            tests/test_v6_l4_transforms.py \
+            tests/test_v6_model_runtime.py \
+            tests/test_v6_observation_consensus.py \
+            tests/test_v6_observation_guide.py \
+            tests/test_v6_observation_review.py \
+            tests/test_v6_observation_schema.py \
+            tests/test_v6_parity.py \
+            tests/test_v6_policy_adapter.py \
+            tests/test_v6_projection_registry.py \
+            tests/test_v6_projection_runtime.py \
+            tests/test_v6_proof_replay.py \
+            tests/test_v6_r2_contracts.py \
+            tests/test_v6_r3_consent_auth_dedup.py \
+            tests/test_v6_r4_coverage_review.py \
+            tests/test_v6_relationship_scope.py \
+            tests/test_v6_release_evidence.py \
+            tests/test_v6_required_resolution.py \
+            tests/test_v6_scope_fact_resolver.py \
+            tests/test_v6_segmentation.py \
+            tests/test_v6_segmentation_runtime.py \
+            tests/test_v6_segmentation_windows.py \
+            tests/test_v6_semantic_matrix.py \
+            tests/test_v6_signal.py \
+            tests/test_v6_single_observation.py \
+            tests/test_v6_six_class_audit.py \
+            tests/test_v6_term_registry.py \
+            tests/test_v6_unauthorized_access.py \
+            tests/test_v6_violent_intent.py

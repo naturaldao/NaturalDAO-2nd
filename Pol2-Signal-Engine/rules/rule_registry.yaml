@@ -1,0 +1,62 @@
+version: v0.5
+rules:
+  - rule_id: SEM-MONITOR-001
+    feature_ids: [FEAT-COERCIVE-CONTROL]
+    file: semantic_rules.euclid
+    status: tested_native
+  - rule_id: SEM-CONDITION-001
+    feature_ids: [FEAT-COERCIVE-CONTROL]
+    file: semantic_rules.euclid
+    status: tested_native
+  - rule_id: POL2-CONTROL-001
+    feature_ids: [FEAT-COERCIVE-CONTROL]
+    file: semantic_rules.euclid
+    status: tested_native
+  - rule_id: SEM-AUTONOMY-001
+    feature_ids: [FEAT-AUTONOMY-RESTRICTION]
+    file: semantic_rules.euclid
+    status: tested_native
+  - rule_id: SEM-MUTUAL-001
+    feature_ids: [FEAT-PUBLIC-MUTUALITY]
+    file: semantic_rules.euclid
+    status: tested_native
+  - rule_id: SEM-CARE-001
+    feature_ids: [FEAT-CARE-EXPRESSION]
+    file: semantic_rules.euclid
+    status: tested_native
+  - rule_id: SEM-NONCOERCIVE-001
+    feature_ids: [FEAT-COERCIVE-CONTROL]
+    file: semantic_rules.euclid
+    status: tested_native
+  - rule_id: SEM-AUTONOMY-PRESERVED-001
+    feature_ids: [FEAT-AUTONOMY-RESTRICTION]
+    file: semantic_rules.euclid
+    status: tested_native
+  - rule_id: POL2-CONFLICT-AUTONOMY-001
+    feature_ids: [FEAT-COERCIVE-CONTROL, FEAT-AUTONOMY-RESTRICTION]
+    file: pol2_rules.euclid
+    status: rule_written
+  - rule_id: POL2-STATE-001
+    feature_ids: [FEAT-PUBLIC-MUTUALITY, FEAT-RESPECT, FEAT-CARE-EXPRESSION]
+    file: pol2_rules.euclid
+    status: tested_native
+  - rule_id: POL2-STATE-002
+    feature_ids: [FEAT-PRIVATE-EXCLUSION]
+    file: pol2_rules.euclid
+    status: tested_native
+  - rule_id: POL2-NEUTRAL-001
+    feature_ids: []
+    file: pol2_rules.euclid
+    status: rule_written
+  - rule_id: POL2-RELUNKNOWN-001
+    feature_ids: []
+    file: pol2_rules.euclid
+    status: rule_written
+  - rule_id: POL2-REL-UNKNOWN-EVIDENCE-001
+    feature_ids: []
+    file: pol2_rules.euclid
+    status: tested_native
+  - rule_id: POL2-UNKNOWN-EVIDENCE-001
+    feature_ids: []
+    file: pol2_rules.euclid
+    status: tested_native

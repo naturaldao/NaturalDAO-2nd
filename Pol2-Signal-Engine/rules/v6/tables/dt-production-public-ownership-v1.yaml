@@ -1,0 +1,209 @@
+schema_version: pol2-decision-table-v1
+decision_table_id: DT-PRODUCTION-PUBLIC-OWNERSHIP-V1
+decision_table_version: 1
+feature_id: ATOM-PRODUCTION-PUBLIC-OWNERSHIP
+feature_manifest_version: 1
+input_contract_id: RF-PRODUCTION-PUBLIC-OWNERSHIP-V1
+evaluation_scope_kind: production
+evaluation_scope_id_selector: resource_id
+aggregate_to: case
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: all_present
+empty_set_policy: not_applicable
+input_dimension_refs:
+- ref(feature_helper_facts, field=$.prod_public.resource)
+- ref(feature_helper_facts, field=$.prod_public.owners_known)
+- ref(feature_helper_facts, field=$.prod_public.public_benefit)
+- ref(feature_helper_facts, field=$.prod_public.public_purpose)
+- ref(feature_helper_facts, field=$.prod_public.private_control)
+- ref(feature_helper_facts, field=$.prod_public.out_of_domain)
+- domain_view.productions.ownership_edges
+- domain_view.productions.public_purpose_refs
+rows:
+- row_id: PROD-OWN-NA-001
+  row_type: NA
+  when:
+    op: absent
+    args: []
+    fact: prod_public.resource
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-PRODUCTION-PUBLIC-OWNERSHIP-V1
+  theory_refs:
+  - TH-ATOM-PRODUCTION-PUBLIC-OWNERSHIP-001
+  rule_group_ids:
+  - RULEGROUP-PRODUCTION-PUBLIC-OWNERSHIP-NOT_APPLICABLE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/production-public-ownership.yaml#FIX-PROD-OWN-NA-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 1
+- row_id: PROD-OWN-P-001
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: prod_public.resource
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: prod_public.owners_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: prod_public.public_benefit
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: prod_public.public_purpose
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-PRODUCTION-PUBLIC-OWNERSHIP-V1
+  theory_refs:
+  - TH-ATOM-PRODUCTION-PUBLIC-OWNERSHIP-001
+  rule_group_ids:
+  - RULEGROUP-PRODUCTION-PUBLIC-OWNERSHIP-POSITIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/production-public-ownership.yaml#FIX-PROD-OWN-P-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 2
+- row_id: PROD-OWN-N-001
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: prod_public.private_control
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-PRODUCTION-PUBLIC-OWNERSHIP-V1
+  theory_refs:
+  - TH-ATOM-PRODUCTION-PUBLIC-OWNERSHIP-001
+  rule_group_ids:
+  - RULEGROUP-PRODUCTION-PUBLIC-OWNERSHIP-NEGATIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/production-public-ownership.yaml#FIX-PROD-OWN-N-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 3
+- row_id: PROD-OWN-U-001
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: prod_public.resource
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: prod_public.owners_known
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-PRODUCTION-PUBLIC-OWNERSHIP-V1
+  theory_refs:
+  - TH-ATOM-PRODUCTION-PUBLIC-OWNERSHIP-001
+  rule_group_ids:
+  - RULEGROUP-PRODUCTION-PUBLIC-OWNERSHIP-UNKNOWN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/production-public-ownership.yaml#FIX-PROD-OWN-U-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 4
+- row_id: PROD-OWN-C-001
+  row_type: C
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: prod_public.public_benefit
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: prod_public.private_control
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: PRODUCTION-OWNERSHIP-SAME-SCOPE-CONFLICT
+  required_fact_set_refs:
+  - RF-PRODUCTION-PUBLIC-OWNERSHIP-V1
+  theory_refs:
+  - TH-ATOM-PRODUCTION-PUBLIC-OWNERSHIP-001
+  rule_group_ids:
+  - RULEGROUP-PRODUCTION-PUBLIC-OWNERSHIP-CONFLICT-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/production-public-ownership.yaml#FIX-PROD-OWN-C-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 5
+- row_id: PROD-OWN-D-001
+  row_type: D
+  when:
+    op: exists
+    args: []
+    fact: prod_public.out_of_domain
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_covered
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-PRODUCTION-PUBLIC-OWNERSHIP-V1
+  theory_refs:
+  - TH-ATOM-PRODUCTION-PUBLIC-OWNERSHIP-001
+  rule_group_ids:
+  - RULEGROUP-PRODUCTION-PUBLIC-OWNERSHIP-OUT_OF_DOMAIN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/production-public-ownership.yaml#FIX-PROD-OWN-D-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 6
+default_in_domain: unknown
+default_out_of_domain: not_covered
+outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+table_coverage_status: verified
+fact_schema_version: pol2-v6-fact-dictionary-v1
+expression_language_version: pol2-expression-v1
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null

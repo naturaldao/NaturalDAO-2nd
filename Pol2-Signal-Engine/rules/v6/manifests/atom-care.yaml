@@ -1,0 +1,827 @@
+schema_version: pol2-feature-manifest-v1
+feature_id: ATOM-CARE
+family_id: FAMILY-CARE-COMPASSION
+version: 1
+status: frozen
+owner: Codex
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null
+definition: A real support action targets another party, respects choice and any required consent, causally improves that
+  party's welfare, and does not produce net harm.
+not_judged:
+- Whether the actor privately feels affection or sincerity.
+- The monetary size or social prestige of the support.
+- Whether the target must reciprocate the care.
+boundary_conditions:
+- Statements that only express concern do not establish a care event.
+- Personal or bodily care requires informed and voluntary consent when it affects bodily control or intimate boundaries.
+- An unknown target, outcome, or causal link remains unknown.
+- Missing support evidence cannot establish that care was absent.
+theory_source_refs:
+- anchor_id: TH-ATOM-CARE-001
+  source_id: FAMILY-CARE-COMPASSION
+  stable_anchor: 第1章 1.1; 爱语 2.11
+  status: verified
+theory_quote_refs:
+- quote_ref_id: TH-ATOM-CARE-001-Q1
+  source_id: FAMILY-CARE-COMPASSION
+  anchor_id: TH-ATOM-CARE-001
+  quote_sha256: c879670c1b853b90616837452f3e22b6badd1268c141a3e175ed38caade07477
+  status: verified
+applicability_condition:
+  op: not
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.self_care_only
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.target_known
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+positive_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.real_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.resource_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.welfare_dimension
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.welfare_increase
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.causal_link
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.net_positive
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.choice_preserved
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.bodily_involvement
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.choice_reduced
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.harm_outcome
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.boundary_violation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.real_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.welfare_dimension
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.welfare_increase
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.causal_link
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.net_positive
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.choice_preserved
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.bodily_involvement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.consent_informed
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.consent_voluntary
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.choice_reduced
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.harm_outcome
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.boundary_violation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.real_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.participant_known
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.choice_reduced
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.harm_outcome
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.boundary_violation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+negative_condition:
+  op: or
+  args:
+  - op: exists
+    args: []
+    fact: care.choice_reduced
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: care.harm_outcome
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.consent_withdrawn
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.boundary_violation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+unknown_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.support_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.target_known
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.verbal_concern
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.welfare_dimension
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.welfare_dimension
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.causal_link
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+exception_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: care.welfare_increase
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: care.harm_outcome
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+out_of_domain_condition:
+  op: and
+  args:
+  - op: absent
+    args: []
+    fact: care.support_event
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: care.target_known
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: care.verbal_concern
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: care.participant_known
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: care.self_care_only
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: care.welfare_increase
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: care.harm_outcome
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: care.welfare_dimension
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: care.choice_reduced
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: care.consent_withdrawn
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: care.net_positive
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: care.boundary_violation
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: care.choice_preserved
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: care.consent_voluntary
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: care.real_event
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: care.bodily_involvement
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: care.causal_link
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: care.consent_informed
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: care.resource_known
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+feature_valence: positive_support
+state_semantics:
+  present: 'ATOM-CARE present: A real support action targets another party, respects choice and any required consent, causally
+    improves that party''s welfare, and does not produce net harm.'
+  not_present: 'ATOM-CARE not_present: the explicit negative or exception path is supported.'
+  unknown: ATOM-CARE is applicable but required facts, evidence, or conflict resolution are incomplete.
+  not_applicable: ATOM-CARE applicability condition is false for this scope.
+  not_covered: ATOM-CARE scope is outside the declared coverage.
+legal_conclusion: none
+review_true_cases:
+- CARE-C-001
+- CARE-D-001
+evaluation_scope_kind: event
+evaluation_scope_id_selector: event_id
+aggregate_to: case
+cross_segment_policy: same_scope
+required_discourse_relation_types: []
+context_only_allowed_for: []
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: any_present
+empty_set_policy: not_applicable
+required_fact_sets:
+- schema_version: pol2-feature-input-contract-v1
+  fact_set_id: RF-CARE-V1
+  feature_id: ATOM-CARE
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  facts:
+  - fact_id: F-CARE-001
+    selector: ref(feature_helper_facts, field=$.care.real_event)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CARE-002
+    selector: ref(feature_helper_facts, field=$.care.self_care_only)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CARE-003
+    selector: ref(feature_helper_facts, field=$.care.support_event)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CARE-004
+    selector: ref(feature_helper_facts, field=$.care.verbal_concern)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CARE-005
+    selector: ref(feature_helper_facts, field=$.care.target_known)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CARE-006
+    selector: ref(feature_helper_facts, field=$.care.participant_known)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CARE-007
+    selector: ref(feature_helper_facts, field=$.care.resource_known)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CARE-008
+    selector: ref(feature_helper_facts, field=$.care.welfare_dimension)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CARE-009
+    selector: ref(feature_helper_facts, field=$.care.welfare_increase)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CARE-010
+    selector: ref(feature_helper_facts, field=$.care.causal_link)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CARE-011
+    selector: ref(feature_helper_facts, field=$.care.net_positive)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CARE-012
+    selector: ref(feature_helper_facts, field=$.care.choice_preserved)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CARE-013
+    selector: ref(feature_helper_facts, field=$.care.choice_reduced)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CARE-014
+    selector: ref(feature_helper_facts, field=$.care.bodily_involvement)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CARE-015
+    selector: ref(feature_helper_facts, field=$.care.consent_informed)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CARE-016
+    selector: ref(feature_helper_facts, field=$.care.consent_voluntary)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CARE-017
+    selector: ref(feature_helper_facts, field=$.care.consent_withdrawn)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CARE-018
+    selector: ref(feature_helper_facts, field=$.care.boundary_violation)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CARE-019
+    selector: ref(feature_helper_facts, field=$.care.harm_outcome)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.relationships.support_event_refs
+    selector: domain_view.relationships.support_event_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+feature_dependencies: []
+decision_table_id: DT-CARE-V1
+row_ids:
+- CARE-NA-001
+- CARE-C-001
+- CARE-P-001
+- CARE-P-002
+- CARE-P-003
+- CARE-N-001
+- CARE-N-002
+- CARE-N-003
+- CARE-U-001
+- CARE-U-002
+- CARE-U-003
+- CARE-D-001
+rule_group_ids:
+- RULEGROUP-CARE-CONFLICT-001
+- RULEGROUP-CARE-NEGATIVE-001
+- RULEGROUP-CARE-NEGATIVE-002
+- RULEGROUP-CARE-NEGATIVE-003
+- RULEGROUP-CARE-NOT_APPLICABLE-001
+- RULEGROUP-CARE-OUT_OF_DOMAIN-001
+- RULEGROUP-CARE-POSITIVE-001
+- RULEGROUP-CARE-POSITIVE-002
+- RULEGROUP-CARE-POSITIVE-003
+- RULEGROUP-CARE-UNKNOWN-001
+- RULEGROUP-CARE-UNKNOWN-002
+- RULEGROUP-CARE-UNKNOWN-003
+fixture_ids:
+- fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-NA-001
+- fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-C-001
+- fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-P-001
+- fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-P-002
+- fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-P-003
+- fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-N-001
+- fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-N-002
+- fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-N-003
+- fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-U-001
+- fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-U-002
+- fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-U-003
+- fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-D-001
+principle_coverage_refs:
+- PC-ATOM-CARE-V1
+implementation_status: verified

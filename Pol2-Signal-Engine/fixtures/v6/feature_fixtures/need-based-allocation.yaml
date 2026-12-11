@@ -1,0 +1,146 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-NEED-BASED-ALLOCATION
+decision_table_id: DT-NEED-BASED-ALLOCATION-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-NEED-NA-001
+  row_id: NEED-NA-001
+  description: NEED-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts: []
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - NEED-NA-001
+    support_row_ids:
+    - NEED-NA-001
+    required_fact_paths:
+    - need_alloc.resource
+    - need_alloc.allocation
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-NEED-P-001
+  row_id: NEED-P-001
+  description: NEED-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - need_alloc.allocation
+    - need_alloc.needs
+    - need_alloc.public_purpose
+    - need_alloc.rule
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - NEED-P-001
+    support_row_ids:
+    - NEED-P-001
+    required_fact_paths:
+    - need_alloc.allocation
+    - need_alloc.needs
+    - need_alloc.rule
+    - need_alloc.public_purpose
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-NEED-N-001
+  row_id: NEED-N-001
+  description: NEED-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - need_alloc.allocation
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - NEED-N-001
+    support_row_ids:
+    - NEED-N-001
+    required_fact_paths:
+    - need_alloc.allocation
+    - need_alloc.needs
+    - need_alloc.public_purpose
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-NEED-U-001
+  row_id: NEED-U-001
+  description: NEED-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - need_alloc.allocation
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - NEED-U-001
+    support_row_ids:
+    - NEED-U-001
+    required_fact_paths:
+    - need_alloc.allocation
+    - need_alloc.needs
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-NEED-C-001
+  row_id: NEED-C-001
+  description: NEED-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - need_alloc.public_benefit
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - NEED-C-001
+    support_row_ids:
+    - NEED-C-001
+    required_fact_paths:
+    - need_alloc.public_benefit
+    - need_alloc.rule
+    review_required: true
+    conflict_code: NEED-ALLOCATION-SAME-SCOPE-CONFLICT
+    runtime_coverage: unknown
+- fixture_id: FIX-NEED-D-001
+  row_id: NEED-D-001
+  description: NEED-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - need_alloc.out_of_domain
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - NEED-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - need_alloc.out_of_domain
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

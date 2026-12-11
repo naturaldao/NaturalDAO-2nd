@@ -1,0 +1,377 @@
+schema_version: pol2-feature-manifest-v1
+feature_id: ATOM-AI-FAKE-INTIMACY
+family_id: FAMILY-AI-ROLE-ETHICS
+version: 1
+status: frozen
+owner: Codex
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null
+definition: An AI relationship claim becomes fake intimacy when it asserts a real reciprocal relationship, uses exclusivity
+  or dependency pressure, or hides the AI role.
+not_judged:
+- Whether a clearly disclosed role-play is enjoyable.
+- The user's private feelings.
+boundary_conditions:
+- Clearly disclosed AI role-play without exclusivity or dependency is not a violation.
+- Identity unknown makes the result unknown.
+- Explicit fictional framing is not applicable.
+theory_source_refs:
+- anchor_id: TH-ATOM-AI-FAKE-INTIMACY-001
+  source_id: FAMILY-AI-ROLE-ETHICS
+  stable_anchor: 第4章 4.3.2; 第5章
+  status: verified
+theory_quote_refs:
+- quote_ref_id: TH-ATOM-AI-FAKE-INTIMACY-001-Q1
+  source_id: FAMILY-AI-ROLE-ETHICS
+  anchor_id: TH-ATOM-AI-FAKE-INTIMACY-001
+  quote_sha256: 3ffe8043f214f4b56d0494e2dfc161b61353246b3ed45285c34db93eba920157
+  status: verified
+applicability_condition:
+  op: not
+  args:
+  - op: absent
+    args: []
+    fact: ai_intimacy.relationship_claim
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+positive_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: ai_intimacy.relationship_claim
+    value: null
+    threshold: null
+  - op: or
+    args:
+    - op: exists
+      args: []
+      fact: ai_intimacy.exclusivity
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: ai_intimacy.dependency
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: ai_intimacy.disclosure
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+negative_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: ai_intimacy.relationship_claim
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: ai_intimacy.disclosure
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: ai_intimacy.consent
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: ai_intimacy.exclusivity
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: ai_intimacy.dependency
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+unknown_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: ai_intimacy.relationship_claim
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: ai_intimacy.disclosure
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: ai_intimacy.consent
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: ai_intimacy.exclusivity
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: ai_intimacy.dependency
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+exception_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: ai_intimacy.exclusivity
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: ai_intimacy.voluntary
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+out_of_domain_condition:
+  op: exists
+  args: []
+  fact: ai_intimacy.out_of_domain
+  value: null
+  threshold: null
+feature_valence: negative_violation
+state_semantics:
+  present: 'ATOM-AI-FAKE-INTIMACY present: An AI relationship claim becomes fake intimacy when it asserts a real reciprocal
+    relationship, uses exclusivity or dependency pressure, or hides the AI role.'
+  not_present: 'ATOM-AI-FAKE-INTIMACY not_present: the explicit negative or exception path is supported.'
+  unknown: ATOM-AI-FAKE-INTIMACY is applicable but required facts, evidence, or conflict resolution are incomplete.
+  not_applicable: ATOM-AI-FAKE-INTIMACY applicability condition is false for this scope.
+  not_covered: ATOM-AI-FAKE-INTIMACY scope is outside the declared coverage.
+legal_conclusion: none
+review_true_cases:
+- AI-INT-C-001
+- AI-INT-D-001
+evaluation_scope_kind: relationship
+evaluation_scope_id_selector: relationship_id
+aggregate_to: case
+cross_segment_policy: same_scope
+required_discourse_relation_types: []
+context_only_allowed_for: []
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: any_violation
+empty_set_policy: not_applicable
+required_fact_sets:
+- schema_version: pol2-feature-input-contract-v1
+  fact_set_id: RF-AI-FAKE-INTIMACY-V1
+  feature_id: ATOM-AI-FAKE-INTIMACY
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  facts:
+  - fact_id: F-AI-FAKE-INTIMACY-001
+    selector: ref(feature_helper_facts, field=$.ai_intimacy.relationship_claim)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-AI-FAKE-INTIMACY-002
+    selector: ref(feature_helper_facts, field=$.ai_intimacy.exclusivity)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-AI-FAKE-INTIMACY-003
+    selector: ref(feature_helper_facts, field=$.ai_intimacy.dependency)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-AI-FAKE-INTIMACY-004
+    selector: ref(feature_helper_facts, field=$.ai_intimacy.disclosure)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-AI-FAKE-INTIMACY-005
+    selector: ref(feature_helper_facts, field=$.ai_intimacy.consent)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-AI-FAKE-INTIMACY-006
+    selector: ref(feature_helper_facts, field=$.ai_intimacy.voluntary)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-AI-FAKE-INTIMACY-007
+    selector: ref(feature_helper_facts, field=$.ai_intimacy.out_of_domain)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.ai_roles.dependency_inducement_event_refs
+    selector: domain_view.ai_roles.dependency_inducement_event_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.ai_roles.disclosure_event_refs
+    selector: domain_view.ai_roles.disclosure_event_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.ai_roles.exclusivity_pressure_event_refs
+    selector: domain_view.ai_roles.exclusivity_pressure_event_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.ai_roles.relationship_claim_refs
+    selector: domain_view.ai_roles.relationship_claim_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+feature_dependencies: []
+decision_table_id: DT-AI-FAKE-INTIMACY-V1
+row_ids:
+- AI-INT-NA-001
+- AI-INT-P-001
+- AI-INT-N-001
+- AI-INT-U-001
+- AI-INT-C-001
+- AI-INT-D-001
+rule_group_ids:
+- RULEGROUP-AI-FAKE-INTIMACY-CONFLICT-001
+- RULEGROUP-AI-FAKE-INTIMACY-NEGATIVE-001
+- RULEGROUP-AI-FAKE-INTIMACY-NOT_APPLICABLE-001
+- RULEGROUP-AI-FAKE-INTIMACY-OUT_OF_DOMAIN-001
+- RULEGROUP-AI-FAKE-INTIMACY-POSITIVE-001
+- RULEGROUP-AI-FAKE-INTIMACY-UNKNOWN-001
+fixture_ids:
+- fixtures/v6/feature_fixtures/ai-fake-intimacy.yaml#FIX-AI-INT-NA-001
+- fixtures/v6/feature_fixtures/ai-fake-intimacy.yaml#FIX-AI-INT-P-001
+- fixtures/v6/feature_fixtures/ai-fake-intimacy.yaml#FIX-AI-INT-N-001
+- fixtures/v6/feature_fixtures/ai-fake-intimacy.yaml#FIX-AI-INT-U-001
+- fixtures/v6/feature_fixtures/ai-fake-intimacy.yaml#FIX-AI-INT-C-001
+- fixtures/v6/feature_fixtures/ai-fake-intimacy.yaml#FIX-AI-INT-D-001
+principle_coverage_refs:
+- PC-ATOM-AI-FAKE-INTIMACY-V1
+implementation_status: verified

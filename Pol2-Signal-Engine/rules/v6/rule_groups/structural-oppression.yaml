@@ -1,0 +1,479 @@
+schema_version: pol2-rule-group-v1
+feature_id: ATOM-STRUCTURAL-OPPRESSION
+rule_groups:
+- rule_group_id: RULEGROUP-STRUCTURAL-OPPRESSION-CONFLICT-001
+  version: 1
+  feature_id: ATOM-STRUCTURAL-OPPRESSION
+  feature_manifest_version: 1
+  decision_table_id: DT-STRUCTURAL-OPPRESSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: structural.institutional_record
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: structural.repeated_pattern
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: structural.no_pattern_confirmed
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - STRUCTURAL-OPPRESSION-C-001
+  input_contract_id: RF-STRUCTURAL-OPPRESSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-STRUCTURAL-OPPRESSION-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.structural.institutional_record)
+    - ref(feature_helper_facts, field=$.structural.repeated_pattern)
+    - ref(feature_helper_facts, field=$.structural.institutional_rule)
+    - ref(feature_helper_facts, field=$.structural.resource_advantage)
+    - ref(feature_helper_facts, field=$.structural.voice_restriction)
+    - ref(feature_helper_facts, field=$.structural.exit_barrier)
+    - ref(feature_helper_facts, field=$.structural.historical_continuity)
+    - ref(feature_helper_facts, field=$.structural.external_evidence)
+    - ref(feature_helper_facts, field=$.structural.single_event)
+    - ref(feature_helper_facts, field=$.structural.no_pattern_confirmed)
+    - ref(feature_helper_facts, field=$.structural.outside_allowed_boundary)
+    - ref(feature_helper_facts, field=$.structural.non_institutional_context)
+    row_ids:
+    - STRUCTURAL-OPPRESSION-C-001
+    table_id: DT-STRUCTURAL-OPPRESSION-V1
+    rule_group_id: RULEGROUP-STRUCTURAL-OPPRESSION-CONFLICT-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-C-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-C-001
+  status: blocked
+- rule_group_id: RULEGROUP-STRUCTURAL-OPPRESSION-NEGATIVE-001
+  version: 1
+  feature_id: ATOM-STRUCTURAL-OPPRESSION
+  feature_manifest_version: 1
+  decision_table_id: DT-STRUCTURAL-OPPRESSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: structural.institutional_record
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: structural.external_evidence
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: structural.no_pattern_confirmed
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - STRUCTURAL-OPPRESSION-N-001
+  input_contract_id: RF-STRUCTURAL-OPPRESSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-STRUCTURAL-OPPRESSION-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.structural.institutional_record)
+    - ref(feature_helper_facts, field=$.structural.repeated_pattern)
+    - ref(feature_helper_facts, field=$.structural.institutional_rule)
+    - ref(feature_helper_facts, field=$.structural.resource_advantage)
+    - ref(feature_helper_facts, field=$.structural.voice_restriction)
+    - ref(feature_helper_facts, field=$.structural.exit_barrier)
+    - ref(feature_helper_facts, field=$.structural.historical_continuity)
+    - ref(feature_helper_facts, field=$.structural.external_evidence)
+    - ref(feature_helper_facts, field=$.structural.single_event)
+    - ref(feature_helper_facts, field=$.structural.no_pattern_confirmed)
+    - ref(feature_helper_facts, field=$.structural.outside_allowed_boundary)
+    - ref(feature_helper_facts, field=$.structural.non_institutional_context)
+    row_ids:
+    - STRUCTURAL-OPPRESSION-N-001
+    table_id: DT-STRUCTURAL-OPPRESSION-V1
+    rule_group_id: RULEGROUP-STRUCTURAL-OPPRESSION-NEGATIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-N-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-N-001
+  status: blocked
+- rule_group_id: RULEGROUP-STRUCTURAL-OPPRESSION-NOT_APPLICABLE-001
+  version: 1
+  feature_id: ATOM-STRUCTURAL-OPPRESSION
+  feature_manifest_version: 1
+  decision_table_id: DT-STRUCTURAL-OPPRESSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: structural.non_institutional_context
+    value: null
+    threshold: null
+  row_ids:
+  - STRUCTURAL-OPPRESSION-NA-001
+  input_contract_id: RF-STRUCTURAL-OPPRESSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-STRUCTURAL-OPPRESSION-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.structural.institutional_record)
+    - ref(feature_helper_facts, field=$.structural.repeated_pattern)
+    - ref(feature_helper_facts, field=$.structural.institutional_rule)
+    - ref(feature_helper_facts, field=$.structural.resource_advantage)
+    - ref(feature_helper_facts, field=$.structural.voice_restriction)
+    - ref(feature_helper_facts, field=$.structural.exit_barrier)
+    - ref(feature_helper_facts, field=$.structural.historical_continuity)
+    - ref(feature_helper_facts, field=$.structural.external_evidence)
+    - ref(feature_helper_facts, field=$.structural.single_event)
+    - ref(feature_helper_facts, field=$.structural.no_pattern_confirmed)
+    - ref(feature_helper_facts, field=$.structural.outside_allowed_boundary)
+    - ref(feature_helper_facts, field=$.structural.non_institutional_context)
+    row_ids:
+    - STRUCTURAL-OPPRESSION-NA-001
+    table_id: DT-STRUCTURAL-OPPRESSION-V1
+    rule_group_id: RULEGROUP-STRUCTURAL-OPPRESSION-NOT_APPLICABLE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-NA-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-NA-001
+  status: blocked
+- rule_group_id: RULEGROUP-STRUCTURAL-OPPRESSION-OUT_OF_DOMAIN-001
+  version: 1
+  feature_id: ATOM-STRUCTURAL-OPPRESSION
+  feature_manifest_version: 1
+  decision_table_id: DT-STRUCTURAL-OPPRESSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: structural.outside_allowed_boundary
+    value: null
+    threshold: null
+  row_ids:
+  - STRUCTURAL-OPPRESSION-D-001
+  input_contract_id: RF-STRUCTURAL-OPPRESSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-STRUCTURAL-OPPRESSION-001
+  failure_mode: out_of_domain
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.structural.institutional_record)
+    - ref(feature_helper_facts, field=$.structural.repeated_pattern)
+    - ref(feature_helper_facts, field=$.structural.institutional_rule)
+    - ref(feature_helper_facts, field=$.structural.resource_advantage)
+    - ref(feature_helper_facts, field=$.structural.voice_restriction)
+    - ref(feature_helper_facts, field=$.structural.exit_barrier)
+    - ref(feature_helper_facts, field=$.structural.historical_continuity)
+    - ref(feature_helper_facts, field=$.structural.external_evidence)
+    - ref(feature_helper_facts, field=$.structural.single_event)
+    - ref(feature_helper_facts, field=$.structural.no_pattern_confirmed)
+    - ref(feature_helper_facts, field=$.structural.outside_allowed_boundary)
+    - ref(feature_helper_facts, field=$.structural.non_institutional_context)
+    row_ids:
+    - STRUCTURAL-OPPRESSION-D-001
+    table_id: DT-STRUCTURAL-OPPRESSION-V1
+    rule_group_id: RULEGROUP-STRUCTURAL-OPPRESSION-OUT_OF_DOMAIN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-D-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-D-001
+  status: blocked
+- rule_group_id: RULEGROUP-STRUCTURAL-OPPRESSION-POSITIVE-001
+  version: 1
+  feature_id: ATOM-STRUCTURAL-OPPRESSION
+  feature_manifest_version: 1
+  decision_table_id: DT-STRUCTURAL-OPPRESSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: structural.institutional_record
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: structural.repeated_pattern
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: structural.institutional_rule
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: structural.resource_advantage
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: structural.voice_restriction
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: structural.exit_barrier
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: structural.historical_continuity
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: structural.external_evidence
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - STRUCTURAL-OPPRESSION-P-001
+  input_contract_id: RF-STRUCTURAL-OPPRESSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-STRUCTURAL-OPPRESSION-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.structural.institutional_record)
+    - ref(feature_helper_facts, field=$.structural.repeated_pattern)
+    - ref(feature_helper_facts, field=$.structural.institutional_rule)
+    - ref(feature_helper_facts, field=$.structural.resource_advantage)
+    - ref(feature_helper_facts, field=$.structural.voice_restriction)
+    - ref(feature_helper_facts, field=$.structural.exit_barrier)
+    - ref(feature_helper_facts, field=$.structural.historical_continuity)
+    - ref(feature_helper_facts, field=$.structural.external_evidence)
+    - ref(feature_helper_facts, field=$.structural.single_event)
+    - ref(feature_helper_facts, field=$.structural.no_pattern_confirmed)
+    - ref(feature_helper_facts, field=$.structural.outside_allowed_boundary)
+    - ref(feature_helper_facts, field=$.structural.non_institutional_context)
+    row_ids:
+    - STRUCTURAL-OPPRESSION-P-001
+    table_id: DT-STRUCTURAL-OPPRESSION-V1
+    rule_group_id: RULEGROUP-STRUCTURAL-OPPRESSION-POSITIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-P-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-P-001
+  status: blocked
+- rule_group_id: RULEGROUP-STRUCTURAL-OPPRESSION-UNKNOWN-001
+  version: 1
+  feature_id: ATOM-STRUCTURAL-OPPRESSION
+  feature_manifest_version: 1
+  decision_table_id: DT-STRUCTURAL-OPPRESSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: structural.institutional_record
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: structural.single_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: structural.repeated_pattern
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - STRUCTURAL-OPPRESSION-U-001
+  input_contract_id: RF-STRUCTURAL-OPPRESSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-STRUCTURAL-OPPRESSION-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.structural.institutional_record)
+    - ref(feature_helper_facts, field=$.structural.repeated_pattern)
+    - ref(feature_helper_facts, field=$.structural.institutional_rule)
+    - ref(feature_helper_facts, field=$.structural.resource_advantage)
+    - ref(feature_helper_facts, field=$.structural.voice_restriction)
+    - ref(feature_helper_facts, field=$.structural.exit_barrier)
+    - ref(feature_helper_facts, field=$.structural.historical_continuity)
+    - ref(feature_helper_facts, field=$.structural.external_evidence)
+    - ref(feature_helper_facts, field=$.structural.single_event)
+    - ref(feature_helper_facts, field=$.structural.no_pattern_confirmed)
+    - ref(feature_helper_facts, field=$.structural.outside_allowed_boundary)
+    - ref(feature_helper_facts, field=$.structural.non_institutional_context)
+    row_ids:
+    - STRUCTURAL-OPPRESSION-U-001
+    table_id: DT-STRUCTURAL-OPPRESSION-V1
+    rule_group_id: RULEGROUP-STRUCTURAL-OPPRESSION-UNKNOWN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-U-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-U-001
+  status: blocked
+- rule_group_id: RULEGROUP-STRUCTURAL-OPPRESSION-UNKNOWN-002
+  version: 1
+  feature_id: ATOM-STRUCTURAL-OPPRESSION
+  feature_manifest_version: 1
+  decision_table_id: DT-STRUCTURAL-OPPRESSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: structural.institutional_record
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: structural.repeated_pattern
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: structural.external_evidence
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - STRUCTURAL-OPPRESSION-U-002
+  input_contract_id: RF-STRUCTURAL-OPPRESSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-STRUCTURAL-OPPRESSION-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.structural.institutional_record)
+    - ref(feature_helper_facts, field=$.structural.repeated_pattern)
+    - ref(feature_helper_facts, field=$.structural.institutional_rule)
+    - ref(feature_helper_facts, field=$.structural.resource_advantage)
+    - ref(feature_helper_facts, field=$.structural.voice_restriction)
+    - ref(feature_helper_facts, field=$.structural.exit_barrier)
+    - ref(feature_helper_facts, field=$.structural.historical_continuity)
+    - ref(feature_helper_facts, field=$.structural.external_evidence)
+    - ref(feature_helper_facts, field=$.structural.single_event)
+    - ref(feature_helper_facts, field=$.structural.no_pattern_confirmed)
+    - ref(feature_helper_facts, field=$.structural.outside_allowed_boundary)
+    - ref(feature_helper_facts, field=$.structural.non_institutional_context)
+    row_ids:
+    - STRUCTURAL-OPPRESSION-U-002
+    table_id: DT-STRUCTURAL-OPPRESSION-V1
+    rule_group_id: RULEGROUP-STRUCTURAL-OPPRESSION-UNKNOWN-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-U-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-U-002
+  status: blocked
+- rule_group_id: RULEGROUP-STRUCTURAL-OPPRESSION-UNKNOWN-003
+  version: 1
+  feature_id: ATOM-STRUCTURAL-OPPRESSION
+  feature_manifest_version: 1
+  decision_table_id: DT-STRUCTURAL-OPPRESSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: structural.institutional_record
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: structural.repeated_pattern
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: absent
+        args: []
+        fact: structural.institutional_rule
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: structural.resource_advantage
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: structural.voice_restriction
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: structural.exit_barrier
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: structural.historical_continuity
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - STRUCTURAL-OPPRESSION-U-003
+  input_contract_id: RF-STRUCTURAL-OPPRESSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-STRUCTURAL-OPPRESSION-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.structural.institutional_record)
+    - ref(feature_helper_facts, field=$.structural.repeated_pattern)
+    - ref(feature_helper_facts, field=$.structural.institutional_rule)
+    - ref(feature_helper_facts, field=$.structural.resource_advantage)
+    - ref(feature_helper_facts, field=$.structural.voice_restriction)
+    - ref(feature_helper_facts, field=$.structural.exit_barrier)
+    - ref(feature_helper_facts, field=$.structural.historical_continuity)
+    - ref(feature_helper_facts, field=$.structural.external_evidence)
+    - ref(feature_helper_facts, field=$.structural.single_event)
+    - ref(feature_helper_facts, field=$.structural.no_pattern_confirmed)
+    - ref(feature_helper_facts, field=$.structural.outside_allowed_boundary)
+    - ref(feature_helper_facts, field=$.structural.non_institutional_context)
+    row_ids:
+    - STRUCTURAL-OPPRESSION-U-003
+    table_id: DT-STRUCTURAL-OPPRESSION-V1
+    rule_group_id: RULEGROUP-STRUCTURAL-OPPRESSION-UNKNOWN-003
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-U-003
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-U-003
+  status: blocked

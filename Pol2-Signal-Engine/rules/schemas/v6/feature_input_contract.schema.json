@@ -1,0 +1,407 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-v6-feature-input-contract-v1",
+  "title": "PoL2 v6 Feature Input Contract",
+  "$ref": "#/$defs/feature_input_contract",
+  "$defs": {
+    "expression_a_s_t": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "$ref": "#/$defs/expression_operator"
+        },
+        "args": {
+          "items": {
+            "$ref": "#/$defs/expression_a_s_t"
+          },
+          "title": "Args",
+          "type": "array"
+        },
+        "fact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fact"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold"
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "title": "ExpressionAST",
+      "type": "object"
+    },
+    "expression_operator": {
+      "enum": [
+        "and",
+        "or",
+        "not",
+        "eq",
+        "neq",
+        "in",
+        "gt",
+        "gte",
+        "lt",
+        "lte",
+        "exists",
+        "absent",
+        "member",
+        "count_eq",
+        "count_ge",
+        "count_le",
+        "same_scope",
+        "relation_exists",
+        "time_before",
+        "time_after"
+      ],
+      "title": "ExpressionOperator",
+      "type": "string"
+    },
+    "fact_namespace": {
+      "enum": [
+        "shared",
+        "segmentation",
+        "derived",
+        "domain_view",
+        "feature_support",
+        "feature_outcome",
+        "proof",
+        "evidence"
+      ],
+      "title": "FactNamespace",
+      "type": "string"
+    },
+    "fact_ref": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_namespace": {
+          "$ref": "#/$defs/fact_namespace"
+        },
+        "fact_id": {
+          "minLength": 1,
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "object_ref": {
+          "minLength": 1,
+          "title": "Object Ref",
+          "type": "string"
+        },
+        "schema_version": {
+          "minLength": 1,
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fact_namespace",
+        "fact_id",
+        "object_ref",
+        "schema_version"
+      ],
+      "title": "FactRef",
+      "type": "object"
+    },
+    "feature_input_fact": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_id": {
+          "minLength": 1,
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "selector": {
+          "minLength": 1,
+          "title": "Selector",
+          "type": "string"
+        },
+        "source_layer": {
+          "$ref": "#/$defs/feature_input_source_layer"
+        },
+        "type": {
+          "enum": [
+            "enum",
+            "string",
+            "integer",
+            "number",
+            "object_ref",
+            "object",
+            "member_set",
+            "boolean"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "cardinality": {
+          "enum": [
+            "one",
+            "zero_or_one",
+            "one_or_more",
+            "zero_or_more"
+          ],
+          "title": "Cardinality",
+          "type": "string"
+        },
+        "quantifier": {
+          "enum": [
+            "exists",
+            "all",
+            "count_ge",
+            "count_eq",
+            "none",
+            "explicit_custom"
+          ],
+          "title": "Quantifier",
+          "type": "string"
+        },
+        "required": {
+          "title": "Required",
+          "type": "boolean"
+        },
+        "missing_policy": {
+          "enum": [
+            "unknown",
+            "not_applicable",
+            "review",
+            "explicit_custom"
+          ],
+          "title": "Missing Policy",
+          "type": "string"
+        },
+        "conflict_policy": {
+          "enum": [
+            "to_unknown",
+            "priority",
+            "explicit_custom"
+          ],
+          "title": "Conflict Policy",
+          "type": "string"
+        },
+        "evidence_threshold": {
+          "minLength": 1,
+          "title": "Evidence Threshold",
+          "type": "string"
+        },
+        "known_at_gate": {
+          "const": "evidence_cutoff",
+          "title": "Known At Gate",
+          "type": "string"
+        },
+        "source_object_refs": {
+          "items": {
+            "$ref": "#/$defs/fact_ref"
+          },
+          "title": "Source Object Refs",
+          "type": "array"
+        },
+        "allowed_values": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Allowed Values"
+        },
+        "selection_predicate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/expression_a_s_t"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "count_threshold": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Count Threshold"
+        }
+      },
+      "required": [
+        "fact_id",
+        "selector",
+        "source_layer",
+        "type",
+        "cardinality",
+        "quantifier",
+        "required",
+        "missing_policy",
+        "conflict_policy",
+        "evidence_threshold",
+        "known_at_gate",
+        "source_object_refs",
+        "allowed_values"
+      ],
+      "title": "FeatureInputFact",
+      "type": "object"
+    },
+    "feature_input_source_layer": {
+      "enum": [
+        "shared",
+        "derived",
+        "domain_view",
+        "auxiliary_derivation",
+        "feature_outcome"
+      ],
+      "title": "FeatureInputSourceLayer",
+      "type": "string"
+    },
+    "feature_status": {
+      "enum": [
+        "draft",
+        "hold",
+        "frozen",
+        "deprecated"
+      ],
+      "title": "FeatureStatus",
+      "type": "string"
+    },
+    "feature_input_contract": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "fact_set_id": {
+          "minLength": 1,
+          "title": "Fact Set Id",
+          "type": "string"
+        },
+        "feature_id": {
+          "minLength": 1,
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "status": {
+          "$ref": "#/$defs/feature_status"
+        },
+        "owner": {
+          "minLength": 1,
+          "title": "Owner",
+          "type": "string"
+        },
+        "effective_from": {
+          "format": "date-time",
+          "title": "Effective From",
+          "type": "string"
+        },
+        "effective_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Effective To"
+        },
+        "facts": {
+          "items": {
+            "$ref": "#/$defs/feature_input_fact"
+          },
+          "minItems": 1,
+          "title": "Facts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "fact_set_id",
+        "feature_id",
+        "version",
+        "status",
+        "owner",
+        "effective_from",
+        "effective_to",
+        "facts"
+      ],
+      "type": "object",
+      "title": "FeatureInputContract"
+    }
+  }
+}

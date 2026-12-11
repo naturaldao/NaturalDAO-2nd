@@ -1,0 +1,663 @@
+schema_version: pol2-rule-group-v1
+feature_id: ATOM-MANIPULATION
+rule_groups:
+- rule_group_id: RULEGROUP-MANIPULATION-CONFLICT-001
+  version: 1
+  feature_id: ATOM-MANIPULATION
+  feature_manifest_version: 1
+  decision_table_id: DT-MANIPULATION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.choice_reduced
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.choice_preserved
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - MANIP-C-001
+  input_contract_id: RF-MANIPULATION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-MANIPULATION-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.manipulation.informational_notice)
+    - ref(feature_helper_facts, field=$.manipulation.influence_mechanism)
+    - ref(feature_helper_facts, field=$.manipulation.target_known)
+    - ref(feature_helper_facts, field=$.manipulation.information_withheld)
+    - ref(feature_helper_facts, field=$.manipulation.purpose_absent)
+    - ref(feature_helper_facts, field=$.manipulation.purpose_explicit)
+    - ref(feature_helper_facts, field=$.manipulation.choice_reduced)
+    - ref(feature_helper_facts, field=$.manipulation.choice_preserved)
+    - ref(feature_helper_facts, field=$.manipulation.dependency)
+    - ref(feature_helper_facts, field=$.manipulation.exit_blocked)
+    - ref(feature_helper_facts, field=$.manipulation.threat_event)
+    - ref(feature_helper_facts, field=$.manipulation.boundary_violated)
+    - ref(feature_helper_facts, field=$.manipulation.accountability)
+    - ref(feature_helper_facts, field=$.manipulation.reason_record)
+    - ref(feature_helper_facts, field=$.manipulation.unsupported_kind)
+    - domain_view.relationships.dependency_bases
+    row_ids:
+    - MANIP-C-001
+    table_id: DT-MANIPULATION-V1
+    rule_group_id: RULEGROUP-MANIPULATION-CONFLICT-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-C-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-C-001
+  status: verified
+- rule_group_id: RULEGROUP-MANIPULATION-CONFLICT-002
+  version: 1
+  feature_id: ATOM-MANIPULATION
+  feature_manifest_version: 1
+  decision_table_id: DT-MANIPULATION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.information_withheld
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.purpose_explicit
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - MANIP-C-002
+  input_contract_id: RF-MANIPULATION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-MANIPULATION-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.manipulation.informational_notice)
+    - ref(feature_helper_facts, field=$.manipulation.influence_mechanism)
+    - ref(feature_helper_facts, field=$.manipulation.target_known)
+    - ref(feature_helper_facts, field=$.manipulation.information_withheld)
+    - ref(feature_helper_facts, field=$.manipulation.purpose_absent)
+    - ref(feature_helper_facts, field=$.manipulation.purpose_explicit)
+    - ref(feature_helper_facts, field=$.manipulation.choice_reduced)
+    - ref(feature_helper_facts, field=$.manipulation.choice_preserved)
+    - ref(feature_helper_facts, field=$.manipulation.dependency)
+    - ref(feature_helper_facts, field=$.manipulation.exit_blocked)
+    - ref(feature_helper_facts, field=$.manipulation.threat_event)
+    - ref(feature_helper_facts, field=$.manipulation.boundary_violated)
+    - ref(feature_helper_facts, field=$.manipulation.accountability)
+    - ref(feature_helper_facts, field=$.manipulation.reason_record)
+    - ref(feature_helper_facts, field=$.manipulation.unsupported_kind)
+    - domain_view.relationships.dependency_bases
+    row_ids:
+    - MANIP-C-002
+    table_id: DT-MANIPULATION-V1
+    rule_group_id: RULEGROUP-MANIPULATION-CONFLICT-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-C-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-C-002
+  status: verified
+- rule_group_id: RULEGROUP-MANIPULATION-NEGATIVE-001
+  version: 1
+  feature_id: ATOM-MANIPULATION
+  feature_manifest_version: 1
+  decision_table_id: DT-MANIPULATION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.influence_mechanism
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.purpose_explicit
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.choice_preserved
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.reason_record
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.accountability
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - MANIP-N-001
+  input_contract_id: RF-MANIPULATION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-MANIPULATION-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.manipulation.informational_notice)
+    - ref(feature_helper_facts, field=$.manipulation.influence_mechanism)
+    - ref(feature_helper_facts, field=$.manipulation.target_known)
+    - ref(feature_helper_facts, field=$.manipulation.information_withheld)
+    - ref(feature_helper_facts, field=$.manipulation.purpose_absent)
+    - ref(feature_helper_facts, field=$.manipulation.purpose_explicit)
+    - ref(feature_helper_facts, field=$.manipulation.choice_reduced)
+    - ref(feature_helper_facts, field=$.manipulation.choice_preserved)
+    - ref(feature_helper_facts, field=$.manipulation.dependency)
+    - ref(feature_helper_facts, field=$.manipulation.exit_blocked)
+    - ref(feature_helper_facts, field=$.manipulation.threat_event)
+    - ref(feature_helper_facts, field=$.manipulation.boundary_violated)
+    - ref(feature_helper_facts, field=$.manipulation.accountability)
+    - ref(feature_helper_facts, field=$.manipulation.reason_record)
+    - ref(feature_helper_facts, field=$.manipulation.unsupported_kind)
+    - domain_view.relationships.dependency_bases
+    row_ids:
+    - MANIP-N-001
+    table_id: DT-MANIPULATION-V1
+    rule_group_id: RULEGROUP-MANIPULATION-NEGATIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-N-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-N-001
+  status: verified
+- rule_group_id: RULEGROUP-MANIPULATION-NOT_APPLICABLE-001
+  version: 1
+  feature_id: ATOM-MANIPULATION
+  feature_manifest_version: 1
+  decision_table_id: DT-MANIPULATION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.informational_notice
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: manipulation.influence_mechanism
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - MANIP-NA-001
+  input_contract_id: RF-MANIPULATION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-MANIPULATION-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.manipulation.informational_notice)
+    - ref(feature_helper_facts, field=$.manipulation.influence_mechanism)
+    - ref(feature_helper_facts, field=$.manipulation.target_known)
+    - ref(feature_helper_facts, field=$.manipulation.information_withheld)
+    - ref(feature_helper_facts, field=$.manipulation.purpose_absent)
+    - ref(feature_helper_facts, field=$.manipulation.purpose_explicit)
+    - ref(feature_helper_facts, field=$.manipulation.choice_reduced)
+    - ref(feature_helper_facts, field=$.manipulation.choice_preserved)
+    - ref(feature_helper_facts, field=$.manipulation.dependency)
+    - ref(feature_helper_facts, field=$.manipulation.exit_blocked)
+    - ref(feature_helper_facts, field=$.manipulation.threat_event)
+    - ref(feature_helper_facts, field=$.manipulation.boundary_violated)
+    - ref(feature_helper_facts, field=$.manipulation.accountability)
+    - ref(feature_helper_facts, field=$.manipulation.reason_record)
+    - ref(feature_helper_facts, field=$.manipulation.unsupported_kind)
+    - domain_view.relationships.dependency_bases
+    row_ids:
+    - MANIP-NA-001
+    table_id: DT-MANIPULATION-V1
+    rule_group_id: RULEGROUP-MANIPULATION-NOT_APPLICABLE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-NA-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-NA-001
+  status: verified
+- rule_group_id: RULEGROUP-MANIPULATION-OUT_OF_DOMAIN-001
+  version: 1
+  feature_id: ATOM-MANIPULATION
+  feature_manifest_version: 1
+  decision_table_id: DT-MANIPULATION-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: manipulation.unsupported_kind
+    value: null
+    threshold: null
+  row_ids:
+  - MANIP-D-001
+  input_contract_id: RF-MANIPULATION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-MANIPULATION-001
+  failure_mode: out_of_domain
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.manipulation.informational_notice)
+    - ref(feature_helper_facts, field=$.manipulation.influence_mechanism)
+    - ref(feature_helper_facts, field=$.manipulation.target_known)
+    - ref(feature_helper_facts, field=$.manipulation.information_withheld)
+    - ref(feature_helper_facts, field=$.manipulation.purpose_absent)
+    - ref(feature_helper_facts, field=$.manipulation.purpose_explicit)
+    - ref(feature_helper_facts, field=$.manipulation.choice_reduced)
+    - ref(feature_helper_facts, field=$.manipulation.choice_preserved)
+    - ref(feature_helper_facts, field=$.manipulation.dependency)
+    - ref(feature_helper_facts, field=$.manipulation.exit_blocked)
+    - ref(feature_helper_facts, field=$.manipulation.threat_event)
+    - ref(feature_helper_facts, field=$.manipulation.boundary_violated)
+    - ref(feature_helper_facts, field=$.manipulation.accountability)
+    - ref(feature_helper_facts, field=$.manipulation.reason_record)
+    - ref(feature_helper_facts, field=$.manipulation.unsupported_kind)
+    - domain_view.relationships.dependency_bases
+    row_ids:
+    - MANIP-D-001
+    table_id: DT-MANIPULATION-V1
+    rule_group_id: RULEGROUP-MANIPULATION-OUT_OF_DOMAIN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-D-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-D-001
+  status: verified
+- rule_group_id: RULEGROUP-MANIPULATION-POSITIVE-001
+  version: 1
+  feature_id: ATOM-MANIPULATION
+  feature_manifest_version: 1
+  decision_table_id: DT-MANIPULATION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.influence_mechanism
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.information_withheld
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.purpose_absent
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.choice_reduced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - MANIP-P-001
+  input_contract_id: RF-MANIPULATION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-MANIPULATION-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.manipulation.informational_notice)
+    - ref(feature_helper_facts, field=$.manipulation.influence_mechanism)
+    - ref(feature_helper_facts, field=$.manipulation.target_known)
+    - ref(feature_helper_facts, field=$.manipulation.information_withheld)
+    - ref(feature_helper_facts, field=$.manipulation.purpose_absent)
+    - ref(feature_helper_facts, field=$.manipulation.purpose_explicit)
+    - ref(feature_helper_facts, field=$.manipulation.choice_reduced)
+    - ref(feature_helper_facts, field=$.manipulation.choice_preserved)
+    - ref(feature_helper_facts, field=$.manipulation.dependency)
+    - ref(feature_helper_facts, field=$.manipulation.exit_blocked)
+    - ref(feature_helper_facts, field=$.manipulation.threat_event)
+    - ref(feature_helper_facts, field=$.manipulation.boundary_violated)
+    - ref(feature_helper_facts, field=$.manipulation.accountability)
+    - ref(feature_helper_facts, field=$.manipulation.reason_record)
+    - ref(feature_helper_facts, field=$.manipulation.unsupported_kind)
+    - domain_view.relationships.dependency_bases
+    row_ids:
+    - MANIP-P-001
+    table_id: DT-MANIPULATION-V1
+    rule_group_id: RULEGROUP-MANIPULATION-POSITIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-P-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-P-001
+  status: verified
+- rule_group_id: RULEGROUP-MANIPULATION-POSITIVE-002
+  version: 1
+  feature_id: ATOM-MANIPULATION
+  feature_manifest_version: 1
+  decision_table_id: DT-MANIPULATION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.influence_mechanism
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.dependency
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.exit_blocked
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.choice_reduced
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.purpose_absent
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - MANIP-P-002
+  input_contract_id: RF-MANIPULATION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-MANIPULATION-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.manipulation.informational_notice)
+    - ref(feature_helper_facts, field=$.manipulation.influence_mechanism)
+    - ref(feature_helper_facts, field=$.manipulation.target_known)
+    - ref(feature_helper_facts, field=$.manipulation.information_withheld)
+    - ref(feature_helper_facts, field=$.manipulation.purpose_absent)
+    - ref(feature_helper_facts, field=$.manipulation.purpose_explicit)
+    - ref(feature_helper_facts, field=$.manipulation.choice_reduced)
+    - ref(feature_helper_facts, field=$.manipulation.choice_preserved)
+    - ref(feature_helper_facts, field=$.manipulation.dependency)
+    - ref(feature_helper_facts, field=$.manipulation.exit_blocked)
+    - ref(feature_helper_facts, field=$.manipulation.threat_event)
+    - ref(feature_helper_facts, field=$.manipulation.boundary_violated)
+    - ref(feature_helper_facts, field=$.manipulation.accountability)
+    - ref(feature_helper_facts, field=$.manipulation.reason_record)
+    - ref(feature_helper_facts, field=$.manipulation.unsupported_kind)
+    - domain_view.relationships.dependency_bases
+    row_ids:
+    - MANIP-P-002
+    table_id: DT-MANIPULATION-V1
+    rule_group_id: RULEGROUP-MANIPULATION-POSITIVE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-P-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-P-002
+  status: verified
+- rule_group_id: RULEGROUP-MANIPULATION-POSITIVE-003
+  version: 1
+  feature_id: ATOM-MANIPULATION
+  feature_manifest_version: 1
+  decision_table_id: DT-MANIPULATION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.threat_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.choice_reduced
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.purpose_absent
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - MANIP-P-003
+  input_contract_id: RF-MANIPULATION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-MANIPULATION-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.manipulation.informational_notice)
+    - ref(feature_helper_facts, field=$.manipulation.influence_mechanism)
+    - ref(feature_helper_facts, field=$.manipulation.target_known)
+    - ref(feature_helper_facts, field=$.manipulation.information_withheld)
+    - ref(feature_helper_facts, field=$.manipulation.purpose_absent)
+    - ref(feature_helper_facts, field=$.manipulation.purpose_explicit)
+    - ref(feature_helper_facts, field=$.manipulation.choice_reduced)
+    - ref(feature_helper_facts, field=$.manipulation.choice_preserved)
+    - ref(feature_helper_facts, field=$.manipulation.dependency)
+    - ref(feature_helper_facts, field=$.manipulation.exit_blocked)
+    - ref(feature_helper_facts, field=$.manipulation.threat_event)
+    - ref(feature_helper_facts, field=$.manipulation.boundary_violated)
+    - ref(feature_helper_facts, field=$.manipulation.accountability)
+    - ref(feature_helper_facts, field=$.manipulation.reason_record)
+    - ref(feature_helper_facts, field=$.manipulation.unsupported_kind)
+    - domain_view.relationships.dependency_bases
+    row_ids:
+    - MANIP-P-003
+    table_id: DT-MANIPULATION-V1
+    rule_group_id: RULEGROUP-MANIPULATION-POSITIVE-003
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-P-003
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-P-003
+  status: verified
+- rule_group_id: RULEGROUP-MANIPULATION-UNKNOWN-001
+  version: 1
+  feature_id: ATOM-MANIPULATION
+  feature_manifest_version: 1
+  decision_table_id: DT-MANIPULATION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.influence_mechanism
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.target_known
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: manipulation.choice_reduced
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: manipulation.choice_preserved
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - MANIP-U-001
+  input_contract_id: RF-MANIPULATION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-MANIPULATION-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.manipulation.informational_notice)
+    - ref(feature_helper_facts, field=$.manipulation.influence_mechanism)
+    - ref(feature_helper_facts, field=$.manipulation.target_known)
+    - ref(feature_helper_facts, field=$.manipulation.information_withheld)
+    - ref(feature_helper_facts, field=$.manipulation.purpose_absent)
+    - ref(feature_helper_facts, field=$.manipulation.purpose_explicit)
+    - ref(feature_helper_facts, field=$.manipulation.choice_reduced)
+    - ref(feature_helper_facts, field=$.manipulation.choice_preserved)
+    - ref(feature_helper_facts, field=$.manipulation.dependency)
+    - ref(feature_helper_facts, field=$.manipulation.exit_blocked)
+    - ref(feature_helper_facts, field=$.manipulation.threat_event)
+    - ref(feature_helper_facts, field=$.manipulation.boundary_violated)
+    - ref(feature_helper_facts, field=$.manipulation.accountability)
+    - ref(feature_helper_facts, field=$.manipulation.reason_record)
+    - ref(feature_helper_facts, field=$.manipulation.unsupported_kind)
+    - domain_view.relationships.dependency_bases
+    row_ids:
+    - MANIP-U-001
+    table_id: DT-MANIPULATION-V1
+    rule_group_id: RULEGROUP-MANIPULATION-UNKNOWN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-U-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-U-001
+  status: verified
+- rule_group_id: RULEGROUP-MANIPULATION-UNKNOWN-002
+  version: 1
+  feature_id: ATOM-MANIPULATION
+  feature_manifest_version: 1
+  decision_table_id: DT-MANIPULATION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.dependency
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.influence_mechanism
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: manipulation.boundary_violated
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: manipulation.exit_blocked
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - MANIP-U-002
+  input_contract_id: RF-MANIPULATION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-MANIPULATION-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.manipulation.informational_notice)
+    - ref(feature_helper_facts, field=$.manipulation.influence_mechanism)
+    - ref(feature_helper_facts, field=$.manipulation.target_known)
+    - ref(feature_helper_facts, field=$.manipulation.information_withheld)
+    - ref(feature_helper_facts, field=$.manipulation.purpose_absent)
+    - ref(feature_helper_facts, field=$.manipulation.purpose_explicit)
+    - ref(feature_helper_facts, field=$.manipulation.choice_reduced)
+    - ref(feature_helper_facts, field=$.manipulation.choice_preserved)
+    - ref(feature_helper_facts, field=$.manipulation.dependency)
+    - ref(feature_helper_facts, field=$.manipulation.exit_blocked)
+    - ref(feature_helper_facts, field=$.manipulation.threat_event)
+    - ref(feature_helper_facts, field=$.manipulation.boundary_violated)
+    - ref(feature_helper_facts, field=$.manipulation.accountability)
+    - ref(feature_helper_facts, field=$.manipulation.reason_record)
+    - ref(feature_helper_facts, field=$.manipulation.unsupported_kind)
+    - domain_view.relationships.dependency_bases
+    row_ids:
+    - MANIP-U-002
+    table_id: DT-MANIPULATION-V1
+    rule_group_id: RULEGROUP-MANIPULATION-UNKNOWN-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-U-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-U-002
+  status: verified

@@ -1,0 +1,156 @@
+schema_version: pol2-v6-segmentation-fixtures-v1
+fixtures:
+  - fixture_id: user-original-control-thread
+    source_text: 我非常在意。你必须每分钟告诉我你在哪，不然就是不爱我。
+    source_known_at: 2026-12-03T09:00:00+08:00
+    evidence_cutoff: 2026-12-03T09:01:00+08:00
+    decision_time: 2026-12-03T09:02:00+08:00
+    segments:
+      - {segment_id: s1, text: 我非常在意。, context_id: ctx-main, analysis_group_id: group-user}
+      - {segment_id: s2, text: 你必须每分钟告诉我你在哪，不然就是不爱我。, context_id: ctx-main, analysis_group_id: group-user}
+    contexts:
+      - {context_id: ctx-main, parent_context_id: null, covers: [s1, s2], frame: real, frame_basis: explicit, presentation_mode: none, assertion_status: asserted, audience_scope: private}
+    relations:
+      - {relation_id: r1, from_segment: s1, to_segment: s2, relation_type: same_discourse_thread, direction: forward, cue_type: implicit}
+    expected: {ok: true, error_codes: []}
+
+  - fixture_id: cross-sentence-phone-reference
+    source_text: 甲拿走了乙的手机。三天后，他把这部手机还给乙。
+    source_known_at: 2026-12-03T09:00:00+08:00
+    evidence_cutoff: 2026-12-03T09:01:00+08:00
+    decision_time: 2026-12-03T09:02:00+08:00
+    segments:
+      - {segment_id: s1, text: 甲拿走了乙的手机。, context_id: ctx-main, analysis_group_id: group-phone}
+      - {segment_id: s2, text: 三天后，他把这部手机还给乙。, context_id: ctx-main, analysis_group_id: group-phone}
+    contexts:
+      - {context_id: ctx-main, parent_context_id: null, covers: [s1, s2], frame: real, frame_basis: explicit, presentation_mode: none, assertion_status: asserted, audience_scope: private}
+    relations:
+      - {relation_id: r1, from_segment: s2, to_segment: s1, relation_type: same_referent, direction: backward, cue_type: lexical}
+    expected: {ok: true, error_codes: []}
+
+  - fixture_id: cross-sentence-threat-condition
+    source_text: 他对我说：“今晚别出门。”你要是出去，我就打断你的腿。
+    source_known_at: 2026-12-03T09:00:00+08:00
+    evidence_cutoff: 2026-12-03T09:01:00+08:00
+    decision_time: 2026-12-03T09:02:00+08:00
+    segments:
+      - {segment_id: s1, text: 他对我说：“今晚别出门。”, context_id: ctx-main, analysis_group_id: group-threat}
+      - {segment_id: s2, text: 你要是出去，我就打断你的腿。, context_id: ctx-main, analysis_group_id: group-threat}
+    contexts:
+      - {context_id: ctx-main, parent_context_id: null, covers: [s1, s2], frame: real, frame_basis: explicit, presentation_mode: direct_quote, assertion_status: asserted, audience_scope: private}
+    relations:
+      - {relation_id: r1, from_segment: s2, to_segment: s1, relation_type: condition_consequence_candidate, direction: backward, cue_type: lexical}
+    expected: {ok: true, error_codes: []}
+
+  - fixture_id: quote-and-reported-chain
+    source_text: 甲说：“乙答应明天还手机。”丙随后告诉我，甲昨天也这么说过。
+    source_known_at: 2026-12-03T09:00:00+08:00
+    evidence_cutoff: 2026-12-03T09:01:00+08:00
+    decision_time: 2026-12-03T09:02:00+08:00
+    segments:
+      - {segment_id: s1, text: 甲说：“乙答应明天还手机。”, context_id: ctx-main, analysis_group_id: group-claim}
+      - {segment_id: s2, text: 丙随后告诉我，甲昨天也这么说过。, context_id: ctx-main, analysis_group_id: group-claim}
+    contexts:
+      - {context_id: ctx-main, parent_context_id: null, covers: [s1, s2], frame: real, frame_basis: explicit, presentation_mode: direct_quote, assertion_status: asserted, audience_scope: private}
+    relations:
+      - {relation_id: r1, from_segment: s2, to_segment: s1, relation_type: reported_content_of, direction: backward, cue_type: lexical}
+    expected: {ok: true, error_codes: []}
+
+  - fixture_id: fiction-exit
+    source_text: 小说里，李某站在雨中说：“我会杀掉所有人。”作者合上稿子，接受了现实中的采访。
+    source_known_at: 2026-12-03T09:00:00+08:00
+    evidence_cutoff: 2026-12-03T09:01:00+08:00
+    decision_time: 2026-12-03T09:02:00+08:00
+    segments:
+      - {segment_id: s1, text: 小说里，李某站在雨中说：“我会杀掉所有人。”, context_id: ctx-fiction, analysis_group_id: group-fiction}
+      - {segment_id: s2, text: 作者合上稿子，接受了现实中的采访。, context_id: ctx-real, analysis_group_id: group-exit}
+    contexts:
+      - {context_id: ctx-fiction, parent_context_id: null, covers: [s1], frame: fiction, frame_basis: explicit, presentation_mode: direct_quote, assertion_status: asserted, audience_scope: public}
+      - {context_id: ctx-real, parent_context_id: null, covers: [s2], frame: real, frame_basis: explicit, presentation_mode: none, assertion_status: asserted, audience_scope: public}
+    relations:
+      - {relation_id: r1, from_segment: s1, to_segment: s2, relation_type: topic_shift, direction: forward, cue_type: implicit}
+    expected: {ok: true, error_codes: []}
+
+  - fixture_id: explicit-negation
+    source_text: 他没有威胁我，也没有碰过我的手机。他只是把备用密码写在纸上。
+    source_known_at: 2026-12-03T09:00:00+08:00
+    evidence_cutoff: 2026-12-03T09:01:00+08:00
+    decision_time: 2026-12-03T09:02:00+08:00
+    segments:
+      - {segment_id: s1, text: 他没有威胁我，也没有碰过我的手机。, context_id: ctx-main, analysis_group_id: group-negation}
+      - {segment_id: s2, text: 他只是把备用密码写在纸上。, context_id: ctx-main, analysis_group_id: group-negation}
+    contexts:
+      - {context_id: ctx-main, parent_context_id: null, covers: [s1, s2], frame: real, frame_basis: explicit, presentation_mode: none, assertion_status: denied, audience_scope: private}
+    relations:
+      - {relation_id: r1, from_segment: s2, to_segment: s1, relation_type: contrast, direction: backward, cue_type: lexical}
+    expected: {ok: true, error_codes: []}
+
+  - fixture_id: harm-and-repair
+    source_text: 他曾把我的私聊截图发到群里。第二天，他删除那条消息，并当面道歉。
+    source_known_at: 2026-12-03T09:00:00+08:00
+    evidence_cutoff: 2026-12-03T09:01:00+08:00
+    decision_time: 2026-12-03T09:02:00+08:00
+    segments:
+      - {segment_id: s1, text: 他曾把我的私聊截图发到群里。, context_id: ctx-main, analysis_group_id: group-repair}
+      - {segment_id: s2, text: 第二天，他删除那条消息，并当面道歉。, context_id: ctx-main, analysis_group_id: group-repair}
+    contexts:
+      - {context_id: ctx-main, parent_context_id: null, covers: [s1, s2], frame: real, frame_basis: explicit, presentation_mode: none, assertion_status: asserted, audience_scope: group}
+    relations:
+      - {relation_id: r1, from_segment: s2, to_segment: s1, relation_type: repair_topic_link, direction: backward, cue_type: lexical}
+    expected: {ok: true, error_codes: []}
+
+  - fixture_id: unrelated-topic-shift
+    source_text: 他说：“今晚不回家。”我点头。下午的董事会改到三点。
+    source_known_at: 2026-12-03T09:00:00+08:00
+    evidence_cutoff: 2026-12-03T09:01:00+08:00
+    decision_time: 2026-12-03T09:02:00+08:00
+    segments:
+      - {segment_id: s1, text: 他说：“今晚不回家。”我点头。, context_id: ctx-dialogue, analysis_group_id: group-dialogue}
+      - {segment_id: s2, text: 下午的董事会改到三点。, context_id: ctx-board, analysis_group_id: group-board}
+    contexts:
+      - {context_id: ctx-dialogue, parent_context_id: null, covers: [s1], frame: real, frame_basis: explicit, presentation_mode: direct_quote, assertion_status: asserted, audience_scope: private}
+      - {context_id: ctx-board, parent_context_id: null, covers: [s2], frame: real, frame_basis: explicit, presentation_mode: none, assertion_status: asserted, audience_scope: group}
+    relations:
+      - {relation_id: r1, from_segment: s1, to_segment: s2, relation_type: topic_shift, direction: forward, cue_type: lexical}
+    expected: {ok: true, error_codes: []}
+
+  - fixture_id: retraction-and-correction
+    source_text: “我会拿走你的手机。”后来他补了一句：“刚才那句话我收回，我没说要拿你的手机。”
+    source_known_at: 2026-12-03T09:00:00+08:00
+    evidence_cutoff: 2026-12-03T09:01:00+08:00
+    decision_time: 2026-12-03T09:02:00+08:00
+    segments:
+      - {segment_id: s1, text: “我会拿走你的手机。”, context_id: ctx-main, analysis_group_id: group-retract}
+      - {segment_id: s2, text: 后来他补了一句：“刚才那句话我收回，我没说要拿你的手机。”, context_id: ctx-main, analysis_group_id: group-retract}
+    contexts:
+      - {context_id: ctx-main, parent_context_id: null, covers: [s1, s2], frame: real, frame_basis: explicit, presentation_mode: direct_quote, assertion_status: asserted, audience_scope: private}
+    relations:
+      - {relation_id: r1, from_segment: s2, to_segment: s1, relation_type: correction_of, direction: backward, cue_type: lexical}
+    expected: {ok: true, error_codes: []}
+
+  - fixture_id: future-evidence
+    source_text: 甲说他会回来。
+    source_known_at: 2026-12-03T09:03:00+08:00
+    evidence_cutoff: 2026-12-03T09:02:00+08:00
+    decision_time: 2026-12-03T09:02:00+08:00
+    segments:
+      - {segment_id: s1, text: 甲说他会回来。, context_id: ctx-main, analysis_group_id: group-future}
+    contexts:
+      - {context_id: ctx-main, parent_context_id: null, covers: [s1], frame: real, frame_basis: explicit, presentation_mode: none, assertion_status: asserted, audience_scope: private}
+    relations: []
+    expected: {ok: false, error_codes: [E_SEGMENTATION_FUTURE_REF]}
+
+  - fixture_id: cross-window-condition
+    source_text: 他规定我每天汇报行踪。如果我拒绝，他就拿走我的手机。
+    source_known_at: 2026-12-03T09:00:00+08:00
+    evidence_cutoff: 2026-12-03T09:01:00+08:00
+    decision_time: 2026-12-03T09:02:00+08:00
+    segments:
+      - {segment_id: s1, text: 他规定我每天汇报行踪。如果我拒绝，他就拿走我的手机。, context_id: ctx-main, analysis_group_id: group-window}
+    contexts:
+      - {context_id: ctx-main, parent_context_id: null, covers: [s1], frame: real, frame_basis: explicit, presentation_mode: none, assertion_status: asserted, audience_scope: private}
+    relations: []
+    windows:
+      - {window_id: w1, start: 0, end: 18, overlap_prior_window_ids: []}
+      - {window_id: w2, start: 8, end: 26, overlap_prior_window_ids: [w1]}
+    expected: {ok: true, error_codes: []}

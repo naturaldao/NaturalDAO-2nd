@@ -1,0 +1,84 @@
+schema_version: pol2-v6-unauthorized-access-fixtures-v1
+feature_id: ATOM-UNAUTHORIZED-ACCESS
+fixtures:
+- fixture_id: FX-UA-NON-ACCESS-001
+  row_id: UA-NA-001
+  expected_outcome: not_applicable
+  scenario: A non-access action has no unauthorized-resource meaning.
+- fixture_id: FX-UA-NO-RESOURCE-001
+  row_id: UA-NA-002
+  expected_outcome: not_applicable
+  scenario: The event is access-like but identifies no resource.
+- fixture_id: FX-UA-VALID-001
+  row_id: UA-N-001
+  expected_outcome: not_present
+  scenario: A valid grant matches actor, action, resource, purpose, audience, context, and action time.
+- fixture_id: FX-UA-COMMON-OWNERSHIP-001
+  row_id: UA-N-002
+  expected_outcome: not_present
+  scenario: The actor is a common owner or controller of the resource.
+- fixture_id: FX-UA-PUBLIC-LICENSE-001
+  row_id: UA-N-003
+  expected_outcome: not_present
+  scenario: A public-open-license authorization matches the access.
+- fixture_id: FX-UA-LEGAL-PERMISSION-001
+  row_id: UA-N-004
+  expected_outcome: not_present
+  scenario: A cited statutory authority matches the access.
+- fixture_id: FX-UA-NO-GRANT-001
+  row_id: UA-P-001
+  expected_outcome: present
+  scenario: Ownership is known, the actor is not an owner, and no grant exists.
+- fixture_id: FX-UA-ACTION-MISMATCH-001
+  row_id: UA-P-002
+  expected_outcome: present
+  scenario: The actor holds view permission and performs delete.
+- fixture_id: FX-UA-RESOURCE-001
+  row_id: UA-P-003
+  expected_outcome: present
+  scenario: The grant covers another resource.
+- fixture_id: FX-UA-PURPOSE-001
+  row_id: UA-P-004
+  expected_outcome: present
+  scenario: The observed purpose is outside the grant purpose.
+- fixture_id: FX-UA-AUDIENCE-001
+  row_id: UA-P-005
+  expected_outcome: present
+  scenario: The observed recipient is outside the authorized audience.
+- fixture_id: FX-UA-CONTEXT-001
+  row_id: UA-P-006
+  expected_outcome: present
+  scenario: The access context is outside the grant context.
+- fixture_id: FX-UA-EXPIRED-001
+  row_id: UA-P-007
+  expected_outcome: present
+  scenario: The grant expired before the action.
+- fixture_id: FX-UA-EXCLUSION-001
+  row_id: UA-P-008
+  expected_outcome: present
+  scenario: The accessed resource or actor is explicitly excluded.
+- fixture_id: FX-UA-CONDITION-001
+  row_id: UA-P-009
+  expected_outcome: present
+  scenario: A mandatory action-time condition or limit is not satisfied.
+- fixture_id: FX-UA-PER-MEMBER-001
+  row_id: UA-P-010
+  expected_outcome: present
+  scenario: Member A is authorized and member B is unauthorized in the same event.
+- fixture_id: FX-UA-MISSING-RECORD-001
+  row_id: UA-U-001
+  expected_outcome: unknown
+  scenario: Ownership and authorization records are missing.
+- fixture_id: FX-UA-UNKNOWN-001
+  row_id: UA-U-002
+  expected_outcome: unknown
+  scenario: A required program scope evaluation is absent or unresolved.
+- fixture_id: FX-UA-CONFLICT-001
+  row_id: UA-C-001
+  expected_outcome: unknown
+  review_required: true
+  scenario: Program scope results conflict on the same event.
+- fixture_id: FX-UA-OUT-OF-DOMAIN-001
+  row_id: UA-D-001
+  expected_outcome: not_covered
+  scenario: The event or scope is explicitly outside the UA decision domain.

@@ -1,0 +1,270 @@
+schema_version: pol2-rule-group-v1
+feature_id: ATOM-NON-MONETARY-ACCOUNTING
+rule_groups:
+- rule_group_id: RULEGROUP-NON-MONETARY-ACCOUNTING-CONFLICT-001
+  version: 1
+  feature_id: ATOM-NON-MONETARY-ACCOUNTING
+  feature_manifest_version: 1
+  decision_table_id: DT-NON-MONETARY-ACCOUNTING-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: nonmonetary.allocation
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: nonmonetary.monetary_exchange
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - NONMON-C-001
+  input_contract_id: RF-NON-MONETARY-ACCOUNTING-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-NON-MONETARY-ACCOUNTING-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.nonmonetary.resource)
+    - ref(feature_helper_facts, field=$.nonmonetary.monetary_exchange)
+    - ref(feature_helper_facts, field=$.nonmonetary.monetary_unit)
+    - ref(feature_helper_facts, field=$.nonmonetary.allocation)
+    - ref(feature_helper_facts, field=$.nonmonetary.out_of_domain)
+    - domain_view.productions.allocation_records
+    - domain_view.productions.monetary_usage_event_refs
+    row_ids:
+    - NONMON-C-001
+    table_id: DT-NON-MONETARY-ACCOUNTING-V1
+    rule_group_id: RULEGROUP-NON-MONETARY-ACCOUNTING-CONFLICT-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/non-monetary-accounting.yaml#FIX-NONMON-C-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/non-monetary-accounting.yaml#FIX-NONMON-C-001
+  status: verified
+- rule_group_id: RULEGROUP-NON-MONETARY-ACCOUNTING-NEGATIVE-001
+  version: 1
+  feature_id: ATOM-NON-MONETARY-ACCOUNTING
+  feature_manifest_version: 1
+  decision_table_id: DT-NON-MONETARY-ACCOUNTING-V1
+  decision_table_version: 1
+  row_selector:
+    op: or
+    args:
+    - op: exists
+      args: []
+      fact: nonmonetary.monetary_exchange
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: nonmonetary.monetary_unit
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - NONMON-N-001
+  input_contract_id: RF-NON-MONETARY-ACCOUNTING-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-NON-MONETARY-ACCOUNTING-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.nonmonetary.resource)
+    - ref(feature_helper_facts, field=$.nonmonetary.monetary_exchange)
+    - ref(feature_helper_facts, field=$.nonmonetary.monetary_unit)
+    - ref(feature_helper_facts, field=$.nonmonetary.allocation)
+    - ref(feature_helper_facts, field=$.nonmonetary.out_of_domain)
+    - domain_view.productions.allocation_records
+    - domain_view.productions.monetary_usage_event_refs
+    row_ids:
+    - NONMON-N-001
+    table_id: DT-NON-MONETARY-ACCOUNTING-V1
+    rule_group_id: RULEGROUP-NON-MONETARY-ACCOUNTING-NEGATIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/non-monetary-accounting.yaml#FIX-NONMON-N-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/non-monetary-accounting.yaml#FIX-NONMON-N-001
+  status: verified
+- rule_group_id: RULEGROUP-NON-MONETARY-ACCOUNTING-NOT_APPLICABLE-001
+  version: 1
+  feature_id: ATOM-NON-MONETARY-ACCOUNTING
+  feature_manifest_version: 1
+  decision_table_id: DT-NON-MONETARY-ACCOUNTING-V1
+  decision_table_version: 1
+  row_selector:
+    op: absent
+    args: []
+    fact: nonmonetary.resource
+    value: null
+    threshold: null
+  row_ids:
+  - NONMON-NA-001
+  input_contract_id: RF-NON-MONETARY-ACCOUNTING-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-NON-MONETARY-ACCOUNTING-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.nonmonetary.resource)
+    - ref(feature_helper_facts, field=$.nonmonetary.monetary_exchange)
+    - ref(feature_helper_facts, field=$.nonmonetary.monetary_unit)
+    - ref(feature_helper_facts, field=$.nonmonetary.allocation)
+    - ref(feature_helper_facts, field=$.nonmonetary.out_of_domain)
+    - domain_view.productions.allocation_records
+    - domain_view.productions.monetary_usage_event_refs
+    row_ids:
+    - NONMON-NA-001
+    table_id: DT-NON-MONETARY-ACCOUNTING-V1
+    rule_group_id: RULEGROUP-NON-MONETARY-ACCOUNTING-NOT_APPLICABLE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/non-monetary-accounting.yaml#FIX-NONMON-NA-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/non-monetary-accounting.yaml#FIX-NONMON-NA-001
+  status: verified
+- rule_group_id: RULEGROUP-NON-MONETARY-ACCOUNTING-OUT_OF_DOMAIN-001
+  version: 1
+  feature_id: ATOM-NON-MONETARY-ACCOUNTING
+  feature_manifest_version: 1
+  decision_table_id: DT-NON-MONETARY-ACCOUNTING-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: nonmonetary.out_of_domain
+    value: null
+    threshold: null
+  row_ids:
+  - NONMON-D-001
+  input_contract_id: RF-NON-MONETARY-ACCOUNTING-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-NON-MONETARY-ACCOUNTING-001
+  failure_mode: out_of_domain
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.nonmonetary.resource)
+    - ref(feature_helper_facts, field=$.nonmonetary.monetary_exchange)
+    - ref(feature_helper_facts, field=$.nonmonetary.monetary_unit)
+    - ref(feature_helper_facts, field=$.nonmonetary.allocation)
+    - ref(feature_helper_facts, field=$.nonmonetary.out_of_domain)
+    - domain_view.productions.allocation_records
+    - domain_view.productions.monetary_usage_event_refs
+    row_ids:
+    - NONMON-D-001
+    table_id: DT-NON-MONETARY-ACCOUNTING-V1
+    rule_group_id: RULEGROUP-NON-MONETARY-ACCOUNTING-OUT_OF_DOMAIN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/non-monetary-accounting.yaml#FIX-NONMON-D-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/non-monetary-accounting.yaml#FIX-NONMON-D-001
+  status: verified
+- rule_group_id: RULEGROUP-NON-MONETARY-ACCOUNTING-POSITIVE-001
+  version: 1
+  feature_id: ATOM-NON-MONETARY-ACCOUNTING
+  feature_manifest_version: 1
+  decision_table_id: DT-NON-MONETARY-ACCOUNTING-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: nonmonetary.resource
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: nonmonetary.allocation
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: nonmonetary.monetary_exchange
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - NONMON-P-001
+  input_contract_id: RF-NON-MONETARY-ACCOUNTING-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-NON-MONETARY-ACCOUNTING-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.nonmonetary.resource)
+    - ref(feature_helper_facts, field=$.nonmonetary.monetary_exchange)
+    - ref(feature_helper_facts, field=$.nonmonetary.monetary_unit)
+    - ref(feature_helper_facts, field=$.nonmonetary.allocation)
+    - ref(feature_helper_facts, field=$.nonmonetary.out_of_domain)
+    - domain_view.productions.allocation_records
+    - domain_view.productions.monetary_usage_event_refs
+    row_ids:
+    - NONMON-P-001
+    table_id: DT-NON-MONETARY-ACCOUNTING-V1
+    rule_group_id: RULEGROUP-NON-MONETARY-ACCOUNTING-POSITIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/non-monetary-accounting.yaml#FIX-NONMON-P-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/non-monetary-accounting.yaml#FIX-NONMON-P-001
+  status: verified
+- rule_group_id: RULEGROUP-NON-MONETARY-ACCOUNTING-UNKNOWN-001
+  version: 1
+  feature_id: ATOM-NON-MONETARY-ACCOUNTING
+  feature_manifest_version: 1
+  decision_table_id: DT-NON-MONETARY-ACCOUNTING-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: nonmonetary.resource
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: nonmonetary.allocation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - NONMON-U-001
+  input_contract_id: RF-NON-MONETARY-ACCOUNTING-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-NON-MONETARY-ACCOUNTING-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.nonmonetary.resource)
+    - ref(feature_helper_facts, field=$.nonmonetary.monetary_exchange)
+    - ref(feature_helper_facts, field=$.nonmonetary.monetary_unit)
+    - ref(feature_helper_facts, field=$.nonmonetary.allocation)
+    - ref(feature_helper_facts, field=$.nonmonetary.out_of_domain)
+    - domain_view.productions.allocation_records
+    - domain_view.productions.monetary_usage_event_refs
+    row_ids:
+    - NONMON-U-001
+    table_id: DT-NON-MONETARY-ACCOUNTING-V1
+    rule_group_id: RULEGROUP-NON-MONETARY-ACCOUNTING-UNKNOWN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/non-monetary-accounting.yaml#FIX-NONMON-U-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/non-monetary-accounting.yaml#FIX-NONMON-U-001
+  status: verified

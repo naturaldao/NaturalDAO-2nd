@@ -1,0 +1,287 @@
+schema_version: pol2-feature-manifest-v1
+feature_id: ATOM-PRODUCTION-PUBLIC-OWNERSHIP
+family_id: FAMILY-PRODUCTION-PUBLICIZATION
+version: 1
+status: frozen
+owner: Codex
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null
+definition: Production resources are publicly owned or controlled, their benefits reach the public, and their purpose is public
+  rather than private extraction.
+not_judged:
+- Whether the public enterprise is efficient.
+- The legal form of ownership alone.
+boundary_conditions:
+- Non-production resources are not applicable.
+- Unknown ownership or control makes the result unknown.
+- Private capture and exclusive benefit are not present.
+theory_source_refs:
+- anchor_id: TH-ATOM-PRODUCTION-PUBLIC-OWNERSHIP-001
+  source_id: FAMILY-PRODUCTION-PUBLICIZATION
+  stable_anchor: 第6章
+  status: verified
+theory_quote_refs:
+- quote_ref_id: TH-ATOM-PRODUCTION-PUBLIC-OWNERSHIP-001-Q1
+  source_id: FAMILY-PRODUCTION-PUBLICIZATION
+  anchor_id: TH-ATOM-PRODUCTION-PUBLIC-OWNERSHIP-001
+  quote_sha256: e481de2a4f9860b751f3220cb5b3efbf8443105eb770f8ee3837a3f1a40eca44
+  status: verified
+applicability_condition:
+  op: not
+  args:
+  - op: absent
+    args: []
+    fact: prod_public.resource
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+positive_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: prod_public.resource
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: prod_public.owners_known
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: prod_public.public_benefit
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: prod_public.public_purpose
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+negative_condition:
+  op: exists
+  args: []
+  fact: prod_public.private_control
+  value: null
+  threshold: null
+unknown_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: prod_public.resource
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: prod_public.owners_known
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+exception_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: prod_public.public_benefit
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: prod_public.private_control
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+out_of_domain_condition:
+  op: exists
+  args: []
+  fact: prod_public.out_of_domain
+  value: null
+  threshold: null
+feature_valence: positive_support
+state_semantics:
+  present: 'ATOM-PRODUCTION-PUBLIC-OWNERSHIP present: Production resources are publicly owned or controlled, their benefits
+    reach the public, and their purpose is public rather than private extraction.'
+  not_present: 'ATOM-PRODUCTION-PUBLIC-OWNERSHIP not_present: the explicit negative or exception path is supported.'
+  unknown: ATOM-PRODUCTION-PUBLIC-OWNERSHIP is applicable but required facts, evidence, or conflict resolution are incomplete.
+  not_applicable: ATOM-PRODUCTION-PUBLIC-OWNERSHIP applicability condition is false for this scope.
+  not_covered: ATOM-PRODUCTION-PUBLIC-OWNERSHIP scope is outside the declared coverage.
+legal_conclusion: none
+review_true_cases:
+- PROD-OWN-C-001
+- PROD-OWN-D-001
+evaluation_scope_kind: production
+evaluation_scope_id_selector: resource_id
+aggregate_to: case
+cross_segment_policy: same_scope
+required_discourse_relation_types: []
+context_only_allowed_for: []
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: all_present
+empty_set_policy: not_applicable
+required_fact_sets:
+- schema_version: pol2-feature-input-contract-v1
+  fact_set_id: RF-PRODUCTION-PUBLIC-OWNERSHIP-V1
+  feature_id: ATOM-PRODUCTION-PUBLIC-OWNERSHIP
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  facts:
+  - fact_id: F-PRODUCTION-PUBLIC-OWNERSHIP-001
+    selector: ref(feature_helper_facts, field=$.prod_public.resource)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PRODUCTION-PUBLIC-OWNERSHIP-002
+    selector: ref(feature_helper_facts, field=$.prod_public.owners_known)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PRODUCTION-PUBLIC-OWNERSHIP-003
+    selector: ref(feature_helper_facts, field=$.prod_public.public_benefit)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PRODUCTION-PUBLIC-OWNERSHIP-004
+    selector: ref(feature_helper_facts, field=$.prod_public.public_purpose)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PRODUCTION-PUBLIC-OWNERSHIP-005
+    selector: ref(feature_helper_facts, field=$.prod_public.private_control)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PRODUCTION-PUBLIC-OWNERSHIP-006
+    selector: ref(feature_helper_facts, field=$.prod_public.out_of_domain)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.productions.ownership_edges
+    selector: domain_view.productions.ownership_edges
+    source_layer: domain_view
+    type: object
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.productions.public_purpose_refs
+    selector: domain_view.productions.public_purpose_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+feature_dependencies: []
+decision_table_id: DT-PRODUCTION-PUBLIC-OWNERSHIP-V1
+row_ids:
+- PROD-OWN-NA-001
+- PROD-OWN-P-001
+- PROD-OWN-N-001
+- PROD-OWN-U-001
+- PROD-OWN-C-001
+- PROD-OWN-D-001
+rule_group_ids:
+- RULEGROUP-PRODUCTION-PUBLIC-OWNERSHIP-CONFLICT-001
+- RULEGROUP-PRODUCTION-PUBLIC-OWNERSHIP-NEGATIVE-001
+- RULEGROUP-PRODUCTION-PUBLIC-OWNERSHIP-NOT_APPLICABLE-001
+- RULEGROUP-PRODUCTION-PUBLIC-OWNERSHIP-OUT_OF_DOMAIN-001
+- RULEGROUP-PRODUCTION-PUBLIC-OWNERSHIP-POSITIVE-001
+- RULEGROUP-PRODUCTION-PUBLIC-OWNERSHIP-UNKNOWN-001
+fixture_ids:
+- fixtures/v6/feature_fixtures/production-public-ownership.yaml#FIX-PROD-OWN-NA-001
+- fixtures/v6/feature_fixtures/production-public-ownership.yaml#FIX-PROD-OWN-P-001
+- fixtures/v6/feature_fixtures/production-public-ownership.yaml#FIX-PROD-OWN-N-001
+- fixtures/v6/feature_fixtures/production-public-ownership.yaml#FIX-PROD-OWN-U-001
+- fixtures/v6/feature_fixtures/production-public-ownership.yaml#FIX-PROD-OWN-C-001
+- fixtures/v6/feature_fixtures/production-public-ownership.yaml#FIX-PROD-OWN-D-001
+principle_coverage_refs:
+- PC-ATOM-PRODUCTION-PUBLIC-OWNERSHIP-V1
+implementation_status: verified

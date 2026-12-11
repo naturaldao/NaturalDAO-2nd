@@ -1,0 +1,459 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-v6-feature-proof-v1",
+  "$defs": {
+    "DomainViewId": {
+      "enum": [
+        "relationships",
+        "harm_rights",
+        "influences",
+        "governance",
+        "ai_roles",
+        "productions",
+        "ecologies",
+        "repairs",
+        "positive_connections"
+      ],
+      "title": "DomainViewId",
+      "type": "string"
+    },
+    "EvaluationScopeKind": {
+      "enum": [
+        "claim",
+        "event",
+        "relationship",
+        "decision",
+        "entity",
+        "production",
+        "ecology",
+        "case",
+        "document",
+        "document_set"
+      ],
+      "title": "EvaluationScopeKind",
+      "type": "string"
+    },
+    "FactNamespace": {
+      "enum": [
+        "shared",
+        "segmentation",
+        "derived",
+        "domain_view",
+        "feature_support",
+        "feature_outcome",
+        "proof",
+        "evidence"
+      ],
+      "title": "FactNamespace",
+      "type": "string"
+    },
+    "FactRef": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_namespace": {
+          "$ref": "#/$defs/FactNamespace"
+        },
+        "fact_id": {
+          "minLength": 1,
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "object_ref": {
+          "minLength": 1,
+          "title": "Object Ref",
+          "type": "string"
+        },
+        "schema_version": {
+          "minLength": 1,
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fact_namespace",
+        "fact_id",
+        "object_ref",
+        "schema_version"
+      ],
+      "title": "FactRef",
+      "type": "object"
+    },
+    "FeatureProofFieldRef": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_ref": {
+          "$ref": "#/$defs/FactRef"
+        },
+        "fact_source": {
+          "enum": [
+            "shared",
+            "derived",
+            "view"
+          ],
+          "title": "Fact Source",
+          "type": "string"
+        },
+        "view_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DomainViewId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "field_paths": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Field Paths",
+          "type": "array"
+        },
+        "field_evidence_paths": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Field Evidence Paths",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "fact_ref",
+        "fact_source",
+        "field_paths"
+      ],
+      "title": "FeatureProofFieldRef",
+      "type": "object"
+    },
+    "FeatureState": {
+      "enum": [
+        "present",
+        "not_present",
+        "unknown",
+        "not_applicable"
+      ],
+      "title": "FeatureState",
+      "type": "string"
+    },
+    "RuntimeCoverage": {
+      "enum": [
+        "covered",
+        "partially_covered",
+        "not_covered",
+        "not_applicable",
+        "unknown"
+      ],
+      "title": "RuntimeCoverage",
+      "type": "string"
+    },
+    "SupportState": {
+      "enum": [
+        "present",
+        "not_present",
+        "unknown",
+        "not_applicable"
+      ],
+      "title": "SupportState",
+      "type": "string"
+    },
+    "TableOutcome": {
+      "enum": [
+        "present",
+        "not_present",
+        "unknown",
+        "not_applicable",
+        "not_covered"
+      ],
+      "title": "TableOutcome",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "proof_id": {
+      "minLength": 1,
+      "title": "Proof Id",
+      "type": "string"
+    },
+    "eval_id": {
+      "minLength": 1,
+      "title": "Eval Id",
+      "type": "string"
+    },
+    "case_id": {
+      "minLength": 1,
+      "title": "Case Id",
+      "type": "string"
+    },
+    "decision_request_id": {
+      "minLength": 1,
+      "title": "Decision Request Id",
+      "type": "string"
+    },
+    "feature_id": {
+      "minLength": 1,
+      "title": "Feature Id",
+      "type": "string"
+    },
+    "feature_manifest_version": {
+      "minimum": 1,
+      "title": "Feature Manifest Version",
+      "type": "integer"
+    },
+    "evaluation_scope_kind": {
+      "$ref": "#/$defs/EvaluationScopeKind"
+    },
+    "evaluation_scope_id": {
+      "minLength": 1,
+      "title": "Evaluation Scope Id",
+      "type": "string"
+    },
+    "decision_time": {
+      "format": "date-time",
+      "title": "Decision Time",
+      "type": "string"
+    },
+    "evidence_cutoff": {
+      "format": "date-time",
+      "title": "Evidence Cutoff",
+      "type": "string"
+    },
+    "observation_snapshot_id": {
+      "minLength": 1,
+      "title": "Observation Snapshot Id",
+      "type": "string"
+    },
+    "segmentation_id": {
+      "minLength": 1,
+      "title": "Segmentation Id",
+      "type": "string"
+    },
+    "segmentation_fingerprint": {
+      "minLength": 1,
+      "title": "Segmentation Fingerprint",
+      "type": "string"
+    },
+    "scope_evidence_manifest_id": {
+      "minLength": 1,
+      "title": "Scope Evidence Manifest Id",
+      "type": "string"
+    },
+    "scope_evidence_manifest_fingerprint": {
+      "minLength": 1,
+      "title": "Scope Evidence Manifest Fingerprint",
+      "type": "string"
+    },
+    "segment_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Segment Ids",
+      "type": "array"
+    },
+    "discourse_relation_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Discourse Relation Ids",
+      "type": "array"
+    },
+    "fact_graph_fingerprint": {
+      "minLength": 1,
+      "title": "Fact Graph Fingerprint",
+      "type": "string"
+    },
+    "view_projection_fingerprints": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "View Projection Fingerprints",
+      "type": "object"
+    },
+    "decision_table_id": {
+      "minLength": 1,
+      "title": "Decision Table Id",
+      "type": "string"
+    },
+    "decision_table_version": {
+      "minimum": 1,
+      "title": "Decision Table Version",
+      "type": "integer"
+    },
+    "row_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Row Ids",
+      "type": "array"
+    },
+    "rule_group_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Rule Group Ids",
+      "type": "array"
+    },
+    "rule_versions": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Rule Versions",
+      "type": "array"
+    },
+    "fact_refs": {
+      "items": {
+        "$ref": "#/$defs/FactRef"
+      },
+      "title": "Fact Refs",
+      "type": "array"
+    },
+    "view_fact_refs": {
+      "items": {
+        "$ref": "#/$defs/FactRef"
+      },
+      "title": "View Fact Refs",
+      "type": "array"
+    },
+    "shared_fact_refs": {
+      "items": {
+        "$ref": "#/$defs/FactRef"
+      },
+      "title": "Shared Fact Refs",
+      "type": "array"
+    },
+    "field_refs": {
+      "items": {
+        "$ref": "#/$defs/FeatureProofFieldRef"
+      },
+      "title": "Field Refs",
+      "type": "array"
+    },
+    "evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "required_fact_set_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Required Fact Set Hash",
+      "type": "string"
+    },
+    "support_state": {
+      "$ref": "#/$defs/SupportState"
+    },
+    "table_outcome": {
+      "$ref": "#/$defs/TableOutcome"
+    },
+    "feature_state": {
+      "$ref": "#/$defs/FeatureState"
+    },
+    "review_required": {
+      "title": "Review Required",
+      "type": "boolean"
+    },
+    "conflict_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Conflict Code"
+    },
+    "runtime_coverage": {
+      "$ref": "#/$defs/RuntimeCoverage"
+    },
+    "excluded_future_refs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Excluded Future Refs",
+      "type": "array"
+    },
+    "principle_coverage_refs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Principle Coverage Refs",
+      "type": "array"
+    },
+    "engine_version": {
+      "minLength": 1,
+      "title": "Engine Version",
+      "type": "string"
+    },
+    "proof_fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Proof Fingerprint",
+      "type": "string"
+    },
+    "coverage_result_id": {
+      "minLength": 1,
+      "title": "Coverage Result Id",
+      "type": "string"
+    },
+    "review_item_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Review Item Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "proof_id",
+    "eval_id",
+    "case_id",
+    "decision_request_id",
+    "feature_id",
+    "feature_manifest_version",
+    "evaluation_scope_kind",
+    "evaluation_scope_id",
+    "decision_time",
+    "evidence_cutoff",
+    "observation_snapshot_id",
+    "segmentation_id",
+    "segmentation_fingerprint",
+    "scope_evidence_manifest_id",
+    "scope_evidence_manifest_fingerprint",
+    "segment_ids",
+    "discourse_relation_ids",
+    "fact_graph_fingerprint",
+    "view_projection_fingerprints",
+    "decision_table_id",
+    "decision_table_version",
+    "row_ids",
+    "rule_group_ids",
+    "rule_versions",
+    "fact_refs",
+    "evidence_ids",
+    "required_fact_set_hash",
+    "support_state",
+    "table_outcome",
+    "feature_state",
+    "review_required",
+    "conflict_code",
+    "runtime_coverage",
+    "excluded_future_refs",
+    "principle_coverage_refs",
+    "engine_version",
+    "proof_fingerprint",
+    "coverage_result_id"
+  ],
+  "title": "FeatureProof",
+  "type": "object"
+}

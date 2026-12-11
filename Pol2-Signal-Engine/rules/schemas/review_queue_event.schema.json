@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-review-queue-event-v1",
+  "title": "PoL2 append-only review queue event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_index",
+    "event_id",
+    "event_type",
+    "occurred_at",
+    "packet_id",
+    "case_ref",
+    "trace_ref",
+    "packet_hash",
+    "idempotency_key_sha256",
+    "from_status",
+    "to_status",
+    "packet",
+    "reviewer_run_id",
+    "review_decision",
+    "evidence_sha256",
+    "note",
+    "previous_event_sha256",
+    "event_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "pol2-review-queue-event-v1"},
+    "event_index": {"type": "integer", "minimum": 1},
+    "event_id": {"type": "string", "pattern": "^evt-[0-9a-f]{64}$"},
+    "event_type": {"type": "string", "enum": ["enqueue", "transition"]},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "packet_id": {"type": "string", "pattern": "^rp-[0-9a-f]{64}$"},
+    "case_ref": {"type": "string", "pattern": "^case-[0-9a-f]{64}$"},
+    "trace_ref": {"type": "string", "pattern": "^trace-[0-9a-f]{64}$"},
+    "packet_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "idempotency_key_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "from_status": {"type": ["string", "null"], "enum": ["pending", "reviewed", "hold", "recomputed", null]},
+    "to_status": {"type": "string", "enum": ["pending", "reviewed", "hold", "recomputed"]},
+    "packet": {"anyOf": [{"$ref": "review_packet.schema.json"}, {"type": "null"}]},
+    "reviewer_run_id": {"type": ["string", "null"]},
+    "review_decision": {"type": ["string", "null"], "enum": ["confirm", "overturn", "escalate", null]},
+    "evidence_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "note": {"type": ["string", "null"]},
+    "previous_event_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "event_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"event_type": {"const": "enqueue"}}},
+      "then": {"properties": {"packet": {"$ref": "review_packet.schema.json"}, "from_status": {"const": null}, "to_status": {"const": "pending"}}}
+    },
+    {
+      "if": {"properties": {"event_type": {"const": "transition"}}},
+      "then": {"properties": {"packet": {"const": null}}}
+    }
+  ]
+}

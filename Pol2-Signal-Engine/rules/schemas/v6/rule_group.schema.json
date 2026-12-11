@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-v6-rule-group-v1",
+  "title": "PoL2 v6 Rule Group Document",
+  "$ref": "#/$defs/rule_group_document",
+  "$defs": {
+    "expression_ast": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "$ref": "#/$defs/expression_operator"
+        },
+        "args": {
+          "items": {
+            "$ref": "#/$defs/expression_ast"
+          },
+          "title": "Args",
+          "type": "array"
+        },
+        "fact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fact"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold"
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "title": "ExpressionAST",
+      "type": "object"
+    },
+    "expression_operator": {
+      "enum": [
+        "and",
+        "or",
+        "not",
+        "eq",
+        "neq",
+        "in",
+        "gt",
+        "gte",
+        "lt",
+        "lte",
+        "exists",
+        "absent",
+        "member",
+        "count_eq",
+        "count_ge",
+        "count_le",
+        "same_scope",
+        "relation_exists",
+        "time_before",
+        "time_after"
+      ],
+      "title": "ExpressionOperator",
+      "type": "string"
+    },
+    "row_binding_status": {
+      "enum": [
+        "draft",
+        "rule_linked",
+        "fixture_linked",
+        "verified",
+        "blocked"
+      ],
+      "title": "RowBindingStatus",
+      "type": "string"
+    },
+    "rule_group": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_group_id": {
+          "minLength": 1,
+          "title": "Rule Group Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "feature_id": {
+          "minLength": 1,
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "feature_manifest_version": {
+          "minimum": 1,
+          "title": "Feature Manifest Version",
+          "type": "integer"
+        },
+        "decision_table_id": {
+          "minLength": 1,
+          "title": "Decision Table Id",
+          "type": "string"
+        },
+        "decision_table_version": {
+          "minimum": 1,
+          "title": "Decision Table Version",
+          "type": "integer"
+        },
+        "row_selector": {
+          "$ref": "#/$defs/expression_ast"
+        },
+        "row_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Row Ids",
+          "type": "array"
+        },
+        "input_contract_id": {
+          "minLength": 1,
+          "title": "Input Contract Id",
+          "type": "string"
+        },
+        "feature_dependency_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Feature Dependency Ids",
+          "type": "array"
+        },
+        "theory_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Theory Refs",
+          "type": "array"
+        },
+        "failure_mode": {
+          "enum": [
+            "not_applicable",
+            "required_fact_missing_or_conflict",
+            "negative_evidence_missing_or_conflict",
+            "unknown_path",
+            "conflict",
+            "out_of_domain"
+          ],
+          "title": "Failure Mode",
+          "type": "string"
+        },
+        "proof_requirement": {
+          "$ref": "#/$defs/rule_group_proof_requirement"
+        },
+        "native_test_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Native Test Refs",
+          "type": "array"
+        },
+        "swi_test_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Swi Test Refs",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/row_binding_status"
+        }
+      },
+      "required": [
+        "rule_group_id",
+        "version",
+        "feature_id",
+        "feature_manifest_version",
+        "decision_table_id",
+        "decision_table_version",
+        "row_selector",
+        "row_ids",
+        "input_contract_id",
+        "feature_dependency_ids",
+        "theory_refs",
+        "failure_mode",
+        "proof_requirement",
+        "native_test_refs",
+        "swi_test_refs",
+        "status"
+      ],
+      "title": "RuleGroup",
+      "type": "object"
+    },
+    "rule_group_document": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "feature_id": {
+          "minLength": 1,
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "rule_groups": {
+          "items": {
+            "$ref": "#/$defs/rule_group"
+          },
+          "minItems": 1,
+          "title": "Rule Groups",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "feature_id",
+        "rule_groups"
+      ],
+      "title": "RuleGroupDocument",
+      "type": "object"
+    },
+    "rule_group_proof_requirement": {
+      "additionalProperties": false,
+      "properties": {
+        "required_fact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Required Fact Ids",
+          "type": "array"
+        },
+        "row_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Row Ids",
+          "type": "array"
+        },
+        "table_id": {
+          "minLength": 1,
+          "title": "Table Id",
+          "type": "string"
+        },
+        "rule_group_id": {
+          "minLength": 1,
+          "title": "Rule Group Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "required_fact_ids",
+        "row_ids",
+        "table_id",
+        "rule_group_id"
+      ],
+      "title": "RuleGroupProofRequirement",
+      "type": "object"
+    }
+  }
+}

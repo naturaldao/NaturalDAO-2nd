@@ -1,0 +1,80 @@
+schema_version: pol2-v6-error-codes-v1
+contract_version: 6.0.0
+status: frozen
+
+severities:
+  values: [info, low, medium, high, critical]
+default_dispositions:
+  values: [allow, unknown, review, reject, block]
+
+codes:
+  schema:
+    E_SCHEMA: {severity: high, default_disposition: reject, description: JSON schema validation failed.}
+    E_SCHEMA_ADDITIONAL_FIELD: {severity: high, default_disposition: reject, description: Additional field is forbidden.}
+    E_SCHEMA_REQUIRED_FIELD: {severity: high, default_disposition: reject, description: Required field is missing.}
+  reference:
+    E_REF_MISSING: {severity: high, default_disposition: review, description: Referenced object does not exist.}
+    E_REF_CROSS_CASE: {severity: critical, default_disposition: reject, description: Reference crosses a forbidden case boundary.}
+    E_REF_CYCLE: {severity: high, default_disposition: review, description: Reference cycle was detected.}
+  enum:
+    E_ENUM_INVALID: {severity: high, default_disposition: reject, description: Value is outside the controlled enum.}
+    E_ENUM_AMBIGUOUS: {severity: high, default_disposition: review, description: Value maps to more than one controlled term.}
+  time:
+    E_TIME_CUTOFF_AFTER_DECISION: {severity: critical, default_disposition: reject, description: Evidence cutoff is later than decision time.}
+    E_TIME_FUTURE_EVIDENCE: {severity: critical, default_disposition: review, description: Evidence or truth was not visible at the evidence cutoff.}
+    E_TIME_EFFECTIVE_INVALID: {severity: high, default_disposition: unknown, description: Effective interval is invalid or incomplete.}
+  evidence:
+    E_EVIDENCE_MISSING: {severity: high, default_disposition: unknown, description: Required evidence is absent.}
+    E_EVIDENCE_SPAN_INVALID: {severity: high, default_disposition: reject, description: Evidence span cannot be mapped to source text.}
+    E_EVIDENCE_HASH_MISMATCH: {severity: critical, default_disposition: reject, description: Evidence hash does not match source text.}
+  canonical_id:
+    E_CID_MODEL_SUPPLIED: {severity: critical, default_disposition: reject, description: Model attempted to emit a canonical ID.}
+    E_CID_COLLISION: {severity: critical, default_disposition: review, description: Deterministic canonical ID collides for different payloads.}
+    E_CID_UNSTABLE: {severity: high, default_disposition: reject, description: Canonical ID changes for semantically identical canonical input.}
+  segmentation:
+    E_SEGMENTATION_SCHEMA: {severity: high, default_disposition: reject, description: Semantic segmentation schema failed.}
+    E_SEGMENTATION_SOURCE_HASH: {severity: critical, default_disposition: reject, description: Segmentation source hash does not match input.}
+    E_SEGMENTATION_SPAN_RANGE: {severity: high, default_disposition: reject, description: Segment span is outside the source.}
+    E_SEGMENTATION_SPAN_TEXT: {severity: high, default_disposition: reject, description: Segment excerpt does not match source span.}
+    E_SEGMENTATION_OVERLAP: {severity: high, default_disposition: reject, description: Sibling segments overlap.}
+    E_SEGMENTATION_CONTENT_GAP: {severity: high, default_disposition: reject, description: Non-whitespace content is not covered.}
+    E_SEGMENTATION_ORDER: {severity: high, default_disposition: reject, description: Segment order is not globally increasing.}
+    E_SEGMENTATION_CONTEXT_PARENT: {severity: high, default_disposition: review, description: Context parent chain is missing or cyclic.}
+    E_SEGMENTATION_RELATION_ENDPOINT: {severity: high, default_disposition: review, description: Discourse relation endpoint is missing or invalid.}
+    E_SEGMENTATION_QUOTE_UNBOUND: {severity: high, default_disposition: review, description: Quoted content is not bound to an utterance.}
+    E_SEGMENTATION_FRAME_CONFLICT: {severity: high, default_disposition: review, description: Explicit and inherited frame conflict.}
+    E_SEGMENTATION_FUTURE_REF: {severity: critical, default_disposition: review, description: Segmentation references future context.}
+    E_SEGMENTATION_AMBIGUOUS: {severity: medium, default_disposition: review, description: Segmentation boundary or speaker is ambiguous.}
+    E_SEGMENTATION_REFERENCE: {severity: high, default_disposition: review, description: "A segment, context, utterance, mention, or relation reference cannot be resolved."}
+    E_SEGMENTATION_DUPLICATE_ID: {severity: high, default_disposition: reject, description: A segmentation object ID is duplicated.}
+    E_SEGMENTATION_GROUP: {severity: medium, default_disposition: review, description: Analysis group or relation grouping is inconsistent.}
+  projection:
+    E_PROJECTION_RULE_MISSING: {severity: high, default_disposition: reject, description: A view payload field has no projection rule.}
+    E_PROJECTION_SELECTOR_INVALID: {severity: high, default_disposition: reject, description: Projection selector cannot resolve against the schema.}
+    E_PROJECTION_CONFLICT: {severity: high, default_disposition: review, description: Multiple projection sources disagree.}
+    E_PROJECTION_FAILED: {severity: high, default_disposition: review, description: Projection execution failed.}
+  registry:
+    E_REGISTRY_TERM_MISSING: {severity: medium, default_disposition: review, description: Controlled term is not registered.}
+    E_REGISTRY_TERM_DEPRECATED: {severity: medium, default_disposition: review, description: Controlled term is deprecated.}
+    E_REGISTRY_DIGEST_MISMATCH: {severity: critical, default_disposition: reject, description: Runtime registry digest does not match the registered digest.}
+  rule:
+    E_RULE_SELECTOR_MISSING: {severity: high, default_disposition: reject, description: Rule has no row selector or equivalent binding.}
+    E_RULE_ROW_UNBOUND: {severity: high, default_disposition: reject, description: Decision row has no executable rule and fixture.}
+    E_RULE_ORDER_SENSITIVE: {severity: critical, default_disposition: reject, description: Rule order changes semantic output.}
+    E_RULE_FORBIDDEN_NEGATION: {severity: critical, default_disposition: reject, description: Rule uses negation-as-failure or a forbidden inverse feature derivation.}
+    E_RULE_EXPLICIT_CUSTOM_INCOMPLETE: {severity: high, default_disposition: reject, description: explicit_custom mode lacks a truth table or empty-set rule.}
+  proof:
+    E_PROOF_MISSING: {severity: high, default_disposition: review, description: Required FeatureProof is absent.}
+    E_PROOF_ROW_MISMATCH: {severity: high, default_disposition: reject, description: Proof row IDs do not match emitted support.}
+    E_PROOF_REPLAY_FAILED: {severity: critical, default_disposition: reject, description: Proof cannot replay to the same state.}
+    E_PROOF_VERSION_MISMATCH: {severity: high, default_disposition: reject, description: Proof versions do not match the active evaluation context.}
+  coverage:
+    E_COVERAGE_INPUT_MISSING: {severity: high, default_disposition: unknown, description: Coverage input is incomplete.}
+    E_COVERAGE_STATE_INVALID: {severity: high, default_disposition: reject, description: Coverage state is not in the controlled enum.}
+    E_COVERAGE_STATE_COLLISION: {severity: high, default_disposition: reject, description: A generic coverage field is used where a qualified coverage name is required.}
+  review:
+    E_REVIEW_REQUIRED: {severity: medium, default_disposition: review, description: The evaluation must enter review.}
+    E_REVIEW_RECOMPUTE_MISSING: {severity: high, default_disposition: reject, description: A resolved review did not trigger required recomputation.}
+  fingerprint:
+    E_FINGERPRINT_INPUT_INVALID: {severity: high, default_disposition: reject, description: Fingerprint input is not canonicalizable.}
+    E_FINGERPRINT_REPLAY_MISMATCH: {severity: critical, default_disposition: reject, description: Recomputed fingerprint differs from the recorded fingerprint.}

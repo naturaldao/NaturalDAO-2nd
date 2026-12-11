@@ -1,0 +1,460 @@
+schema_version: pol2-decision-table-v1
+decision_table_id: DT-AUTONOMY-PRESERVED-V1
+decision_table_version: 1
+feature_id: ATOM-AUTONOMY-PRESERVED
+feature_manifest_version: 1
+input_contract_id: RF-AUTONOMY-PRESERVED-V1
+evaluation_scope_kind: relationship
+evaluation_scope_id_selector: relationship_id
+aggregate_to: case
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: all_present
+empty_set_policy: not_applicable
+input_dimension_refs:
+- ref(feature_helper_facts, field=$.autonomy.relationship_context)
+- ref(feature_helper_facts, field=$.autonomy.choice_event)
+- ref(feature_helper_facts, field=$.autonomy.choice_reduced)
+- ref(feature_helper_facts, field=$.autonomy.consent_present)
+- ref(feature_helper_facts, field=$.autonomy.consent_informed)
+- ref(feature_helper_facts, field=$.autonomy.consent_voluntary)
+- ref(feature_helper_facts, field=$.autonomy.consent_revocable)
+- ref(feature_helper_facts, field=$.autonomy.consent_withdrawn)
+- ref(feature_helper_facts, field=$.autonomy.exit_available)
+- ref(feature_helper_facts, field=$.autonomy.boundary_declared)
+- ref(feature_helper_facts, field=$.autonomy.boundary_violated)
+- ref(feature_helper_facts, field=$.autonomy.dependency)
+- ref(feature_helper_facts, field=$.autonomy.power_asymmetry)
+- ref(feature_helper_facts, field=$.autonomy.harm_event)
+- ref(feature_helper_facts, field=$.autonomy.punitive_event)
+- ref(feature_helper_facts, field=$.autonomy.external_capacity_gate)
+- ref(feature_helper_facts, field=$.autonomy.no_choice_context)
+- domain_view.relationships.boundary_declarations
+- domain_view.relationships.dependency_bases
+rows:
+- row_id: AUTONOMY-NA-001
+  row_type: NA
+  when:
+    op: exists
+    args: []
+    fact: autonomy.no_choice_context
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-AUTONOMY-PRESERVED-V1
+  theory_refs:
+  - TH-ATOM-AUTONOMY-PRESERVED-001
+  rule_group_ids:
+  - RULEGROUP-AUTONOMY-PRESERVED-NOT_APPLICABLE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/autonomy-preserved.yaml#FIX-AUTONOMY-NA-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 1
+- row_id: AUTONOMY-C-001
+  row_type: C
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: autonomy.choice_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: autonomy.choice_reduced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: AUTONOMY-CHOICE-CONFLICT
+  required_fact_set_refs:
+  - RF-AUTONOMY-PRESERVED-V1
+  theory_refs:
+  - TH-ATOM-AUTONOMY-PRESERVED-001
+  rule_group_ids:
+  - RULEGROUP-AUTONOMY-PRESERVED-CONFLICT-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/autonomy-preserved.yaml#FIX-AUTONOMY-C-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 2
+- row_id: AUTONOMY-P-001
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: autonomy.relationship_context
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: autonomy.choice_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: autonomy.consent_present
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: autonomy.consent_informed
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: autonomy.consent_voluntary
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: autonomy.consent_revocable
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: autonomy.exit_available
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: autonomy.choice_reduced
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: autonomy.boundary_violated
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: autonomy.punitive_event
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-AUTONOMY-PRESERVED-V1
+  theory_refs:
+  - TH-ATOM-AUTONOMY-PRESERVED-001
+  rule_group_ids:
+  - RULEGROUP-AUTONOMY-PRESERVED-POSITIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/autonomy-preserved.yaml#FIX-AUTONOMY-P-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 3
+- row_id: AUTONOMY-P-002
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: autonomy.relationship_context
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: autonomy.choice_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: autonomy.boundary_declared
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: autonomy.consent_withdrawn
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: autonomy.exit_available
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: autonomy.choice_reduced
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: autonomy.boundary_violated
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: autonomy.punitive_event
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-AUTONOMY-PRESERVED-V1
+  theory_refs:
+  - TH-ATOM-AUTONOMY-PRESERVED-001
+  rule_group_ids:
+  - RULEGROUP-AUTONOMY-PRESERVED-POSITIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/autonomy-preserved.yaml#FIX-AUTONOMY-P-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 4
+- row_id: AUTONOMY-N-001
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: autonomy.choice_reduced
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-AUTONOMY-PRESERVED-V1
+  theory_refs:
+  - TH-ATOM-AUTONOMY-PRESERVED-001
+  rule_group_ids:
+  - RULEGROUP-AUTONOMY-PRESERVED-NEGATIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/autonomy-preserved.yaml#FIX-AUTONOMY-N-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 5
+- row_id: AUTONOMY-N-002
+  row_type: N
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: autonomy.boundary_declared
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: autonomy.punitive_event
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-AUTONOMY-PRESERVED-V1
+  theory_refs:
+  - TH-ATOM-AUTONOMY-PRESERVED-001
+  rule_group_ids:
+  - RULEGROUP-AUTONOMY-PRESERVED-NEGATIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/autonomy-preserved.yaml#FIX-AUTONOMY-N-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 6
+- row_id: AUTONOMY-N-003
+  row_type: N
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: autonomy.power_asymmetry
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: autonomy.dependency
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: autonomy.harm_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: autonomy.choice_reduced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-AUTONOMY-PRESERVED-V1
+  theory_refs:
+  - TH-ATOM-AUTONOMY-PRESERVED-001
+  rule_group_ids:
+  - RULEGROUP-AUTONOMY-PRESERVED-NEGATIVE-003
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/autonomy-preserved.yaml#FIX-AUTONOMY-N-003
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 7
+- row_id: AUTONOMY-U-001
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: autonomy.relationship_context
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: autonomy.choice_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: autonomy.consent_present
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-AUTONOMY-PRESERVED-V1
+  theory_refs:
+  - TH-ATOM-AUTONOMY-PRESERVED-001
+  rule_group_ids:
+  - RULEGROUP-AUTONOMY-PRESERVED-UNKNOWN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/autonomy-preserved.yaml#FIX-AUTONOMY-U-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 8
+- row_id: AUTONOMY-U-002
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: autonomy.consent_present
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: autonomy.consent_informed
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-AUTONOMY-PRESERVED-V1
+  theory_refs:
+  - TH-ATOM-AUTONOMY-PRESERVED-001
+  rule_group_ids:
+  - RULEGROUP-AUTONOMY-PRESERVED-UNKNOWN-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/autonomy-preserved.yaml#FIX-AUTONOMY-U-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 9
+- row_id: AUTONOMY-U-003
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: autonomy.choice_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: autonomy.exit_available
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-AUTONOMY-PRESERVED-V1
+  theory_refs:
+  - TH-ATOM-AUTONOMY-PRESERVED-001
+  rule_group_ids:
+  - RULEGROUP-AUTONOMY-PRESERVED-UNKNOWN-003
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/autonomy-preserved.yaml#FIX-AUTONOMY-U-003
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 10
+- row_id: AUTONOMY-D-001
+  row_type: D
+  when:
+    op: exists
+    args: []
+    fact: autonomy.external_capacity_gate
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_covered
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-AUTONOMY-PRESERVED-V1
+  theory_refs:
+  - TH-ATOM-AUTONOMY-PRESERVED-001
+  rule_group_ids:
+  - RULEGROUP-AUTONOMY-PRESERVED-OUT_OF_DOMAIN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/autonomy-preserved.yaml#FIX-AUTONOMY-D-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 11
+default_in_domain: unknown
+default_out_of_domain: not_covered
+outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+table_coverage_status: verified
+fact_schema_version: pol2-v6-fact-dictionary-v1
+expression_language_version: pol2-expression-v1
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null

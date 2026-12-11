@@ -1,0 +1,313 @@
+schema_version: pol2-decision-table-v1
+decision_table_id: DT-REPAIR-V1
+decision_table_version: 1
+feature_id: ATOM-REPAIR
+feature_manifest_version: 1
+input_contract_id: RF-REPAIR-V1
+evaluation_scope_kind: relationship
+evaluation_scope_id_selector: relationship_id
+aggregate_to: case
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: all_present
+empty_set_policy: not_applicable
+input_dimension_refs:
+- ref(feature_helper_facts, field=$.repair.prior_harm)
+- ref(feature_helper_facts, field=$.repair.causal_link)
+- ref(feature_helper_facts, field=$.repair.responsibility_acknowledged)
+- ref(feature_helper_facts, field=$.repair.apology)
+- ref(feature_helper_facts, field=$.repair.compensation)
+- ref(feature_helper_facts, field=$.repair.retaliation_stopped)
+- ref(feature_helper_facts, field=$.repair.retaliation_present)
+- ref(feature_helper_facts, field=$.repair.new_boundary)
+- ref(feature_helper_facts, field=$.repair.joint_participation)
+- ref(feature_helper_facts, field=$.repair.apology_only)
+- ref(feature_helper_facts, field=$.repair.sequence_unresolved)
+- ref(feature_helper_facts, field=$.repair.refusal_explicit)
+- ref(feature_helper_facts, field=$.repair.unsupported_kind)
+- domain_view.relationships.boundary_declarations
+- domain_view.repairs.acknowledged_event_refs
+- domain_view.repairs.apology_event_refs
+- domain_view.repairs.harm_event_refs
+- domain_view.repairs.mutual_participation_event_refs
+- domain_view.repairs.repair_event_refs
+- domain_view.repairs.restitution_event_refs
+- domain_view.repairs.retaliation_stopped_event_refs
+rows:
+- row_id: REPAIR-NA-001
+  row_type: NA
+  when:
+    op: not
+    args:
+    - op: exists
+      args: []
+      fact: repair.prior_harm
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-REPAIR-V1
+  theory_refs:
+  - TH-ATOM-REPAIR-001
+  rule_group_ids:
+  - RULEGROUP-REPAIR-NOT_APPLICABLE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/repair.yaml#FIX-REPAIR-NA-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 1
+- row_id: REPAIR-P-001
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: repair.prior_harm
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: repair.causal_link
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: repair.responsibility_acknowledged
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: repair.apology
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: repair.compensation
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: repair.retaliation_stopped
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: repair.new_boundary
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: repair.joint_participation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-REPAIR-V1
+  theory_refs:
+  - TH-ATOM-REPAIR-001
+  rule_group_ids:
+  - RULEGROUP-REPAIR-POSITIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/repair.yaml#FIX-REPAIR-P-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 2
+- row_id: REPAIR-N-001
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: repair.refusal_explicit
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-REPAIR-V1
+  theory_refs:
+  - TH-ATOM-REPAIR-001
+  rule_group_ids:
+  - RULEGROUP-REPAIR-NEGATIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/repair.yaml#FIX-REPAIR-N-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 3
+- row_id: REPAIR-N-002
+  row_type: N
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: repair.prior_harm
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: repair.retaliation_present
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-REPAIR-V1
+  theory_refs:
+  - TH-ATOM-REPAIR-001
+  rule_group_ids:
+  - RULEGROUP-REPAIR-NEGATIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/repair.yaml#FIX-REPAIR-N-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 4
+- row_id: REPAIR-U-001
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: repair.prior_harm
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: repair.apology_only
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-REPAIR-V1
+  theory_refs:
+  - TH-ATOM-REPAIR-001
+  rule_group_ids:
+  - RULEGROUP-REPAIR-UNKNOWN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/repair.yaml#FIX-REPAIR-U-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 5
+- row_id: REPAIR-U-002
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: repair.prior_harm
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: repair.sequence_unresolved
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-REPAIR-V1
+  theory_refs:
+  - TH-ATOM-REPAIR-001
+  rule_group_ids:
+  - RULEGROUP-REPAIR-UNKNOWN-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/repair.yaml#FIX-REPAIR-U-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 6
+- row_id: REPAIR-C-001
+  row_type: C
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: repair.retaliation_stopped
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: repair.retaliation_present
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: REPAIR-STOPPED-VS-CONTINUING-RETALIATION
+  required_fact_set_refs:
+  - RF-REPAIR-V1
+  theory_refs:
+  - TH-ATOM-REPAIR-001
+  rule_group_ids:
+  - RULEGROUP-REPAIR-CONFLICT-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/repair.yaml#FIX-REPAIR-C-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 7
+- row_id: REPAIR-D-001
+  row_type: D
+  when:
+    op: exists
+    args: []
+    fact: repair.unsupported_kind
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_covered
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-REPAIR-V1
+  theory_refs:
+  - TH-ATOM-REPAIR-001
+  rule_group_ids:
+  - RULEGROUP-REPAIR-OUT_OF_DOMAIN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/repair.yaml#FIX-REPAIR-D-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 8
+default_in_domain: unknown
+default_out_of_domain: not_covered
+outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+table_coverage_status: verified
+fact_schema_version: pol2-v6-fact-dictionary-v1
+expression_language_version: pol2-expression-v1
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-effective-action-v1",
+  "title": "PoL2 policy and strategy effective action contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "policy_action",
+    "strategy_action",
+    "hard_boundary_action",
+    "effective_action",
+    "strategy_delta_reason",
+    "hard_boundary_reason",
+    "strategy_stricter",
+    "strategy_relaxed_policy"
+  ],
+  "properties": {
+    "policy_action": {"$ref": "#/$defs/action"},
+    "strategy_action": {"$ref": "#/$defs/action"},
+    "hard_boundary_action": {"$ref": "#/$defs/nullable_action"},
+    "effective_action": {"$ref": "#/$defs/nullable_action"},
+    "strategy_delta_reason": {"type": ["string", "null"]},
+    "hard_boundary_reason": {"type": ["string", "null"]},
+    "strategy_stricter": {"type": "boolean"},
+    "strategy_relaxed_policy": {"type": "boolean", "const": false}
+  },
+  "$defs": {
+    "action": {"type": "string", "enum": ["pass", "pass_with_note", "not_covered", "review", "block"]},
+    "nullable_action": {
+      "anyOf": [{"$ref": "#/$defs/action"}, {"type": "null"}]
+    }
+  }
+}

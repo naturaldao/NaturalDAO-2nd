@@ -1,0 +1,15 @@
+type: csv
+primary_key: feature_id
+fields:
+  feature_id: {required: true, unique: true}
+  definition: {required: true}
+  source_refs: {required: true, type: json_array}
+  relation_dimensions: {required: true, type: json_array}
+  required_facts: {required: true, type: json_array}
+  positive_conditions: {required: true, type: json_array}
+  negative_conditions: {required: true, type: json_array}
+  unknown_conditions: {required: true, type: json_array}
+  exceptions: {required: true, type: json_array}
+  rule_ids: {required: true, type: json_array}
+  test_refs: {required: true, type: json_array}
+  status: {required: true, enum: [draft, rule_written, tested, frozen, deprecated]}

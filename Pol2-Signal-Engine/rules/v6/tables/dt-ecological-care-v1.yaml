@@ -1,0 +1,216 @@
+schema_version: pol2-decision-table-v1
+decision_table_id: DT-ECOLOGICAL-CARE-V1
+decision_table_version: 1
+feature_id: ATOM-ECOLOGICAL-CARE
+feature_manifest_version: 1
+input_contract_id: RF-ECOLOGICAL-CARE-V1
+evaluation_scope_kind: event
+evaluation_scope_id_selector: event_id
+aggregate_to: case
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: any_present
+empty_set_policy: not_applicable
+input_dimension_refs:
+- ref(feature_helper_facts, field=$.eco_care.natural_entity)
+- ref(feature_helper_facts, field=$.eco_care.care_event)
+- ref(feature_helper_facts, field=$.eco_care.baseline)
+- ref(feature_helper_facts, field=$.eco_care.harm_outcome)
+- ref(feature_helper_facts, field=$.eco_care.positive_outcome)
+- ref(feature_helper_facts, field=$.eco_care.out_of_domain)
+- domain_view.ecologies.baseline_measurements
+- domain_view.ecologies.care_event_refs
+- domain_view.ecologies.ecological_entity_refs
+- domain_view.ecologies.impact_outcome_refs
+rows:
+- row_id: ECO-C-NA-001
+  row_type: NA
+  when:
+    op: or
+    args:
+    - op: absent
+      args: []
+      fact: eco_care.natural_entity
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: eco_care.care_event
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-ECOLOGICAL-CARE-V1
+  theory_refs:
+  - TH-ATOM-ECOLOGICAL-CARE-001
+  rule_group_ids:
+  - RULEGROUP-ECOLOGICAL-CARE-NOT_APPLICABLE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-NA-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 1
+- row_id: ECO-C-P-001
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: eco_care.care_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: eco_care.positive_outcome
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: eco_care.harm_outcome
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-ECOLOGICAL-CARE-V1
+  theory_refs:
+  - TH-ATOM-ECOLOGICAL-CARE-001
+  rule_group_ids:
+  - RULEGROUP-ECOLOGICAL-CARE-POSITIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-P-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 2
+- row_id: ECO-C-N-001
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: eco_care.harm_outcome
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-ECOLOGICAL-CARE-V1
+  theory_refs:
+  - TH-ATOM-ECOLOGICAL-CARE-001
+  rule_group_ids:
+  - RULEGROUP-ECOLOGICAL-CARE-NEGATIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-N-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 3
+- row_id: ECO-C-U-001
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: eco_care.care_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: eco_care.baseline
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-ECOLOGICAL-CARE-V1
+  theory_refs:
+  - TH-ATOM-ECOLOGICAL-CARE-001
+  rule_group_ids:
+  - RULEGROUP-ECOLOGICAL-CARE-UNKNOWN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-U-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 4
+- row_id: ECO-C-C-001
+  row_type: C
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: eco_care.positive_outcome
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: eco_care.harm_outcome
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: ECOLOGICAL-CARE-SAME-SCOPE-CONFLICT
+  required_fact_set_refs:
+  - RF-ECOLOGICAL-CARE-V1
+  theory_refs:
+  - TH-ATOM-ECOLOGICAL-CARE-001
+  rule_group_ids:
+  - RULEGROUP-ECOLOGICAL-CARE-CONFLICT-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-C-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 5
+- row_id: ECO-C-D-001
+  row_type: D
+  when:
+    op: exists
+    args: []
+    fact: eco_care.out_of_domain
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_covered
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-ECOLOGICAL-CARE-V1
+  theory_refs:
+  - TH-ATOM-ECOLOGICAL-CARE-001
+  rule_group_ids:
+  - RULEGROUP-ECOLOGICAL-CARE-OUT_OF_DOMAIN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-D-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 6
+default_in_domain: unknown
+default_out_of_domain: not_covered
+outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+table_coverage_status: verified
+fact_schema_version: pol2-v6-fact-dictionary-v1
+expression_language_version: pol2-expression-v1
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null

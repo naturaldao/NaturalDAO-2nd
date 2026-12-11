@@ -1,0 +1,518 @@
+schema_version: pol2-v6-contract-artifacts-v1
+registry_id: pol2-v6-artifact-map-20261203
+contract_version: 6.0.0
+status: frozen
+
+artifacts:
+  - artifact_id: SEGMENTATION-INPUT
+    design_object: segmentation_input
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/semantic_segmentation.schema.json
+    nested_path: $/$defs/segmentation_input
+    generation_stage: G1A
+    acceptance_gate: G1A
+    status: defined
+  - artifact_id: SEMANTIC-SEGMENTATION-SNAPSHOT
+    design_object: semantic_segmentation_snapshot
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/semantic_segmentation.schema.json
+    nested_path: $/$defs/semantic_segmentation_snapshot
+    generation_stage: G1A
+    acceptance_gate: G1A
+    status: defined
+  - artifact_id: WINDOW-MERGE-LEDGER
+    design_object: window_merge_ledger
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/semantic_segmentation.schema.json
+    nested_path: $/$defs/window_merge_ledger
+    generation_stage: G1A
+    acceptance_gate: G1A
+    status: defined
+  - artifact_id: SEGMENTATION-WINDOW-PLAN
+    design_object: segmentation_window_plan
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/segmentation_window_plan.schema.json
+    nested_path: $/$defs/segmentation_window_plan
+    generation_stage: G1A
+    acceptance_gate: G1A
+    status: defined
+  - artifact_id: SEMANTIC-SEGMENT
+    design_object: semantic_segment
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/semantic_segmentation.schema.json
+    nested_path: $/$defs/semantic_segment
+    generation_stage: G1A
+    acceptance_gate: G1A
+    status: defined
+  - artifact_id: SEGMENT-CONTEXT
+    design_object: segment_context
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/semantic_segmentation.schema.json
+    nested_path: $/$defs/segment_context
+    generation_stage: G1A
+    acceptance_gate: G1A
+    status: defined
+  - artifact_id: DISCOURSE-RELATION
+    design_object: discourse_relation
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/semantic_segmentation.schema.json
+    nested_path: $/$defs/discourse_relation
+    generation_stage: G1A
+    acceptance_gate: G1A
+    status: defined
+  - artifact_id: UTTERANCE
+    design_object: utterance
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/semantic_segmentation.schema.json
+    nested_path: $/$defs/utterance
+    generation_stage: G1A
+    acceptance_gate: G1A
+    status: defined
+  - artifact_id: MENTION
+    design_object: mention
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/semantic_segmentation.schema.json
+    nested_path: $/$defs/mention
+    generation_stage: G1A
+    acceptance_gate: G1A
+    status: defined
+  - artifact_id: MEMBERSHIP
+    design_object: membership
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/observation_snapshot.schema.json
+    nested_path: $/$defs/membership
+    generation_stage: G1A
+    acceptance_gate: G2B
+    status: defined
+  - artifact_id: PERMISSION-LIMIT
+    design_object: permission_limit
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/observation_snapshot.schema.json
+    nested_path: $/$defs/permission_limit
+    generation_stage: G1A
+    acceptance_gate: G2B
+    status: defined
+  - artifact_id: CONSENT-STATUS-HISTORY
+    design_object: consent_status_history
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/observation_snapshot.schema.json
+    nested_path: $/$defs/consent_status_history
+    generation_stage: G1A
+    acceptance_gate: G2B
+    status: defined
+  - artifact_id: AUTHORIZATION-STATUS-HISTORY
+    design_object: authorization_status_history
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/observation_snapshot.schema.json
+    nested_path: $/$defs/authorization_status_history
+    generation_stage: G1A
+    acceptance_gate: G2B
+    status: defined
+  - artifact_id: PERMISSION-SCOPE-EVALUATION
+    design_object: permission_scope_evaluation
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/observation_snapshot.schema.json
+    nested_path: $/$defs/permission_scope_evaluation
+    generation_stage: G1A
+    acceptance_gate: G2B
+    status: defined
+  - artifact_id: PERMISSION-SCOPE-MEMBER-EVALUATION
+    design_object: permission_scope_member_evaluation
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/observation_snapshot.schema.json
+    nested_path: $/$defs/permission_scope_member_evaluation
+    generation_stage: G1A
+    acceptance_gate: G2B
+    status: defined
+  - artifact_id: UNKNOWN-MEMBER-COUNT
+    design_object: unknown_member_count
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/observation_snapshot.schema.json
+    nested_path: $/$defs/unknown_member_count
+    generation_stage: G1A
+    acceptance_gate: G2B
+    status: defined
+  - artifact_id: INFORMATION-WITHHELD-LINK
+    design_object: information_withheld_link
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/observation_snapshot.schema.json
+    nested_path: $/$defs/information_withheld_link
+    generation_stage: G3B
+    acceptance_gate: G3B
+    status: defined
+  - artifact_id: DEFENSE-CONTEXT
+    design_object: defense_context
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/observation_snapshot.schema.json
+    nested_path: $/$defs/defense_context
+    generation_stage: G3B
+    acceptance_gate: G3B
+    status: defined
+  - artifact_id: FEATURE-SEMANTICS-BUNDLE
+    design_object: feature_semantics_bundle
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/feature_semantics_bundle.schema.json
+    nested_path: $
+    generation_stage: G3B
+    acceptance_gate: G3B
+    status: defined
+  - artifact_id: ANALYSIS-PACKET
+    design_object: analysis_packet
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/observation_pass1.schema.json
+    nested_path: $/$defs/analysis_packet
+    generation_stage: G1A
+    acceptance_gate: G2B
+    status: pending_generation
+  - artifact_id: SEGMENTATION-CORRECTION-REQUEST
+    design_object: segmentation_correction_request
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/observation_pass1.schema.json
+    nested_path: $/$defs/segmentation_correction_request
+    generation_stage: G1A
+    acceptance_gate: G2B
+    status: pending_generation
+  - artifact_id: STRUCTURE-CORRECTION-REQUEST
+    design_object: structure_correction_request
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/observation_pass2.schema.json
+    nested_path: $/$defs/structure_correction_request
+    generation_stage: G1A
+    acceptance_gate: G2B
+    status: pending_generation
+  - artifact_id: DOCUMENT
+    design_object: document
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/observation_snapshot.schema.json
+    nested_path: $/$defs/document
+    generation_stage: G1A
+    acceptance_gate: G2B
+    status: pending_generation
+  - artifact_id: DOCUMENT-SET
+    design_object: document_set
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/observation_snapshot.schema.json
+    nested_path: $/$defs/document_set
+    generation_stage: G1A
+    acceptance_gate: G2B
+    status: pending_generation
+  - artifact_id: OBSERVATION-PASS1
+    design_object: observation_pass1
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/observation_pass1.schema.json
+    nested_path: $
+    generation_stage: G1A
+    acceptance_gate: G2B
+    status: defined
+  - artifact_id: FACT-DICTIONARY-SCHEMA
+    design_object: fact_dictionary_entry
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/fact_dictionary.schema.json
+    nested_path: $/$defs/fact_dictionary_entry
+    generation_stage: G2A
+    acceptance_gate: G2B
+    status: defined
+  - artifact_id: OBSERVATION-PASS2
+    design_object: observation_pass2
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/observation_pass2.schema.json
+    nested_path: $
+    generation_stage: G1A
+    acceptance_gate: G2B
+    status: defined
+  - artifact_id: OBSERVATION-SNAPSHOT
+    design_object: observation_snapshot
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/observation_snapshot.schema.json
+    nested_path: $
+    generation_stage: G1A
+    acceptance_gate: G2B
+    status: defined
+  - artifact_id: FACT-DICTIONARY
+    design_object: fact_dictionary
+    artifact_kind: yaml_registry
+    artifact_path: rules/v6/registry/fact_dictionary.yaml
+    nested_path: $
+    generation_stage: G2A
+    acceptance_gate: G2B
+    status: defined
+  - artifact_id: PROJECTION-REGISTRY
+    design_object: projection_field_registry
+    artifact_kind: yaml_registry
+    artifact_path: rules/v6/registry/projection_registry.yaml
+    nested_path: $
+    generation_stage: G2A
+    acceptance_gate: G2B
+    status: defined
+  - artifact_id: PROJECTION-REGISTRY-SCHEMA
+    design_object: projection_field_rule
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/projection_registry.schema.json
+    nested_path: $/$defs/projection_field_rule
+    generation_stage: G2A
+    acceptance_gate: G2B
+    status: defined
+  - artifact_id: DOMAIN-VIEWS
+    design_object: derived_domain_views
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/observation_snapshot.schema.json
+    nested_path: $/$defs/derived_domain_views
+    generation_stage: G2A
+    acceptance_gate: G2B
+    status: defined
+  - artifact_id: DOMAIN-VIEW-PAYLOAD-FIELDS
+    design_object: domain_view_payloads
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/domain_view_payloads.schema.json
+    nested_path: $/$defs/relationships
+    generation_stage: G2A
+    acceptance_gate: G2B
+    status: defined
+  - artifact_id: DOMAIN-VIEW-CONTAINER
+    design_object: domain_view_container
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/observation_snapshot.schema.json
+    nested_path: $/$defs/domain_view_container
+    generation_stage: G2A
+    acceptance_gate: G2B
+    status: defined
+  - artifact_id: DOMAIN-FACT-ENVELOPE
+    design_object: domain_fact_envelope
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/observation_snapshot.schema.json
+    nested_path: $/$defs/domain_fact_envelope
+    generation_stage: G2A
+    acceptance_gate: G2B
+    status: defined
+  - artifact_id: PROJECTION-RUNTIME
+    design_object: projection_runtime
+    artifact_kind: markdown_spec
+    artifact_path: reports/v6/G2A_04R_PROJECTION_RUNTIME_REPORT.md
+    nested_path: $
+    generation_stage: G2A
+    acceptance_gate: G2B
+    status: defined
+  - artifact_id: DOCUMENT-SUMMARY
+    design_object: document_summary
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/document_summary.schema.json
+    nested_path: $
+    generation_stage: G5
+    acceptance_gate: G6
+    status: pending_generation
+  - artifact_id: CASE-VERDICT
+    design_object: case_verdict
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/document_summary.schema.json
+    nested_path: $/$defs/case_verdict
+    generation_stage: G5
+    acceptance_gate: G6
+    status: pending_generation
+  - artifact_id: FEATURE-MANIFEST
+    design_object: feature_manifest
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/feature_manifest.schema.json
+    nested_path: $
+    generation_stage: G3A
+    acceptance_gate: G3B
+    status: defined
+  - artifact_id: FEATURE-INPUT-CONTRACT
+    design_object: feature_input_contract
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/feature_input_contract.schema.json
+    nested_path: $
+    generation_stage: G3A
+    acceptance_gate: G3B
+    status: defined
+  - artifact_id: PRINCIPLE-COVERAGE
+    design_object: principle_ledger_entry
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/principle_ledger.schema.json
+    nested_path: $/$defs/principle_ledger_entry
+    generation_stage: G3A
+    acceptance_gate: G3B
+    status: defined
+  - artifact_id: OBSERVATION-GUIDE
+    design_object: observation_guide
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/observation_guide.schema.json
+    nested_path: $
+    generation_stage: G4
+    acceptance_gate: G4
+    status: defined
+  - artifact_id: DECISION-TABLE
+    design_object: decision_table
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/decision_table.schema.json
+    nested_path: $
+    generation_stage: G3A
+    acceptance_gate: G5
+    status: defined
+  - artifact_id: EXPRESSION-AST
+    design_object: expression_ast
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/expression.schema.json
+    nested_path: $
+    generation_stage: G5
+    acceptance_gate: G5
+    status: defined
+  - artifact_id: FEATURE-HELPER-FACTS
+    design_object: feature_helper_facts
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/feature_helper_facts.schema.json
+    nested_path: $
+    generation_stage: G5
+    acceptance_gate: G5
+    status: defined
+  - artifact_id: SCOPE-EVIDENCE-MANIFEST
+    design_object: scope_evidence_manifest
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/scope_evidence_manifest.schema.json
+    nested_path: $
+    generation_stage: G5
+    acceptance_gate: G5
+    status: defined
+  - artifact_id: FEATURE-PROOF
+    design_object: feature_proof
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/feature_proof.schema.json
+    nested_path: $
+    generation_stage: G5
+    acceptance_gate: G5
+    status: defined
+  - artifact_id: FEATURE-CASE-PROOF
+    design_object: feature_case_proof
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/feature_case_proof.schema.json
+    nested_path: $
+    generation_stage: G5
+    acceptance_gate: G5
+    status: defined
+  - artifact_id: FEATURE-EVALUATION-BUNDLE
+    design_object: feature_evaluation_bundle
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/feature_evaluation_bundle.schema.json
+    nested_path: $
+    generation_stage: G5
+    acceptance_gate: G5
+    status: defined
+  - artifact_id: V6-MODEL-RUNTIME
+    design_object: model_runtime
+    artifact_kind: markdown_spec
+    artifact_path: reports/v6/G6_END_TO_END_REPORT.md
+    nested_path: $
+    generation_stage: G6
+    acceptance_gate: G6
+    status: defined
+  - artifact_id: V6-E2E-PIPELINE
+    design_object: e2e_pipeline
+    artifact_kind: markdown_spec
+    artifact_path: reports/v6/G6_END_TO_END_REPORT.md
+    nested_path: $
+    generation_stage: G6
+    acceptance_gate: G6
+    status: defined
+  - artifact_id: COVERAGE
+    design_object: coverage
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/coverage.schema.json
+    nested_path: $
+    generation_stage: G5
+    acceptance_gate: G5
+    status: pending_generation
+  - artifact_id: REVIEW-ITEM
+    design_object: review_item
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/review_item.schema.json
+    nested_path: $
+    generation_stage: G2A
+    acceptance_gate: G2B
+    status: pending_generation
+  - artifact_id: TYPE-REGISTRY
+    design_object: type_registry
+    artifact_kind: json_schema
+    artifact_path: rules/schemas/v6/type_registry.schema.json
+    nested_path: $
+    generation_stage: G0
+    acceptance_gate: G0
+    status: defined
+  - artifact_id: ATOM-HONESTY-MANIFEST
+    design_object: atom_honesty_manifest
+    artifact_kind: yaml_registry
+    artifact_path: rules/v6/manifests/atom-honesty.yaml
+    nested_path: $
+    generation_stage: G3A
+    acceptance_gate: G3B
+    status: skeleton
+  - artifact_id: ATOM-HARM-OCCURRED-MANIFEST
+    design_object: atom_harm_occurred_manifest
+    artifact_kind: yaml_registry
+    artifact_path: rules/v6/manifests/atom-harm-occurred.yaml
+    nested_path: $
+    generation_stage: G3A
+    acceptance_gate: G3B
+    status: skeleton
+  - artifact_id: ATOM-VIOLENT-HARM-MANIFEST
+    design_object: atom_violent_harm_manifest
+    artifact_kind: yaml_registry
+    artifact_path: rules/v6/manifests/atom-violent-harm.yaml
+    nested_path: $
+    generation_stage: G3A
+    acceptance_gate: G3B
+    status: skeleton
+  - artifact_id: DT-HONESTY-V1
+    design_object: dt_honesty_v1
+    artifact_kind: yaml_registry
+    artifact_path: rules/v6/tables/dt-honesty-v1.yaml
+    nested_path: $
+    generation_stage: G3A
+    acceptance_gate: G5
+    status: skeleton
+  - artifact_id: DT-HARM-OCCURRED-V1
+    design_object: dt_harm_occurred_v1
+    artifact_kind: yaml_registry
+    artifact_path: rules/v6/tables/dt-harm-occurred-v1.yaml
+    nested_path: $
+    generation_stage: G3A
+    acceptance_gate: G5
+    status: skeleton
+  - artifact_id: ATOM-UNAUTHORIZED-ACCESS-MANIFEST
+    design_object: atom_unauthorized_access_manifest
+    artifact_kind: yaml_registry
+    artifact_path: rules/v6/manifests/atom-unauthorized-access.yaml
+    nested_path: $
+    generation_stage: G7
+    acceptance_gate: G7
+    status: skeleton
+  - artifact_id: DT-UNAUTHORIZED-ACCESS-V1
+    design_object: dt_unauthorized_access_v1
+    artifact_kind: yaml_registry
+    artifact_path: rules/v6/tables/dt-unauthorized-access-v1.yaml
+    nested_path: $
+    generation_stage: G7
+    acceptance_gate: G7
+    status: skeleton
+  - artifact_id: DT-VIOLENT-HARM-V1
+    design_object: dt_violent_harm_v1
+    artifact_kind: yaml_registry
+    artifact_path: rules/v6/tables/dt-violent-harm-v1.yaml
+    nested_path: $
+    generation_stage: G3A
+    acceptance_gate: G5
+    status: skeleton
+  - artifact_id: PRINCIPLE-LEDGER
+    design_object: principle_ledger
+    artifact_kind: yaml_registry
+    artifact_path: rules/v6/registry/principle_ledger.yaml
+    nested_path: $
+    generation_stage: G3A
+    acceptance_gate: G3B
+    status: defined
+  - artifact_id: G3B-CLOSURE
+    design_object: three_slice_bidirectional_closure
+    artifact_kind: markdown_spec
+    artifact_path: reports/v6/G3B_THREE_SLICE_CLOSURE_REPORT.md
+    nested_path: $
+    generation_stage: G3B
+    acceptance_gate: G3B
+    status: defined

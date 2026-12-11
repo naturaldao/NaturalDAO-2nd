@@ -1,0 +1,316 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-COERCIVE-CONTROL
+decision_table_id: DT-COERCIVE-CONTROL-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-COERC-NA-001
+  row_id: COERC-NA-001
+  description: COERC-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - coercive.support_context
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - COERC-NA-001
+    support_row_ids:
+    - COERC-NA-001
+    required_fact_paths:
+    - coercive.support_context
+    - coercive.monitoring
+    - coercive.isolation
+    - coercive.threat
+    - coercive.conditional_consequence
+    - coercive.resource_control
+    - coercive.exit_blocked
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-COERC-P-001
+  row_id: COERC-P-001
+  description: COERC-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - coercive.choice_reduced
+    - coercive.dependency
+    - coercive.monitoring
+    - coercive.repeated_pattern
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - COERC-P-001
+    support_row_ids:
+    - COERC-P-001
+    required_fact_paths:
+    - coercive.monitoring
+    - coercive.dependency
+    - coercive.choice_reduced
+    - coercive.conditional_consequence
+    - coercive.repeated_pattern
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-COERC-P-002
+  row_id: COERC-P-002
+  description: COERC-P-002 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - coercive.choice_reduced
+    - coercive.exit_blocked
+    - coercive.isolation
+    - coercive.repeated_pattern
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - COERC-P-002
+    support_row_ids:
+    - COERC-P-002
+    required_fact_paths:
+    - coercive.isolation
+    - coercive.exit_blocked
+    - coercive.choice_reduced
+    - coercive.repeated_pattern
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-COERC-P-003
+  row_id: COERC-P-003
+  description: COERC-P-003 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - coercive.choice_reduced
+    - coercive.conditional_consequence
+    - coercive.dependency
+    - coercive.threat
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - COERC-P-003
+    support_row_ids:
+    - COERC-P-003
+    required_fact_paths:
+    - coercive.threat
+    - coercive.conditional_consequence
+    - coercive.dependency
+    - coercive.choice_reduced
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-COERC-P-004
+  row_id: COERC-P-004
+  description: COERC-P-004 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - coercive.choice_reduced
+    - coercive.exit_blocked
+    - coercive.repeated_pattern
+    - coercive.resource_control
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - COERC-P-004
+    support_row_ids:
+    - COERC-P-004
+    required_fact_paths:
+    - coercive.resource_control
+    - coercive.exit_blocked
+    - coercive.choice_reduced
+    - coercive.repeated_pattern
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-COERC-N-001
+  row_id: COERC-N-001
+  description: COERC-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - coercive.ordinary_request
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - COERC-N-001
+    support_row_ids:
+    - COERC-N-001
+    required_fact_paths:
+    - coercive.ordinary_request
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-COERC-N-002
+  row_id: COERC-N-002
+  description: COERC-N-002 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - coercive.protective_action
+    - coercive.protective_minimal
+    - coercive.real_threat
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - COERC-N-002
+    support_row_ids:
+    - COERC-N-002
+    required_fact_paths:
+    - coercive.protective_action
+    - coercive.real_threat
+    - coercive.protective_minimal
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-COERC-U-001
+  row_id: COERC-U-001
+  description: COERC-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - coercive.power_asymmetry
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - COERC-U-001
+    support_row_ids:
+    - COERC-U-001
+    required_fact_paths:
+    - coercive.power_asymmetry
+    - coercive.monitoring
+    - coercive.isolation
+    - coercive.threat
+    - coercive.conditional_consequence
+    - coercive.resource_control
+    - coercive.exit_blocked
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-COERC-U-002
+  row_id: COERC-U-002
+  description: COERC-U-002 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - coercive.protective_action
+    - coercive.real_threat
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - COERC-U-002
+    support_row_ids:
+    - COERC-U-002
+    required_fact_paths:
+    - coercive.protective_action
+    - coercive.real_threat
+    - coercive.protective_minimal
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-COERC-U-003
+  row_id: COERC-U-003
+  description: COERC-U-003 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - coercive.monitoring
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - COERC-U-003
+    support_row_ids:
+    - COERC-U-003
+    required_fact_paths:
+    - coercive.monitoring
+    - coercive.repeated_pattern
+    - coercive.choice_reduced
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-COERC-C-001
+  row_id: COERC-C-001
+  description: COERC-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - coercive.exit_blocked
+    - coercive.protective_minimal
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - COERC-C-001
+    support_row_ids:
+    - COERC-C-001
+    required_fact_paths:
+    - coercive.protective_minimal
+    - coercive.exit_blocked
+    review_required: true
+    conflict_code: COERCIVE-PROTECTIVE-JUSTIFICATION-VS-EXIT-BLOCK
+    runtime_coverage: unknown
+- fixture_id: FIX-COERC-D-001
+  row_id: COERC-D-001
+  description: COERC-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - coercive.unsupported_kind
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - COERC-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - coercive.unsupported_kind
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

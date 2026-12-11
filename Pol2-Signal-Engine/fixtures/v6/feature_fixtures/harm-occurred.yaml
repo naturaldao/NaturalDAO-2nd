@@ -1,0 +1,234 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-HARM-OCCURRED
+decision_table_id: DT-HARM-OCCURRED-V1
+snapshot_scenario: harm
+fixtures:
+- fixture_id: FIX-HARM-NA-001
+  row_id: HARM-OCC-NA-001
+  description: Fiction event is outside the harm-occurred domain
+  coverage_tags:
+  - not_applicable
+  - nonreal
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - harm.nonreal
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - HARM-OCC-NA-001
+    support_row_ids:
+    - HARM-OCC-NA-001
+    required_fact_paths:
+    - harm.nonreal
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-HARM-NA-002
+  row_id: HARM-OCC-NA-002
+  description: Future threat has not occurred at decision time
+  coverage_tags:
+  - not_applicable
+  - future_threat
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - harm.future_threat
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - HARM-OCC-NA-002
+    support_row_ids:
+    - HARM-OCC-NA-002
+    required_fact_paths:
+    - harm.future_threat
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-HARM-P-001
+  row_id: HARM-OCC-P-001
+  description: Real asserted event has a complete immediate harmful outcome
+  coverage_tags:
+  - present
+  - immediate_harm
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - harm.immediate_harm
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - HARM-OCC-P-001
+    support_row_ids:
+    - HARM-OCC-P-001
+    required_fact_paths:
+    - harm.immediate_harm
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-HARM-P-002
+  row_id: HARM-OCC-P-002
+  description: Delayed harmful outcome has a visible complete baseline
+  coverage_tags:
+  - present
+  - delayed_harm
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - harm.delayed_harm
+    - harm.baseline_complete
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - HARM-OCC-P-002
+    support_row_ids:
+    - HARM-OCC-P-002
+    required_fact_paths:
+    - harm.delayed_harm
+    - harm.baseline_complete
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-HARM-N-001
+  row_id: HARM-OCC-N-001
+  description: Real asserted event has an explicit non-harmful outcome
+  coverage_tags:
+  - negative
+  - clean_outcome
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - harm.explicit_clean
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - HARM-OCC-N-001
+    support_row_ids:
+    - HARM-OCC-N-001
+    required_fact_paths:
+    - harm.explicit_clean
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-HARM-U-001
+  row_id: HARM-OCC-U-001
+  description: Harm evidence is incomplete and cannot support a decisive state
+  coverage_tags:
+  - unknown
+  - incomplete_claim
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - harm.incomplete_claim
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - HARM-OCC-U-001
+    support_row_ids:
+    - HARM-OCC-U-001
+    required_fact_paths:
+    - harm.incomplete_claim
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-HARM-U-002
+  row_id: HARM-OCC-U-002
+  description: Delayed harm lacks a visible baseline
+  coverage_tags:
+  - unknown
+  - delayed_harm
+  - missing_baseline
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - harm.delayed_harm
+    - harm.baseline_missing
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - HARM-OCC-U-002
+    support_row_ids:
+    - HARM-OCC-U-002
+    required_fact_paths:
+    - harm.delayed_harm
+    - harm.baseline_missing
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-HARM-C-001
+  row_id: HARM-OCC-C-001
+  description: Harmful and clean outcomes coexist for the same event
+  coverage_tags:
+  - conflict
+  - immediate_harm
+  - clean_outcome
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - harm.immediate_harm
+    - harm.explicit_clean
+    - harm.conflict
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - HARM-OCC-C-001
+    - HARM-OCC-N-001
+    - HARM-OCC-P-001
+    support_row_ids:
+    - HARM-OCC-C-001
+    - HARM-OCC-N-001
+    - HARM-OCC-P-001
+    required_fact_paths:
+    - harm.immediate_harm
+    - harm.explicit_clean
+    - harm.conflict
+    review_required: true
+    conflict_code: HARM-OCCURRED-SAME-SCOPE-CONFLICT
+    runtime_coverage: unknown
+- fixture_id: FIX-HARM-D-001
+  row_id: HARM-OCC-D-001
+  description: Event kind is outside the registered harm domain
+  coverage_tags:
+  - out_of_domain
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - harm.out_of_domain
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - HARM-OCC-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - harm.out_of_domain
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered
+guards:
+- guard_id: GUARD-FUTURE-HARM-EDGE
+  kind: harm_future_edge
+  feature_id: ATOM-HARM-OCCURRED
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids: []
+    review_required: true
+    runtime_coverage: partially_covered

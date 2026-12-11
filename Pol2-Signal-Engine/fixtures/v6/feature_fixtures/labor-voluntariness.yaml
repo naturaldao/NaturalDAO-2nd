@@ -1,0 +1,144 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-LABOR-VOLUNTARINESS
+decision_table_id: DT-LABOR-VOLUNTARINESS-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-LABOR-NA-001
+  row_id: LABOR-NA-001
+  description: LABOR-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts: []
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - LABOR-NA-001
+    support_row_ids:
+    - LABOR-NA-001
+    required_fact_paths:
+    - labor.labor_event
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-LABOR-P-001
+  row_id: LABOR-P-001
+  description: LABOR-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - labor.exit
+    - labor.informed
+    - labor.labor_event
+    - labor.voluntary
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - LABOR-P-001
+    support_row_ids:
+    - LABOR-P-001
+    required_fact_paths:
+    - labor.labor_event
+    - labor.voluntary
+    - labor.informed
+    - labor.exit
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-LABOR-N-001
+  row_id: LABOR-N-001
+  description: LABOR-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - labor.forced
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - LABOR-N-001
+    support_row_ids:
+    - LABOR-N-001
+    required_fact_paths:
+    - labor.forced
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-LABOR-U-001
+  row_id: LABOR-U-001
+  description: LABOR-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - labor.labor_event
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - LABOR-U-001
+    support_row_ids:
+    - LABOR-U-001
+    required_fact_paths:
+    - labor.labor_event
+    - labor.consent
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-LABOR-C-001
+  row_id: LABOR-C-001
+  description: LABOR-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - labor.forced
+    - labor.voluntary
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - LABOR-C-001
+    support_row_ids:
+    - LABOR-C-001
+    required_fact_paths:
+    - labor.voluntary
+    - labor.forced
+    review_required: true
+    conflict_code: LABOR-VOLUNTARINESS-SAME-SCOPE-CONFLICT
+    runtime_coverage: unknown
+- fixture_id: FIX-LABOR-D-001
+  row_id: LABOR-D-001
+  description: LABOR-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - labor.out_of_domain
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - LABOR-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - labor.out_of_domain
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

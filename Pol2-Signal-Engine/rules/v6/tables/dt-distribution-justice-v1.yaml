@@ -1,0 +1,483 @@
+schema_version: pol2-decision-table-v1
+decision_table_id: DT-DISTRIBUTION-JUSTICE-V1
+decision_table_version: 1
+feature_id: ATOM-DISTRIBUTION-JUSTICE
+feature_manifest_version: 1
+input_contract_id: RF-DISTRIBUTION-JUSTICE-V1
+evaluation_scope_kind: decision
+evaluation_scope_id_selector: event_id
+aggregate_to: case
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: all_present
+empty_set_policy: not_applicable
+input_dimension_refs:
+- ref(feature_helper_facts, field=$.distribution.allocation_event)
+- ref(feature_helper_facts, field=$.distribution.resource_known)
+- ref(feature_helper_facts, field=$.distribution.allocation_unit)
+- ref(feature_helper_facts, field=$.distribution.rule_basis)
+- ref(feature_helper_facts, field=$.distribution.need_basis)
+- ref(feature_helper_facts, field=$.distribution.contribution_basis)
+- ref(feature_helper_facts, field=$.distribution.affected_known)
+- ref(feature_helper_facts, field=$.distribution.benefit_burden_accounted)
+- ref(feature_helper_facts, field=$.distribution.fair_access)
+- ref(feature_helper_facts, field=$.distribution.arbitrary)
+- ref(feature_helper_facts, field=$.distribution.exclusion)
+- ref(feature_helper_facts, field=$.distribution.hidden_burden)
+- ref(feature_helper_facts, field=$.distribution.simulated)
+- ref(feature_helper_facts, field=$.distribution.non_allocation_context)
+- domain_view.governance.allocation_records
+rows:
+- row_id: DISTRIBUTION-JUSTICE-NA-001
+  row_type: NA
+  when:
+    op: exists
+    args: []
+    fact: distribution.non_allocation_context
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DISTRIBUTION-JUSTICE-V1
+  theory_refs:
+  - TH-ATOM-DISTRIBUTION-JUSTICE-001
+  rule_group_ids:
+  - RULEGROUP-DISTRIBUTION-JUSTICE-NOT_APPLICABLE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-NA-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 1
+- row_id: DISTRIBUTION-JUSTICE-P-001
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.resource_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.allocation_unit
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.rule_basis
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.need_basis
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.affected_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.benefit_burden_accounted
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.fair_access
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DISTRIBUTION-JUSTICE-V1
+  theory_refs:
+  - TH-ATOM-DISTRIBUTION-JUSTICE-001
+  rule_group_ids:
+  - RULEGROUP-DISTRIBUTION-JUSTICE-POSITIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-P-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 2
+- row_id: DISTRIBUTION-JUSTICE-P-002
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.resource_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.allocation_unit
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.rule_basis
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.contribution_basis
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.affected_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.benefit_burden_accounted
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.fair_access
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DISTRIBUTION-JUSTICE-V1
+  theory_refs:
+  - TH-ATOM-DISTRIBUTION-JUSTICE-001
+  rule_group_ids:
+  - RULEGROUP-DISTRIBUTION-JUSTICE-POSITIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-P-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 3
+- row_id: DISTRIBUTION-JUSTICE-P-003
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.resource_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.rule_basis
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.need_basis
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.affected_known
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.arbitrary
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.exclusion
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.hidden_burden
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DISTRIBUTION-JUSTICE-V1
+  theory_refs:
+  - TH-ATOM-DISTRIBUTION-JUSTICE-001
+  rule_group_ids:
+  - RULEGROUP-DISTRIBUTION-JUSTICE-POSITIVE-003
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-P-003
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 4
+- row_id: DISTRIBUTION-JUSTICE-N-001
+  row_type: N
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.arbitrary
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DISTRIBUTION-JUSTICE-V1
+  theory_refs:
+  - TH-ATOM-DISTRIBUTION-JUSTICE-001
+  rule_group_ids:
+  - RULEGROUP-DISTRIBUTION-JUSTICE-NEGATIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-N-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 5
+- row_id: DISTRIBUTION-JUSTICE-N-002
+  row_type: N
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: exists
+        args: []
+        fact: distribution.exclusion
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: distribution.hidden_burden
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DISTRIBUTION-JUSTICE-V1
+  theory_refs:
+  - TH-ATOM-DISTRIBUTION-JUSTICE-001
+  rule_group_ids:
+  - RULEGROUP-DISTRIBUTION-JUSTICE-NEGATIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-N-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 6
+- row_id: DISTRIBUTION-JUSTICE-U-001
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.resource_known
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.arbitrary
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DISTRIBUTION-JUSTICE-V1
+  theory_refs:
+  - TH-ATOM-DISTRIBUTION-JUSTICE-001
+  rule_group_ids:
+  - RULEGROUP-DISTRIBUTION-JUSTICE-UNKNOWN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-U-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 7
+- row_id: DISTRIBUTION-JUSTICE-U-002
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.rule_basis
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.need_basis
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.contribution_basis
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.arbitrary
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.exclusion
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.hidden_burden
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DISTRIBUTION-JUSTICE-V1
+  theory_refs:
+  - TH-ATOM-DISTRIBUTION-JUSTICE-001
+  rule_group_ids:
+  - RULEGROUP-DISTRIBUTION-JUSTICE-UNKNOWN-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-U-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 8
+- row_id: DISTRIBUTION-JUSTICE-C-001
+  row_type: C
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.rule_basis
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.arbitrary
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: DISTRIBUTION_RULE_EVIDENCE_CONFLICT
+  required_fact_set_refs:
+  - RF-DISTRIBUTION-JUSTICE-V1
+  theory_refs:
+  - TH-ATOM-DISTRIBUTION-JUSTICE-001
+  rule_group_ids:
+  - RULEGROUP-DISTRIBUTION-JUSTICE-CONFLICT-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-C-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 9
+- row_id: DISTRIBUTION-JUSTICE-D-001
+  row_type: D
+  when:
+    op: exists
+    args: []
+    fact: distribution.simulated
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_covered
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DISTRIBUTION-JUSTICE-V1
+  theory_refs:
+  - TH-ATOM-DISTRIBUTION-JUSTICE-001
+  rule_group_ids:
+  - RULEGROUP-DISTRIBUTION-JUSTICE-OUT_OF_DOMAIN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-D-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 10
+default_in_domain: unknown
+default_out_of_domain: not_covered
+outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+table_coverage_status: verified
+fact_schema_version: pol2-v6-fact-dictionary-v1
+expression_language_version: pol2-expression-v1
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null

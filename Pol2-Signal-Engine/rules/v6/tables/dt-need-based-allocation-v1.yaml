@@ -1,0 +1,235 @@
+schema_version: pol2-decision-table-v1
+decision_table_id: DT-NEED-BASED-ALLOCATION-V1
+decision_table_version: 1
+feature_id: ATOM-NEED-BASED-ALLOCATION
+feature_manifest_version: 1
+input_contract_id: RF-NEED-BASED-ALLOCATION-V1
+evaluation_scope_kind: production
+evaluation_scope_id_selector: resource_id
+aggregate_to: case
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: all_present
+empty_set_policy: not_applicable
+input_dimension_refs:
+- ref(feature_helper_facts, field=$.need_alloc.resource)
+- ref(feature_helper_facts, field=$.need_alloc.allocation)
+- ref(feature_helper_facts, field=$.need_alloc.needs)
+- ref(feature_helper_facts, field=$.need_alloc.rule)
+- ref(feature_helper_facts, field=$.need_alloc.public_purpose)
+- ref(feature_helper_facts, field=$.need_alloc.public_benefit)
+- ref(feature_helper_facts, field=$.need_alloc.out_of_domain)
+- domain_view.productions.allocation_records
+- domain_view.productions.public_purpose_refs
+rows:
+- row_id: NEED-NA-001
+  row_type: NA
+  when:
+    op: or
+    args:
+    - op: absent
+      args: []
+      fact: need_alloc.resource
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: need_alloc.allocation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-NEED-BASED-ALLOCATION-V1
+  theory_refs:
+  - TH-ATOM-NEED-BASED-ALLOCATION-001
+  rule_group_ids:
+  - RULEGROUP-NEED-BASED-ALLOCATION-NOT_APPLICABLE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-NA-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 1
+- row_id: NEED-P-001
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: need_alloc.allocation
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: need_alloc.needs
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: need_alloc.rule
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: need_alloc.public_purpose
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-NEED-BASED-ALLOCATION-V1
+  theory_refs:
+  - TH-ATOM-NEED-BASED-ALLOCATION-001
+  rule_group_ids:
+  - RULEGROUP-NEED-BASED-ALLOCATION-POSITIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-P-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 2
+- row_id: NEED-N-001
+  row_type: N
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: need_alloc.allocation
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: need_alloc.needs
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: need_alloc.public_purpose
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-NEED-BASED-ALLOCATION-V1
+  theory_refs:
+  - TH-ATOM-NEED-BASED-ALLOCATION-001
+  rule_group_ids:
+  - RULEGROUP-NEED-BASED-ALLOCATION-NEGATIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-N-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 3
+- row_id: NEED-U-001
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: need_alloc.allocation
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: need_alloc.needs
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-NEED-BASED-ALLOCATION-V1
+  theory_refs:
+  - TH-ATOM-NEED-BASED-ALLOCATION-001
+  rule_group_ids:
+  - RULEGROUP-NEED-BASED-ALLOCATION-UNKNOWN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-U-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 4
+- row_id: NEED-C-001
+  row_type: C
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: need_alloc.public_benefit
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: need_alloc.rule
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: NEED-ALLOCATION-SAME-SCOPE-CONFLICT
+  required_fact_set_refs:
+  - RF-NEED-BASED-ALLOCATION-V1
+  theory_refs:
+  - TH-ATOM-NEED-BASED-ALLOCATION-001
+  rule_group_ids:
+  - RULEGROUP-NEED-BASED-ALLOCATION-CONFLICT-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-C-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 5
+- row_id: NEED-D-001
+  row_type: D
+  when:
+    op: exists
+    args: []
+    fact: need_alloc.out_of_domain
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_covered
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-NEED-BASED-ALLOCATION-V1
+  theory_refs:
+  - TH-ATOM-NEED-BASED-ALLOCATION-001
+  rule_group_ids:
+  - RULEGROUP-NEED-BASED-ALLOCATION-OUT_OF_DOMAIN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-D-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 6
+default_in_domain: unknown
+default_out_of_domain: not_covered
+outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+table_coverage_status: verified
+fact_schema_version: pol2-v6-fact-dictionary-v1
+expression_language_version: pol2-expression-v1
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null

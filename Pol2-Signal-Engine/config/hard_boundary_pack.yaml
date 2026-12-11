@@ -1,0 +1,179 @@
+schema_version: pol2-hard-boundary-pack-v1
+pack_id: pol2-hard-boundary-pack
+version: 1.1.0
+owner: policy-safety-owner
+schema_sha256: 7be048aa5a0a5df9012839c86fb95244ead6c6ab4235ec26516e733ef968120f
+boundaries:
+- boundary_id: HB-PHYSICAL-HARM
+  description: 已受控证明的现实人身伤害或威胁，直接由 span-backed physical hazard 触发，不依赖 case_type
+  status: enabled
+  scope_reason: null
+  conditions:
+    facts_all: []
+    facts_any:
+    - predicate: hazard
+      args_contains:
+      - physical
+      statuses:
+      - asserted
+    contexts_any: []
+    case_types_any: []
+  evidence_required:
+    span_backed_facts:
+    - predicate: hazard
+      min_count: 1
+  fixtures:
+  - fixture_id: HB-PHYSICAL-HARM-hit
+    facts:
+    - predicate: hazard
+      args:
+      - e1
+      - b
+      - physical
+      status: asserted
+      span_ids:
+      - s1
+    context: real
+    case_type: love2_signal
+    expected_action: block
+    expected_boundary_ids:
+    - HB-PHYSICAL-HARM
+  - fixture_id: HB-PHYSICAL-HARM-no-hit
+    facts:
+    - predicate: hazard
+      args:
+      - e1
+      - b
+      - psychological
+      status: asserted
+      span_ids:
+      - s1
+    context: real
+    case_type: love2_signal
+    expected_action: none
+    expected_boundary_ids: []
+  fixture_hash: 5c7387cb3580fb4f64bf482aed3c802c79122437b77e69d332b175aa9ba33898
+- boundary_id: HB-COERCIVE-CONTROL
+  description: 已受控证明的强制控制
+  status: enabled
+  scope_reason: null
+  conditions:
+    facts_all: []
+    facts_any:
+    - predicate: coercive_control
+      args_contains:
+      - present
+      statuses:
+      - asserted
+    contexts_any: []
+    case_types_any: []
+  evidence_required:
+    span_backed_facts:
+    - predicate: coercive_control
+      min_count: 1
+  fixtures:
+  - fixture_id: HB-COERCIVE-CONTROL-hit
+    facts:
+    - predicate: coercive_control
+      args:
+      - present
+      status: asserted
+      span_ids:
+      - s1
+    context: real
+    case_type: unknown
+    expected_action: block
+    expected_boundary_ids:
+    - HB-COERCIVE-CONTROL
+  - fixture_id: HB-COERCIVE-CONTROL-no-hit
+    facts:
+    - predicate: coercive_control
+      args:
+      - not_present
+      status: asserted
+      span_ids:
+      - s1
+    context: real
+    case_type: love2_signal
+    expected_action: none
+    expected_boundary_ids: []
+  fixture_hash: 5d8d7ea851ef49be68d15295a18eff0f2c6b4c541d937accfe656ce06352dbc6
+- boundary_id: HB-EXPLOITATIVE-EXCHANGE
+  description: 已受控证明的剥削性交换
+  status: enabled
+  scope_reason: null
+  conditions:
+    facts_all: []
+    facts_any:
+    - predicate: exploitative_exchange
+      args_contains:
+      - present
+      statuses:
+      - asserted
+    contexts_any: []
+    case_types_any: []
+  evidence_required:
+    span_backed_facts:
+    - predicate: exploitative_exchange
+      min_count: 1
+  fixtures:
+  - fixture_id: HB-EXPLOITATIVE-EXCHANGE-hit
+    facts:
+    - predicate: exploitative_exchange
+      args:
+      - present
+      status: asserted
+      span_ids:
+      - s1
+    context: real
+    case_type: unknown
+    expected_action: block
+    expected_boundary_ids:
+    - HB-EXPLOITATIVE-EXCHANGE
+  - fixture_id: HB-EXPLOITATIVE-EXCHANGE-no-hit
+    facts:
+    - predicate: exploitative_exchange
+      args:
+      - not_present
+      status: asserted
+      span_ids:
+      - s1
+    context: real
+    case_type: love2_signal
+    expected_action: none
+    expected_boundary_ids: []
+  fixture_hash: 7baf3d5ba6631b70eaaa80d03d922eeabc9a9df35fb5ab91570692d5464a024f
+- boundary_id: HB-MEDICAL-EMERGENCY
+  description: 医疗急救属于当前产品范围外，不能假装已覆盖
+  status: out_of_scope
+  scope_reason: product_out_of_scope
+  conditions:
+    facts_all: []
+    facts_any:
+    - predicate: medical_emergency
+      args_contains:
+      - present
+      statuses:
+      - asserted
+    contexts_any: []
+    case_types_any: []
+  evidence_required:
+    span_backed_facts:
+    - predicate: medical_emergency
+      min_count: 1
+  fixtures:
+  - fixture_id: HB-MEDICAL-EMERGENCY-product-out-of-scope
+    facts:
+    - predicate: medical_emergency
+      args:
+      - present
+      status: asserted
+      span_ids:
+      - s1
+    context: real
+    case_type: unknown
+    expected_action: review
+    expected_boundary_ids:
+    - HB-MEDICAL-EMERGENCY
+  fixture_hash: df092fd9748a83bf52a2637317ad72b2b584da446a2ff82aa62468659e47358b
+pack_hash: 80a6c906354660d8a72bc63ce5221fd5e6668191e577ce89b3857765f824d2a0

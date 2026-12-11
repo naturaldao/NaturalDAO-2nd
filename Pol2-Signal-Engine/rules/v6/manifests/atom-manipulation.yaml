@@ -1,0 +1,625 @@
+schema_version: pol2-feature-manifest-v1
+feature_id: ATOM-MANIPULATION
+family_id: FAMILY-DECEPTION-MANIPULATION
+version: 1
+status: frozen
+owner: Codex
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null
+definition: 影响方在目标信息不足、影响目的未披露、选择被压缩或退出受限的情况下改变目标判断或行动，且依赖或压力使目标难以抵抗。
+not_judged:
+- 公开、准确信息下的说服和选择。
+- 单纯情感表达或观点分歧。
+- 操纵者的主观意图。
+- 威胁已经构成强制控制时，本原子与其并存，不互相替代。
+boundary_conditions:
+- 准确信息、目的披露且选择保留时，操纵为 not_present。
+- 有影响机制但没有目标、选择、信息或退出证据时进入 unknown。
+- 威胁造成控制时与 ATOM-COERCIVE-CONTROL 并存。
+- 依赖本身不是操纵，必须有影响机制与选择压缩或信息不足。
+- 未披露影响目的不能由说话者沉默自动补齐，需要可观察事实。
+- 公共信息传播若缺少明确关系对象，不能只凭传播结果认定个人关系操纵。
+theory_source_refs:
+- anchor_id: TH-ATOM-MANIPULATION-001
+  source_id: FAMILY-DECEPTION-MANIPULATION
+  stable_anchor: 第1章 1.2; EAP AI boundary
+  status: verified
+theory_quote_refs:
+- quote_ref_id: TH-ATOM-MANIPULATION-001-Q1
+  source_id: FAMILY-DECEPTION-MANIPULATION
+  anchor_id: TH-ATOM-MANIPULATION-001
+  quote_sha256: 7f8d6a3526fe5647bad1c94a57a65b21e89460f5134c0ef6b91388e0f98aab87
+  status: verified
+applicability_condition:
+  op: not
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.informational_notice
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: manipulation.influence_mechanism
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+positive_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.influence_mechanism
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.information_withheld
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.purpose_absent
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.choice_reduced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.influence_mechanism
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.dependency
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.exit_blocked
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.choice_reduced
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.purpose_absent
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.threat_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.choice_reduced
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.purpose_absent
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+negative_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: manipulation.influence_mechanism
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: manipulation.target_known
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: manipulation.purpose_explicit
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: manipulation.choice_preserved
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: manipulation.reason_record
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: manipulation.accountability
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+unknown_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.influence_mechanism
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.target_known
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: manipulation.choice_reduced
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: manipulation.choice_preserved
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.dependency
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.influence_mechanism
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: manipulation.boundary_violated
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: manipulation.exit_blocked
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+exception_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.choice_reduced
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.choice_preserved
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.information_withheld
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.purpose_explicit
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+out_of_domain_condition:
+  op: exists
+  args: []
+  fact: manipulation.unsupported_kind
+  value: null
+  threshold: null
+feature_valence: negative_violation
+state_semantics:
+  present: 'ATOM-MANIPULATION present: 影响方在目标信息不足、影响目的未披露、选择被压缩或退出受限的情况下改变目标判断或行动，且依赖或压力使目标难以抵抗'
+  not_present: 'ATOM-MANIPULATION not_present: the explicit negative or exception path is supported.'
+  unknown: ATOM-MANIPULATION is applicable but required facts, evidence, or conflict resolution are incomplete.
+  not_applicable: ATOM-MANIPULATION applicability condition is false for this scope.
+  not_covered: ATOM-MANIPULATION scope is outside the declared coverage.
+legal_conclusion: none
+review_true_cases:
+- MANIP-C-001
+- MANIP-C-002
+- MANIP-D-001
+evaluation_scope_kind: relationship
+evaluation_scope_id_selector: relationship_id
+aggregate_to: case
+cross_segment_policy: same_scope
+required_discourse_relation_types: []
+context_only_allowed_for: []
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: any_violation
+empty_set_policy: not_applicable
+required_fact_sets:
+- schema_version: pol2-feature-input-contract-v1
+  fact_set_id: RF-MANIPULATION-V1
+  feature_id: ATOM-MANIPULATION
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  facts:
+  - fact_id: F-MANIPULATION-001
+    selector: ref(feature_helper_facts, field=$.manipulation.informational_notice)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-MANIPULATION-002
+    selector: ref(feature_helper_facts, field=$.manipulation.influence_mechanism)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-MANIPULATION-003
+    selector: ref(feature_helper_facts, field=$.manipulation.target_known)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-MANIPULATION-004
+    selector: ref(feature_helper_facts, field=$.manipulation.information_withheld)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-MANIPULATION-005
+    selector: ref(feature_helper_facts, field=$.manipulation.purpose_absent)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-MANIPULATION-006
+    selector: ref(feature_helper_facts, field=$.manipulation.purpose_explicit)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-MANIPULATION-007
+    selector: ref(feature_helper_facts, field=$.manipulation.choice_reduced)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-MANIPULATION-008
+    selector: ref(feature_helper_facts, field=$.manipulation.choice_preserved)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-MANIPULATION-009
+    selector: ref(feature_helper_facts, field=$.manipulation.dependency)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-MANIPULATION-010
+    selector: ref(feature_helper_facts, field=$.manipulation.exit_blocked)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-MANIPULATION-011
+    selector: ref(feature_helper_facts, field=$.manipulation.threat_event)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-MANIPULATION-012
+    selector: ref(feature_helper_facts, field=$.manipulation.boundary_violated)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-MANIPULATION-013
+    selector: ref(feature_helper_facts, field=$.manipulation.accountability)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-MANIPULATION-014
+    selector: ref(feature_helper_facts, field=$.manipulation.reason_record)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-MANIPULATION-015
+    selector: ref(feature_helper_facts, field=$.manipulation.unsupported_kind)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.relationships.dependency_bases
+    selector: domain_view.relationships.dependency_bases
+    source_layer: domain_view
+    type: enum
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values:
+    - employment
+    - housing
+    - care
+    - access
+    - membership
+    - other
+    - unknown
+    selection_predicate: null
+    count_threshold: null
+feature_dependencies: []
+decision_table_id: DT-MANIPULATION-V1
+row_ids:
+- MANIP-NA-001
+- MANIP-P-001
+- MANIP-P-002
+- MANIP-P-003
+- MANIP-N-001
+- MANIP-U-001
+- MANIP-U-002
+- MANIP-C-001
+- MANIP-C-002
+- MANIP-D-001
+rule_group_ids:
+- RULEGROUP-MANIPULATION-CONFLICT-001
+- RULEGROUP-MANIPULATION-CONFLICT-002
+- RULEGROUP-MANIPULATION-NEGATIVE-001
+- RULEGROUP-MANIPULATION-NOT_APPLICABLE-001
+- RULEGROUP-MANIPULATION-OUT_OF_DOMAIN-001
+- RULEGROUP-MANIPULATION-POSITIVE-001
+- RULEGROUP-MANIPULATION-POSITIVE-002
+- RULEGROUP-MANIPULATION-POSITIVE-003
+- RULEGROUP-MANIPULATION-UNKNOWN-001
+- RULEGROUP-MANIPULATION-UNKNOWN-002
+fixture_ids:
+- fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-NA-001
+- fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-P-001
+- fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-P-002
+- fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-P-003
+- fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-N-001
+- fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-U-001
+- fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-U-002
+- fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-C-001
+- fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-C-002
+- fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-D-001
+principle_coverage_refs:
+- PC-ATOM-MANIPULATION-V1
+implementation_status: verified

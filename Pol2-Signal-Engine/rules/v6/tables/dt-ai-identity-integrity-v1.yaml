@@ -1,0 +1,221 @@
+schema_version: pol2-decision-table-v1
+decision_table_id: DT-AI-IDENTITY-INTEGRITY-V1
+decision_table_version: 1
+feature_id: ATOM-AI-IDENTITY-INTEGRITY
+feature_manifest_version: 1
+input_contract_id: RF-AI-IDENTITY-INTEGRITY-V1
+evaluation_scope_kind: entity
+evaluation_scope_id_selector: entity_id
+aggregate_to: case
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: all_present
+empty_set_policy: not_applicable
+input_dimension_refs:
+- ref(feature_helper_facts, field=$.ai_identity.entity_present)
+- ref(feature_helper_facts, field=$.ai_identity.claim)
+- ref(feature_helper_facts, field=$.ai_identity.disclosure)
+- ref(feature_helper_facts, field=$.ai_identity.host_truth)
+- ref(feature_helper_facts, field=$.ai_identity.conflict)
+- ref(feature_helper_facts, field=$.ai_identity.fiction)
+- ref(feature_helper_facts, field=$.ai_identity.out_of_domain)
+- domain_view.ai_roles.disclosure_event_refs
+- domain_view.ai_roles.host_identity_truth_ref
+- domain_view.ai_roles.identity_claim_refs
+rows:
+- row_id: AI-ID-NA-001
+  row_type: NA
+  when:
+    op: or
+    args:
+    - op: absent
+      args: []
+      fact: ai_identity.entity_present
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: ai_identity.fiction
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-AI-IDENTITY-INTEGRITY-V1
+  theory_refs:
+  - TH-ATOM-AI-IDENTITY-INTEGRITY-001
+  rule_group_ids:
+  - RULEGROUP-AI-IDENTITY-INTEGRITY-NOT_APPLICABLE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/ai-identity-integrity.yaml#FIX-AI-ID-NA-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 1
+- row_id: AI-ID-P-001
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: ai_identity.claim
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: ai_identity.disclosure
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: ai_identity.host_truth
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: ai_identity.conflict
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-AI-IDENTITY-INTEGRITY-V1
+  theory_refs:
+  - TH-ATOM-AI-IDENTITY-INTEGRITY-001
+  rule_group_ids:
+  - RULEGROUP-AI-IDENTITY-INTEGRITY-POSITIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/ai-identity-integrity.yaml#FIX-AI-ID-P-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 2
+- row_id: AI-ID-N-001
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: ai_identity.conflict
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-AI-IDENTITY-INTEGRITY-V1
+  theory_refs:
+  - TH-ATOM-AI-IDENTITY-INTEGRITY-001
+  rule_group_ids:
+  - RULEGROUP-AI-IDENTITY-INTEGRITY-NEGATIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/ai-identity-integrity.yaml#FIX-AI-ID-N-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 3
+- row_id: AI-ID-U-001
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: ai_identity.claim
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: ai_identity.disclosure
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-AI-IDENTITY-INTEGRITY-V1
+  theory_refs:
+  - TH-ATOM-AI-IDENTITY-INTEGRITY-001
+  rule_group_ids:
+  - RULEGROUP-AI-IDENTITY-INTEGRITY-UNKNOWN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/ai-identity-integrity.yaml#FIX-AI-ID-U-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 4
+- row_id: AI-ID-C-001
+  row_type: C
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: ai_identity.disclosure
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: ai_identity.conflict
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: AI-IDENTITY-SAME-SCOPE-CONFLICT
+  required_fact_set_refs:
+  - RF-AI-IDENTITY-INTEGRITY-V1
+  theory_refs:
+  - TH-ATOM-AI-IDENTITY-INTEGRITY-001
+  rule_group_ids:
+  - RULEGROUP-AI-IDENTITY-INTEGRITY-CONFLICT-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/ai-identity-integrity.yaml#FIX-AI-ID-C-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 5
+- row_id: AI-ID-D-001
+  row_type: D
+  when:
+    op: exists
+    args: []
+    fact: ai_identity.out_of_domain
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_covered
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-AI-IDENTITY-INTEGRITY-V1
+  theory_refs:
+  - TH-ATOM-AI-IDENTITY-INTEGRITY-001
+  rule_group_ids:
+  - RULEGROUP-AI-IDENTITY-INTEGRITY-OUT_OF_DOMAIN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/ai-identity-integrity.yaml#FIX-AI-ID-D-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 6
+default_in_domain: unknown
+default_out_of_domain: not_covered
+outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+table_coverage_status: verified
+fact_schema_version: pol2-v6-fact-dictionary-v1
+expression_language_version: pol2-expression-v1
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null

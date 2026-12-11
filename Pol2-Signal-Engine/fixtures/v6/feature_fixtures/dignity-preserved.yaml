@@ -1,0 +1,321 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-DIGNITY-PRESERVED
+decision_table_id: DT-DIGNITY-PRESERVED-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-DIGNITY-NA-001
+  row_id: DIGNITY-NA-001
+  description: DIGNITY-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - dignity.criticism
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - DIGNITY-NA-001
+    support_row_ids:
+    - DIGNITY-NA-001
+    required_fact_paths:
+    - dignity.criticism
+    - dignity.humiliation
+    - dignity.instrumentalization
+    - dignity.boundary_violation
+    - dignity.resource_decrease
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-DIGNITY-C-001
+  row_id: DIGNITY-C-001
+  description: DIGNITY-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - dignity.humiliation
+    - dignity.respect_action
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - DIGNITY-C-001
+    support_row_ids:
+    - DIGNITY-C-001
+    required_fact_paths:
+    - dignity.respect_action
+    - dignity.humiliation
+    review_required: true
+    conflict_code: DIGNITY-RESPECT-CONFLICT
+    runtime_coverage: unknown
+- fixture_id: FIX-DIGNITY-P-001
+  row_id: DIGNITY-P-001
+  description: DIGNITY-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - dignity.choice_preserved
+    - dignity.exit_available
+    - dignity.net_positive
+    - dignity.recognition_increase
+    - dignity.recognition_outcome
+    - dignity.relationship_context
+    - dignity.respect_action
+    - dignity.support_event
+    - dignity.target_known
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - DIGNITY-P-001
+    support_row_ids:
+    - DIGNITY-P-001
+    required_fact_paths:
+    - dignity.relationship_context
+    - dignity.target_known
+    - dignity.respect_action
+    - dignity.support_event
+    - dignity.recognition_outcome
+    - dignity.recognition_increase
+    - dignity.net_positive
+    - dignity.choice_preserved
+    - dignity.exit_available
+    - dignity.boundary_violation
+    - dignity.choice_reduced
+    - dignity.humiliation
+    - dignity.instrumentalization
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DIGNITY-P-002
+  row_id: DIGNITY-P-002
+  description: DIGNITY-P-002 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - dignity.boundary_declared
+    - dignity.choice_preserved
+    - dignity.exit_available
+    - dignity.net_positive
+    - dignity.relationship_context
+    - dignity.respect_action
+    - dignity.target_known
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - DIGNITY-P-002
+    support_row_ids:
+    - DIGNITY-P-002
+    required_fact_paths:
+    - dignity.relationship_context
+    - dignity.target_known
+    - dignity.boundary_declared
+    - dignity.respect_action
+    - dignity.choice_preserved
+    - dignity.exit_available
+    - dignity.net_positive
+    - dignity.boundary_violation
+    - dignity.choice_reduced
+    - dignity.humiliation
+    - dignity.instrumentalization
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DIGNITY-N-001
+  row_id: DIGNITY-N-001
+  description: DIGNITY-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - dignity.humiliation
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - DIGNITY-N-001
+    support_row_ids:
+    - DIGNITY-N-001
+    required_fact_paths:
+    - dignity.humiliation
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DIGNITY-N-002
+  row_id: DIGNITY-N-002
+  description: DIGNITY-N-002 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - dignity.instrumentalization
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - DIGNITY-N-002
+    support_row_ids:
+    - DIGNITY-N-002
+    required_fact_paths:
+    - dignity.instrumentalization
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DIGNITY-N-003
+  row_id: DIGNITY-N-003
+  description: DIGNITY-N-003 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - dignity.boundary_violation
+    - dignity.choice_reduced
+    - dignity.power_asymmetry
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - DIGNITY-N-003
+    support_row_ids:
+    - DIGNITY-N-003
+    required_fact_paths:
+    - dignity.power_asymmetry
+    - dignity.boundary_violation
+    - dignity.choice_reduced
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DIGNITY-N-004
+  row_id: DIGNITY-N-004
+  description: DIGNITY-N-004 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - dignity.resource_decrease
+    - dignity.resource_degradation
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - DIGNITY-N-004
+    support_row_ids:
+    - DIGNITY-N-004
+    required_fact_paths:
+    - dignity.resource_degradation
+    - dignity.resource_decrease
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DIGNITY-N-005
+  row_id: DIGNITY-N-005
+  description: DIGNITY-N-005 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - dignity.boundary_violation
+    - dignity.consent_withdrawn
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - DIGNITY-N-005
+    support_row_ids:
+    - DIGNITY-N-005
+    required_fact_paths:
+    - dignity.consent_withdrawn
+    - dignity.boundary_violation
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DIGNITY-U-001
+  row_id: DIGNITY-U-001
+  description: DIGNITY-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - dignity.subjective_offense
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - DIGNITY-U-001
+    support_row_ids:
+    - DIGNITY-U-001
+    required_fact_paths:
+    - dignity.subjective_offense
+    - dignity.humiliation
+    - dignity.instrumentalization
+    - dignity.boundary_violation
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-DIGNITY-U-002
+  row_id: DIGNITY-U-002
+  description: DIGNITY-U-002 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - dignity.support_event
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - DIGNITY-U-002
+    support_row_ids:
+    - DIGNITY-U-002
+    required_fact_paths:
+    - dignity.support_event
+    - dignity.recognition_outcome
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-DIGNITY-D-001
+  row_id: DIGNITY-D-001
+  description: DIGNITY-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts: []
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - DIGNITY-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - dignity.relationship_context
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

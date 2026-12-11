@@ -1,0 +1,1023 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-v6-feature-manifest-v1",
+  "title": "PoL2 v6 Feature Manifest",
+  "$ref": "#/$defs/feature_manifest",
+  "$defs": {
+    "aggregate_to": {
+      "enum": [
+        "case",
+        "document_set",
+        "other"
+      ],
+      "title": "AggregateTo",
+      "type": "string"
+    },
+    "cross_scope_aggregation_mode": {
+      "enum": [
+        "any_present",
+        "all_present",
+        "any_violation",
+        "explicit_custom"
+      ],
+      "title": "CrossScopeAggregationMode",
+      "type": "string"
+    },
+    "cross_segment_policy": {
+      "enum": [
+        "none",
+        "same_scope",
+        "explicit_relation",
+        "document_set"
+      ],
+      "title": "CrossSegmentPolicy",
+      "type": "string"
+    },
+    "dependency_role": {
+      "enum": [
+        "input_feature",
+        "gate_feature"
+      ],
+      "title": "DependencyRole",
+      "type": "string"
+    },
+    "dependency_scope": {
+      "enum": [
+        "same_case",
+        "same_event",
+        "same_claim",
+        "same_relationship",
+        "document_set",
+        "explicit_custom"
+      ],
+      "title": "DependencyScope",
+      "type": "string"
+    },
+    "empty_set_policy": {
+      "enum": [
+        "not_applicable",
+        "unknown",
+        "explicit_custom"
+      ],
+      "title": "EmptySetPolicy",
+      "type": "string"
+    },
+    "evaluation_scope_kind": {
+      "enum": [
+        "claim",
+        "event",
+        "relationship",
+        "decision",
+        "entity",
+        "production",
+        "ecology",
+        "case",
+        "document",
+        "document_set"
+      ],
+      "title": "EvaluationScopeKind",
+      "type": "string"
+    },
+    "expression_a_s_t": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "$ref": "#/$defs/expression_operator"
+        },
+        "args": {
+          "items": {
+            "$ref": "#/$defs/expression_a_s_t"
+          },
+          "title": "Args",
+          "type": "array"
+        },
+        "fact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fact"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold"
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "title": "ExpressionAST",
+      "type": "object"
+    },
+    "expression_operator": {
+      "enum": [
+        "and",
+        "or",
+        "not",
+        "eq",
+        "neq",
+        "in",
+        "gt",
+        "gte",
+        "lt",
+        "lte",
+        "exists",
+        "absent",
+        "member",
+        "count_eq",
+        "count_ge",
+        "count_le",
+        "same_scope",
+        "relation_exists",
+        "time_before",
+        "time_after"
+      ],
+      "title": "ExpressionOperator",
+      "type": "string"
+    },
+    "fact_namespace": {
+      "enum": [
+        "shared",
+        "segmentation",
+        "derived",
+        "domain_view",
+        "feature_support",
+        "feature_outcome",
+        "proof",
+        "evidence"
+      ],
+      "title": "FactNamespace",
+      "type": "string"
+    },
+    "fact_ref": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_namespace": {
+          "$ref": "#/$defs/fact_namespace"
+        },
+        "fact_id": {
+          "minLength": 1,
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "object_ref": {
+          "minLength": 1,
+          "title": "Object Ref",
+          "type": "string"
+        },
+        "schema_version": {
+          "minLength": 1,
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fact_namespace",
+        "fact_id",
+        "object_ref",
+        "schema_version"
+      ],
+      "title": "FactRef",
+      "type": "object"
+    },
+    "feature_dependency": {
+      "additionalProperties": false,
+      "properties": {
+        "feature_id": {
+          "minLength": 1,
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "dependency_role": {
+          "$ref": "#/$defs/dependency_role"
+        },
+        "allowed_states": {
+          "items": {
+            "enum": [
+              "present",
+              "not_present",
+              "unknown",
+              "not_applicable"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Allowed States",
+          "type": "array"
+        },
+        "evaluation_scope_kind": {
+          "$ref": "#/$defs/evaluation_scope_kind"
+        },
+        "dependency_scope": {
+          "$ref": "#/$defs/dependency_scope"
+        },
+        "dependency_scope_id_selector": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Dependency Scope Id Selector"
+        },
+        "missing_dependency_policy": {
+          "$ref": "#/$defs/missing_dependency_policy"
+        }
+      },
+      "required": [
+        "feature_id",
+        "dependency_role",
+        "allowed_states",
+        "evaluation_scope_kind",
+        "dependency_scope",
+        "dependency_scope_id_selector",
+        "missing_dependency_policy"
+      ],
+      "title": "FeatureDependency",
+      "type": "object"
+    },
+    "feature_input_contract": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "fact_set_id": {
+          "minLength": 1,
+          "title": "Fact Set Id",
+          "type": "string"
+        },
+        "feature_id": {
+          "minLength": 1,
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "status": {
+          "$ref": "#/$defs/feature_status"
+        },
+        "owner": {
+          "minLength": 1,
+          "title": "Owner",
+          "type": "string"
+        },
+        "effective_from": {
+          "format": "date-time",
+          "title": "Effective From",
+          "type": "string"
+        },
+        "effective_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Effective To"
+        },
+        "facts": {
+          "items": {
+            "$ref": "#/$defs/feature_input_fact"
+          },
+          "minItems": 1,
+          "title": "Facts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "fact_set_id",
+        "feature_id",
+        "version",
+        "status",
+        "owner",
+        "effective_from",
+        "effective_to",
+        "facts"
+      ],
+      "title": "FeatureInputContract",
+      "type": "object"
+    },
+    "feature_input_fact": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_id": {
+          "minLength": 1,
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "selector": {
+          "minLength": 1,
+          "title": "Selector",
+          "type": "string"
+        },
+        "source_layer": {
+          "$ref": "#/$defs/feature_input_source_layer"
+        },
+        "type": {
+          "enum": [
+            "enum",
+            "string",
+            "integer",
+            "number",
+            "object_ref",
+            "object",
+            "member_set",
+            "boolean"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "cardinality": {
+          "enum": [
+            "one",
+            "zero_or_one",
+            "one_or_more",
+            "zero_or_more"
+          ],
+          "title": "Cardinality",
+          "type": "string"
+        },
+        "quantifier": {
+          "enum": [
+            "exists",
+            "all",
+            "count_ge",
+            "count_eq",
+            "none",
+            "explicit_custom"
+          ],
+          "title": "Quantifier",
+          "type": "string"
+        },
+        "required": {
+          "title": "Required",
+          "type": "boolean"
+        },
+        "missing_policy": {
+          "enum": [
+            "unknown",
+            "not_applicable",
+            "review",
+            "explicit_custom"
+          ],
+          "title": "Missing Policy",
+          "type": "string"
+        },
+        "conflict_policy": {
+          "enum": [
+            "to_unknown",
+            "priority",
+            "explicit_custom"
+          ],
+          "title": "Conflict Policy",
+          "type": "string"
+        },
+        "evidence_threshold": {
+          "minLength": 1,
+          "title": "Evidence Threshold",
+          "type": "string"
+        },
+        "known_at_gate": {
+          "const": "evidence_cutoff",
+          "title": "Known At Gate",
+          "type": "string"
+        },
+        "source_object_refs": {
+          "items": {
+            "$ref": "#/$defs/fact_ref"
+          },
+          "title": "Source Object Refs",
+          "type": "array"
+        },
+        "allowed_values": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Allowed Values"
+        },
+        "selection_predicate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/expression_a_s_t"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "count_threshold": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Count Threshold"
+        }
+      },
+      "required": [
+        "fact_id",
+        "selector",
+        "source_layer",
+        "type",
+        "cardinality",
+        "quantifier",
+        "required",
+        "missing_policy",
+        "conflict_policy",
+        "evidence_threshold",
+        "known_at_gate",
+        "source_object_refs",
+        "allowed_values"
+      ],
+      "title": "FeatureInputFact",
+      "type": "object"
+    },
+    "feature_input_source_layer": {
+      "enum": [
+        "shared",
+        "derived",
+        "domain_view",
+        "auxiliary_derivation",
+        "feature_outcome"
+      ],
+      "title": "FeatureInputSourceLayer",
+      "type": "string"
+    },
+    "feature_status": {
+      "enum": [
+        "draft",
+        "hold",
+        "frozen",
+        "deprecated"
+      ],
+      "title": "FeatureStatus",
+      "type": "string"
+    },
+    "feature_valence": {
+      "enum": [
+        "positive_support",
+        "negative_violation",
+        "contextual"
+      ],
+      "title": "FeatureValence",
+      "type": "string"
+    },
+    "implementation_status": {
+      "enum": [
+        "draft",
+        "input_contracted",
+        "table_linked",
+        "fixture_linked",
+        "verified",
+        "blocked"
+      ],
+      "title": "ImplementationStatus",
+      "type": "string"
+    },
+    "intra_scope_conflict_policy": {
+      "enum": [
+        "fixed-v1",
+        "explicit_custom"
+      ],
+      "title": "IntraScopeConflictPolicy",
+      "type": "string"
+    },
+    "legal_conclusion": {
+      "enum": [
+        "none",
+        "not_applicable",
+        "external_review_only"
+      ],
+      "title": "LegalConclusion",
+      "type": "string"
+    },
+    "missing_dependency_policy": {
+      "enum": [
+        "unknown",
+        "review"
+      ],
+      "title": "MissingDependencyPolicy",
+      "type": "string"
+    },
+    "quote_status": {
+      "enum": [
+        "pending_quote_verification",
+        "verified"
+      ],
+      "title": "QuoteStatus",
+      "type": "string"
+    },
+    "state_semantics": {
+      "additionalProperties": false,
+      "properties": {
+        "present": {
+          "minLength": 1,
+          "title": "Present",
+          "type": "string"
+        },
+        "not_present": {
+          "minLength": 1,
+          "title": "Not Present",
+          "type": "string"
+        },
+        "unknown": {
+          "minLength": 1,
+          "title": "Unknown",
+          "type": "string"
+        },
+        "not_applicable": {
+          "minLength": 1,
+          "title": "Not Applicable",
+          "type": "string"
+        },
+        "not_covered": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Not Covered"
+        }
+      },
+      "required": [
+        "present",
+        "not_present",
+        "unknown",
+        "not_applicable"
+      ],
+      "title": "StateSemantics",
+      "type": "object"
+    },
+    "theory_anchor_ref": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor_id": {
+          "minLength": 1,
+          "title": "Anchor Id",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "stable_anchor": {
+          "minLength": 1,
+          "title": "Stable Anchor",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/quote_status"
+        }
+      },
+      "required": [
+        "anchor_id",
+        "source_id",
+        "stable_anchor",
+        "status"
+      ],
+      "title": "TheoryAnchorRef",
+      "type": "object"
+    },
+    "theory_quote_ref": {
+      "additionalProperties": false,
+      "properties": {
+        "quote_ref_id": {
+          "minLength": 1,
+          "title": "Quote Ref Id",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "anchor_id": {
+          "minLength": 1,
+          "title": "Anchor Id",
+          "type": "string"
+        },
+        "quote_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote Sha256"
+        },
+        "status": {
+          "$ref": "#/$defs/quote_status"
+        }
+      },
+      "required": [
+        "quote_ref_id",
+        "source_id",
+        "anchor_id",
+        "status"
+      ],
+      "title": "TheoryQuoteRef",
+      "type": "object"
+    },
+    "feature_manifest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "feature_id": {
+          "minLength": 1,
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "family_id": {
+          "minLength": 1,
+          "title": "Family Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "status": {
+          "$ref": "#/$defs/feature_status"
+        },
+        "owner": {
+          "minLength": 1,
+          "title": "Owner",
+          "type": "string"
+        },
+        "effective_from": {
+          "format": "date-time",
+          "title": "Effective From",
+          "type": "string"
+        },
+        "effective_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Effective To"
+        },
+        "supersedes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Supersedes"
+        },
+        "definition": {
+          "minLength": 1,
+          "title": "Definition",
+          "type": "string"
+        },
+        "not_judged": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Not Judged",
+          "type": "array"
+        },
+        "boundary_conditions": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 3,
+          "title": "Boundary Conditions",
+          "type": "array"
+        },
+        "theory_source_refs": {
+          "items": {
+            "$ref": "#/$defs/theory_anchor_ref"
+          },
+          "minItems": 1,
+          "title": "Theory Source Refs",
+          "type": "array"
+        },
+        "theory_quote_refs": {
+          "items": {
+            "$ref": "#/$defs/theory_quote_ref"
+          },
+          "minItems": 1,
+          "title": "Theory Quote Refs",
+          "type": "array"
+        },
+        "applicability_condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/expression_a_s_t"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "positive_condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/expression_a_s_t"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "negative_condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/expression_a_s_t"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unknown_condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/expression_a_s_t"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "exception_condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/expression_a_s_t"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "out_of_domain_condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/expression_a_s_t"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "feature_valence": {
+          "$ref": "#/$defs/feature_valence"
+        },
+        "state_semantics": {
+          "$ref": "#/$defs/state_semantics"
+        },
+        "legal_conclusion": {
+          "$ref": "#/$defs/legal_conclusion"
+        },
+        "review_true_cases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Review True Cases",
+          "type": "array"
+        },
+        "evaluation_scope_kind": {
+          "$ref": "#/$defs/evaluation_scope_kind"
+        },
+        "evaluation_scope_id_selector": {
+          "minLength": 1,
+          "title": "Evaluation Scope Id Selector",
+          "type": "string"
+        },
+        "aggregate_to": {
+          "$ref": "#/$defs/aggregate_to"
+        },
+        "cross_segment_policy": {
+          "$ref": "#/$defs/cross_segment_policy"
+        },
+        "required_discourse_relation_types": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Discourse Relation Types",
+          "type": "array"
+        },
+        "context_only_allowed_for": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Context Only Allowed For",
+          "type": "array"
+        },
+        "intra_scope_conflict_policy": {
+          "$ref": "#/$defs/intra_scope_conflict_policy"
+        },
+        "cross_scope_aggregation_mode": {
+          "$ref": "#/$defs/cross_scope_aggregation_mode"
+        },
+        "empty_set_policy": {
+          "$ref": "#/$defs/empty_set_policy"
+        },
+        "required_fact_sets": {
+          "items": {
+            "$ref": "#/$defs/feature_input_contract"
+          },
+          "minItems": 1,
+          "title": "Required Fact Sets",
+          "type": "array"
+        },
+        "feature_dependencies": {
+          "items": {
+            "$ref": "#/$defs/feature_dependency"
+          },
+          "title": "Feature Dependencies",
+          "type": "array"
+        },
+        "decision_table_id": {
+          "minLength": 1,
+          "title": "Decision Table Id",
+          "type": "string"
+        },
+        "row_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Row Ids",
+          "type": "array"
+        },
+        "rule_group_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Rule Group Ids",
+          "type": "array"
+        },
+        "fixture_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Fixture Ids",
+          "type": "array"
+        },
+        "principle_coverage_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Principle Coverage Refs",
+          "type": "array"
+        },
+        "implementation_status": {
+          "$ref": "#/$defs/implementation_status"
+        }
+      },
+      "required": [
+        "schema_version",
+        "feature_id",
+        "family_id",
+        "version",
+        "status",
+        "owner",
+        "effective_from",
+        "effective_to",
+        "supersedes",
+        "definition",
+        "not_judged",
+        "boundary_conditions",
+        "theory_source_refs",
+        "theory_quote_refs",
+        "applicability_condition",
+        "positive_condition",
+        "negative_condition",
+        "unknown_condition",
+        "exception_condition",
+        "out_of_domain_condition",
+        "feature_valence",
+        "state_semantics",
+        "legal_conclusion",
+        "review_true_cases",
+        "evaluation_scope_kind",
+        "evaluation_scope_id_selector",
+        "aggregate_to",
+        "cross_segment_policy",
+        "required_discourse_relation_types",
+        "context_only_allowed_for",
+        "intra_scope_conflict_policy",
+        "cross_scope_aggregation_mode",
+        "empty_set_policy",
+        "required_fact_sets",
+        "feature_dependencies",
+        "decision_table_id",
+        "row_ids",
+        "rule_group_ids",
+        "fixture_ids",
+        "principle_coverage_refs",
+        "implementation_status"
+      ],
+      "type": "object",
+      "title": "FeatureManifest"
+    }
+  }
+}

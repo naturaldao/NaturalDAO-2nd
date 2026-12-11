@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-v6-segmentation-window-plan-v1",
+  "title": "PoL2 v6 segmentation window plan",
+  "$ref": "#/$defs/segmentation_window_plan",
+  "$defs": {
+    "planned_segmentation_window": {
+      "additionalProperties": false,
+      "properties": {
+        "window_id": {
+          "minLength": 1,
+          "title": "Window Id",
+          "type": "string"
+        },
+        "window_start": {
+          "minimum": 0,
+          "title": "Window Start",
+          "type": "integer"
+        },
+        "window_end": {
+          "exclusiveMinimum": 0,
+          "title": "Window End",
+          "type": "integer"
+        },
+        "window_source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Window Source Sha256",
+          "type": "string"
+        },
+        "overlap_prior_window_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Overlap Prior Window Ids",
+          "type": "array"
+        },
+        "prior_context_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Prior Context Refs",
+          "type": "array"
+        },
+        "oversized": {
+          "title": "Oversized",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "window_id",
+        "window_start",
+        "window_end",
+        "window_source_sha256",
+        "overlap_prior_window_ids",
+        "prior_context_refs",
+        "oversized"
+      ],
+      "title": "PlannedSegmentationWindow",
+      "type": "object"
+    },
+    "segmentation_window_plan": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "review"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "review_flags": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "complete"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "review_flags": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "source_length": {
+          "minimum": 0,
+          "title": "Source Length",
+          "type": "integer"
+        },
+        "max_window_chars": {
+          "exclusiveMinimum": 0,
+          "title": "Max Window Chars",
+          "type": "integer"
+        },
+        "requested_context_overlap_chars": {
+          "minimum": 0,
+          "title": "Requested Context Overlap Chars",
+          "type": "integer"
+        },
+        "effective_context_overlap_chars": {
+          "minimum": 2,
+          "title": "Effective Context Overlap Chars",
+          "type": "integer"
+        },
+        "global_offset_basis": {
+          "enum": [
+            "unicode_codepoint_half_open"
+          ],
+          "title": "Global Offset Basis",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "review"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "review_flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Review Flags",
+          "type": "array"
+        },
+        "windows": {
+          "items": {
+            "$ref": "#/$defs/planned_segmentation_window"
+          },
+          "minItems": 1,
+          "title": "Windows",
+          "type": "array"
+        },
+        "global_non_whitespace_covered": {
+          "title": "Global Non Whitespace Covered",
+          "type": "boolean"
+        },
+        "plan_fingerprint": {
+          "minLength": 1,
+          "title": "Plan Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_sha256",
+        "source_length",
+        "max_window_chars",
+        "requested_context_overlap_chars",
+        "effective_context_overlap_chars",
+        "global_offset_basis",
+        "status",
+        "review_flags",
+        "windows",
+        "global_non_whitespace_covered",
+        "plan_fingerprint"
+      ],
+      "title": "SegmentationWindowPlan",
+      "type": "object"
+    }
+  }
+}

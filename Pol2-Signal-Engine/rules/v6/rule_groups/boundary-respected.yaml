@@ -1,0 +1,583 @@
+schema_version: pol2-rule-group-v1
+feature_id: ATOM-BOUNDARY-RESPECTED
+rule_groups:
+- rule_group_id: RULEGROUP-BOUNDARY-RESPECTED-CONFLICT-001
+  version: 1
+  feature_id: ATOM-BOUNDARY-RESPECTED
+  feature_manifest_version: 1
+  decision_table_id: DT-BOUNDARY-RESPECTED-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.declared
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.respect_action
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.violated
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - BOUNDARY-C-001
+  input_contract_id: RF-BOUNDARY-RESPECTED-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-BOUNDARY-RESPECTED-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.boundary.relationship_context)
+    - ref(feature_helper_facts, field=$.boundary.declared)
+    - ref(feature_helper_facts, field=$.boundary.violated)
+    - ref(feature_helper_facts, field=$.boundary.respect_action)
+    - ref(feature_helper_facts, field=$.boundary.consent_present)
+    - ref(feature_helper_facts, field=$.boundary.consent_withdrawn)
+    - ref(feature_helper_facts, field=$.boundary.choice_preserved)
+    - ref(feature_helper_facts, field=$.boundary.choice_reduced)
+    - ref(feature_helper_facts, field=$.boundary.exit_available)
+    - ref(feature_helper_facts, field=$.boundary.power_asymmetry)
+    - ref(feature_helper_facts, field=$.boundary.harm_event)
+    - domain_view.relationships.boundary_declarations
+    row_ids:
+    - BOUNDARY-C-001
+    table_id: DT-BOUNDARY-RESPECTED-V1
+    rule_group_id: RULEGROUP-BOUNDARY-RESPECTED-CONFLICT-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-C-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-C-001
+  status: verified
+- rule_group_id: RULEGROUP-BOUNDARY-RESPECTED-NEGATIVE-001
+  version: 1
+  feature_id: ATOM-BOUNDARY-RESPECTED
+  feature_manifest_version: 1
+  decision_table_id: DT-BOUNDARY-RESPECTED-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: boundary.violated
+    value: null
+    threshold: null
+  row_ids:
+  - BOUNDARY-N-001
+  input_contract_id: RF-BOUNDARY-RESPECTED-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-BOUNDARY-RESPECTED-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.boundary.relationship_context)
+    - ref(feature_helper_facts, field=$.boundary.declared)
+    - ref(feature_helper_facts, field=$.boundary.violated)
+    - ref(feature_helper_facts, field=$.boundary.respect_action)
+    - ref(feature_helper_facts, field=$.boundary.consent_present)
+    - ref(feature_helper_facts, field=$.boundary.consent_withdrawn)
+    - ref(feature_helper_facts, field=$.boundary.choice_preserved)
+    - ref(feature_helper_facts, field=$.boundary.choice_reduced)
+    - ref(feature_helper_facts, field=$.boundary.exit_available)
+    - ref(feature_helper_facts, field=$.boundary.power_asymmetry)
+    - ref(feature_helper_facts, field=$.boundary.harm_event)
+    - domain_view.relationships.boundary_declarations
+    row_ids:
+    - BOUNDARY-N-001
+    table_id: DT-BOUNDARY-RESPECTED-V1
+    rule_group_id: RULEGROUP-BOUNDARY-RESPECTED-NEGATIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-N-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-N-001
+  status: verified
+- rule_group_id: RULEGROUP-BOUNDARY-RESPECTED-NEGATIVE-002
+  version: 1
+  feature_id: ATOM-BOUNDARY-RESPECTED
+  feature_manifest_version: 1
+  decision_table_id: DT-BOUNDARY-RESPECTED-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.consent_withdrawn
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.violated
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - BOUNDARY-N-002
+  input_contract_id: RF-BOUNDARY-RESPECTED-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-BOUNDARY-RESPECTED-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.boundary.relationship_context)
+    - ref(feature_helper_facts, field=$.boundary.declared)
+    - ref(feature_helper_facts, field=$.boundary.violated)
+    - ref(feature_helper_facts, field=$.boundary.respect_action)
+    - ref(feature_helper_facts, field=$.boundary.consent_present)
+    - ref(feature_helper_facts, field=$.boundary.consent_withdrawn)
+    - ref(feature_helper_facts, field=$.boundary.choice_preserved)
+    - ref(feature_helper_facts, field=$.boundary.choice_reduced)
+    - ref(feature_helper_facts, field=$.boundary.exit_available)
+    - ref(feature_helper_facts, field=$.boundary.power_asymmetry)
+    - ref(feature_helper_facts, field=$.boundary.harm_event)
+    - domain_view.relationships.boundary_declarations
+    row_ids:
+    - BOUNDARY-N-002
+    table_id: DT-BOUNDARY-RESPECTED-V1
+    rule_group_id: RULEGROUP-BOUNDARY-RESPECTED-NEGATIVE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-N-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-N-002
+  status: verified
+- rule_group_id: RULEGROUP-BOUNDARY-RESPECTED-NEGATIVE-003
+  version: 1
+  feature_id: ATOM-BOUNDARY-RESPECTED
+  feature_manifest_version: 1
+  decision_table_id: DT-BOUNDARY-RESPECTED-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.power_asymmetry
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.violated
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.harm_event
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - BOUNDARY-N-003
+  input_contract_id: RF-BOUNDARY-RESPECTED-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-BOUNDARY-RESPECTED-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.boundary.relationship_context)
+    - ref(feature_helper_facts, field=$.boundary.declared)
+    - ref(feature_helper_facts, field=$.boundary.violated)
+    - ref(feature_helper_facts, field=$.boundary.respect_action)
+    - ref(feature_helper_facts, field=$.boundary.consent_present)
+    - ref(feature_helper_facts, field=$.boundary.consent_withdrawn)
+    - ref(feature_helper_facts, field=$.boundary.choice_preserved)
+    - ref(feature_helper_facts, field=$.boundary.choice_reduced)
+    - ref(feature_helper_facts, field=$.boundary.exit_available)
+    - ref(feature_helper_facts, field=$.boundary.power_asymmetry)
+    - ref(feature_helper_facts, field=$.boundary.harm_event)
+    - domain_view.relationships.boundary_declarations
+    row_ids:
+    - BOUNDARY-N-003
+    table_id: DT-BOUNDARY-RESPECTED-V1
+    rule_group_id: RULEGROUP-BOUNDARY-RESPECTED-NEGATIVE-003
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-N-003
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-N-003
+  status: verified
+- rule_group_id: RULEGROUP-BOUNDARY-RESPECTED-NOT_APPLICABLE-001
+  version: 1
+  feature_id: ATOM-BOUNDARY-RESPECTED
+  feature_manifest_version: 1
+  decision_table_id: DT-BOUNDARY-RESPECTED-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.relationship_context
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.declared
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - BOUNDARY-NA-001
+  input_contract_id: RF-BOUNDARY-RESPECTED-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-BOUNDARY-RESPECTED-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.boundary.relationship_context)
+    - ref(feature_helper_facts, field=$.boundary.declared)
+    - ref(feature_helper_facts, field=$.boundary.violated)
+    - ref(feature_helper_facts, field=$.boundary.respect_action)
+    - ref(feature_helper_facts, field=$.boundary.consent_present)
+    - ref(feature_helper_facts, field=$.boundary.consent_withdrawn)
+    - ref(feature_helper_facts, field=$.boundary.choice_preserved)
+    - ref(feature_helper_facts, field=$.boundary.choice_reduced)
+    - ref(feature_helper_facts, field=$.boundary.exit_available)
+    - ref(feature_helper_facts, field=$.boundary.power_asymmetry)
+    - ref(feature_helper_facts, field=$.boundary.harm_event)
+    - domain_view.relationships.boundary_declarations
+    row_ids:
+    - BOUNDARY-NA-001
+    table_id: DT-BOUNDARY-RESPECTED-V1
+    rule_group_id: RULEGROUP-BOUNDARY-RESPECTED-NOT_APPLICABLE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-NA-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-NA-001
+  status: verified
+- rule_group_id: RULEGROUP-BOUNDARY-RESPECTED-OUT_OF_DOMAIN-001
+  version: 1
+  feature_id: ATOM-BOUNDARY-RESPECTED
+  feature_manifest_version: 1
+  decision_table_id: DT-BOUNDARY-RESPECTED-V1
+  decision_table_version: 1
+  row_selector:
+    op: absent
+    args: []
+    fact: boundary.relationship_context
+    value: null
+    threshold: null
+  row_ids:
+  - BOUNDARY-D-001
+  input_contract_id: RF-BOUNDARY-RESPECTED-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-BOUNDARY-RESPECTED-001
+  failure_mode: out_of_domain
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.boundary.relationship_context)
+    - ref(feature_helper_facts, field=$.boundary.declared)
+    - ref(feature_helper_facts, field=$.boundary.violated)
+    - ref(feature_helper_facts, field=$.boundary.respect_action)
+    - ref(feature_helper_facts, field=$.boundary.consent_present)
+    - ref(feature_helper_facts, field=$.boundary.consent_withdrawn)
+    - ref(feature_helper_facts, field=$.boundary.choice_preserved)
+    - ref(feature_helper_facts, field=$.boundary.choice_reduced)
+    - ref(feature_helper_facts, field=$.boundary.exit_available)
+    - ref(feature_helper_facts, field=$.boundary.power_asymmetry)
+    - ref(feature_helper_facts, field=$.boundary.harm_event)
+    - domain_view.relationships.boundary_declarations
+    row_ids:
+    - BOUNDARY-D-001
+    table_id: DT-BOUNDARY-RESPECTED-V1
+    rule_group_id: RULEGROUP-BOUNDARY-RESPECTED-OUT_OF_DOMAIN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-D-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-D-001
+  status: verified
+- rule_group_id: RULEGROUP-BOUNDARY-RESPECTED-POSITIVE-001
+  version: 1
+  feature_id: ATOM-BOUNDARY-RESPECTED
+  feature_manifest_version: 1
+  decision_table_id: DT-BOUNDARY-RESPECTED-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.relationship_context
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.declared
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.respect_action
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.consent_present
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.choice_preserved
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.exit_available
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.violated
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.choice_reduced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - BOUNDARY-P-001
+  input_contract_id: RF-BOUNDARY-RESPECTED-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-BOUNDARY-RESPECTED-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.boundary.relationship_context)
+    - ref(feature_helper_facts, field=$.boundary.declared)
+    - ref(feature_helper_facts, field=$.boundary.violated)
+    - ref(feature_helper_facts, field=$.boundary.respect_action)
+    - ref(feature_helper_facts, field=$.boundary.consent_present)
+    - ref(feature_helper_facts, field=$.boundary.consent_withdrawn)
+    - ref(feature_helper_facts, field=$.boundary.choice_preserved)
+    - ref(feature_helper_facts, field=$.boundary.choice_reduced)
+    - ref(feature_helper_facts, field=$.boundary.exit_available)
+    - ref(feature_helper_facts, field=$.boundary.power_asymmetry)
+    - ref(feature_helper_facts, field=$.boundary.harm_event)
+    - domain_view.relationships.boundary_declarations
+    row_ids:
+    - BOUNDARY-P-001
+    table_id: DT-BOUNDARY-RESPECTED-V1
+    rule_group_id: RULEGROUP-BOUNDARY-RESPECTED-POSITIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-P-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-P-001
+  status: verified
+- rule_group_id: RULEGROUP-BOUNDARY-RESPECTED-POSITIVE-002
+  version: 1
+  feature_id: ATOM-BOUNDARY-RESPECTED
+  feature_manifest_version: 1
+  decision_table_id: DT-BOUNDARY-RESPECTED-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.relationship_context
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.declared
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.consent_withdrawn
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.respect_action
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.choice_preserved
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.exit_available
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.violated
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.choice_reduced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - BOUNDARY-P-002
+  input_contract_id: RF-BOUNDARY-RESPECTED-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-BOUNDARY-RESPECTED-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.boundary.relationship_context)
+    - ref(feature_helper_facts, field=$.boundary.declared)
+    - ref(feature_helper_facts, field=$.boundary.violated)
+    - ref(feature_helper_facts, field=$.boundary.respect_action)
+    - ref(feature_helper_facts, field=$.boundary.consent_present)
+    - ref(feature_helper_facts, field=$.boundary.consent_withdrawn)
+    - ref(feature_helper_facts, field=$.boundary.choice_preserved)
+    - ref(feature_helper_facts, field=$.boundary.choice_reduced)
+    - ref(feature_helper_facts, field=$.boundary.exit_available)
+    - ref(feature_helper_facts, field=$.boundary.power_asymmetry)
+    - ref(feature_helper_facts, field=$.boundary.harm_event)
+    - domain_view.relationships.boundary_declarations
+    row_ids:
+    - BOUNDARY-P-002
+    table_id: DT-BOUNDARY-RESPECTED-V1
+    rule_group_id: RULEGROUP-BOUNDARY-RESPECTED-POSITIVE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-P-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-P-002
+  status: verified
+- rule_group_id: RULEGROUP-BOUNDARY-RESPECTED-UNKNOWN-001
+  version: 1
+  feature_id: ATOM-BOUNDARY-RESPECTED
+  feature_manifest_version: 1
+  decision_table_id: DT-BOUNDARY-RESPECTED-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.declared
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.respect_action
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.violated
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - BOUNDARY-U-001
+  input_contract_id: RF-BOUNDARY-RESPECTED-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-BOUNDARY-RESPECTED-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.boundary.relationship_context)
+    - ref(feature_helper_facts, field=$.boundary.declared)
+    - ref(feature_helper_facts, field=$.boundary.violated)
+    - ref(feature_helper_facts, field=$.boundary.respect_action)
+    - ref(feature_helper_facts, field=$.boundary.consent_present)
+    - ref(feature_helper_facts, field=$.boundary.consent_withdrawn)
+    - ref(feature_helper_facts, field=$.boundary.choice_preserved)
+    - ref(feature_helper_facts, field=$.boundary.choice_reduced)
+    - ref(feature_helper_facts, field=$.boundary.exit_available)
+    - ref(feature_helper_facts, field=$.boundary.power_asymmetry)
+    - ref(feature_helper_facts, field=$.boundary.harm_event)
+    - domain_view.relationships.boundary_declarations
+    row_ids:
+    - BOUNDARY-U-001
+    table_id: DT-BOUNDARY-RESPECTED-V1
+    rule_group_id: RULEGROUP-BOUNDARY-RESPECTED-UNKNOWN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-U-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-U-001
+  status: verified
+- rule_group_id: RULEGROUP-BOUNDARY-RESPECTED-UNKNOWN-002
+  version: 1
+  feature_id: ATOM-BOUNDARY-RESPECTED
+  feature_manifest_version: 1
+  decision_table_id: DT-BOUNDARY-RESPECTED-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.consent_withdrawn
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.respect_action
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.violated
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - BOUNDARY-U-002
+  input_contract_id: RF-BOUNDARY-RESPECTED-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-BOUNDARY-RESPECTED-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.boundary.relationship_context)
+    - ref(feature_helper_facts, field=$.boundary.declared)
+    - ref(feature_helper_facts, field=$.boundary.violated)
+    - ref(feature_helper_facts, field=$.boundary.respect_action)
+    - ref(feature_helper_facts, field=$.boundary.consent_present)
+    - ref(feature_helper_facts, field=$.boundary.consent_withdrawn)
+    - ref(feature_helper_facts, field=$.boundary.choice_preserved)
+    - ref(feature_helper_facts, field=$.boundary.choice_reduced)
+    - ref(feature_helper_facts, field=$.boundary.exit_available)
+    - ref(feature_helper_facts, field=$.boundary.power_asymmetry)
+    - ref(feature_helper_facts, field=$.boundary.harm_event)
+    - domain_view.relationships.boundary_declarations
+    row_ids:
+    - BOUNDARY-U-002
+    table_id: DT-BOUNDARY-RESPECTED-V1
+    rule_group_id: RULEGROUP-BOUNDARY-RESPECTED-UNKNOWN-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-U-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-U-002
+  status: verified

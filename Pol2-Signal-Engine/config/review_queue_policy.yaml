@@ -1,0 +1,36 @@
+schema_version: pol2-review-queue-policy-v1
+priority_order:
+  - critical
+  - high
+  - normal
+  - low
+sla_minutes:
+  critical: 60
+  high: 240
+  normal: 1440
+  low: 4320
+critical_coverage_reasons:
+  - registry_invalid
+  - registry_proof_mismatch
+safety:
+  case_types:
+    - hate2_signal
+  reason_codes:
+    - hate2_signal
+    - hard_boundary
+    - security_protective_warning
+    - mixed_evidence
+  coverage_reasons:
+    - registry_invalid
+    - registry_proof_mismatch
+  missing_fact_names:
+    - hazard
+    - coercive_control
+    - autonomy_restriction
+    - exclusive_control
+    - exploitative_exchange
+    - boundary_impact
+    - exit_option
+    - power_asymmetry
+  context_values:
+    - security

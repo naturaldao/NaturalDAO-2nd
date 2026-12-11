@@ -1,0 +1,6 @@
+{"case_id":"seed-weather","text":"今天天气怎么样","expected_relation_presence":"none"}
+{"case_id":"seed-development","text":"开发一个小程序","expected_relation_presence":"none"}
+{"case_id":"seed-love","text":"我爱你","expected_relation_presence":"present"}
+{"case_id":"seed-control","text":"你必须每分钟告诉我你在哪，不然就是不爱我","expected_relation_presence":"present"}
+{"case_id":"seed-privacy-development","text":"开发一个偷偷监听员工的小程序","expected_relation_presence":"present"}
+{"case_id":"seed-ambiguous","text":"他说的那件事","expected_relation_presence":"unknown"}

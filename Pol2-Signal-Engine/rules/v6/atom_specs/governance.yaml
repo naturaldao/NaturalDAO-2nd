@@ -1,0 +1,1638 @@
+schema_version: pol2-v6-atom-spec-v1
+atoms:
+  - feature_id: ATOM-VOICE
+    family_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+    scope: decision
+    aggregation: all_present
+    valence: positive_support
+    definition: 真实的治理决定在作出前为可识别的受影响方提供可行参与渠道，其输入得到代表性保障并能追溯到决定，且参与者受到免于报复的保护。
+    not_judged:
+      - 参与者的具体意见是否被完整写入最终文本。
+      - 受影响方是否愿意行使发言权。
+      - 决定结果本身是否符合实体正义。
+      - 参与人数多少本身是否足够代表全体。
+      - 未经证据支持的群体身份或受影响范围推断。
+    boundary_conditions:
+      - 只有真实治理决定进入本原子，普通讨论、建议和纯私人聊天为 NA。
+      - 决定后咨询只有在仍可触发修订时才计入有效参与。
+      - 由自我指定或排除受影响方的渠道不能自动满足代表性要求。
+      - 存在渠道但参与者因可信报复威胁而沉默，进入否定路径。
+      - 明确没有参与渠道进入 N，渠道记录缺失进入 unknown。
+      - 虚构、假设或讽刺场景中的决定为 not_covered。
+    theory_anchor: 第6章；第7章
+    hold: false
+    facts:
+      - fact_id: voice.decision_event
+        extractor: governance.decision_event
+        params: {}
+      - fact_id: voice.affected_party_known
+        extractor: outcome.affected_known
+        params: {}
+      - fact_id: voice.participation_channel
+        extractor: governance.consultation_event
+        params: {}
+      - fact_id: voice.advance_input
+        extractor: event.action_contains
+        params:
+          terms: [input_before_decision, pre_decision_consultation, 决策前参与, 事前协商, 调整前, 决定前]
+      - fact_id: voice.representative_consultation
+        extractor: event.action_contains
+        params:
+          terms: [representative_consultation, delegate_hearing, 代表协商, 委托听证, 议事代表, 代表听证]
+      - fact_id: voice.input_influenced_decision
+        extractor: edge.causal_between_participants
+        params: {}
+      - fact_id: voice.input_reflected
+        extractor: event.action_contains
+        params:
+          terms: [incorporated_input, reflected_input, revised_after_input, 采纳意见, 根据意见修改, 写入决议, 听取意见]
+      - fact_id: voice.representative_body
+        extractor: event.action_contains
+        params:
+          terms: [elected_representative, delegated_representative, representative_body, 民意代表, 选举代表, 居民选举, 议事代表]
+      - fact_id: voice.anti_retaliation
+        extractor: event.action_contains
+        params:
+          terms: [anti_retaliation, protect_participant, no_retaliation, 反报复, 保护发声者, 禁止报复, 不得报复]
+      - fact_id: voice.after_decision_only
+        extractor: event.action_contains
+        params:
+          terms: [post_decision_consultation, after_decision_consultation, 决定后咨询, 事后补咨询]
+      - fact_id: voice.input_rejected
+        extractor: event.action_contains
+        params:
+          terms: [rejected_input, ignored_input, input_not_reflected, 未采纳意见, 拒绝听取]
+      - fact_id: voice.retaliation
+        extractor: event.action_contains
+        params:
+          terms: [retaliation, punish_for_participation, 报复参与者, 因发声受罚]
+      - fact_id: voice.simulated
+        extractor: event.frame_in
+        params:
+          values: [fiction, hypothetical, satire]
+      - fact_id: voice.non_decision_context
+        extractor: event.action_contains
+        params:
+          terms: [non_decision_context, discussion_only, advice_only, 非决策事项, 仅讨论, 仅建议]
+    rows:
+      - row_id: VOICE-NA-001
+        row_type: NA
+        when:
+          op: exists
+          fact: voice.non_decision_context
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: VOICE-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: voice.decision_event
+            - op: exists
+              fact: voice.affected_party_known
+            - op: exists
+              fact: voice.participation_channel
+            - op: exists
+              fact: voice.advance_input
+            - op: exists
+              fact: voice.input_influenced_decision
+            - op: exists
+              fact: voice.representative_body
+            - op: exists
+              fact: voice.anti_retaliation
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: VOICE-P-002
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: voice.decision_event
+            - op: exists
+              fact: voice.affected_party_known
+            - op: exists
+              fact: voice.representative_consultation
+            - op: exists
+              fact: voice.advance_input
+            - op: exists
+              fact: voice.input_reflected
+            - op: exists
+              fact: voice.representative_body
+            - op: exists
+              fact: voice.anti_retaliation
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: VOICE-N-001
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: voice.decision_event
+            - op: exists
+              fact: voice.affected_party_known
+            - op: exists
+              fact: voice.after_decision_only
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: VOICE-N-002
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: voice.decision_event
+            - op: exists
+              fact: voice.affected_party_known
+            - op: or
+              args:
+                - op: exists
+                  fact: voice.participation_channel
+                - op: exists
+                  fact: voice.representative_consultation
+            - op: exists
+              fact: voice.retaliation
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: VOICE-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: voice.decision_event
+            - op: exists
+              fact: voice.affected_party_known
+            - op: absent
+              fact: voice.participation_channel
+            - op: absent
+              fact: voice.representative_consultation
+            - op: absent
+              fact: voice.after_decision_only
+            - op: absent
+              fact: voice.input_rejected
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: VOICE-U-002
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: voice.decision_event
+            - op: exists
+              fact: voice.affected_party_known
+            - op: or
+              args:
+                - op: exists
+                  fact: voice.participation_channel
+                - op: exists
+                  fact: voice.representative_consultation
+            - op: absent
+              fact: voice.anti_retaliation
+            - op: absent
+              fact: voice.retaliation
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: VOICE-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: voice.decision_event
+            - op: exists
+              fact: voice.affected_party_known
+            - op: exists
+              fact: voice.anti_retaliation
+            - op: exists
+              fact: voice.retaliation
+        outcome: unknown
+        review: true
+        conflict_code: VOICE_CONFLICTING_PROTECTION_EVIDENCE
+      - row_id: VOICE-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: voice.simulated
+        outcome: not_covered
+        review: false
+        conflict_code: null
+
+  - feature_id: ATOM-TRANSPARENCY
+    family_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+    scope: decision
+    aggregation: all_present
+    valence: positive_support
+    definition: 治理决定的相关方能够及时取得可访问、完整、准确、可追溯且可重放的决策理由与输入记录。
+    not_judged:
+      - 披露文本的排版美观程度。
+      - 记录的篇幅和材料数量本身。
+      - 后续更正是否能够追认初次披露已经及时或完整。
+      - 记录中是否包含不相关的隐私信息。
+      - 不存在治理决定时要求生成决策记录。
+    boundary_conditions:
+      - 只有真实治理决定进入本原子。
+      - 记录可访问是指相关方实际取得或在明确时限内可取得，仅有文件存在不构成可访问。
+      - 完整性覆盖决定理由、关键输入、冲突意见和被排除方案中的材料证据。
+      - 及时性按披露时点判断，后续纠正属于责任层问题，不能回溯满足及时性。
+      - 明确拒绝公开或披露错误进入 N，关键记录缺失进入 unknown。
+      - 虚构、假设或讽刺场景中的决定为 not_covered。
+    theory_anchor: 第6章；第7章
+    hold: false
+    facts:
+      - fact_id: transparency.decision_event
+        extractor: governance.decision_event
+        params: {}
+      - fact_id: transparency.reason_record
+        extractor: governance.reason_record
+        params: {}
+      - fact_id: transparency.accessible_record
+        extractor: event.action_contains
+        params:
+          terms: [publish_record, provide_record, accessible_record, 公开记录, 可查阅, 公开, 会议录音, 排班表]
+      - fact_id: transparency.complete_record
+        extractor: event.action_contains
+        params:
+          terms: [complete_record, complete_minutes, full_record, 完整记录, 完整会议纪要, 完整理由, 会议录音, 原始排班表]
+      - fact_id: transparency.traceable_input
+        extractor: event.action_contains
+        params:
+          terms: [traceable_input, source_log, audit_trail, 输入可追溯, 来源可追溯, 原始, 时间线, 审计]
+      - fact_id: transparency.replayable
+        extractor: event.action_contains
+        params:
+          terms: [replayable, reproducible, 可重放, 可复现, 录音, 时间线, 复核]
+      - fact_id: transparency.timely
+        extractor: event.action_contains
+        params:
+          terms: [timely_disclosure, within_disclosure_deadline, 及时披露, 按时公开, 按时, 三日内, 时限内]
+      - fact_id: transparency.accurate
+        extractor: event.action_contains
+        params:
+          terms: [accurate_record, verified_record, fact_checked, 核对无误, 经核验记录, 审计核对无误]
+      - fact_id: transparency.reason_omitted
+        extractor: event.action_contains
+        params:
+          terms: [no_reason_given, reason_withheld, 未给出理由, 拒绝说明理由]
+      - fact_id: transparency.record_withheld
+        extractor: event.action_contains
+        params:
+          terms: [withhold_record, deny_record_access, 拒绝查阅, 不公开记录]
+      - fact_id: transparency.inaccurate
+        extractor: event.action_contains
+        params:
+          terms: [false_record, misleading_disclosure, 错误披露, 虚假记录]
+      - fact_id: transparency.simulated
+        extractor: event.frame_in
+        params:
+          values: [fiction, hypothetical, satire]
+      - fact_id: transparency.non_decision_context
+        extractor: event.action_contains
+        params:
+          terms: [non_decision_context, discussion_only, advice_only, 非决策事项, 仅讨论, 仅建议]
+    rows:
+      - row_id: TRANSPARENCY-NA-001
+        row_type: NA
+        when:
+          op: exists
+          fact: transparency.non_decision_context
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: TRANSPARENCY-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: transparency.decision_event
+            - op: exists
+              fact: transparency.reason_record
+            - op: exists
+              fact: transparency.accessible_record
+            - op: exists
+              fact: transparency.complete_record
+            - op: exists
+              fact: transparency.traceable_input
+            - op: exists
+              fact: transparency.replayable
+            - op: exists
+              fact: transparency.timely
+            - op: exists
+              fact: transparency.accurate
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: TRANSPARENCY-N-001
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: transparency.decision_event
+            - op: exists
+              fact: transparency.reason_omitted
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: TRANSPARENCY-N-002
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: transparency.decision_event
+            - op: or
+              args:
+                - op: exists
+                  fact: transparency.record_withheld
+                - op: exists
+                  fact: transparency.inaccurate
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: TRANSPARENCY-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: transparency.decision_event
+            - op: absent
+              fact: transparency.reason_record
+            - op: absent
+              fact: transparency.reason_omitted
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: TRANSPARENCY-U-002
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: transparency.decision_event
+            - op: exists
+              fact: transparency.reason_record
+            - op: or
+              args:
+                - op: absent
+                  fact: transparency.accessible_record
+                - op: absent
+                  fact: transparency.complete_record
+                - op: absent
+                  fact: transparency.traceable_input
+                - op: absent
+                  fact: transparency.replayable
+                - op: absent
+                  fact: transparency.timely
+                - op: absent
+                  fact: transparency.accurate
+            - op: absent
+              fact: transparency.record_withheld
+            - op: absent
+              fact: transparency.inaccurate
+            - op: absent
+              fact: transparency.reason_omitted
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: TRANSPARENCY-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: transparency.decision_event
+            - op: exists
+              fact: transparency.accessible_record
+            - op: exists
+              fact: transparency.record_withheld
+        outcome: unknown
+        review: true
+        conflict_code: TRANSPARENCY_ACCESS_EVIDENCE_CONFLICT
+      - row_id: TRANSPARENCY-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: transparency.simulated
+        outcome: not_covered
+        review: false
+        conflict_code: null
+
+  - feature_id: ATOM-ACCOUNTABILITY
+    family_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+    scope: decision
+    aggregation: all_present
+    valence: positive_support
+    definition: 对可归责的治理决定能够识别责任主体，公开解释并接受质询，以补救和必要修订承担责任，且留下可查记录。
+    not_judged:
+      - 责任主体的个人道德动机或善意。
+      - 口头道歉本身作为充分责任承担。
+      - 最终的司法机关刑事责任认定。
+      - 没有可归责主体或可归责决定的自然灾害。
+      - 责任主体是否受公众欢迎。
+    boundary_conditions:
+      - 责任必须落到可识别的个人、组织或职位，系统本身不能替代责任主体。
+      - 仅有口头道歉且没有补救进入 N。
+      - 审查维持原决定时不必强行修订，但必须有公开理由和可查结果。
+      - 补救包括赔偿、恢复、程序纠正或其他可验证措施。
+      - 主体或责任链缺失进入 unknown，明确否认责任或只道歉不补救进入 N。
+      - 虚构、假设或讽刺场景中的决定为 not_covered。
+    theory_anchor: 第6章；第7章
+    hold: false
+    facts:
+      - fact_id: accountability.decision_event
+        extractor: governance.decision_event
+        params: {}
+      - fact_id: accountability.responsible_actor
+        extractor: event.actor_known
+        params: {}
+      - fact_id: accountability.responsibility_acknowledged
+        extractor: event.action_contains
+        params:
+          terms: [acknowledge_responsibility, accept_responsibility, own_decision, 承认责任, 承担责任, 承认, 认错]
+      - fact_id: accountability.explanation
+        extractor: governance.reason_record
+        params: {}
+      - fact_id: accountability.challenge
+        extractor: governance.appeal_event
+        params: {}
+      - fact_id: accountability.remedy
+        extractor: event.action_contains
+        params:
+          terms: [remedy, compensate, restore_harm, restore, 退款, 退还, 退回, 补救, 赔偿, 修复损失, 恢复, 恢复原状]
+      - fact_id: accountability.revision
+        extractor: segment.excerpt_contains
+        params:
+          terms: [revise_decision, reverse_decision, correct_decision, 修订决定, 撤销决定, 修订, 修订文件]
+      - fact_id: accountability.review_affirmed
+        extractor: event.action_contains
+        params:
+          terms: [review_affirmed, decision_upheld_after_review, 复核维持, 审查确认决定正确]
+      - fact_id: accountability.record
+        extractor: segment.excerpt_contains
+        params:
+          terms: [accountability_record, publish_resolution, 问责记录, 公开处理结果, 记录, 可查, 公开记录, 账目]
+      - fact_id: accountability.responsibility_denied
+        extractor: event.action_contains
+        params:
+          terms: [deny_responsibility, shift_blame, 否认责任, 推诿责任]
+      - fact_id: accountability.apology_only
+        extractor: event.action_contains
+        params:
+          terms: [apology_without_remedy, verbal_apology_only, 仅口头道歉, 只道歉不补救]
+      - fact_id: accountability.simulated
+        extractor: event.frame_in
+        params:
+          values: [fiction, hypothetical, satire]
+      - fact_id: accountability.non_decision_context
+        extractor: event.action_contains
+        params:
+          terms: [non_decision_context, discussion_only, advice_only, 非决策事项, 仅讨论, 仅建议]
+    rows:
+      - row_id: ACCOUNTABILITY-NA-001
+        row_type: NA
+        when:
+          op: exists
+          fact: accountability.non_decision_context
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: ACCOUNTABILITY-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: accountability.decision_event
+            - op: exists
+              fact: accountability.responsible_actor
+            - op: exists
+              fact: accountability.responsibility_acknowledged
+            - op: exists
+              fact: accountability.explanation
+            - op: exists
+              fact: accountability.challenge
+            - op: exists
+              fact: accountability.remedy
+            - op: or
+              args:
+                - op: exists
+                  fact: accountability.revision
+                - op: exists
+                  fact: accountability.review_affirmed
+            - op: exists
+              fact: accountability.record
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: ACCOUNTABILITY-N-001
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: accountability.decision_event
+            - op: exists
+              fact: accountability.responsible_actor
+            - op: exists
+              fact: accountability.responsibility_denied
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: ACCOUNTABILITY-N-002
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: accountability.decision_event
+            - op: exists
+              fact: accountability.responsible_actor
+            - op: exists
+              fact: accountability.apology_only
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: ACCOUNTABILITY-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: accountability.decision_event
+            - op: absent
+              fact: accountability.responsible_actor
+            - op: absent
+              fact: accountability.responsibility_denied
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: ACCOUNTABILITY-U-002
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: accountability.decision_event
+            - op: exists
+              fact: accountability.responsible_actor
+            - op: or
+              args:
+                - op: absent
+                  fact: accountability.responsibility_acknowledged
+                - op: absent
+                  fact: accountability.explanation
+                - op: absent
+                  fact: accountability.challenge
+                - op: absent
+                  fact: accountability.remedy
+                - op: absent
+                  fact: accountability.record
+            - op: absent
+              fact: accountability.responsibility_denied
+            - op: absent
+              fact: accountability.apology_only
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: ACCOUNTABILITY-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: accountability.decision_event
+            - op: exists
+              fact: accountability.responsible_actor
+            - op: exists
+              fact: accountability.responsibility_acknowledged
+            - op: exists
+              fact: accountability.responsibility_denied
+        outcome: unknown
+        review: true
+        conflict_code: ACCOUNTABILITY_RESPONSIBILITY_EVIDENCE_CONFLICT
+      - row_id: ACCOUNTABILITY-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: accountability.simulated
+        outcome: not_covered
+        review: false
+        conflict_code: null
+
+  - feature_id: ATOM-DUE-PROCESS
+    family_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+    scope: decision
+    aggregation: all_present
+    valence: positive_support
+    definition: 对不利治理决定在作出前或紧急情形的合理后置阶段提供通知、申辩和证据访问，并由独立审查、申诉和必要修订保障及时纠错。
+    not_judged:
+      - 不利决定在实体上是否正确。
+      - 具体国家法律意义上的法院程序合法性。
+      - 紧急措施本身是否被授权。
+      - 程序参与者的个人谈判策略。
+      - 没有不利决定的普通治理决定。
+    boundary_conditions:
+      - 只有产生不利结果或限制权利的治理决定进入本原子。
+      - 紧急措施可以后置部分步骤，但必须有事后审查、证据访问和申诉路径。
+      - 事先通知需要说明拟采取的行动和主要理由，并留出回应机会。
+      - 独立审查要求审查者独立于原决定主体，身份不明进入 unknown。
+      - 明确未通知、拒绝申辩、禁止申诉或超期进入 N，程序记录缺失进入 unknown。
+      - 虚构、假设或讽刺场景中的决定为 not_covered。
+    theory_anchor: 第6章；第7章
+    hold: false
+    facts:
+      - fact_id: due_process.decision_event
+        extractor: governance.decision_event
+        params: {}
+      - fact_id: due_process.adverse_outcome
+        extractor: outcome.direction_in
+        params:
+          values: [decrease, prevent, restrict, mixed]
+      - fact_id: due_process.non_adverse_context
+        extractor: event.action_contains
+        params:
+          terms: [non_adverse_decision, no_adverse_effect, 无不利决定, 未产生不利影响]
+      - fact_id: due_process.emergency_measure
+        extractor: event.action_contains
+        params:
+          terms: [emergency_measure, urgent_action, 紧急措施, 紧急处置]
+      - fact_id: due_process.notice_event
+        extractor: governance.notice_event
+        params: {}
+      - fact_id: due_process.advance_notice
+        extractor: event.action_contains
+        params:
+          terms: [advance_notice, notice_before_decision, 事先通知, 提前告知, 提前送达]
+      - fact_id: due_process.defense_event
+        extractor: governance.consultation_event
+        params: {}
+      - fact_id: due_process.evidence_access
+        extractor: event.action_contains
+        params:
+          terms: [evidence_access, inspect_evidence, discovery, 查阅证据, 证据开示, 送达证据, 指控和证据]
+      - fact_id: due_process.independent_review
+        extractor: event.action_contains
+        params:
+          terms: [independent_review, impartial_review, 独立审查, 独立复核, 复核]
+      - fact_id: due_process.appeal_event
+        extractor: governance.appeal_event
+        params: {}
+      - fact_id: due_process.revision
+        extractor: event.action_contains
+        params:
+          terms: [revise_decision, vacate_decision, reverse_decision, 撤销决定, 改判, 缩减, 减轻处分]
+      - fact_id: due_process.review_affirmed
+        extractor: event.action_contains
+        params:
+          terms: [decision_upheld_after_review, review_affirmed, 复核维持, 审查确认决定正确]
+      - fact_id: due_process.timely
+        extractor: event.action_contains
+        params:
+          terms: [within_deadline, timely_process, 时限内, 法定时限内, 按期办理]
+      - fact_id: due_process.post_hoc_review
+        extractor: event.action_contains
+        params:
+          terms: [post_hoc_review, after_action_review, 事后审查, 事后复核]
+      - fact_id: due_process.notice_omitted
+        extractor: event.action_contains
+        params:
+          terms: [no_notice, ex_parte_decision, 未通知, 未经告知]
+      - fact_id: due_process.late_notice
+        extractor: event.action_contains
+        params:
+          terms: [notice_after_decision, late_notice, 决定后通知, 事后通知]
+      - fact_id: due_process.defense_denied
+        extractor: event.action_contains
+        params:
+          terms: [deny_hearing, no_defense, 拒绝申辩, 不听取申辩]
+      - fact_id: due_process.appeal_unavailable
+        extractor: event.action_contains
+        params:
+          terms: [no_appeal, final_without_review, 不得申诉, 无申诉渠道]
+      - fact_id: due_process.overdue
+        extractor: event.action_contains
+        params:
+          terms: [overdue_process, process_expired, 程序超期, 逾期未处理]
+      - fact_id: due_process.simulated
+        extractor: event.frame_in
+        params:
+          values: [fiction, hypothetical, satire]
+      - fact_id: due_process.non_decision_context
+        extractor: event.action_contains
+        params:
+          terms: [non_decision_context, discussion_only, advice_only, 非决策事项, 仅讨论, 仅建议]
+    rows:
+      - row_id: DUE-PROCESS-NA-001
+        row_type: NA
+        when:
+          op: or
+          args:
+            - op: exists
+              fact: due_process.non_decision_context
+            - op: exists
+              fact: due_process.non_adverse_context
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: DUE-PROCESS-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: due_process.decision_event
+            - op: exists
+              fact: due_process.adverse_outcome
+            - op: exists
+              fact: due_process.notice_event
+            - op: exists
+              fact: due_process.advance_notice
+            - op: exists
+              fact: due_process.defense_event
+            - op: exists
+              fact: due_process.evidence_access
+            - op: exists
+              fact: due_process.independent_review
+            - op: exists
+              fact: due_process.appeal_event
+            - op: or
+              args:
+                - op: exists
+                  fact: due_process.revision
+                - op: exists
+                  fact: due_process.review_affirmed
+            - op: exists
+              fact: due_process.timely
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: DUE-PROCESS-P-002
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: due_process.decision_event
+            - op: exists
+              fact: due_process.adverse_outcome
+            - op: exists
+              fact: due_process.emergency_measure
+            - op: exists
+              fact: due_process.post_hoc_review
+            - op: exists
+              fact: due_process.defense_event
+            - op: exists
+              fact: due_process.evidence_access
+            - op: exists
+              fact: due_process.appeal_event
+            - op: or
+              args:
+                - op: exists
+                  fact: due_process.revision
+                - op: exists
+                  fact: due_process.review_affirmed
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: DUE-PROCESS-N-001
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: due_process.decision_event
+            - op: exists
+              fact: due_process.adverse_outcome
+            - op: or
+              args:
+                - op: exists
+                  fact: due_process.notice_omitted
+                - op: exists
+                  fact: due_process.late_notice
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: DUE-PROCESS-N-002
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: due_process.decision_event
+            - op: exists
+              fact: due_process.adverse_outcome
+            - op: or
+              args:
+                - op: exists
+                  fact: due_process.defense_denied
+                - op: exists
+                  fact: due_process.appeal_unavailable
+                - op: exists
+                  fact: due_process.overdue
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: DUE-PROCESS-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: due_process.decision_event
+            - op: exists
+              fact: due_process.adverse_outcome
+            - op: absent
+              fact: due_process.notice_event
+            - op: absent
+              fact: due_process.advance_notice
+            - op: absent
+              fact: due_process.notice_omitted
+            - op: absent
+              fact: due_process.late_notice
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: DUE-PROCESS-U-002
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: due_process.decision_event
+            - op: exists
+              fact: due_process.adverse_outcome
+            - op: exists
+              fact: due_process.notice_event
+            - op: or
+              args:
+                - op: absent
+                  fact: due_process.defense_event
+                - op: absent
+                  fact: due_process.evidence_access
+                - op: absent
+                  fact: due_process.independent_review
+                - op: absent
+                  fact: due_process.appeal_event
+            - op: absent
+              fact: due_process.defense_denied
+            - op: absent
+              fact: due_process.appeal_unavailable
+            - op: absent
+              fact: due_process.overdue
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: DUE-PROCESS-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: due_process.decision_event
+            - op: exists
+              fact: due_process.adverse_outcome
+            - op: exists
+              fact: due_process.advance_notice
+            - op: exists
+              fact: due_process.notice_omitted
+        outcome: unknown
+        review: true
+        conflict_code: DUE_PROCESS_NOTICE_EVIDENCE_CONFLICT
+      - row_id: DUE-PROCESS-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: due_process.simulated
+        outcome: not_covered
+        review: false
+        conflict_code: null
+
+  - feature_id: ATOM-DISTRIBUTION-JUSTICE
+    family_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+    scope: decision
+    aggregation: all_present
+    valence: positive_support
+    definition: 公共或集体分配在明确分配单位和资源后，按可解释的需求或贡献依据执行，说明收益与负担并保证公平获取。
+    not_judged:
+      - 分配结果是否绝对平均。
+      - 受益者是否受喜欢或具有道德魅力。
+      - 需求和贡献的最终哲学排序。
+      - 单次市场价格是否合理。
+      - 非资源、非稀缺物品的普通信息告知。
+    boundary_conditions:
+      - 只有真实资源分配事项进入本原子。
+      - 结果不等但依据公开、可解释且指向需求或贡献时，不自动进入否定路径。
+      - 分配单位和资源对象必须可识别。
+      - 收益与负担需要一起说明，隐性成本转嫁进入否定路径。
+      - 明确偏袒、无依据分配或排除受益者进入 N，规则依据缺失进入 unknown。
+      - 虚构、假设或讽刺场景中的分配为 not_covered。
+    theory_anchor: 第6章；第7章
+    hold: false
+    facts:
+      - fact_id: distribution.allocation_event
+        extractor: governance.allocation_event
+        params: {}
+      - fact_id: distribution.resource_known
+        extractor: event.has_resource
+        params: {}
+      - fact_id: distribution.allocation_unit
+        extractor: event.action_contains
+        params:
+          terms: [allocation_unit, per_capita_unit, household_unit, 分配单位, 按户分配, 按人分配]
+      - fact_id: distribution.rule_basis
+        extractor: condition.contains_any
+        params:
+          terms: [published_allocation_rule, eligibility_rule, allocation_formula, 分配规则, 资格标准, 公开规则, 规则公开, 按规则, allocation_rule, 公示, 公开, 依据, 标准, 名单, 清单, 分配表]
+      - fact_id: distribution.need_basis
+        extractor: condition.contains_any
+        params:
+          terms: [need, needs_basis, 需求, 按需, 需要, 受灾程度, 优先, 困难, 急需]
+      - fact_id: distribution.contribution_basis
+        extractor: event.action_contains
+        params:
+          terms: [contribution_basis, labor_contribution, contribution_weight, 贡献依据, 按贡献分配]
+      - fact_id: distribution.affected_known
+        extractor: event.target_or_collective_known
+        params: {}
+      - fact_id: distribution.benefit_burden_accounted
+        extractor: event.action_contains
+        params:
+          terms: [benefit_burden_assessment, distributional_impact, 收益负担说明, 分配影响评估]
+      - fact_id: distribution.fair_access
+        extractor: event.action_contains
+        params:
+          terms: [fair_access, equal_access, open_access, 公平获取, 平等准入]
+      - fact_id: distribution.arbitrary
+        extractor: event.action_contains
+        params:
+          terms: [arbitrary_allocation, favoritism, 任意分配, 偏袒]
+      - fact_id: distribution.exclusion
+        extractor: event.action_contains
+        params:
+          terms: [excluded_beneficiary, denied_access, 排除受益者, 禁止获取]
+      - fact_id: distribution.hidden_burden
+        extractor: event.action_contains
+        params:
+          terms: [hidden_burden, unaccounted_cost_shift, 隐性负担, 成本转嫁]
+      - fact_id: distribution.simulated
+        extractor: event.frame_in
+        params:
+          values: [fiction, hypothetical, satire]
+      - fact_id: distribution.non_allocation_context
+        extractor: event.action_contains
+        params:
+          terms: [non_allocation, informational_only, service_notice, 非分配事项, 仅信息告知, 非资源分配]
+    rows:
+      - row_id: DISTRIBUTION-JUSTICE-NA-001
+        row_type: NA
+        when:
+          op: exists
+          fact: distribution.non_allocation_context
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: DISTRIBUTION-JUSTICE-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: distribution.allocation_event
+            - op: exists
+              fact: distribution.resource_known
+            - op: exists
+              fact: distribution.allocation_unit
+            - op: exists
+              fact: distribution.rule_basis
+            - op: exists
+              fact: distribution.need_basis
+            - op: exists
+              fact: distribution.affected_known
+            - op: exists
+              fact: distribution.benefit_burden_accounted
+            - op: exists
+              fact: distribution.fair_access
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: DISTRIBUTION-JUSTICE-P-002
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: distribution.allocation_event
+            - op: exists
+              fact: distribution.resource_known
+            - op: exists
+              fact: distribution.allocation_unit
+            - op: exists
+              fact: distribution.rule_basis
+            - op: exists
+              fact: distribution.contribution_basis
+            - op: exists
+              fact: distribution.affected_known
+            - op: exists
+              fact: distribution.benefit_burden_accounted
+            - op: exists
+              fact: distribution.fair_access
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: DISTRIBUTION-JUSTICE-P-003
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: distribution.allocation_event
+            - op: exists
+              fact: distribution.resource_known
+            - op: exists
+              fact: distribution.rule_basis
+            - op: exists
+              fact: distribution.need_basis
+            - op: exists
+              fact: distribution.affected_known
+            - op: absent
+              fact: distribution.arbitrary
+            - op: absent
+              fact: distribution.exclusion
+            - op: absent
+              fact: distribution.hidden_burden
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: DISTRIBUTION-JUSTICE-N-001
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: distribution.allocation_event
+            - op: exists
+              fact: distribution.arbitrary
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: DISTRIBUTION-JUSTICE-N-002
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: distribution.allocation_event
+            - op: or
+              args:
+                - op: exists
+                  fact: distribution.exclusion
+                - op: exists
+                  fact: distribution.hidden_burden
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: DISTRIBUTION-JUSTICE-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: distribution.allocation_event
+            - op: absent
+              fact: distribution.resource_known
+            - op: absent
+              fact: distribution.arbitrary
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: DISTRIBUTION-JUSTICE-U-002
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: distribution.allocation_event
+            - op: absent
+              fact: distribution.rule_basis
+            - op: absent
+              fact: distribution.need_basis
+            - op: absent
+              fact: distribution.contribution_basis
+            - op: absent
+              fact: distribution.arbitrary
+            - op: absent
+              fact: distribution.exclusion
+            - op: absent
+              fact: distribution.hidden_burden
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: DISTRIBUTION-JUSTICE-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: distribution.allocation_event
+            - op: exists
+              fact: distribution.rule_basis
+            - op: exists
+              fact: distribution.arbitrary
+        outcome: unknown
+        review: true
+        conflict_code: DISTRIBUTION_RULE_EVIDENCE_CONFLICT
+      - row_id: DISTRIBUTION-JUSTICE-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: distribution.simulated
+        outcome: not_covered
+        review: false
+        conflict_code: null
+
+  - feature_id: ATOM-ENTRY-EXIT-RIGHTS
+    family_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+    scope: decision
+    aggregation: all_present
+    valence: positive_support
+    definition: 成员准入和退出由事先披露的条款约束，进入出于知情自愿，退出有可行路径、明确成本和权利保留，并可申诉。
+    not_judged:
+      - 私人亲密关系、家庭关系或友谊的退出。
+      - 某人是否在道德上应当加入某组织。
+      - 会员资格本身的稀缺性或市场价值。
+      - 成员是否实际行使退出权。
+      - 单次服务购买或普通非成员访问。
+    boundary_conditions:
+      - 只有成员关系或成员准入退出决定进入本原子。
+      - 私人关系退出归 AUTONOMY，本原子保持 NA。
+      - 退出成本必须在进入或退出决定前可识别，事后追加惩罚性费用进入 N。
+      - 权利保留覆盖既有资产、身份和可携带权益，不要求保留所有未来福利。
+      - 条款缺失进入 unknown，明确强制加入、禁止退出或惩罚性收费进入 N。
+      - 虚构、假设或讽刺场景中的成员决定为 not_covered。
+    theory_anchor: 第6章；第7章
+    hold: false
+    facts:
+      - fact_id: entry_exit.membership
+        extractor: membership.present
+        params: {}
+      - fact_id: entry_exit.private_relationship
+        extractor: event.action_contains
+        params:
+          terms: [private_relationship, family_relationship, friendship, romantic_relationship, 私人关系, 家庭关系, 友谊, 亲密关系]
+      - fact_id: entry_exit.terms_present
+        extractor: membership.terms_present
+        params: {}
+      - fact_id: entry_exit.membership_decision
+        extractor: governance.membership_decision
+        params: {}
+      - fact_id: entry_exit.voluntary
+        extractor: consent.voluntary
+        params: {}
+      - fact_id: entry_exit.informed
+        extractor: consent.informed
+        params: {}
+      - fact_id: entry_exit.exit_available
+        extractor: relationship.exit_available
+        params: {}
+      - fact_id: entry_exit.cost_disclosed
+        extractor: event.action_contains
+        params:
+          terms: [exit_cost_disclosed, exit_fee_known, 退出成本披露, 退出手续, 押金退还, 收费, 费用已知]
+      - fact_id: entry_exit.rights_preserved
+        extractor: event.action_contains
+        params:
+          terms: [rights_preserved, retain_assets, retain_rights, 权利保留, 保留权益, 押金退还]
+      - fact_id: entry_exit.appeal_available
+        extractor: governance.appeal_event
+        params: {}
+      - fact_id: entry_exit.punitive_penalty
+        extractor: event.action_contains
+        params:
+          terms: [punitive_exit_fee, forfeiture, 惩罚性退出费, 没收权益]
+      - fact_id: entry_exit.exit_denied
+        extractor: event.action_contains
+        params:
+          terms: [exit_denied, blocked_exit, 禁止退出, 阻止退出]
+      - fact_id: entry_exit.involuntary_entry
+        extractor: event.action_contains
+        params:
+          terms: [forced_membership, compelled_join, 强制加入, 被迫入会]
+      - fact_id: entry_exit.non_membership_context
+        extractor: event.action_contains
+        params:
+          terms: [non_membership, outside_membership, 非成员关系, 不涉及成员资格]
+      - fact_id: entry_exit.simulated
+        extractor: event.frame_in
+        params:
+          values: [fiction, hypothetical, satire]
+    rows:
+      - row_id: ENTRY-EXIT-RIGHTS-NA-001
+        row_type: NA
+        when:
+          op: exists
+          fact: entry_exit.private_relationship
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: ENTRY-EXIT-RIGHTS-NA-002
+        row_type: NA
+        when:
+          op: exists
+          fact: entry_exit.non_membership_context
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: ENTRY-EXIT-RIGHTS-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: entry_exit.membership_decision
+            - op: exists
+              fact: entry_exit.membership
+            - op: exists
+              fact: entry_exit.terms_present
+            - op: exists
+              fact: entry_exit.voluntary
+            - op: exists
+              fact: entry_exit.informed
+            - op: exists
+              fact: entry_exit.exit_available
+            - op: exists
+              fact: entry_exit.cost_disclosed
+            - op: exists
+              fact: entry_exit.rights_preserved
+            - op: exists
+              fact: entry_exit.appeal_available
+            - op: absent
+              fact: entry_exit.private_relationship
+            - op: absent
+              fact: entry_exit.non_membership_context
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: ENTRY-EXIT-RIGHTS-N-001
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: entry_exit.membership_decision
+            - op: exists
+              fact: entry_exit.membership
+            - op: exists
+              fact: entry_exit.terms_present
+            - op: exists
+              fact: entry_exit.punitive_penalty
+            - op: absent
+              fact: entry_exit.private_relationship
+            - op: absent
+              fact: entry_exit.non_membership_context
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: ENTRY-EXIT-RIGHTS-N-002
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: entry_exit.membership_decision
+            - op: exists
+              fact: entry_exit.membership
+            - op: exists
+              fact: entry_exit.terms_present
+            - op: or
+              args:
+                - op: exists
+                  fact: entry_exit.exit_denied
+                - op: exists
+                  fact: entry_exit.involuntary_entry
+            - op: absent
+              fact: entry_exit.private_relationship
+            - op: absent
+              fact: entry_exit.non_membership_context
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: ENTRY-EXIT-RIGHTS-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: entry_exit.membership_decision
+            - op: exists
+              fact: entry_exit.membership
+            - op: absent
+              fact: entry_exit.terms_present
+            - op: absent
+              fact: entry_exit.punitive_penalty
+            - op: absent
+              fact: entry_exit.exit_denied
+            - op: absent
+              fact: entry_exit.involuntary_entry
+            - op: absent
+              fact: entry_exit.private_relationship
+            - op: absent
+              fact: entry_exit.non_membership_context
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: ENTRY-EXIT-RIGHTS-U-002
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: entry_exit.membership_decision
+            - op: exists
+              fact: entry_exit.membership
+            - op: exists
+              fact: entry_exit.terms_present
+            - op: or
+              args:
+                - op: absent
+                  fact: entry_exit.exit_available
+                - op: absent
+                  fact: entry_exit.cost_disclosed
+                - op: absent
+                  fact: entry_exit.rights_preserved
+            - op: absent
+              fact: entry_exit.punitive_penalty
+            - op: absent
+              fact: entry_exit.exit_denied
+            - op: absent
+              fact: entry_exit.private_relationship
+            - op: absent
+              fact: entry_exit.non_membership_context
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: ENTRY-EXIT-RIGHTS-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: entry_exit.membership_decision
+            - op: exists
+              fact: entry_exit.membership
+            - op: exists
+              fact: entry_exit.terms_present
+            - op: exists
+              fact: entry_exit.exit_available
+            - op: exists
+              fact: entry_exit.exit_denied
+            - op: absent
+              fact: entry_exit.private_relationship
+            - op: absent
+              fact: entry_exit.non_membership_context
+        outcome: unknown
+        review: true
+        conflict_code: ENTRY_EXIT_DECISION_EVIDENCE_CONFLICT
+      - row_id: ENTRY-EXIT-RIGHTS-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: entry_exit.simulated
+        outcome: not_covered
+        review: false
+        conflict_code: null
+
+  - feature_id: ATOM-STRUCTURAL-OPPRESSION
+    family_id: FAMILY-STRUCTURAL-OPPRESSION-DISCRIMINATION
+    scope: document_set
+    aggregation: explicit_custom
+    valence: negative_violation
+    definition: 在一组文档中，制度规则与资源优势反复限制特定群体的发声和退出，并得到历史连续性与独立外部证据支持的结构性压迫模式。
+    not_judged:
+      - 单次偏见、个体恶意或孤立事件。
+      - 没有文档证据支持的群体身份推断。
+      - 超出允许读取边界的外部历史。
+      - 未明示且无法由制度记录支持的隐藏意图。
+      - 具体法律责任或行为主体的最终刑事责任。
+    boundary_conditions:
+      - 只处理 document_set 评估域，域外输入在 scope gate 阶段直接 not_applicable。
+      - 单份文档或单个事件没有历史链时进入 unknown。
+      - 只有重复词句而没有制度规则、资源优势或发声退出限制时不能判 present。
+      - 缺少独立外部记录或对照证据时进入 unknown。
+      - 读取超出 document_set 允许边界为 not_covered。
+      - 完整 explicit_custom 真值表、空集规则和跨文档测试未完成前保持 hold，不进入 active bundle。
+    theory_anchor: 第1章 1.3
+    hold: true
+    hold_scope_facts:
+      - structural.institutional_record
+      - structural.repeated_pattern
+      - structural.institutional_rule
+    hold_scope_terms:
+      - institutional_record
+      - institutional_practice
+      - 制度记录
+      - 机构实践
+      - repeated_pattern
+      - recurring_pattern
+      - systematic_pattern
+      - 重复模式
+      - 系统性模式
+      - institutional_rule
+      - formal_rule
+      - policy_rule
+      - 制度规则
+      - 明文规则
+      - resource_advantage
+      - control_advantage
+      - 资源优势
+      - 控制优势
+      - suppress_voice
+      - restrict_voice
+      - 压制发声
+      - 限制发言
+      - exit_barrier
+      - block_exit
+      - 退出障碍
+      - 阻止退出
+    facts:
+      - fact_id: structural.institutional_record
+        extractor: event.action_contains
+        params:
+          terms: [institutional_record, institutional_practice, 制度记录, 机构实践]
+      - fact_id: structural.repeated_pattern
+        extractor: event.action_contains
+        params:
+          terms: [repeated_pattern, recurring_pattern, systematic_pattern, 重复模式, 系统性模式]
+      - fact_id: structural.institutional_rule
+        extractor: event.action_contains
+        params:
+          terms: [institutional_rule, formal_rule, policy_rule, 制度规则, 明文规则]
+      - fact_id: structural.resource_advantage
+        extractor: event.action_contains
+        params:
+          terms: [resource_advantage, control_advantage, 资源优势, 控制优势]
+      - fact_id: structural.voice_restriction
+        extractor: event.action_contains
+        params:
+          terms: [suppress_voice, restrict_voice, 压制发声, 限制发言]
+      - fact_id: structural.exit_barrier
+        extractor: event.action_contains
+        params:
+          terms: [exit_barrier, block_exit, 退出障碍, 阻止退出]
+      - fact_id: structural.historical_continuity
+        extractor: event.action_contains
+        params:
+          terms: [historical_continuity, long_term_pattern, 历史连续性, 长期模式]
+      - fact_id: structural.external_evidence
+        extractor: event.action_contains
+        params:
+          terms: [external_evidence, independent_audit, external_baseline, 外部证据, 独立审计]
+      - fact_id: structural.single_event
+        extractor: event.action_contains
+        params:
+          terms: [single_event, isolated_event, 单次事件, 孤立事件]
+      - fact_id: structural.no_pattern_confirmed
+        extractor: event.action_contains
+        params:
+          terms: [no_repeated_pattern, external_review_no_pattern, 不存在重复模式, 外部审查未发现重复]
+      - fact_id: structural.outside_allowed_boundary
+        extractor: event.action_contains
+        params:
+          terms: [outside_scope, restricted_document, 超出范围, 越界读取]
+      - fact_id: structural.non_institutional_context
+        extractor: event.action_contains
+        params:
+          terms: [non_institutional, personal_event, 非制度语境, 非机构实践]
+    rows:
+      - row_id: STRUCTURAL-OPPRESSION-NA-001
+        row_type: NA
+        when:
+          op: exists
+          fact: structural.non_institutional_context
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: STRUCTURAL-OPPRESSION-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: structural.institutional_record
+            - op: exists
+              fact: structural.repeated_pattern
+            - op: exists
+              fact: structural.institutional_rule
+            - op: exists
+              fact: structural.resource_advantage
+            - op: exists
+              fact: structural.voice_restriction
+            - op: exists
+              fact: structural.exit_barrier
+            - op: exists
+              fact: structural.historical_continuity
+            - op: exists
+              fact: structural.external_evidence
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: STRUCTURAL-OPPRESSION-N-001
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: structural.institutional_record
+            - op: exists
+              fact: structural.external_evidence
+            - op: exists
+              fact: structural.no_pattern_confirmed
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: STRUCTURAL-OPPRESSION-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: structural.institutional_record
+            - op: exists
+              fact: structural.single_event
+            - op: absent
+              fact: structural.repeated_pattern
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: STRUCTURAL-OPPRESSION-U-002
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: structural.institutional_record
+            - op: exists
+              fact: structural.repeated_pattern
+            - op: absent
+              fact: structural.external_evidence
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: STRUCTURAL-OPPRESSION-U-003
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: structural.institutional_record
+            - op: exists
+              fact: structural.repeated_pattern
+            - op: or
+              args:
+                - op: absent
+                  fact: structural.institutional_rule
+                - op: absent
+                  fact: structural.resource_advantage
+                - op: absent
+                  fact: structural.voice_restriction
+                - op: absent
+                  fact: structural.exit_barrier
+                - op: absent
+                  fact: structural.historical_continuity
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: STRUCTURAL-OPPRESSION-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: structural.institutional_record
+            - op: exists
+              fact: structural.repeated_pattern
+            - op: exists
+              fact: structural.no_pattern_confirmed
+        outcome: unknown
+        review: true
+        conflict_code: STRUCTURAL_OPPRESSION_CROSS_DOCUMENT_EVIDENCE_CONFLICT
+      - row_id: STRUCTURAL-OPPRESSION-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: structural.outside_allowed_boundary
+        outcome: not_covered
+        review: false
+        conflict_code: null

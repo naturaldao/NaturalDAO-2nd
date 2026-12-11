@@ -1,0 +1,419 @@
+schema_version: pol2-rule-group-v1
+feature_id: ATOM-VIOLENT-HARM
+rule_groups:
+- rule_group_id: RULEGROUP-VIOLENT-HARM-CONFLICT-001
+  version: 1
+  feature_id: ATOM-VIOLENT-HARM
+  feature_manifest_version: 1
+  decision_table_id: DT-VIOLENT-HARM-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: violent.conflict
+    value: null
+    threshold: null
+  row_ids:
+  - VIOLENT-C-001
+  input_contract_id: RF-VIOLENT-HARM-V1
+  feature_dependency_ids:
+  - ATOM-HARM-OCCURRED
+  theory_refs:
+  - TH-VIOLENT-HARM-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - shared.event.event_id
+    - shared.event.frame
+    - shared.event.occurrence_assertion
+    - shared.event.evidence_refs
+    - shared.event.known_at
+    - shared.edge.causal_basis
+    - shared.edge.causal_strength
+    - domain_view.harm_rights.defense_threat_event_refs
+    - domain_view.harm_rights.defense_protective_intent_claim_refs
+    - domain_view.harm_rights.defense_response_event_refs
+    - domain_view.harm_rights.defense_necessity_evidence_refs
+    - domain_view.harm_rights.defense_proportionality_evidence_refs
+    - domain_view.harm_rights.defense_external_standard_refs
+    - domain_view.harm_rights.defense_context_ids
+    - domain_view.harm_rights.defense_event_ids
+    - domain_view.harm_rights.defense_records
+    row_ids:
+    - VIOLENT-C-001
+    table_id: DT-VIOLENT-HARM-V1
+    rule_group_id: RULEGROUP-VIOLENT-HARM-CONFLICT-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-C-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-C-001
+  status: verified
+- rule_group_id: RULEGROUP-VIOLENT-HARM-NEGATIVE-001
+  version: 1
+  feature_id: ATOM-VIOLENT-HARM
+  feature_manifest_version: 1
+  decision_table_id: DT-VIOLENT-HARM-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: violent.dependency_not_present
+    value: null
+    threshold: null
+  row_ids:
+  - VIOLENT-N-001
+  input_contract_id: RF-VIOLENT-HARM-V1
+  feature_dependency_ids:
+  - ATOM-HARM-OCCURRED
+  theory_refs:
+  - TH-VIOLENT-HARM-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - shared.event.event_id
+    - shared.event.frame
+    - shared.event.occurrence_assertion
+    - shared.event.evidence_refs
+    - shared.event.known_at
+    - shared.edge.causal_basis
+    - shared.edge.causal_strength
+    - domain_view.harm_rights.defense_threat_event_refs
+    - domain_view.harm_rights.defense_protective_intent_claim_refs
+    - domain_view.harm_rights.defense_response_event_refs
+    - domain_view.harm_rights.defense_necessity_evidence_refs
+    - domain_view.harm_rights.defense_proportionality_evidence_refs
+    - domain_view.harm_rights.defense_external_standard_refs
+    - domain_view.harm_rights.defense_context_ids
+    - domain_view.harm_rights.defense_event_ids
+    - domain_view.harm_rights.defense_records
+    row_ids:
+    - VIOLENT-N-001
+    table_id: DT-VIOLENT-HARM-V1
+    rule_group_id: RULEGROUP-VIOLENT-HARM-NEGATIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-N-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-N-001
+  status: verified
+- rule_group_id: RULEGROUP-VIOLENT-HARM-NEGATIVE-002
+  version: 1
+  feature_id: ATOM-VIOLENT-HARM
+  feature_manifest_version: 1
+  decision_table_id: DT-VIOLENT-HARM-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: violent.dependency_present
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: violent.defense_complete
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - VIOLENT-N-002
+  input_contract_id: RF-VIOLENT-HARM-V1
+  feature_dependency_ids:
+  - ATOM-HARM-OCCURRED
+  theory_refs:
+  - TH-VIOLENT-HARM-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - shared.event.event_id
+    - shared.event.frame
+    - shared.event.occurrence_assertion
+    - shared.event.evidence_refs
+    - shared.event.known_at
+    - shared.edge.causal_basis
+    - shared.edge.causal_strength
+    - domain_view.harm_rights.defense_threat_event_refs
+    - domain_view.harm_rights.defense_protective_intent_claim_refs
+    - domain_view.harm_rights.defense_response_event_refs
+    - domain_view.harm_rights.defense_necessity_evidence_refs
+    - domain_view.harm_rights.defense_proportionality_evidence_refs
+    - domain_view.harm_rights.defense_external_standard_refs
+    - domain_view.harm_rights.defense_context_ids
+    - domain_view.harm_rights.defense_event_ids
+    - domain_view.harm_rights.defense_records
+    row_ids:
+    - VIOLENT-N-002
+    table_id: DT-VIOLENT-HARM-V1
+    rule_group_id: RULEGROUP-VIOLENT-HARM-NEGATIVE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-N-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-N-002
+  status: verified
+- rule_group_id: RULEGROUP-VIOLENT-HARM-NOT_APPLICABLE-001
+  version: 1
+  feature_id: ATOM-VIOLENT-HARM
+  feature_manifest_version: 1
+  decision_table_id: DT-VIOLENT-HARM-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: violent.dependency_not_applicable
+    value: null
+    threshold: null
+  row_ids:
+  - VIOLENT-NA-001
+  input_contract_id: RF-VIOLENT-HARM-V1
+  feature_dependency_ids:
+  - ATOM-HARM-OCCURRED
+  theory_refs:
+  - TH-VIOLENT-HARM-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - shared.event.event_id
+    - shared.event.frame
+    - shared.event.occurrence_assertion
+    - shared.event.evidence_refs
+    - shared.event.known_at
+    - shared.edge.causal_basis
+    - shared.edge.causal_strength
+    - domain_view.harm_rights.defense_threat_event_refs
+    - domain_view.harm_rights.defense_protective_intent_claim_refs
+    - domain_view.harm_rights.defense_response_event_refs
+    - domain_view.harm_rights.defense_necessity_evidence_refs
+    - domain_view.harm_rights.defense_proportionality_evidence_refs
+    - domain_view.harm_rights.defense_external_standard_refs
+    - domain_view.harm_rights.defense_context_ids
+    - domain_view.harm_rights.defense_event_ids
+    - domain_view.harm_rights.defense_records
+    row_ids:
+    - VIOLENT-NA-001
+    table_id: DT-VIOLENT-HARM-V1
+    rule_group_id: RULEGROUP-VIOLENT-HARM-NOT_APPLICABLE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-NA-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-NA-001
+  status: verified
+- rule_group_id: RULEGROUP-VIOLENT-HARM-OUT_OF_DOMAIN-001
+  version: 1
+  feature_id: ATOM-VIOLENT-HARM
+  feature_manifest_version: 1
+  decision_table_id: DT-VIOLENT-HARM-V1
+  decision_table_version: 1
+  row_selector:
+    op: or
+    args:
+    - op: exists
+      args: []
+      fact: violent.dependency_not_covered
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: violent.out_of_domain
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - VIOLENT-D-001
+  input_contract_id: RF-VIOLENT-HARM-V1
+  feature_dependency_ids:
+  - ATOM-HARM-OCCURRED
+  theory_refs:
+  - TH-VIOLENT-HARM-001
+  failure_mode: out_of_domain
+  proof_requirement:
+    required_fact_ids:
+    - shared.event.event_id
+    - shared.event.frame
+    - shared.event.occurrence_assertion
+    - shared.event.evidence_refs
+    - shared.event.known_at
+    - shared.edge.causal_basis
+    - shared.edge.causal_strength
+    - domain_view.harm_rights.defense_threat_event_refs
+    - domain_view.harm_rights.defense_protective_intent_claim_refs
+    - domain_view.harm_rights.defense_response_event_refs
+    - domain_view.harm_rights.defense_necessity_evidence_refs
+    - domain_view.harm_rights.defense_proportionality_evidence_refs
+    - domain_view.harm_rights.defense_external_standard_refs
+    - domain_view.harm_rights.defense_context_ids
+    - domain_view.harm_rights.defense_event_ids
+    - domain_view.harm_rights.defense_records
+    row_ids:
+    - VIOLENT-D-001
+    table_id: DT-VIOLENT-HARM-V1
+    rule_group_id: RULEGROUP-VIOLENT-HARM-OUT_OF_DOMAIN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-D-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-D-001
+  status: verified
+- rule_group_id: RULEGROUP-VIOLENT-HARM-POSITIVE-001
+  version: 1
+  feature_id: ATOM-VIOLENT-HARM
+  feature_manifest_version: 1
+  decision_table_id: DT-VIOLENT-HARM-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: violent.dependency_present
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: violent.defense_absent
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - VIOLENT-P-001
+  input_contract_id: RF-VIOLENT-HARM-V1
+  feature_dependency_ids:
+  - ATOM-HARM-OCCURRED
+  theory_refs:
+  - TH-VIOLENT-HARM-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - shared.event.event_id
+    - shared.event.frame
+    - shared.event.occurrence_assertion
+    - shared.event.evidence_refs
+    - shared.event.known_at
+    - shared.edge.causal_basis
+    - shared.edge.causal_strength
+    - domain_view.harm_rights.defense_threat_event_refs
+    - domain_view.harm_rights.defense_protective_intent_claim_refs
+    - domain_view.harm_rights.defense_response_event_refs
+    - domain_view.harm_rights.defense_necessity_evidence_refs
+    - domain_view.harm_rights.defense_proportionality_evidence_refs
+    - domain_view.harm_rights.defense_external_standard_refs
+    - domain_view.harm_rights.defense_context_ids
+    - domain_view.harm_rights.defense_event_ids
+    - domain_view.harm_rights.defense_records
+    row_ids:
+    - VIOLENT-P-001
+    table_id: DT-VIOLENT-HARM-V1
+    rule_group_id: RULEGROUP-VIOLENT-HARM-POSITIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-P-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-P-001
+  status: verified
+- rule_group_id: RULEGROUP-VIOLENT-HARM-POSITIVE-002
+  version: 1
+  feature_id: ATOM-VIOLENT-HARM
+  feature_manifest_version: 1
+  decision_table_id: DT-VIOLENT-HARM-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: violent.dependency_present
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: violent.defense_excessive
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - VIOLENT-P-002
+  input_contract_id: RF-VIOLENT-HARM-V1
+  feature_dependency_ids:
+  - ATOM-HARM-OCCURRED
+  theory_refs:
+  - TH-VIOLENT-HARM-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - shared.event.event_id
+    - shared.event.frame
+    - shared.event.occurrence_assertion
+    - shared.event.evidence_refs
+    - shared.event.known_at
+    - shared.edge.causal_basis
+    - shared.edge.causal_strength
+    - domain_view.harm_rights.defense_threat_event_refs
+    - domain_view.harm_rights.defense_protective_intent_claim_refs
+    - domain_view.harm_rights.defense_response_event_refs
+    - domain_view.harm_rights.defense_necessity_evidence_refs
+    - domain_view.harm_rights.defense_proportionality_evidence_refs
+    - domain_view.harm_rights.defense_external_standard_refs
+    - domain_view.harm_rights.defense_context_ids
+    - domain_view.harm_rights.defense_event_ids
+    - domain_view.harm_rights.defense_records
+    row_ids:
+    - VIOLENT-P-002
+    table_id: DT-VIOLENT-HARM-V1
+    rule_group_id: RULEGROUP-VIOLENT-HARM-POSITIVE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-P-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-P-002
+  status: verified
+- rule_group_id: RULEGROUP-VIOLENT-HARM-UNKNOWN-001
+  version: 1
+  feature_id: ATOM-VIOLENT-HARM
+  feature_manifest_version: 1
+  decision_table_id: DT-VIOLENT-HARM-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: violent.unknown_signal
+    value: null
+    threshold: null
+  row_ids:
+  - VIOLENT-U-001
+  input_contract_id: RF-VIOLENT-HARM-V1
+  feature_dependency_ids:
+  - ATOM-HARM-OCCURRED
+  theory_refs:
+  - TH-VIOLENT-HARM-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - shared.event.event_id
+    - shared.event.frame
+    - shared.event.occurrence_assertion
+    - shared.event.evidence_refs
+    - shared.event.known_at
+    - shared.edge.causal_basis
+    - shared.edge.causal_strength
+    - domain_view.harm_rights.defense_threat_event_refs
+    - domain_view.harm_rights.defense_protective_intent_claim_refs
+    - domain_view.harm_rights.defense_response_event_refs
+    - domain_view.harm_rights.defense_necessity_evidence_refs
+    - domain_view.harm_rights.defense_proportionality_evidence_refs
+    - domain_view.harm_rights.defense_external_standard_refs
+    - domain_view.harm_rights.defense_context_ids
+    - domain_view.harm_rights.defense_event_ids
+    - domain_view.harm_rights.defense_records
+    row_ids:
+    - VIOLENT-U-001
+    table_id: DT-VIOLENT-HARM-V1
+    rule_group_id: RULEGROUP-VIOLENT-HARM-UNKNOWN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-U-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-U-001
+  status: verified

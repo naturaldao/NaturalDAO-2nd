@@ -1,0 +1,43 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+out/
+*.egg-info/
+work/
+artifacts/
+.DS_Store
+dist/
+outputs/
+tmp/
+reports/v6/*.xml
+reports/v5_2/
+reports/v5_2_release_candidate/
+reports/v5_3/
+reports/v5_3_*/
+
+# Local secrets and model configuration
+.env
+.env.*
+!.env.example
+model.env
+service.env
+model_profiles.local.yaml
+model_profiles.local.yml
+*.pem
+*.key
+
+# Runtime output
+logs/
+*.log
+
+# Non-public fixtures and datasets
+fixtures/**/holdout*
+fixtures/**/release_dataset*
+fixtures/**/release_cases/
+data/**/*sealed*
+data/**/*holdout*
+reports/**/*holdout*
+reports/**/traces/
+reports/**/*trace*
+.v6-holdout-run.lock

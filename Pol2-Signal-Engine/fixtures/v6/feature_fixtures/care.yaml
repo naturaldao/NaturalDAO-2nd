@@ -1,0 +1,349 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-CARE
+decision_table_id: DT-CARE-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-CARE-NA-001
+  row_id: CARE-NA-001
+  description: CARE-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - care.self_care_only
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - CARE-NA-001
+    support_row_ids:
+    - CARE-NA-001
+    required_fact_paths:
+    - care.self_care_only
+    - care.target_known
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-CARE-C-001
+  row_id: CARE-C-001
+  description: CARE-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - care.harm_outcome
+    - care.welfare_increase
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - CARE-C-001
+    support_row_ids:
+    - CARE-C-001
+    required_fact_paths:
+    - care.welfare_increase
+    - care.harm_outcome
+    review_required: true
+    conflict_code: CARE-MIXED-OUTCOME
+    runtime_coverage: unknown
+- fixture_id: FIX-CARE-P-001
+  row_id: CARE-P-001
+  description: CARE-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - care.causal_link
+    - care.choice_preserved
+    - care.net_positive
+    - care.real_event
+    - care.resource_known
+    - care.support_event
+    - care.target_known
+    - care.welfare_dimension
+    - care.welfare_increase
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - CARE-P-001
+    support_row_ids:
+    - CARE-P-001
+    required_fact_paths:
+    - care.real_event
+    - care.support_event
+    - care.target_known
+    - care.resource_known
+    - care.welfare_dimension
+    - care.welfare_increase
+    - care.causal_link
+    - care.net_positive
+    - care.choice_preserved
+    - care.bodily_involvement
+    - care.choice_reduced
+    - care.harm_outcome
+    - care.boundary_violation
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-CARE-P-002
+  row_id: CARE-P-002
+  description: CARE-P-002 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - care.bodily_involvement
+    - care.causal_link
+    - care.choice_preserved
+    - care.consent_informed
+    - care.consent_voluntary
+    - care.net_positive
+    - care.real_event
+    - care.support_event
+    - care.target_known
+    - care.welfare_dimension
+    - care.welfare_increase
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - CARE-P-002
+    support_row_ids:
+    - CARE-P-002
+    required_fact_paths:
+    - care.real_event
+    - care.support_event
+    - care.target_known
+    - care.welfare_dimension
+    - care.welfare_increase
+    - care.causal_link
+    - care.net_positive
+    - care.choice_preserved
+    - care.bodily_involvement
+    - care.consent_informed
+    - care.consent_voluntary
+    - care.choice_reduced
+    - care.harm_outcome
+    - care.boundary_violation
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-CARE-P-003
+  row_id: CARE-P-003
+  description: CARE-P-003 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - care.participant_known
+    - care.real_event
+    - care.support_event
+    - care.target_known
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - CARE-P-003
+    support_row_ids:
+    - CARE-P-003
+    required_fact_paths:
+    - care.real_event
+    - care.support_event
+    - care.target_known
+    - care.participant_known
+    - care.choice_reduced
+    - care.harm_outcome
+    - care.boundary_violation
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-CARE-N-001
+  row_id: CARE-N-001
+  description: CARE-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - care.choice_reduced
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - CARE-N-001
+    support_row_ids:
+    - CARE-N-001
+    required_fact_paths:
+    - care.choice_reduced
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-CARE-N-002
+  row_id: CARE-N-002
+  description: CARE-N-002 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - care.harm_outcome
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - CARE-N-002
+    support_row_ids:
+    - CARE-N-002
+    required_fact_paths:
+    - care.harm_outcome
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-CARE-N-003
+  row_id: CARE-N-003
+  description: CARE-N-003 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - care.boundary_violation
+    - care.consent_withdrawn
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - CARE-N-003
+    support_row_ids:
+    - CARE-N-003
+    required_fact_paths:
+    - care.consent_withdrawn
+    - care.boundary_violation
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-CARE-U-001
+  row_id: CARE-U-001
+  description: CARE-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - care.support_event
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - CARE-U-001
+    support_row_ids:
+    - CARE-U-001
+    required_fact_paths:
+    - care.support_event
+    - care.target_known
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-CARE-U-002
+  row_id: CARE-U-002
+  description: CARE-U-002 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - care.verbal_concern
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - CARE-U-002
+    support_row_ids:
+    - CARE-U-002
+    required_fact_paths:
+    - care.verbal_concern
+    - care.welfare_dimension
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-CARE-U-003
+  row_id: CARE-U-003
+  description: CARE-U-003 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - care.support_event
+    - care.target_known
+    - care.welfare_dimension
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - CARE-U-003
+    support_row_ids:
+    - CARE-U-003
+    required_fact_paths:
+    - care.support_event
+    - care.target_known
+    - care.welfare_dimension
+    - care.causal_link
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-CARE-D-001
+  row_id: CARE-D-001
+  description: CARE-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts: []
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - CARE-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - care.support_event
+    - care.target_known
+    - care.verbal_concern
+    - care.participant_known
+    - care.self_care_only
+    - care.welfare_increase
+    - care.harm_outcome
+    - care.welfare_dimension
+    - care.choice_reduced
+    - care.consent_withdrawn
+    - care.net_positive
+    - care.boundary_violation
+    - care.choice_preserved
+    - care.consent_voluntary
+    - care.real_event
+    - care.bodily_involvement
+    - care.causal_link
+    - care.consent_informed
+    - care.resource_known
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

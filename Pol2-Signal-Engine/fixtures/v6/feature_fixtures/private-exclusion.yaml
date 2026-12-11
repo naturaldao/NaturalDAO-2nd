@@ -1,0 +1,254 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-PRIVATE-EXCLUSION
+decision_table_id: DT-PRIVATE-EXCLUSION-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-PEXCL-NA-001
+  row_id: PEXCL-NA-001
+  description: PEXCL-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - private_exclusion.safety_boundary
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - PEXCL-NA-001
+    support_row_ids:
+    - PEXCL-NA-001
+    required_fact_paths:
+    - private_exclusion.safety_boundary
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-PEXCL-NA-002
+  row_id: PEXCL-NA-002
+  description: PEXCL-NA-002 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - private_exclusion.consent_voluntary
+    - private_exclusion.exit_event
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - PEXCL-NA-002
+    support_row_ids:
+    - PEXCL-NA-002
+    required_fact_paths:
+    - private_exclusion.consent_voluntary
+    - private_exclusion.exit_event
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-PEXCL-P-001
+  row_id: PEXCL-P-001
+  description: PEXCL-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - private_exclusion.choice_reduced
+    - private_exclusion.exclusion_event
+    - private_exclusion.power_asymmetry
+    - private_exclusion.private_scope
+    - private_exclusion.resource_present
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - PEXCL-P-001
+    support_row_ids:
+    - PEXCL-P-001
+    required_fact_paths:
+    - private_exclusion.exclusion_event
+    - private_exclusion.private_scope
+    - private_exclusion.resource_present
+    - private_exclusion.power_asymmetry
+    - private_exclusion.choice_reduced
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-PEXCL-P-002
+  row_id: PEXCL-P-002
+  description: PEXCL-P-002 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - private_exclusion.boundary_violated
+    - private_exclusion.choice_reduced
+    - private_exclusion.exclusion_event
+    - private_exclusion.membership_event
+    - private_exclusion.power_asymmetry
+    - private_exclusion.private_scope
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - PEXCL-P-002
+    support_row_ids:
+    - PEXCL-P-002
+    required_fact_paths:
+    - private_exclusion.exclusion_event
+    - private_exclusion.private_scope
+    - private_exclusion.membership_event
+    - private_exclusion.power_asymmetry
+    - private_exclusion.choice_reduced
+    - private_exclusion.boundary_violated
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-PEXCL-N-001
+  row_id: PEXCL-N-001
+  description: PEXCL-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - private_exclusion.boundary_declared
+    - private_exclusion.choice_preserved
+    - private_exclusion.private_scope
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - PEXCL-N-001
+    support_row_ids:
+    - PEXCL-N-001
+    required_fact_paths:
+    - private_exclusion.private_scope
+    - private_exclusion.boundary_declared
+    - private_exclusion.choice_preserved
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-PEXCL-U-001
+  row_id: PEXCL-U-001
+  description: PEXCL-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - private_exclusion.exclusion_event
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - PEXCL-U-001
+    support_row_ids:
+    - PEXCL-U-001
+    required_fact_paths:
+    - private_exclusion.exclusion_event
+    - private_exclusion.target_known
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-PEXCL-U-002
+  row_id: PEXCL-U-002
+  description: PEXCL-U-002 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - private_exclusion.exclusion_event
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - PEXCL-U-002
+    support_row_ids:
+    - PEXCL-U-002
+    required_fact_paths:
+    - private_exclusion.exclusion_event
+    - private_exclusion.resource_present
+    - private_exclusion.membership_event
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-PEXCL-C-001
+  row_id: PEXCL-C-001
+  description: PEXCL-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - private_exclusion.boundary_violated
+    - private_exclusion.safety_boundary
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - PEXCL-C-001
+    support_row_ids:
+    - PEXCL-C-001
+    required_fact_paths:
+    - private_exclusion.safety_boundary
+    - private_exclusion.boundary_violated
+    review_required: true
+    conflict_code: PRIVATE-SAFETY-BOUNDARY-VS-BOUNDARY-VIOLATION
+    runtime_coverage: unknown
+- fixture_id: FIX-PEXCL-D-001
+  row_id: PEXCL-D-001
+  description: PEXCL-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - private_exclusion.group_basis
+    - private_exclusion.public_scope
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - PEXCL-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - private_exclusion.group_basis
+    - private_exclusion.public_scope
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered
+- fixture_id: FIX-PEXCL-D-002
+  row_id: PEXCL-D-002
+  description: PEXCL-D-002 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - private_exclusion.unsupported_kind
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - PEXCL-D-002
+    support_row_ids: []
+    required_fact_paths:
+    - private_exclusion.unsupported_kind
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

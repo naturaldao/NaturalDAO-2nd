@@ -1,0 +1,271 @@
+schema_version: pol2-rule-group-v1
+feature_id: ATOM-LABOR-VOLUNTARINESS
+rule_groups:
+- rule_group_id: RULEGROUP-LABOR-VOLUNTARINESS-CONFLICT-001
+  version: 1
+  feature_id: ATOM-LABOR-VOLUNTARINESS
+  feature_manifest_version: 1
+  decision_table_id: DT-LABOR-VOLUNTARINESS-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: labor.voluntary
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: labor.forced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - LABOR-C-001
+  input_contract_id: RF-LABOR-VOLUNTARINESS-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-LABOR-VOLUNTARINESS-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.labor.labor_event)
+    - ref(feature_helper_facts, field=$.labor.forced)
+    - ref(feature_helper_facts, field=$.labor.consent)
+    - ref(feature_helper_facts, field=$.labor.voluntary)
+    - ref(feature_helper_facts, field=$.labor.informed)
+    - ref(feature_helper_facts, field=$.labor.exit)
+    - ref(feature_helper_facts, field=$.labor.out_of_domain)
+    - domain_view.productions.labor_event_refs
+    row_ids:
+    - LABOR-C-001
+    table_id: DT-LABOR-VOLUNTARINESS-V1
+    rule_group_id: RULEGROUP-LABOR-VOLUNTARINESS-CONFLICT-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-C-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-C-001
+  status: verified
+- rule_group_id: RULEGROUP-LABOR-VOLUNTARINESS-NEGATIVE-001
+  version: 1
+  feature_id: ATOM-LABOR-VOLUNTARINESS
+  feature_manifest_version: 1
+  decision_table_id: DT-LABOR-VOLUNTARINESS-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: labor.forced
+    value: null
+    threshold: null
+  row_ids:
+  - LABOR-N-001
+  input_contract_id: RF-LABOR-VOLUNTARINESS-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-LABOR-VOLUNTARINESS-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.labor.labor_event)
+    - ref(feature_helper_facts, field=$.labor.forced)
+    - ref(feature_helper_facts, field=$.labor.consent)
+    - ref(feature_helper_facts, field=$.labor.voluntary)
+    - ref(feature_helper_facts, field=$.labor.informed)
+    - ref(feature_helper_facts, field=$.labor.exit)
+    - ref(feature_helper_facts, field=$.labor.out_of_domain)
+    - domain_view.productions.labor_event_refs
+    row_ids:
+    - LABOR-N-001
+    table_id: DT-LABOR-VOLUNTARINESS-V1
+    rule_group_id: RULEGROUP-LABOR-VOLUNTARINESS-NEGATIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-N-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-N-001
+  status: verified
+- rule_group_id: RULEGROUP-LABOR-VOLUNTARINESS-NOT_APPLICABLE-001
+  version: 1
+  feature_id: ATOM-LABOR-VOLUNTARINESS
+  feature_manifest_version: 1
+  decision_table_id: DT-LABOR-VOLUNTARINESS-V1
+  decision_table_version: 1
+  row_selector:
+    op: absent
+    args: []
+    fact: labor.labor_event
+    value: null
+    threshold: null
+  row_ids:
+  - LABOR-NA-001
+  input_contract_id: RF-LABOR-VOLUNTARINESS-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-LABOR-VOLUNTARINESS-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.labor.labor_event)
+    - ref(feature_helper_facts, field=$.labor.forced)
+    - ref(feature_helper_facts, field=$.labor.consent)
+    - ref(feature_helper_facts, field=$.labor.voluntary)
+    - ref(feature_helper_facts, field=$.labor.informed)
+    - ref(feature_helper_facts, field=$.labor.exit)
+    - ref(feature_helper_facts, field=$.labor.out_of_domain)
+    - domain_view.productions.labor_event_refs
+    row_ids:
+    - LABOR-NA-001
+    table_id: DT-LABOR-VOLUNTARINESS-V1
+    rule_group_id: RULEGROUP-LABOR-VOLUNTARINESS-NOT_APPLICABLE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-NA-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-NA-001
+  status: verified
+- rule_group_id: RULEGROUP-LABOR-VOLUNTARINESS-OUT_OF_DOMAIN-001
+  version: 1
+  feature_id: ATOM-LABOR-VOLUNTARINESS
+  feature_manifest_version: 1
+  decision_table_id: DT-LABOR-VOLUNTARINESS-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: labor.out_of_domain
+    value: null
+    threshold: null
+  row_ids:
+  - LABOR-D-001
+  input_contract_id: RF-LABOR-VOLUNTARINESS-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-LABOR-VOLUNTARINESS-001
+  failure_mode: out_of_domain
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.labor.labor_event)
+    - ref(feature_helper_facts, field=$.labor.forced)
+    - ref(feature_helper_facts, field=$.labor.consent)
+    - ref(feature_helper_facts, field=$.labor.voluntary)
+    - ref(feature_helper_facts, field=$.labor.informed)
+    - ref(feature_helper_facts, field=$.labor.exit)
+    - ref(feature_helper_facts, field=$.labor.out_of_domain)
+    - domain_view.productions.labor_event_refs
+    row_ids:
+    - LABOR-D-001
+    table_id: DT-LABOR-VOLUNTARINESS-V1
+    rule_group_id: RULEGROUP-LABOR-VOLUNTARINESS-OUT_OF_DOMAIN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-D-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-D-001
+  status: verified
+- rule_group_id: RULEGROUP-LABOR-VOLUNTARINESS-POSITIVE-001
+  version: 1
+  feature_id: ATOM-LABOR-VOLUNTARINESS
+  feature_manifest_version: 1
+  decision_table_id: DT-LABOR-VOLUNTARINESS-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: labor.labor_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: labor.voluntary
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: labor.informed
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: labor.exit
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - LABOR-P-001
+  input_contract_id: RF-LABOR-VOLUNTARINESS-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-LABOR-VOLUNTARINESS-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.labor.labor_event)
+    - ref(feature_helper_facts, field=$.labor.forced)
+    - ref(feature_helper_facts, field=$.labor.consent)
+    - ref(feature_helper_facts, field=$.labor.voluntary)
+    - ref(feature_helper_facts, field=$.labor.informed)
+    - ref(feature_helper_facts, field=$.labor.exit)
+    - ref(feature_helper_facts, field=$.labor.out_of_domain)
+    - domain_view.productions.labor_event_refs
+    row_ids:
+    - LABOR-P-001
+    table_id: DT-LABOR-VOLUNTARINESS-V1
+    rule_group_id: RULEGROUP-LABOR-VOLUNTARINESS-POSITIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-P-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-P-001
+  status: verified
+- rule_group_id: RULEGROUP-LABOR-VOLUNTARINESS-UNKNOWN-001
+  version: 1
+  feature_id: ATOM-LABOR-VOLUNTARINESS
+  feature_manifest_version: 1
+  decision_table_id: DT-LABOR-VOLUNTARINESS-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: labor.labor_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: labor.consent
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - LABOR-U-001
+  input_contract_id: RF-LABOR-VOLUNTARINESS-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-LABOR-VOLUNTARINESS-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.labor.labor_event)
+    - ref(feature_helper_facts, field=$.labor.forced)
+    - ref(feature_helper_facts, field=$.labor.consent)
+    - ref(feature_helper_facts, field=$.labor.voluntary)
+    - ref(feature_helper_facts, field=$.labor.informed)
+    - ref(feature_helper_facts, field=$.labor.exit)
+    - ref(feature_helper_facts, field=$.labor.out_of_domain)
+    - domain_view.productions.labor_event_refs
+    row_ids:
+    - LABOR-U-001
+    table_id: DT-LABOR-VOLUNTARINESS-V1
+    rule_group_id: RULEGROUP-LABOR-VOLUNTARINESS-UNKNOWN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-U-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-U-001
+  status: verified

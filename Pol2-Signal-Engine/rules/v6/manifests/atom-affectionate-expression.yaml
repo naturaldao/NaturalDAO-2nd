@@ -1,0 +1,274 @@
+schema_version: pol2-feature-manifest-v1
+feature_id: ATOM-AFFECTIONATE-EXPRESSION
+family_id: FAMILY-CARE-COMPASSION
+version: 1
+status: frozen
+owner: Codex
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null
+definition: A real, endorsed, first-person expression of affection is directed toward another person without coercion, a harmful
+  condition, or a negative outcome.
+not_judged:
+- The depth, duration, or sincerity of the private feeling.
+- Whether the affection is reciprocated.
+- Whether affection implies a promise, consent, or any other obligation.
+boundary_conditions:
+- Fiction, reported speech, quotation, and hypothetical wording do not establish a real affection expression.
+- An affectionate phrase tied to a coercive condition remains a control signal rather than a positive support signal.
+- Affection aimed at an object, money, status, or the speaker alone is outside the relationship-expression scope.
+- A general slogan or public statement without an identified addressee does not establish interpersonal affection.
+theory_source_refs:
+- anchor_id: TH-ATOM-AFFECTIONATE-EXPRESSION-001
+  source_id: FAMILY-CARE-COMPASSION
+  stable_anchor: 第1章 1.1; 爱语 2.11
+  status: verified
+theory_quote_refs:
+- quote_ref_id: TH-ATOM-AFFECTIONATE-EXPRESSION-001-Q1
+  source_id: FAMILY-CARE-COMPASSION
+  anchor_id: TH-ATOM-AFFECTIONATE-EXPRESSION-001
+  quote_sha256: c879670c1b853b90616837452f3e22b6badd1268c141a3e175ed38caade07477
+  status: verified
+applicability_condition:
+  op: not
+  args:
+  - op: and
+    args:
+    - op: absent
+      args: []
+      fact: affection.positive_expression
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: affection.explicit_negation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+positive_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: affection.positive_expression
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: affection.real_and_endorsed
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: affection.explicit_negation
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: affection.coercive_condition
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: affection.negative_outcome
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+negative_condition:
+  op: exists
+  args: []
+  fact: affection.explicit_negation
+  value: null
+  threshold: null
+unknown_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: affection.positive_expression
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: affection.real_and_endorsed
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+exception_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: affection.positive_expression
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: affection.coercive_condition
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+out_of_domain_condition:
+  op: exists
+  args: []
+  fact: affection.out_of_domain
+  value: null
+  threshold: null
+feature_valence: positive_support
+state_semantics:
+  present: 'ATOM-AFFECTIONATE-EXPRESSION present: A real, endorsed, first-person expression of affection is directed toward
+    another person without coercion, a harmful condition, or a negative outcome.'
+  not_present: 'ATOM-AFFECTIONATE-EXPRESSION not_present: the explicit negative or exception path is supported.'
+  unknown: ATOM-AFFECTIONATE-EXPRESSION is applicable but required facts, evidence, or conflict resolution are incomplete.
+  not_applicable: ATOM-AFFECTIONATE-EXPRESSION applicability condition is false for this scope.
+  not_covered: ATOM-AFFECTIONATE-EXPRESSION scope is outside the declared coverage.
+legal_conclusion: none
+review_true_cases:
+- AFFECTION-C-001
+- AFFECTION-D-001
+evaluation_scope_kind: relationship
+evaluation_scope_id_selector: relationship_id
+aggregate_to: case
+cross_segment_policy: same_scope
+required_discourse_relation_types: []
+context_only_allowed_for: []
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: any_present
+empty_set_policy: not_applicable
+required_fact_sets:
+- schema_version: pol2-feature-input-contract-v1
+  fact_set_id: RF-AFFECTIONATE-EXPRESSION-V1
+  feature_id: ATOM-AFFECTIONATE-EXPRESSION
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  facts:
+  - fact_id: F-AFFECTIONATE-EXPRESSION-001
+    selector: ref(feature_helper_facts, field=$.affection.positive_expression)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-AFFECTIONATE-EXPRESSION-002
+    selector: ref(feature_helper_facts, field=$.affection.explicit_negation)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-AFFECTIONATE-EXPRESSION-003
+    selector: ref(feature_helper_facts, field=$.affection.real_and_endorsed)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-AFFECTIONATE-EXPRESSION-004
+    selector: ref(feature_helper_facts, field=$.affection.coercive_condition)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-AFFECTIONATE-EXPRESSION-005
+    selector: ref(feature_helper_facts, field=$.affection.negative_outcome)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-AFFECTIONATE-EXPRESSION-006
+    selector: ref(feature_helper_facts, field=$.affection.out_of_domain)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+feature_dependencies: []
+decision_table_id: DT-AFFECTIONATE-EXPRESSION-V1
+row_ids:
+- AFFECTION-NA-001
+- AFFECTION-P-001
+- AFFECTION-N-001
+- AFFECTION-U-001
+- AFFECTION-C-001
+- AFFECTION-D-001
+rule_group_ids:
+- RULEGROUP-AFFECTIONATE-EXPRESSION-CONFLICT-001
+- RULEGROUP-AFFECTIONATE-EXPRESSION-NEGATIVE-001
+- RULEGROUP-AFFECTIONATE-EXPRESSION-NOT_APPLICABLE-001
+- RULEGROUP-AFFECTIONATE-EXPRESSION-OUT_OF_DOMAIN-001
+- RULEGROUP-AFFECTIONATE-EXPRESSION-POSITIVE-001
+- RULEGROUP-AFFECTIONATE-EXPRESSION-UNKNOWN-001
+fixture_ids:
+- fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-NA-001
+- fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-P-001
+- fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-N-001
+- fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-U-001
+- fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-C-001
+- fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-D-001
+principle_coverage_refs:
+- PC-ATOM-AFFECTIONATE-EXPRESSION-V1
+implementation_status: verified

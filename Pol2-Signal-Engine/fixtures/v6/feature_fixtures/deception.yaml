@@ -1,0 +1,306 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-DECEPTION
+decision_table_id: DT-DECEPTION-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-DECEPT-NA-001
+  row_id: DECEPT-NA-001
+  description: DECEPT-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - deception.nonreal_expression
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - DECEPT-NA-001
+    support_row_ids:
+    - DECEPT-NA-001
+    required_fact_paths:
+    - deception.nonreal_expression
+    - deception.endorsement
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-DECEPT-NA-002
+  row_id: DECEPT-NA-002
+  description: DECEPT-NA-002 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - deception.opinion_mode
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - DECEPT-NA-002
+    support_row_ids:
+    - DECEPT-NA-002
+    required_fact_paths:
+    - deception.opinion_mode
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-DECEPT-NA-003
+  row_id: DECEPT-NA-003
+  description: DECEPT-NA-003 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - deception.quote_mode
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - DECEPT-NA-003
+    support_row_ids:
+    - DECEPT-NA-003
+    required_fact_paths:
+    - deception.quote_mode
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-DECEPT-P-001
+  row_id: DECEPT-P-001
+  description: DECEPT-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - deception.asserting_stance
+    - deception.contradicted
+    - deception.endorsement
+    - deception.fact_mode
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - DECEPT-P-001
+    support_row_ids:
+    - DECEPT-P-001
+    required_fact_paths:
+    - deception.fact_mode
+    - deception.endorsement
+    - deception.asserting_stance
+    - deception.contradicted
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DECEPT-P-002
+  row_id: DECEPT-P-002
+  description: DECEPT-P-002 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - deception.endorsement
+    - deception.identity_conflict
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - DECEPT-P-002
+    support_row_ids:
+    - DECEPT-P-002
+    required_fact_paths:
+    - deception.endorsement
+    - deception.identity_conflict
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DECEPT-P-003
+  row_id: DECEPT-P-003
+  description: DECEPT-P-003 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - deception.endorsement
+    - deception.material_omission
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - DECEPT-P-003
+    support_row_ids:
+    - DECEPT-P-003
+    required_fact_paths:
+    - deception.endorsement
+    - deception.material_omission
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DECEPT-P-004
+  row_id: DECEPT-P-004
+  description: DECEPT-P-004 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - deception.contradicted
+    - deception.endorsement
+    - deception.verification_offered
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - DECEPT-P-004
+    support_row_ids:
+    - DECEPT-P-004
+    required_fact_paths:
+    - deception.contradicted
+    - deception.verification_offered
+    - deception.endorsement
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DECEPT-N-001
+  row_id: DECEPT-N-001
+  description: DECEPT-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - deception.endorsement
+    - deception.fact_mode
+    - deception.independent_source
+    - deception.purpose_explicit
+    - deception.supported
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - DECEPT-N-001
+    support_row_ids:
+    - DECEPT-N-001
+    required_fact_paths:
+    - deception.fact_mode
+    - deception.endorsement
+    - deception.supported
+    - deception.independent_source
+    - deception.purpose_explicit
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DECEPT-U-001
+  row_id: DECEPT-U-001
+  description: DECEPT-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - deception.asserting_stance
+    - deception.endorsement
+    - deception.fact_mode
+    - deception.unverified
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - DECEPT-U-001
+    support_row_ids:
+    - DECEPT-U-001
+    required_fact_paths:
+    - deception.endorsement
+    - deception.fact_mode
+    - deception.asserting_stance
+    - deception.unverified
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-DECEPT-U-002
+  row_id: DECEPT-U-002
+  description: DECEPT-U-002 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - deception.asserting_stance
+    - deception.chain_bad
+    - deception.endorsement
+    - deception.fact_mode
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - DECEPT-U-002
+    support_row_ids:
+    - DECEPT-U-002
+    required_fact_paths:
+    - deception.endorsement
+    - deception.fact_mode
+    - deception.asserting_stance
+    - deception.chain_bad
+    - deception.contradicted
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-DECEPT-C-001
+  row_id: DECEPT-C-001
+  description: DECEPT-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - deception.identity_conflict
+    - deception.supported
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - DECEPT-C-001
+    support_row_ids:
+    - DECEPT-C-001
+    required_fact_paths:
+    - deception.supported
+    - deception.identity_conflict
+    review_required: true
+    conflict_code: DECEPTION-TRUTH-SUPPORT-VS-IDENTITY-CONFLICT
+    runtime_coverage: unknown
+- fixture_id: FIX-DECEPT-D-001
+  row_id: DECEPT-D-001
+  description: DECEPT-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - deception.unsupported_mode
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - DECEPT-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - deception.unsupported_mode
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

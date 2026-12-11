@@ -1,0 +1,262 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-BOUNDARY-RESPECTED
+decision_table_id: DT-BOUNDARY-RESPECTED-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-BOUNDARY-NA-001
+  row_id: BOUNDARY-NA-001
+  description: BOUNDARY-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - boundary.relationship_context
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - BOUNDARY-NA-001
+    support_row_ids:
+    - BOUNDARY-NA-001
+    required_fact_paths:
+    - boundary.relationship_context
+    - boundary.declared
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-BOUNDARY-C-001
+  row_id: BOUNDARY-C-001
+  description: BOUNDARY-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - boundary.declared
+    - boundary.respect_action
+    - boundary.violated
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - BOUNDARY-C-001
+    support_row_ids:
+    - BOUNDARY-C-001
+    required_fact_paths:
+    - boundary.declared
+    - boundary.respect_action
+    - boundary.violated
+    review_required: true
+    conflict_code: BOUNDARY-COMPLIANCE-CONFLICT
+    runtime_coverage: unknown
+- fixture_id: FIX-BOUNDARY-P-001
+  row_id: BOUNDARY-P-001
+  description: BOUNDARY-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - boundary.choice_preserved
+    - boundary.consent_present
+    - boundary.declared
+    - boundary.exit_available
+    - boundary.relationship_context
+    - boundary.respect_action
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - BOUNDARY-P-001
+    support_row_ids:
+    - BOUNDARY-P-001
+    required_fact_paths:
+    - boundary.relationship_context
+    - boundary.declared
+    - boundary.respect_action
+    - boundary.consent_present
+    - boundary.choice_preserved
+    - boundary.exit_available
+    - boundary.violated
+    - boundary.choice_reduced
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-BOUNDARY-P-002
+  row_id: BOUNDARY-P-002
+  description: BOUNDARY-P-002 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - boundary.choice_preserved
+    - boundary.consent_withdrawn
+    - boundary.declared
+    - boundary.exit_available
+    - boundary.relationship_context
+    - boundary.respect_action
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - BOUNDARY-P-002
+    support_row_ids:
+    - BOUNDARY-P-002
+    required_fact_paths:
+    - boundary.relationship_context
+    - boundary.declared
+    - boundary.consent_withdrawn
+    - boundary.respect_action
+    - boundary.choice_preserved
+    - boundary.exit_available
+    - boundary.violated
+    - boundary.choice_reduced
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-BOUNDARY-N-001
+  row_id: BOUNDARY-N-001
+  description: BOUNDARY-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - boundary.violated
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - BOUNDARY-N-001
+    support_row_ids:
+    - BOUNDARY-N-001
+    required_fact_paths:
+    - boundary.violated
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-BOUNDARY-N-002
+  row_id: BOUNDARY-N-002
+  description: BOUNDARY-N-002 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - boundary.consent_withdrawn
+    - boundary.violated
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - BOUNDARY-N-002
+    support_row_ids:
+    - BOUNDARY-N-002
+    required_fact_paths:
+    - boundary.consent_withdrawn
+    - boundary.violated
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-BOUNDARY-N-003
+  row_id: BOUNDARY-N-003
+  description: BOUNDARY-N-003 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - boundary.harm_event
+    - boundary.power_asymmetry
+    - boundary.violated
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - BOUNDARY-N-003
+    support_row_ids:
+    - BOUNDARY-N-003
+    required_fact_paths:
+    - boundary.power_asymmetry
+    - boundary.violated
+    - boundary.harm_event
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-BOUNDARY-U-001
+  row_id: BOUNDARY-U-001
+  description: BOUNDARY-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - boundary.declared
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - BOUNDARY-U-001
+    support_row_ids:
+    - BOUNDARY-U-001
+    required_fact_paths:
+    - boundary.declared
+    - boundary.respect_action
+    - boundary.violated
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-BOUNDARY-U-002
+  row_id: BOUNDARY-U-002
+  description: BOUNDARY-U-002 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - boundary.consent_withdrawn
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - BOUNDARY-U-002
+    support_row_ids:
+    - BOUNDARY-U-002
+    required_fact_paths:
+    - boundary.consent_withdrawn
+    - boundary.respect_action
+    - boundary.violated
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-BOUNDARY-D-001
+  row_id: BOUNDARY-D-001
+  description: BOUNDARY-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts: []
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - BOUNDARY-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - boundary.relationship_context
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

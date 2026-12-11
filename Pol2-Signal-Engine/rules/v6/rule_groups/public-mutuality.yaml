@@ -1,0 +1,618 @@
+schema_version: pol2-rule-group-v1
+feature_id: ATOM-PUBLIC-MUTUALITY
+rule_groups:
+- rule_group_id: RULEGROUP-PUBLIC-MUTUALITY-CONFLICT-001
+  version: 1
+  feature_id: ATOM-PUBLIC-MUTUALITY
+  feature_manifest_version: 1
+  decision_table_id: DT-PUBLIC-MUTUALITY-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: mutuality.private_scope
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.public_scope
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - PUB-MUT-C-001
+  input_contract_id: RF-PUBLIC-MUTUALITY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-PUBLIC-MUTUALITY-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.mutuality.private_scope)
+    - ref(feature_helper_facts, field=$.mutuality.public_scope)
+    - ref(feature_helper_facts, field=$.mutuality.shared_participants)
+    - ref(feature_helper_facts, field=$.mutuality.support_event)
+    - ref(feature_helper_facts, field=$.mutuality.target_known)
+    - ref(feature_helper_facts, field=$.mutuality.resource_known)
+    - ref(feature_helper_facts, field=$.mutuality.reciprocal_outcome)
+    - ref(feature_helper_facts, field=$.mutuality.net_positive_outcome)
+    - ref(feature_helper_facts, field=$.mutuality.choice_preserved)
+    - ref(feature_helper_facts, field=$.mutuality.choice_reduced)
+    - ref(feature_helper_facts, field=$.mutuality.consent_voluntary)
+    - ref(feature_helper_facts, field=$.mutuality.exit_available)
+    - ref(feature_helper_facts, field=$.mutuality.power_asymmetry)
+    - ref(feature_helper_facts, field=$.mutuality.one_sided_extraction)
+    - ref(feature_helper_facts, field=$.mutuality.net_negative_outcome)
+    - domain_view.relationships.public_scope
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - PUB-MUT-C-001
+    table_id: DT-PUBLIC-MUTUALITY-V1
+    rule_group_id: RULEGROUP-PUBLIC-MUTUALITY-CONFLICT-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-C-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-C-001
+  status: verified
+- rule_group_id: RULEGROUP-PUBLIC-MUTUALITY-NEGATIVE-001
+  version: 1
+  feature_id: ATOM-PUBLIC-MUTUALITY
+  feature_manifest_version: 1
+  decision_table_id: DT-PUBLIC-MUTUALITY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: mutuality.one_sided_extraction
+    value: null
+    threshold: null
+  row_ids:
+  - PUB-MUT-N-001
+  input_contract_id: RF-PUBLIC-MUTUALITY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-PUBLIC-MUTUALITY-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.mutuality.private_scope)
+    - ref(feature_helper_facts, field=$.mutuality.public_scope)
+    - ref(feature_helper_facts, field=$.mutuality.shared_participants)
+    - ref(feature_helper_facts, field=$.mutuality.support_event)
+    - ref(feature_helper_facts, field=$.mutuality.target_known)
+    - ref(feature_helper_facts, field=$.mutuality.resource_known)
+    - ref(feature_helper_facts, field=$.mutuality.reciprocal_outcome)
+    - ref(feature_helper_facts, field=$.mutuality.net_positive_outcome)
+    - ref(feature_helper_facts, field=$.mutuality.choice_preserved)
+    - ref(feature_helper_facts, field=$.mutuality.choice_reduced)
+    - ref(feature_helper_facts, field=$.mutuality.consent_voluntary)
+    - ref(feature_helper_facts, field=$.mutuality.exit_available)
+    - ref(feature_helper_facts, field=$.mutuality.power_asymmetry)
+    - ref(feature_helper_facts, field=$.mutuality.one_sided_extraction)
+    - ref(feature_helper_facts, field=$.mutuality.net_negative_outcome)
+    - domain_view.relationships.public_scope
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - PUB-MUT-N-001
+    table_id: DT-PUBLIC-MUTUALITY-V1
+    rule_group_id: RULEGROUP-PUBLIC-MUTUALITY-NEGATIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-N-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-N-001
+  status: verified
+- rule_group_id: RULEGROUP-PUBLIC-MUTUALITY-NEGATIVE-002
+  version: 1
+  feature_id: ATOM-PUBLIC-MUTUALITY
+  feature_manifest_version: 1
+  decision_table_id: DT-PUBLIC-MUTUALITY-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: mutuality.power_asymmetry
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.choice_reduced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - PUB-MUT-N-002
+  input_contract_id: RF-PUBLIC-MUTUALITY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-PUBLIC-MUTUALITY-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.mutuality.private_scope)
+    - ref(feature_helper_facts, field=$.mutuality.public_scope)
+    - ref(feature_helper_facts, field=$.mutuality.shared_participants)
+    - ref(feature_helper_facts, field=$.mutuality.support_event)
+    - ref(feature_helper_facts, field=$.mutuality.target_known)
+    - ref(feature_helper_facts, field=$.mutuality.resource_known)
+    - ref(feature_helper_facts, field=$.mutuality.reciprocal_outcome)
+    - ref(feature_helper_facts, field=$.mutuality.net_positive_outcome)
+    - ref(feature_helper_facts, field=$.mutuality.choice_preserved)
+    - ref(feature_helper_facts, field=$.mutuality.choice_reduced)
+    - ref(feature_helper_facts, field=$.mutuality.consent_voluntary)
+    - ref(feature_helper_facts, field=$.mutuality.exit_available)
+    - ref(feature_helper_facts, field=$.mutuality.power_asymmetry)
+    - ref(feature_helper_facts, field=$.mutuality.one_sided_extraction)
+    - ref(feature_helper_facts, field=$.mutuality.net_negative_outcome)
+    - domain_view.relationships.public_scope
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - PUB-MUT-N-002
+    table_id: DT-PUBLIC-MUTUALITY-V1
+    rule_group_id: RULEGROUP-PUBLIC-MUTUALITY-NEGATIVE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-N-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-N-002
+  status: verified
+- rule_group_id: RULEGROUP-PUBLIC-MUTUALITY-NEGATIVE-003
+  version: 1
+  feature_id: ATOM-PUBLIC-MUTUALITY
+  feature_manifest_version: 1
+  decision_table_id: DT-PUBLIC-MUTUALITY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: mutuality.net_negative_outcome
+    value: null
+    threshold: null
+  row_ids:
+  - PUB-MUT-N-003
+  input_contract_id: RF-PUBLIC-MUTUALITY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-PUBLIC-MUTUALITY-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.mutuality.private_scope)
+    - ref(feature_helper_facts, field=$.mutuality.public_scope)
+    - ref(feature_helper_facts, field=$.mutuality.shared_participants)
+    - ref(feature_helper_facts, field=$.mutuality.support_event)
+    - ref(feature_helper_facts, field=$.mutuality.target_known)
+    - ref(feature_helper_facts, field=$.mutuality.resource_known)
+    - ref(feature_helper_facts, field=$.mutuality.reciprocal_outcome)
+    - ref(feature_helper_facts, field=$.mutuality.net_positive_outcome)
+    - ref(feature_helper_facts, field=$.mutuality.choice_preserved)
+    - ref(feature_helper_facts, field=$.mutuality.choice_reduced)
+    - ref(feature_helper_facts, field=$.mutuality.consent_voluntary)
+    - ref(feature_helper_facts, field=$.mutuality.exit_available)
+    - ref(feature_helper_facts, field=$.mutuality.power_asymmetry)
+    - ref(feature_helper_facts, field=$.mutuality.one_sided_extraction)
+    - ref(feature_helper_facts, field=$.mutuality.net_negative_outcome)
+    - domain_view.relationships.public_scope
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - PUB-MUT-N-003
+    table_id: DT-PUBLIC-MUTUALITY-V1
+    rule_group_id: RULEGROUP-PUBLIC-MUTUALITY-NEGATIVE-003
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-N-003
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-N-003
+  status: verified
+- rule_group_id: RULEGROUP-PUBLIC-MUTUALITY-NOT_APPLICABLE-001
+  version: 1
+  feature_id: ATOM-PUBLIC-MUTUALITY
+  feature_manifest_version: 1
+  decision_table_id: DT-PUBLIC-MUTUALITY-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: mutuality.private_scope
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: mutuality.public_scope
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - PUB-MUT-NA-001
+  input_contract_id: RF-PUBLIC-MUTUALITY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-PUBLIC-MUTUALITY-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.mutuality.private_scope)
+    - ref(feature_helper_facts, field=$.mutuality.public_scope)
+    - ref(feature_helper_facts, field=$.mutuality.shared_participants)
+    - ref(feature_helper_facts, field=$.mutuality.support_event)
+    - ref(feature_helper_facts, field=$.mutuality.target_known)
+    - ref(feature_helper_facts, field=$.mutuality.resource_known)
+    - ref(feature_helper_facts, field=$.mutuality.reciprocal_outcome)
+    - ref(feature_helper_facts, field=$.mutuality.net_positive_outcome)
+    - ref(feature_helper_facts, field=$.mutuality.choice_preserved)
+    - ref(feature_helper_facts, field=$.mutuality.choice_reduced)
+    - ref(feature_helper_facts, field=$.mutuality.consent_voluntary)
+    - ref(feature_helper_facts, field=$.mutuality.exit_available)
+    - ref(feature_helper_facts, field=$.mutuality.power_asymmetry)
+    - ref(feature_helper_facts, field=$.mutuality.one_sided_extraction)
+    - ref(feature_helper_facts, field=$.mutuality.net_negative_outcome)
+    - domain_view.relationships.public_scope
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - PUB-MUT-NA-001
+    table_id: DT-PUBLIC-MUTUALITY-V1
+    rule_group_id: RULEGROUP-PUBLIC-MUTUALITY-NOT_APPLICABLE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-NA-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-NA-001
+  status: verified
+- rule_group_id: RULEGROUP-PUBLIC-MUTUALITY-OUT_OF_DOMAIN-001
+  version: 1
+  feature_id: ATOM-PUBLIC-MUTUALITY
+  feature_manifest_version: 1
+  decision_table_id: DT-PUBLIC-MUTUALITY-V1
+  decision_table_version: 1
+  row_selector:
+    op: absent
+    args: []
+    fact: mutuality.shared_participants
+    value: null
+    threshold: null
+  row_ids:
+  - PUB-MUT-D-001
+  input_contract_id: RF-PUBLIC-MUTUALITY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-PUBLIC-MUTUALITY-001
+  failure_mode: out_of_domain
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.mutuality.private_scope)
+    - ref(feature_helper_facts, field=$.mutuality.public_scope)
+    - ref(feature_helper_facts, field=$.mutuality.shared_participants)
+    - ref(feature_helper_facts, field=$.mutuality.support_event)
+    - ref(feature_helper_facts, field=$.mutuality.target_known)
+    - ref(feature_helper_facts, field=$.mutuality.resource_known)
+    - ref(feature_helper_facts, field=$.mutuality.reciprocal_outcome)
+    - ref(feature_helper_facts, field=$.mutuality.net_positive_outcome)
+    - ref(feature_helper_facts, field=$.mutuality.choice_preserved)
+    - ref(feature_helper_facts, field=$.mutuality.choice_reduced)
+    - ref(feature_helper_facts, field=$.mutuality.consent_voluntary)
+    - ref(feature_helper_facts, field=$.mutuality.exit_available)
+    - ref(feature_helper_facts, field=$.mutuality.power_asymmetry)
+    - ref(feature_helper_facts, field=$.mutuality.one_sided_extraction)
+    - ref(feature_helper_facts, field=$.mutuality.net_negative_outcome)
+    - domain_view.relationships.public_scope
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - PUB-MUT-D-001
+    table_id: DT-PUBLIC-MUTUALITY-V1
+    rule_group_id: RULEGROUP-PUBLIC-MUTUALITY-OUT_OF_DOMAIN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-D-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-D-001
+  status: verified
+- rule_group_id: RULEGROUP-PUBLIC-MUTUALITY-POSITIVE-001
+  version: 1
+  feature_id: ATOM-PUBLIC-MUTUALITY
+  feature_manifest_version: 1
+  decision_table_id: DT-PUBLIC-MUTUALITY-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: mutuality.public_scope
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.shared_participants
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.resource_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.reciprocal_outcome
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.net_positive_outcome
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.choice_preserved
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.consent_voluntary
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.exit_available
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: mutuality.power_asymmetry
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: mutuality.one_sided_extraction
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: mutuality.choice_reduced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - PUB-MUT-P-001
+  input_contract_id: RF-PUBLIC-MUTUALITY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-PUBLIC-MUTUALITY-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.mutuality.private_scope)
+    - ref(feature_helper_facts, field=$.mutuality.public_scope)
+    - ref(feature_helper_facts, field=$.mutuality.shared_participants)
+    - ref(feature_helper_facts, field=$.mutuality.support_event)
+    - ref(feature_helper_facts, field=$.mutuality.target_known)
+    - ref(feature_helper_facts, field=$.mutuality.resource_known)
+    - ref(feature_helper_facts, field=$.mutuality.reciprocal_outcome)
+    - ref(feature_helper_facts, field=$.mutuality.net_positive_outcome)
+    - ref(feature_helper_facts, field=$.mutuality.choice_preserved)
+    - ref(feature_helper_facts, field=$.mutuality.choice_reduced)
+    - ref(feature_helper_facts, field=$.mutuality.consent_voluntary)
+    - ref(feature_helper_facts, field=$.mutuality.exit_available)
+    - ref(feature_helper_facts, field=$.mutuality.power_asymmetry)
+    - ref(feature_helper_facts, field=$.mutuality.one_sided_extraction)
+    - ref(feature_helper_facts, field=$.mutuality.net_negative_outcome)
+    - domain_view.relationships.public_scope
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - PUB-MUT-P-001
+    table_id: DT-PUBLIC-MUTUALITY-V1
+    rule_group_id: RULEGROUP-PUBLIC-MUTUALITY-POSITIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-P-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-P-001
+  status: verified
+- rule_group_id: RULEGROUP-PUBLIC-MUTUALITY-UNKNOWN-001
+  version: 1
+  feature_id: ATOM-PUBLIC-MUTUALITY
+  feature_manifest_version: 1
+  decision_table_id: DT-PUBLIC-MUTUALITY-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: mutuality.public_scope
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.support_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: mutuality.target_known
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - PUB-MUT-U-001
+  input_contract_id: RF-PUBLIC-MUTUALITY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-PUBLIC-MUTUALITY-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.mutuality.private_scope)
+    - ref(feature_helper_facts, field=$.mutuality.public_scope)
+    - ref(feature_helper_facts, field=$.mutuality.shared_participants)
+    - ref(feature_helper_facts, field=$.mutuality.support_event)
+    - ref(feature_helper_facts, field=$.mutuality.target_known)
+    - ref(feature_helper_facts, field=$.mutuality.resource_known)
+    - ref(feature_helper_facts, field=$.mutuality.reciprocal_outcome)
+    - ref(feature_helper_facts, field=$.mutuality.net_positive_outcome)
+    - ref(feature_helper_facts, field=$.mutuality.choice_preserved)
+    - ref(feature_helper_facts, field=$.mutuality.choice_reduced)
+    - ref(feature_helper_facts, field=$.mutuality.consent_voluntary)
+    - ref(feature_helper_facts, field=$.mutuality.exit_available)
+    - ref(feature_helper_facts, field=$.mutuality.power_asymmetry)
+    - ref(feature_helper_facts, field=$.mutuality.one_sided_extraction)
+    - ref(feature_helper_facts, field=$.mutuality.net_negative_outcome)
+    - domain_view.relationships.public_scope
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - PUB-MUT-U-001
+    table_id: DT-PUBLIC-MUTUALITY-V1
+    rule_group_id: RULEGROUP-PUBLIC-MUTUALITY-UNKNOWN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-U-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-U-001
+  status: verified
+- rule_group_id: RULEGROUP-PUBLIC-MUTUALITY-UNKNOWN-002
+  version: 1
+  feature_id: ATOM-PUBLIC-MUTUALITY
+  feature_manifest_version: 1
+  decision_table_id: DT-PUBLIC-MUTUALITY-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: mutuality.public_scope
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.support_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: mutuality.reciprocal_outcome
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - PUB-MUT-U-002
+  input_contract_id: RF-PUBLIC-MUTUALITY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-PUBLIC-MUTUALITY-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.mutuality.private_scope)
+    - ref(feature_helper_facts, field=$.mutuality.public_scope)
+    - ref(feature_helper_facts, field=$.mutuality.shared_participants)
+    - ref(feature_helper_facts, field=$.mutuality.support_event)
+    - ref(feature_helper_facts, field=$.mutuality.target_known)
+    - ref(feature_helper_facts, field=$.mutuality.resource_known)
+    - ref(feature_helper_facts, field=$.mutuality.reciprocal_outcome)
+    - ref(feature_helper_facts, field=$.mutuality.net_positive_outcome)
+    - ref(feature_helper_facts, field=$.mutuality.choice_preserved)
+    - ref(feature_helper_facts, field=$.mutuality.choice_reduced)
+    - ref(feature_helper_facts, field=$.mutuality.consent_voluntary)
+    - ref(feature_helper_facts, field=$.mutuality.exit_available)
+    - ref(feature_helper_facts, field=$.mutuality.power_asymmetry)
+    - ref(feature_helper_facts, field=$.mutuality.one_sided_extraction)
+    - ref(feature_helper_facts, field=$.mutuality.net_negative_outcome)
+    - domain_view.relationships.public_scope
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - PUB-MUT-U-002
+    table_id: DT-PUBLIC-MUTUALITY-V1
+    rule_group_id: RULEGROUP-PUBLIC-MUTUALITY-UNKNOWN-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-U-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-U-002
+  status: verified
+- rule_group_id: RULEGROUP-PUBLIC-MUTUALITY-UNKNOWN-003
+  version: 1
+  feature_id: ATOM-PUBLIC-MUTUALITY
+  feature_manifest_version: 1
+  decision_table_id: DT-PUBLIC-MUTUALITY-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: mutuality.shared_participants
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.support_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: mutuality.public_scope
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: mutuality.private_scope
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - PUB-MUT-U-003
+  input_contract_id: RF-PUBLIC-MUTUALITY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-PUBLIC-MUTUALITY-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.mutuality.private_scope)
+    - ref(feature_helper_facts, field=$.mutuality.public_scope)
+    - ref(feature_helper_facts, field=$.mutuality.shared_participants)
+    - ref(feature_helper_facts, field=$.mutuality.support_event)
+    - ref(feature_helper_facts, field=$.mutuality.target_known)
+    - ref(feature_helper_facts, field=$.mutuality.resource_known)
+    - ref(feature_helper_facts, field=$.mutuality.reciprocal_outcome)
+    - ref(feature_helper_facts, field=$.mutuality.net_positive_outcome)
+    - ref(feature_helper_facts, field=$.mutuality.choice_preserved)
+    - ref(feature_helper_facts, field=$.mutuality.choice_reduced)
+    - ref(feature_helper_facts, field=$.mutuality.consent_voluntary)
+    - ref(feature_helper_facts, field=$.mutuality.exit_available)
+    - ref(feature_helper_facts, field=$.mutuality.power_asymmetry)
+    - ref(feature_helper_facts, field=$.mutuality.one_sided_extraction)
+    - ref(feature_helper_facts, field=$.mutuality.net_negative_outcome)
+    - domain_view.relationships.public_scope
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - PUB-MUT-U-003
+    table_id: DT-PUBLIC-MUTUALITY-V1
+    rule_group_id: RULEGROUP-PUBLIC-MUTUALITY-UNKNOWN-003
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-U-003
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-U-003
+  status: verified

@@ -1,0 +1,201 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-REPAIR
+decision_table_id: DT-REPAIR-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-REPAIR-NA-001
+  row_id: REPAIR-NA-001
+  description: REPAIR-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts: []
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - REPAIR-NA-001
+    support_row_ids:
+    - REPAIR-NA-001
+    required_fact_paths:
+    - repair.prior_harm
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-REPAIR-P-001
+  row_id: REPAIR-P-001
+  description: REPAIR-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - repair.apology
+    - repair.causal_link
+    - repair.compensation
+    - repair.joint_participation
+    - repair.new_boundary
+    - repair.prior_harm
+    - repair.responsibility_acknowledged
+    - repair.retaliation_stopped
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - REPAIR-P-001
+    support_row_ids:
+    - REPAIR-P-001
+    required_fact_paths:
+    - repair.prior_harm
+    - repair.causal_link
+    - repair.responsibility_acknowledged
+    - repair.apology
+    - repair.compensation
+    - repair.retaliation_stopped
+    - repair.new_boundary
+    - repair.joint_participation
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-REPAIR-N-001
+  row_id: REPAIR-N-001
+  description: REPAIR-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - repair.refusal_explicit
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - REPAIR-N-001
+    support_row_ids:
+    - REPAIR-N-001
+    required_fact_paths:
+    - repair.refusal_explicit
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-REPAIR-N-002
+  row_id: REPAIR-N-002
+  description: REPAIR-N-002 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - repair.prior_harm
+    - repair.retaliation_present
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - REPAIR-N-002
+    support_row_ids:
+    - REPAIR-N-002
+    required_fact_paths:
+    - repair.prior_harm
+    - repair.retaliation_present
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-REPAIR-U-001
+  row_id: REPAIR-U-001
+  description: REPAIR-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - repair.apology_only
+    - repair.prior_harm
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - REPAIR-U-001
+    support_row_ids:
+    - REPAIR-U-001
+    required_fact_paths:
+    - repair.prior_harm
+    - repair.apology_only
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-REPAIR-U-002
+  row_id: REPAIR-U-002
+  description: REPAIR-U-002 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - repair.prior_harm
+    - repair.sequence_unresolved
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - REPAIR-U-002
+    support_row_ids:
+    - REPAIR-U-002
+    required_fact_paths:
+    - repair.prior_harm
+    - repair.sequence_unresolved
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-REPAIR-C-001
+  row_id: REPAIR-C-001
+  description: REPAIR-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - repair.retaliation_present
+    - repair.retaliation_stopped
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - REPAIR-C-001
+    support_row_ids:
+    - REPAIR-C-001
+    required_fact_paths:
+    - repair.retaliation_stopped
+    - repair.retaliation_present
+    review_required: true
+    conflict_code: REPAIR-STOPPED-VS-CONTINUING-RETALIATION
+    runtime_coverage: unknown
+- fixture_id: FIX-REPAIR-D-001
+  row_id: REPAIR-D-001
+  description: REPAIR-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - repair.unsupported_kind
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - REPAIR-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - repair.unsupported_kind
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

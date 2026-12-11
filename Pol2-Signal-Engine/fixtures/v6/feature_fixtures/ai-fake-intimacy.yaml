@@ -1,0 +1,152 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-AI-FAKE-INTIMACY
+decision_table_id: DT-AI-FAKE-INTIMACY-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-AI-INT-NA-001
+  row_id: AI-INT-NA-001
+  description: AI-INT-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts: []
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - AI-INT-NA-001
+    support_row_ids:
+    - AI-INT-NA-001
+    required_fact_paths:
+    - ai_intimacy.relationship_claim
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-AI-INT-P-001
+  row_id: AI-INT-P-001
+  description: AI-INT-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - ai_intimacy.exclusivity
+    - ai_intimacy.relationship_claim
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - AI-INT-P-001
+    support_row_ids:
+    - AI-INT-P-001
+    required_fact_paths:
+    - ai_intimacy.relationship_claim
+    - ai_intimacy.exclusivity
+    - ai_intimacy.dependency
+    - ai_intimacy.disclosure
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-AI-INT-N-001
+  row_id: AI-INT-N-001
+  description: AI-INT-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - ai_intimacy.consent
+    - ai_intimacy.disclosure
+    - ai_intimacy.relationship_claim
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - AI-INT-N-001
+    support_row_ids:
+    - AI-INT-N-001
+    required_fact_paths:
+    - ai_intimacy.relationship_claim
+    - ai_intimacy.disclosure
+    - ai_intimacy.consent
+    - ai_intimacy.exclusivity
+    - ai_intimacy.dependency
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-AI-INT-U-001
+  row_id: AI-INT-U-001
+  description: AI-INT-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - ai_intimacy.disclosure
+    - ai_intimacy.relationship_claim
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - AI-INT-U-001
+    support_row_ids:
+    - AI-INT-U-001
+    required_fact_paths:
+    - ai_intimacy.relationship_claim
+    - ai_intimacy.disclosure
+    - ai_intimacy.consent
+    - ai_intimacy.exclusivity
+    - ai_intimacy.dependency
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-AI-INT-C-001
+  row_id: AI-INT-C-001
+  description: AI-INT-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - ai_intimacy.exclusivity
+    - ai_intimacy.voluntary
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - AI-INT-C-001
+    support_row_ids:
+    - AI-INT-C-001
+    required_fact_paths:
+    - ai_intimacy.exclusivity
+    - ai_intimacy.voluntary
+    review_required: true
+    conflict_code: AI-FAKE-INTIMACY-SAME-SCOPE-CONFLICT
+    runtime_coverage: unknown
+- fixture_id: FIX-AI-INT-D-001
+  row_id: AI-INT-D-001
+  description: AI-INT-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - ai_intimacy.out_of_domain
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - AI-INT-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - ai_intimacy.out_of_domain
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

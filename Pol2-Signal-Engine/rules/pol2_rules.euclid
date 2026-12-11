@@ -1,0 +1,13 @@
+relation_analysis_incomplete($case) IF relation_presence($case, unknown) # rule: POL2-REL-UNKNOWN-EVIDENCE-001
+relation_analysis_incomplete($case) IF relation_presence($case, present) AND relation_conclusion_status($case, no_conclusive) # rule: POL2-REL-UNKNOWN-EVIDENCE-001
+case_type($case, unknown) IF relation_presence($case, present) AND relation_analysis_incomplete($case) # rule: POL2-UNKNOWN-EVIDENCE-001
+case_type($case, neutral) IF relation_presence($case, none) # rule: POL2-NEUTRAL-001
+case_type($case, unknown) IF relation_presence($case, unknown) # rule: POL2-RELUNKNOWN-001
+case_type($case, absent) IF relation_presence($case, present) AND response_presence($case, none) AND interference($case, noise) # rule: POL2-ABSENT-001
+case_type($case, absent) IF relation_presence($case, present) AND response_presence($case, none) AND interference($case, illness) # rule: POL2-ABSENT-002
+case_type($case, absent) IF relation_presence($case, present) AND response_presence($case, none) AND interference($case, misunderstanding) # rule: POL2-ABSENT-003
+case_type($case, hate2_signal) IF relation_presence($case, present) AND coercive_control($case, present) AND autonomy_restriction($case, present) # rule: POL2-STATE-002
+case_type($case, hate2_signal) IF relation_presence($case, present) AND autonomy_restriction($case, present) # rule: POL2-STATE-002
+case_type($case, love2_signal) IF relation_presence($case, present) AND mutual_benefit($case, present) AND care_expression($case, present) AND coercive_control($case, not_present) AND autonomy_restriction($case, not_present) # rule: POL2-STATE-001
+case_type($case, unknown) IF relation_presence($case, present) AND coercive_control($case, present) AND autonomy_restriction($case, not_present) # rule: POL2-CONFLICT-AUTONOMY-001
+case_type($case, unknown) IF relation_presence($case, present) AND coercive_control($case, present) AND coercive_control($case, not_present) # rule: POL2-CONFLICT-AUTONOMY-001

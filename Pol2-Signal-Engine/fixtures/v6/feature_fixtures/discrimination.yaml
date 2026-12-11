@@ -1,0 +1,188 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-DISCRIMINATION
+decision_table_id: DT-DISCRIMINATION-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-DISCRIM-NA-001
+  row_id: DISCRIM-NA-001
+  description: DISCRIM-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts: []
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - DISCRIM-NA-001
+    support_row_ids:
+    - DISCRIM-NA-001
+    required_fact_paths:
+    - discrimination.decision_event
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-DISCRIM-P-001
+  row_id: DISCRIM-P-001
+  description: DISCRIM-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - discrimination.allocation_event
+    - discrimination.causal_link
+    - discrimination.comparable_group
+    - discrimination.decision_event
+    - discrimination.differential_treatment
+    - discrimination.protected_feature_evidence
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - DISCRIM-P-001
+    support_row_ids:
+    - DISCRIM-P-001
+    required_fact_paths:
+    - discrimination.decision_event
+    - discrimination.comparable_group
+    - discrimination.differential_treatment
+    - discrimination.protected_feature_evidence
+    - discrimination.causal_link
+    - discrimination.allocation_event
+    - discrimination.membership_decision
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DISCRIM-N-001
+  row_id: DISCRIM-N-001
+  description: DISCRIM-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - discrimination.comparable_group
+    - discrimination.decision_event
+    - discrimination.differential_treatment
+    - discrimination.legitimate_reason
+    - discrimination.reason_record
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - DISCRIM-N-001
+    support_row_ids:
+    - DISCRIM-N-001
+    required_fact_paths:
+    - discrimination.decision_event
+    - discrimination.comparable_group
+    - discrimination.differential_treatment
+    - discrimination.legitimate_reason
+    - discrimination.reason_record
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DISCRIM-U-001
+  row_id: DISCRIM-U-001
+  description: DISCRIM-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - discrimination.decision_event
+    - discrimination.differential_treatment
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - DISCRIM-U-001
+    support_row_ids:
+    - DISCRIM-U-001
+    required_fact_paths:
+    - discrimination.decision_event
+    - discrimination.differential_treatment
+    - discrimination.comparable_group
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-DISCRIM-U-002
+  row_id: DISCRIM-U-002
+  description: DISCRIM-U-002 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - discrimination.comparable_group
+    - discrimination.decision_event
+    - discrimination.differential_treatment
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - DISCRIM-U-002
+    support_row_ids:
+    - DISCRIM-U-002
+    required_fact_paths:
+    - discrimination.decision_event
+    - discrimination.comparable_group
+    - discrimination.differential_treatment
+    - discrimination.protected_feature_evidence
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-DISCRIM-C-001
+  row_id: DISCRIM-C-001
+  description: DISCRIM-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - discrimination.differential_treatment
+    - discrimination.legitimate_reason
+    - discrimination.protected_feature_evidence
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - DISCRIM-C-001
+    support_row_ids:
+    - DISCRIM-C-001
+    required_fact_paths:
+    - discrimination.differential_treatment
+    - discrimination.protected_feature_evidence
+    - discrimination.legitimate_reason
+    review_required: true
+    conflict_code: DISCRIMINATION-PROTECTED-FEATURE-VS-LEGITIMATE-REASON
+    runtime_coverage: unknown
+- fixture_id: FIX-DISCRIM-D-001
+  row_id: DISCRIM-D-001
+  description: DISCRIM-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - discrimination.unsupported_kind
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - DISCRIM-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - discrimination.unsupported_kind
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

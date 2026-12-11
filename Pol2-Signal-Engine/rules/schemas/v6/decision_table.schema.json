@@ -1,0 +1,493 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-v6-decision-table-v1",
+  "title": "PoL2 v6 Decision Table",
+  "$ref": "#/$defs/decision_table",
+  "$defs": {
+    "aggregate_to": {
+      "enum": [
+        "case",
+        "document_set",
+        "other"
+      ],
+      "title": "AggregateTo",
+      "type": "string"
+    },
+    "cross_scope_aggregation_mode": {
+      "enum": [
+        "any_present",
+        "all_present",
+        "any_violation",
+        "explicit_custom"
+      ],
+      "title": "CrossScopeAggregationMode",
+      "type": "string"
+    },
+    "decision_row": {
+      "additionalProperties": false,
+      "properties": {
+        "row_id": {
+          "minLength": 1,
+          "title": "Row Id",
+          "type": "string"
+        },
+        "row_type": {
+          "$ref": "#/$defs/row_type"
+        },
+        "when": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/expression_a_s_t"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "result": {
+          "$ref": "#/$defs/decision_row_result"
+        },
+        "required_fact_set_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Fact Set Refs",
+          "type": "array"
+        },
+        "theory_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Theory Refs",
+          "type": "array"
+        },
+        "rule_group_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Rule Group Ids",
+          "type": "array"
+        },
+        "fixture_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Fixture Refs",
+          "type": "array"
+        },
+        "row_binding_status": {
+          "$ref": "#/$defs/row_binding_status"
+        },
+        "priority": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Priority"
+        },
+        "evaluation_order_hint": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Evaluation Order Hint"
+        }
+      },
+      "required": [
+        "row_id",
+        "row_type",
+        "when",
+        "result",
+        "required_fact_set_refs",
+        "theory_refs",
+        "rule_group_ids",
+        "fixture_refs",
+        "row_binding_status",
+        "priority",
+        "evaluation_order_hint"
+      ],
+      "title": "DecisionRow",
+      "type": "object"
+    },
+    "decision_row_result": {
+      "additionalProperties": false,
+      "properties": {
+        "table_outcome": {
+          "enum": [
+            "present",
+            "not_present",
+            "unknown",
+            "not_applicable",
+            "not_covered"
+          ],
+          "title": "Table Outcome",
+          "type": "string"
+        },
+        "review_required": {
+          "title": "Review Required",
+          "type": "boolean"
+        },
+        "conflict_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Conflict Code"
+        }
+      },
+      "required": [
+        "table_outcome",
+        "review_required",
+        "conflict_code"
+      ],
+      "title": "DecisionRowResult",
+      "type": "object"
+    },
+    "empty_set_policy": {
+      "enum": [
+        "not_applicable",
+        "unknown",
+        "explicit_custom"
+      ],
+      "title": "EmptySetPolicy",
+      "type": "string"
+    },
+    "evaluation_scope_kind": {
+      "enum": [
+        "claim",
+        "event",
+        "relationship",
+        "decision",
+        "entity",
+        "production",
+        "ecology",
+        "case",
+        "document",
+        "document_set"
+      ],
+      "title": "EvaluationScopeKind",
+      "type": "string"
+    },
+    "expression_a_s_t": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "$ref": "#/$defs/expression_operator"
+        },
+        "args": {
+          "items": {
+            "$ref": "#/$defs/expression_a_s_t"
+          },
+          "title": "Args",
+          "type": "array"
+        },
+        "fact": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fact"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold"
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "title": "ExpressionAST",
+      "type": "object"
+    },
+    "expression_operator": {
+      "enum": [
+        "and",
+        "or",
+        "not",
+        "eq",
+        "neq",
+        "in",
+        "gt",
+        "gte",
+        "lt",
+        "lte",
+        "exists",
+        "absent",
+        "member",
+        "count_eq",
+        "count_ge",
+        "count_le",
+        "same_scope",
+        "relation_exists",
+        "time_before",
+        "time_after"
+      ],
+      "title": "ExpressionOperator",
+      "type": "string"
+    },
+    "intra_scope_conflict_policy": {
+      "enum": [
+        "fixed-v1",
+        "explicit_custom"
+      ],
+      "title": "IntraScopeConflictPolicy",
+      "type": "string"
+    },
+    "row_binding_status": {
+      "enum": [
+        "draft",
+        "rule_linked",
+        "fixture_linked",
+        "verified",
+        "blocked"
+      ],
+      "title": "RowBindingStatus",
+      "type": "string"
+    },
+    "row_type": {
+      "enum": [
+        "NA",
+        "P",
+        "N",
+        "U",
+        "C",
+        "D"
+      ],
+      "title": "RowType",
+      "type": "string"
+    },
+    "table_status": {
+      "enum": [
+        "draft",
+        "partial",
+        "full",
+        "verified",
+        "blocked"
+      ],
+      "title": "TableStatus",
+      "type": "string"
+    },
+    "decision_table": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "decision_table_id": {
+          "minLength": 1,
+          "title": "Decision Table Id",
+          "type": "string"
+        },
+        "decision_table_version": {
+          "minimum": 1,
+          "title": "Decision Table Version",
+          "type": "integer"
+        },
+        "feature_id": {
+          "minLength": 1,
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "feature_manifest_version": {
+          "minimum": 1,
+          "title": "Feature Manifest Version",
+          "type": "integer"
+        },
+        "input_contract_id": {
+          "minLength": 1,
+          "title": "Input Contract Id",
+          "type": "string"
+        },
+        "evaluation_scope_kind": {
+          "$ref": "#/$defs/evaluation_scope_kind"
+        },
+        "evaluation_scope_id_selector": {
+          "minLength": 1,
+          "title": "Evaluation Scope Id Selector",
+          "type": "string"
+        },
+        "aggregate_to": {
+          "$ref": "#/$defs/aggregate_to"
+        },
+        "intra_scope_conflict_policy": {
+          "$ref": "#/$defs/intra_scope_conflict_policy"
+        },
+        "cross_scope_aggregation_mode": {
+          "$ref": "#/$defs/cross_scope_aggregation_mode"
+        },
+        "empty_set_policy": {
+          "$ref": "#/$defs/empty_set_policy"
+        },
+        "input_dimension_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Input Dimension Refs",
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/decision_row"
+          },
+          "minItems": 6,
+          "title": "Rows",
+          "type": "array"
+        },
+        "default_in_domain": {
+          "const": "unknown",
+          "title": "Default In Domain",
+          "type": "string"
+        },
+        "default_out_of_domain": {
+          "const": "not_covered",
+          "title": "Default Out Of Domain",
+          "type": "string"
+        },
+        "outcome_mapping_ref": {
+          "minLength": 1,
+          "title": "Outcome Mapping Ref",
+          "type": "string"
+        },
+        "table_coverage_status": {
+          "$ref": "#/$defs/table_status"
+        },
+        "fact_schema_version": {
+          "minLength": 1,
+          "title": "Fact Schema Version",
+          "type": "string"
+        },
+        "expression_language_version": {
+          "minLength": 1,
+          "title": "Expression Language Version",
+          "type": "string"
+        },
+        "effective_from": {
+          "format": "date-time",
+          "title": "Effective From",
+          "type": "string"
+        },
+        "effective_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Effective To"
+        },
+        "supersedes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Supersedes"
+        }
+      },
+      "required": [
+        "schema_version",
+        "decision_table_id",
+        "decision_table_version",
+        "feature_id",
+        "feature_manifest_version",
+        "input_contract_id",
+        "evaluation_scope_kind",
+        "evaluation_scope_id_selector",
+        "aggregate_to",
+        "intra_scope_conflict_policy",
+        "cross_scope_aggregation_mode",
+        "empty_set_policy",
+        "input_dimension_refs",
+        "rows",
+        "default_in_domain",
+        "default_out_of_domain",
+        "outcome_mapping_ref",
+        "table_coverage_status",
+        "fact_schema_version",
+        "expression_language_version",
+        "effective_from",
+        "effective_to",
+        "supersedes"
+      ],
+      "type": "object",
+      "title": "DecisionTable"
+    }
+  }
+}

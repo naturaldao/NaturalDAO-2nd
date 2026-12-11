@@ -1,0 +1,618 @@
+schema_version: pol2-feature-manifest-v1
+feature_id: ATOM-DISTRIBUTION-JUSTICE
+family_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+version: 1
+status: frozen
+owner: Codex
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null
+definition: 公共或集体分配在明确分配单位和资源后，按可解释的需求或贡献依据执行，说明收益与负担并保证公平获取。
+not_judged:
+- 分配结果是否绝对平均。
+- 受益者是否受喜欢或具有道德魅力。
+- 需求和贡献的最终哲学排序。
+- 单次市场价格是否合理。
+- 非资源、非稀缺物品的普通信息告知。
+boundary_conditions:
+- 只有真实资源分配事项进入本原子。
+- 结果不等但依据公开、可解释且指向需求或贡献时，不自动进入否定路径。
+- 分配单位和资源对象必须可识别。
+- 收益与负担需要一起说明，隐性成本转嫁进入否定路径。
+- 明确偏袒、无依据分配或排除受益者进入 N，规则依据缺失进入 unknown。
+- 虚构、假设或讽刺场景中的分配为 not_covered。
+theory_source_refs:
+- anchor_id: TH-ATOM-DISTRIBUTION-JUSTICE-001
+  source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+  stable_anchor: 第6章; 第7章
+  status: verified
+theory_quote_refs:
+- quote_ref_id: TH-ATOM-DISTRIBUTION-JUSTICE-001-Q1
+  source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+  anchor_id: TH-ATOM-DISTRIBUTION-JUSTICE-001
+  quote_sha256: 212ff49d96abe92847e173c24ea85077d165279eb7bc87b2800da15df7ea4011
+  status: verified
+applicability_condition:
+  op: not
+  args:
+  - op: exists
+    args: []
+    fact: distribution.non_allocation_context
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+positive_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.resource_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.allocation_unit
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.rule_basis
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.need_basis
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.affected_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.benefit_burden_accounted
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.fair_access
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.resource_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.allocation_unit
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.rule_basis
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.contribution_basis
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.affected_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.benefit_burden_accounted
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.fair_access
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.resource_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.rule_basis
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.need_basis
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.affected_known
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.arbitrary
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.exclusion
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.hidden_burden
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+negative_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.arbitrary
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: exists
+        args: []
+        fact: distribution.exclusion
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: distribution.hidden_burden
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+unknown_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.resource_known
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.arbitrary
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.rule_basis
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.need_basis
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.contribution_basis
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.arbitrary
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.exclusion
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.hidden_burden
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+exception_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: distribution.allocation_event
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: distribution.rule_basis
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: distribution.arbitrary
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+out_of_domain_condition:
+  op: exists
+  args: []
+  fact: distribution.simulated
+  value: null
+  threshold: null
+feature_valence: positive_support
+state_semantics:
+  present: 'ATOM-DISTRIBUTION-JUSTICE present: 公共或集体分配在明确分配单位和资源后，按可解释的需求或贡献依据执行，说明收益与负担并保证公平获取'
+  not_present: 'ATOM-DISTRIBUTION-JUSTICE not_present: the explicit negative or exception path is supported.'
+  unknown: ATOM-DISTRIBUTION-JUSTICE is applicable but required facts, evidence, or conflict resolution are incomplete.
+  not_applicable: ATOM-DISTRIBUTION-JUSTICE applicability condition is false for this scope.
+  not_covered: ATOM-DISTRIBUTION-JUSTICE scope is outside the declared coverage.
+legal_conclusion: none
+review_true_cases:
+- DISTRIBUTION-JUSTICE-C-001
+- DISTRIBUTION-JUSTICE-D-001
+evaluation_scope_kind: decision
+evaluation_scope_id_selector: event_id
+aggregate_to: case
+cross_segment_policy: same_scope
+required_discourse_relation_types: []
+context_only_allowed_for: []
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: all_present
+empty_set_policy: not_applicable
+required_fact_sets:
+- schema_version: pol2-feature-input-contract-v1
+  fact_set_id: RF-DISTRIBUTION-JUSTICE-V1
+  feature_id: ATOM-DISTRIBUTION-JUSTICE
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  facts:
+  - fact_id: F-DISTRIBUTION-JUSTICE-001
+    selector: ref(feature_helper_facts, field=$.distribution.allocation_event)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DISTRIBUTION-JUSTICE-002
+    selector: ref(feature_helper_facts, field=$.distribution.resource_known)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DISTRIBUTION-JUSTICE-003
+    selector: ref(feature_helper_facts, field=$.distribution.allocation_unit)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DISTRIBUTION-JUSTICE-004
+    selector: ref(feature_helper_facts, field=$.distribution.rule_basis)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DISTRIBUTION-JUSTICE-005
+    selector: ref(feature_helper_facts, field=$.distribution.need_basis)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DISTRIBUTION-JUSTICE-006
+    selector: ref(feature_helper_facts, field=$.distribution.contribution_basis)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DISTRIBUTION-JUSTICE-007
+    selector: ref(feature_helper_facts, field=$.distribution.affected_known)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DISTRIBUTION-JUSTICE-008
+    selector: ref(feature_helper_facts, field=$.distribution.benefit_burden_accounted)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DISTRIBUTION-JUSTICE-009
+    selector: ref(feature_helper_facts, field=$.distribution.fair_access)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DISTRIBUTION-JUSTICE-010
+    selector: ref(feature_helper_facts, field=$.distribution.arbitrary)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DISTRIBUTION-JUSTICE-011
+    selector: ref(feature_helper_facts, field=$.distribution.exclusion)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DISTRIBUTION-JUSTICE-012
+    selector: ref(feature_helper_facts, field=$.distribution.hidden_burden)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DISTRIBUTION-JUSTICE-013
+    selector: ref(feature_helper_facts, field=$.distribution.simulated)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DISTRIBUTION-JUSTICE-014
+    selector: ref(feature_helper_facts, field=$.distribution.non_allocation_context)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.governance.allocation_records
+    selector: domain_view.governance.allocation_records
+    source_layer: domain_view
+    type: object
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+feature_dependencies: []
+decision_table_id: DT-DISTRIBUTION-JUSTICE-V1
+row_ids:
+- DISTRIBUTION-JUSTICE-NA-001
+- DISTRIBUTION-JUSTICE-P-001
+- DISTRIBUTION-JUSTICE-P-002
+- DISTRIBUTION-JUSTICE-P-003
+- DISTRIBUTION-JUSTICE-N-001
+- DISTRIBUTION-JUSTICE-N-002
+- DISTRIBUTION-JUSTICE-U-001
+- DISTRIBUTION-JUSTICE-U-002
+- DISTRIBUTION-JUSTICE-C-001
+- DISTRIBUTION-JUSTICE-D-001
+rule_group_ids:
+- RULEGROUP-DISTRIBUTION-JUSTICE-CONFLICT-001
+- RULEGROUP-DISTRIBUTION-JUSTICE-NEGATIVE-001
+- RULEGROUP-DISTRIBUTION-JUSTICE-NEGATIVE-002
+- RULEGROUP-DISTRIBUTION-JUSTICE-NOT_APPLICABLE-001
+- RULEGROUP-DISTRIBUTION-JUSTICE-OUT_OF_DOMAIN-001
+- RULEGROUP-DISTRIBUTION-JUSTICE-POSITIVE-001
+- RULEGROUP-DISTRIBUTION-JUSTICE-POSITIVE-002
+- RULEGROUP-DISTRIBUTION-JUSTICE-POSITIVE-003
+- RULEGROUP-DISTRIBUTION-JUSTICE-UNKNOWN-001
+- RULEGROUP-DISTRIBUTION-JUSTICE-UNKNOWN-002
+fixture_ids:
+- fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-NA-001
+- fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-P-001
+- fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-P-002
+- fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-P-003
+- fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-N-001
+- fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-N-002
+- fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-U-001
+- fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-U-002
+- fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-C-001
+- fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-D-001
+principle_coverage_refs:
+- PC-ATOM-DISTRIBUTION-JUSTICE-V1
+implementation_status: verified

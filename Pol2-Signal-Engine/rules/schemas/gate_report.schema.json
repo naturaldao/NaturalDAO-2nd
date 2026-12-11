@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-gate-report-v1",
+  "$comment": "Pydantic enforces: PASS metrics require status=compare(observed,operator,threshold); evidence_sha256 is SHA-256 of the canonical metric core without evidence_sha256.",
+  "title": "PoL2 release gate report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "gate_id",
+    "stage",
+    "candidate_id",
+    "dataset_id",
+    "status",
+    "metrics",
+    "blocking_reasons",
+    "evidence",
+    "runner_id",
+    "signed_at",
+    "signature",
+    "failure_action"
+  ],
+  "properties": {
+    "schema_version": {"const": "pol2-gate-report-v1"},
+    "gate_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9_-]{0,31}$"},
+    "stage": {"type": "string", "enum": ["RC0", "RC1", "RC2", "PRODUCTION"]},
+    "candidate_id": {"type": "string", "minLength": 1},
+    "dataset_id": {"type": "string", "minLength": 1},
+    "status": {"type": "string", "enum": ["PASS", "HOLD", "FAIL", "PAUSE_OR_REJECT"]},
+    "metrics": {"type": "array", "items": {"$ref": "#/$defs/metric"}},
+    "blocking_reasons": {"type": "array", "items": {"$ref": "#/$defs/blocking_reason"}},
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence_ref"}},
+    "runner_id": {"type": "string", "minLength": 1},
+    "signed_at": {"type": ["string", "null"], "format": "date-time"},
+    "signature": {"anyOf": [{"$ref": "#/$defs/signature"}, {"type": "null"}]},
+    "failure_action": {"type": "string", "minLength": 1}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "metric": {
+      "type": "object",
+      "x-pol2-derived": {
+        "status": "compare(observed, operator, threshold)",
+        "evidence_sha256": "sha256(canonical_json(metric without evidence_sha256))"
+      },
+      "additionalProperties": false,
+      "required": ["name", "split", "class", "numerator", "denominator", "observed", "threshold", "operator", "status", "evidence_sha256"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "split": {"type": "string", "minLength": 1},
+        "class": {"type": "string", "minLength": 1},
+        "numerator": {"type": "integer", "minimum": 0},
+        "denominator": {"type": "integer", "minimum": 0},
+        "observed": {"type": "number"},
+        "threshold": {"type": "number"},
+        "operator": {"type": "string", "enum": [">=", ">", "==", "!=", "<=", "<"]},
+        "status": {"type": "string", "enum": ["PASS", "FAIL"], "description": "Must equal compare(observed, operator, threshold)."},
+        "evidence_sha256": {"$ref": "#/$defs/sha256", "description": "SHA-256 over UTF-8 canonical JSON of all metric fields except evidence_sha256."}
+      }
+    },
+    "blocking_reason": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "scope_id", "message"],
+      "properties": {
+        "code": {"type": "string", "minLength": 1},
+        "scope_id": {"type": "string", "minLength": 1},
+        "message": {"type": "string", "minLength": 1}
+      }
+    },
+    "evidence_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key_id", "algorithm", "value"],
+      "properties": {
+        "key_id": {"type": "string", "minLength": 1},
+        "algorithm": {"type": "string", "minLength": 1},
+        "value": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

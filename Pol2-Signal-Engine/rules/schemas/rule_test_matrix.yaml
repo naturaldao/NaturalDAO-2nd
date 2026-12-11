@@ -1,0 +1,12 @@
+type: csv
+primary_key: fixture_id
+fields:
+  rule_id: {required: true}
+  feature_id: {required: true}
+  case_kind: {required: true, enum: [positive, negative, ambiguous, context, conflict]}
+  fixture_id: {required: true, unique: true}
+  expected_state: {required: true}
+  expected_case_type: {required: true}
+  engine: {required: true, enum: [native, prolog, both]}
+  proof_requirement: {required: true, type: json_object}
+  status: {required: true, enum: [generated, passing, failed, frozen, hold]}

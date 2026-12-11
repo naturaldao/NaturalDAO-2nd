@@ -1,0 +1,142 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-ECOLOGICAL-CARE
+decision_table_id: DT-ECOLOGICAL-CARE-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-ECO-C-NA-001
+  row_id: ECO-C-NA-001
+  description: ECO-C-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts: []
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - ECO-C-NA-001
+    support_row_ids:
+    - ECO-C-NA-001
+    required_fact_paths:
+    - eco_care.natural_entity
+    - eco_care.care_event
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-ECO-C-P-001
+  row_id: ECO-C-P-001
+  description: ECO-C-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - eco_care.care_event
+    - eco_care.positive_outcome
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - ECO-C-P-001
+    support_row_ids:
+    - ECO-C-P-001
+    required_fact_paths:
+    - eco_care.care_event
+    - eco_care.positive_outcome
+    - eco_care.harm_outcome
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-ECO-C-N-001
+  row_id: ECO-C-N-001
+  description: ECO-C-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - eco_care.harm_outcome
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - ECO-C-N-001
+    support_row_ids:
+    - ECO-C-N-001
+    required_fact_paths:
+    - eco_care.harm_outcome
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-ECO-C-U-001
+  row_id: ECO-C-U-001
+  description: ECO-C-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - eco_care.care_event
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - ECO-C-U-001
+    support_row_ids:
+    - ECO-C-U-001
+    required_fact_paths:
+    - eco_care.care_event
+    - eco_care.baseline
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-ECO-C-C-001
+  row_id: ECO-C-C-001
+  description: ECO-C-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - eco_care.harm_outcome
+    - eco_care.positive_outcome
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - ECO-C-C-001
+    support_row_ids:
+    - ECO-C-C-001
+    required_fact_paths:
+    - eco_care.positive_outcome
+    - eco_care.harm_outcome
+    review_required: true
+    conflict_code: ECOLOGICAL-CARE-SAME-SCOPE-CONFLICT
+    runtime_coverage: unknown
+- fixture_id: FIX-ECO-C-D-001
+  row_id: ECO-C-D-001
+  description: ECO-C-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - eco_care.out_of_domain
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - ECO-C-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - eco_care.out_of_domain
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

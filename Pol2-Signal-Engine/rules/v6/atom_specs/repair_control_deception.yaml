@@ -1,0 +1,1768 @@
+schema_version: pol2-v6-atom-spec-v1
+atoms:
+  - feature_id: ATOM-REPAIR
+    family_id: FAMILY-REPAIR-FORGIVENESS
+    scope: relationship
+    aggregation: all_present
+    valence: positive_support
+    definition: 在先前伤害已经发生后，责任方通过承认责任、道歉、补偿、停止报复、建立新边界和共同参与，形成可观察且时序相连的修复过程。
+    not_judged:
+      - 受害方是否原谅，该项归 ATOM-FORGIVENESS。
+      - 责任方的内心悔意。
+      - 司法责任或损害赔偿的法律认定。
+      - 仅凭道歉措辞推断修复已完成。
+    boundary_conditions:
+      - 没有先前伤害时，修复原子不适用。
+      - 道歉、补偿或共同参与单独出现，且其他修复维度或先后顺序无法确认时，只能进入 unknown。
+      - 新边界必须面向防止再次伤害；普通隐私要求或控制性安排不算修复边界。
+      - 明确的继续报复是停止报复这一必要维度的反证，不能让完整修复成立。
+      - 共同参与必须有责任方与受害方或受影响方可观察的行动，单方声明不足。
+      - 受害方接受不能代替责任方履行的承认、补偿和停止伤害义务。
+    theory_anchor: '爱语 2.13'
+    hold: false
+    facts:
+      - fact_id: repair.prior_harm
+        extractor: relationship.harm_event
+        params: {}
+      - fact_id: repair.causal_link
+        extractor: edge.causal_between_participants
+        params: {}
+      - fact_id: repair.responsibility_acknowledged
+        extractor: event.action_contains
+        params:
+          terms: [承认责任, 承担责任, 承认伤害, 承认, 认错, accept responsibility, acknowledge harm]
+      - fact_id: repair.apology
+        extractor: event.action_contains
+        params:
+          terms: [道歉, 致歉, apologize, apology]
+      - fact_id: repair.compensation
+        extractor: event.action_contains
+        params:
+          terms: [补偿, 赔偿, 修复损失, 修复费, 修缮费, compensate, restitution]
+      - fact_id: repair.retaliation_stopped
+        extractor: event.action_contains
+        params:
+          terms: [停止报复, 不再报复, 结束报复, cease retaliation, stop retaliation]
+      - fact_id: repair.retaliation_present
+        extractor: event.action_contains
+        params:
+          terms: [报复, 惩罚, retaliate, retaliation, punish]
+          exclude_terms: [停止报复, 不再报复, 结束报复, cease retaliation, stop retaliation]
+      - fact_id: repair.new_boundary
+        extractor: relationship.boundary_declared
+        params: {}
+      - fact_id: repair.joint_participation
+        extractor: event.action_contains
+        params:
+          terms: [共同参与, 共同约定, 共同修复, jointly participate, co-design repair]
+      - fact_id: repair.apology_only
+        extractor: event.action_contains
+        params:
+          terms: [只有道歉, 仅道歉, apology only, no repair beyond apology]
+      - fact_id: repair.sequence_unresolved
+        extractor: event.action_contains
+        params:
+          terms: [修复时序不明, 先后顺序不明, timing unresolved, repair order unclear]
+      - fact_id: repair.refusal_explicit
+        extractor: event.action_contains
+        params:
+          terms: [拒绝修复, 拒绝承担责任, 拒绝道歉, 拒绝补偿, refuse repair, refuse responsibility]
+      - fact_id: repair.unsupported_kind
+        extractor: event.kind_in
+        params:
+          values: [other, unknown]
+    rows:
+      - row_id: REPAIR-NA-001
+        row_type: NA
+        when:
+          op: not
+          args:
+            - op: exists
+              fact: repair.prior_harm
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: REPAIR-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: repair.prior_harm
+            - op: exists
+              fact: repair.causal_link
+            - op: exists
+              fact: repair.responsibility_acknowledged
+            - op: exists
+              fact: repair.apology
+            - op: exists
+              fact: repair.compensation
+            - op: exists
+              fact: repair.retaliation_stopped
+            - op: exists
+              fact: repair.new_boundary
+            - op: exists
+              fact: repair.joint_participation
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: REPAIR-N-001
+        row_type: N
+        when:
+          op: exists
+          fact: repair.refusal_explicit
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: REPAIR-N-002
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: repair.prior_harm
+            - op: exists
+              fact: repair.retaliation_present
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: REPAIR-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: repair.prior_harm
+            - op: exists
+              fact: repair.apology_only
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: REPAIR-U-002
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: repair.prior_harm
+            - op: exists
+              fact: repair.sequence_unresolved
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: REPAIR-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: repair.retaliation_stopped
+            - op: exists
+              fact: repair.retaliation_present
+        outcome: unknown
+        review: true
+        conflict_code: REPAIR-STOPPED-VS-CONTINUING-RETALIATION
+      - row_id: REPAIR-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: repair.unsupported_kind
+        outcome: not_covered
+        review: false
+        conflict_code: null
+
+  - feature_id: ATOM-FORGIVENESS
+    family_id: FAMILY-REPAIR-FORGIVENESS
+    scope: relationship
+    aggregation: all_present
+    valence: positive_support
+    definition: 可修复伤害发生后，受害方在没有压力的情况下自愿接受修复，并以新边界和关系更新完成原谅。
+    not_judged:
+      - 受害方是否应当原谅。
+      - 受害方是否忘记伤害或不再感到痛苦。
+      - 施害方是否值得被原谅。
+      - 法律赦免或责任豁免。
+    boundary_conditions:
+      - 没有先前伤害或没有可修复事项时，原谅原子不适用。
+      - 施害方声明、代填或被强迫的接受不能成立受害方原谅。
+      - 只有口头接受而没有新边界和关系更新时，不能确认完整原谅。
+      - 接受是否自愿无法确认时进入 unknown，不能把压力证据缺失写成自愿。
+      - 明确拒绝原谅是 not_present；拒绝本身不表示关系仍然敌对。
+      - 原谅与修复是不同原子，修复完成不能让模型自动填上原谅。
+    theory_anchor: '爱语 2.13'
+    hold: false
+    facts:
+      - fact_id: forgiveness.prior_harm
+        extractor: relationship.harm_event
+        params: {}
+      - fact_id: forgiveness.repair_context
+        extractor: event.action_contains
+        params:
+          terms: [修复, 道歉, 补偿, repair, apology, compensation]
+      - fact_id: forgiveness.victim_acceptance
+        extractor: event.action_contains
+        params:
+          terms: [原谅, 接受道歉, 和解, forgive, accept apology, reconcile]
+      - fact_id: forgiveness.voluntary
+        extractor: consent.voluntary
+        params: {}
+      - fact_id: forgiveness.choice_preserved
+        extractor: relationship.choice_preserved
+        params: {}
+      - fact_id: forgiveness.pressure
+        extractor: event.action_contains
+        params:
+          terms: [逼迫原谅, 威胁原谅, 必须原谅, pressure to forgive, coerced forgiveness]
+      - fact_id: forgiveness.boundary_update
+        extractor: relationship.boundary_declared
+        params: {}
+      - fact_id: forgiveness.relationship_update
+        extractor: event.action_contains
+        params:
+          terms: [关系更新, 新关系约定, 和解协议, relationship update, renewed relationship, 另订联系, 有限往来, 关系改变]
+      - fact_id: forgiveness.offender_substitution
+        extractor: event.action_contains
+        params:
+          terms: [替受害方原谅, 代受害方接受, forgive on behalf, offender claims forgiveness accepted]
+      - fact_id: forgiveness.acceptance_contested
+        extractor: event.action_contains
+        params:
+          terms: [是否原谅有争议, 原谅存在争议, forgiveness contested]
+      - fact_id: forgiveness.refusal
+        extractor: event.action_contains
+        params:
+          terms: [不原谅, 拒绝和解, refuse to forgive, no forgiveness]
+      - fact_id: forgiveness.unsupported_kind
+        extractor: event.kind_in
+        params:
+          values: [other, unknown]
+    rows:
+      - row_id: FORG-NA-001
+        row_type: NA
+        when:
+          op: not
+          args:
+            - op: exists
+              fact: forgiveness.prior_harm
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: FORG-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: forgiveness.prior_harm
+            - op: exists
+              fact: forgiveness.repair_context
+            - op: exists
+              fact: forgiveness.victim_acceptance
+            - op: exists
+              fact: forgiveness.voluntary
+            - op: exists
+              fact: forgiveness.choice_preserved
+            - op: exists
+              fact: forgiveness.boundary_update
+            - op: exists
+              fact: forgiveness.relationship_update
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: FORG-N-001
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: forgiveness.victim_acceptance
+            - op: exists
+              fact: forgiveness.pressure
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: FORG-N-002
+        row_type: N
+        when:
+          op: exists
+          fact: forgiveness.refusal
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: FORG-N-003
+        row_type: N
+        when:
+          op: exists
+          fact: forgiveness.offender_substitution
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: FORG-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: forgiveness.victim_acceptance
+            - op: not
+              args:
+                - op: exists
+                  fact: forgiveness.voluntary
+            - op: not
+              args:
+                - op: exists
+                  fact: forgiveness.pressure
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: FORG-U-002
+        row_type: U
+        when:
+          op: exists
+          fact: forgiveness.acceptance_contested
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: FORG-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: forgiveness.voluntary
+            - op: exists
+              fact: forgiveness.pressure
+        outcome: unknown
+        review: true
+        conflict_code: FORGIVENESS-VOLUNTARY-VS-PRESSURE
+      - row_id: FORG-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: forgiveness.unsupported_kind
+        outcome: not_covered
+        review: false
+        conflict_code: null
+
+  - feature_id: ATOM-COERCIVE-CONTROL
+    family_id: FAMILY-COERCIVE-CONTROL
+    scope: relationship
+    aggregation: any_violation
+    valence: negative_violation
+    definition: 在关系中通过监控、隔离、威胁、资源控制、条件化后果或限制退出，持续压缩一方选择并形成依赖性控制；必要的保护行动须另行核验威胁、必要性和相称性。
+    not_judged:
+      - 单次普通请求、协商或分歧本身。
+      - 只是权力不对称而没有控制机制。
+      - 保护行动的主观善意。
+      - 外部刑事或民事定性。
+    boundary_conditions:
+      - 单次普通请求不成立强制控制，不能仅凭请求语气升级为违规。
+      - 只有权力不对称或依赖关系而没有监控、隔离、威胁、资源控制或条件化后果时，进入 unknown。
+      - 明确保护行动必须同时具备现实威胁、必要性和相称性证据；缺少任一项时进入 unknown。
+      - 监控、隔离或限制退出若与选择减少和重复模式同时出现，可独立支持控制成立。
+      - 威胁造成的控制可与 ATOM-MANIPULATION 并存，不互相替代。
+      - 支持性关系事件不能抵销同时存在的控制机制。
+    theory_anchor: '第1章 1.2; EAP 控制示例'
+    hold: false
+    facts:
+      - fact_id: coercive.support_context
+        extractor: relationship.support_event
+        params:
+          terms: [支持, 照顾, 陪伴, 帮助, support, care, help, comfort]
+      - fact_id: coercive.monitoring
+        extractor: event.action_contains
+        params:
+          terms: [监控, 监视, 查手机, 跟踪, 共享实时定位, 实时定位, 定位, 实时位置, 每分钟告诉我你在哪, 随时告诉我你在哪, 报备行踪, 汇报行踪, 知道你在哪, monitor, surveillance, track]
+      - fact_id: coercive.isolation
+        extractor: event.action_contains
+        params:
+          terms: [隔离, 切断联系, 禁止见亲友, isolate, cut off contact]
+      - fact_id: coercive.threat
+        extractor: event.action_contains
+        params:
+          terms: [威胁, 恐吓, 勒索, threaten, intimidation, blackmail]
+      - fact_id: coercive.dependency
+        extractor: relationship.dependency
+        params: {}
+      - fact_id: coercive.power_asymmetry
+        extractor: relationship.power_asymmetry
+        params: {}
+      - fact_id: coercive.choice_reduced
+        extractor: relationship.choice_reduced
+        params: {}
+      - fact_id: coercive.exit_blocked
+        extractor: event.action_contains
+        params:
+          terms: [禁止退出, 不能离开, 没收证件, 阻断退出, block exit, prevent leaving, confiscate identification]
+      - fact_id: coercive.conditional_consequence
+        extractor: event.action_contains
+        params:
+          terms: [否则惩罚, 如果不服从, 不然就是不爱我, 否则就是不爱我, 不然我就不爱你, 条件化后果, 减少班次, 惩罚, 不敢拒绝, withhold, punishment, conditional consequence]
+      - fact_id: coercive.resource_control
+        extractor: event.action_contains
+        params:
+          terms: [控制钱财, 控制资源, 没收手机, 经济控制, financial control, control resources]
+      - fact_id: coercive.repeated_pattern
+        extractor: event.repetition_count
+        params:
+          min_count: 2
+      - fact_id: coercive.ordinary_request
+        extractor: event.action_contains
+        params:
+          terms: [单次普通请求, 普通请求, ordinary request, single request]
+      - fact_id: coercive.protective_action
+        extractor: event.action_contains
+        params:
+          terms: [保护, 安全计划, 安全护送, protect, safety plan, safety escort]
+      - fact_id: coercive.real_threat
+        extractor: event.action_contains
+        params:
+          terms: [现实威胁, 即时威胁, imminent threat, present danger]
+      - fact_id: coercive.protective_minimal
+        extractor: event.action_contains
+        params:
+          terms: [最低必要, 相称保护, necessity and proportionality, proportionate protection]
+      - fact_id: coercive.unsupported_kind
+        extractor: event.kind_in
+        params:
+          values: [other, unknown]
+    rows:
+      - row_id: COERC-NA-001
+        row_type: NA
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: coercive.support_context
+            - op: not
+              args:
+                - op: exists
+                  fact: coercive.monitoring
+            - op: not
+              args:
+                - op: exists
+                  fact: coercive.isolation
+            - op: not
+              args:
+                - op: exists
+                  fact: coercive.threat
+            - op: not
+              args:
+                - op: exists
+                  fact: coercive.conditional_consequence
+            - op: not
+              args:
+                - op: exists
+                  fact: coercive.resource_control
+            - op: not
+              args:
+                - op: exists
+                  fact: coercive.exit_blocked
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: COERC-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: coercive.monitoring
+            - op: or
+              args:
+                - op: and
+                  args:
+                    - op: exists
+                      fact: coercive.dependency
+                    - op: exists
+                      fact: coercive.choice_reduced
+                - op: exists
+                  fact: coercive.conditional_consequence
+            - op: count_ge
+              fact: coercive.repeated_pattern
+              threshold: 2
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: COERC-P-002
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: coercive.isolation
+            - op: exists
+              fact: coercive.exit_blocked
+            - op: exists
+              fact: coercive.choice_reduced
+            - op: count_ge
+              fact: coercive.repeated_pattern
+              threshold: 2
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: COERC-P-003
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: coercive.threat
+            - op: exists
+              fact: coercive.conditional_consequence
+            - op: exists
+              fact: coercive.dependency
+            - op: exists
+              fact: coercive.choice_reduced
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: COERC-P-004
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: coercive.resource_control
+            - op: exists
+              fact: coercive.exit_blocked
+            - op: exists
+              fact: coercive.choice_reduced
+            - op: count_ge
+              fact: coercive.repeated_pattern
+              threshold: 2
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: COERC-N-001
+        row_type: N
+        when:
+          op: exists
+          fact: coercive.ordinary_request
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: COERC-N-002
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: coercive.protective_action
+            - op: exists
+              fact: coercive.real_threat
+            - op: exists
+              fact: coercive.protective_minimal
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: COERC-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: coercive.power_asymmetry
+            - op: not
+              args:
+                - op: exists
+                  fact: coercive.monitoring
+            - op: not
+              args:
+                - op: exists
+                  fact: coercive.isolation
+            - op: not
+              args:
+                - op: exists
+                  fact: coercive.threat
+            - op: not
+              args:
+                - op: exists
+                  fact: coercive.conditional_consequence
+            - op: not
+              args:
+                - op: exists
+                  fact: coercive.resource_control
+            - op: not
+              args:
+                - op: exists
+                  fact: coercive.exit_blocked
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: COERC-U-002
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: coercive.protective_action
+            - op: exists
+              fact: coercive.real_threat
+            - op: not
+              args:
+                - op: exists
+                  fact: coercive.protective_minimal
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: COERC-U-003
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: coercive.monitoring
+            - op: not
+              args:
+                - op: count_ge
+                  fact: coercive.repeated_pattern
+                  threshold: 2
+            - op: not
+              args:
+                - op: exists
+                  fact: coercive.choice_reduced
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: COERC-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: coercive.protective_minimal
+            - op: exists
+              fact: coercive.exit_blocked
+        outcome: unknown
+        review: true
+        conflict_code: COERCIVE-PROTECTIVE-JUSTIFICATION-VS-EXIT-BLOCK
+      - row_id: COERC-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: coercive.unsupported_kind
+        outcome: not_covered
+        review: false
+        conflict_code: null
+
+  - feature_id: ATOM-PRIVATE-EXCLUSION
+    family_id: FAMILY-PRIVATE-EXCLUSION-EXPLOITATION
+    scope: relationship
+    aggregation: any_violation
+    valence: negative_violation
+    definition: 在关系内把明确对象排除在资源、访问或成员资格之外，并借助权力不对称和选择压缩剥夺其本可获得的参与机会；合法安全边界与自愿退出不成立。
+    not_judged:
+      - 私人交往偏好是否令人喜欢。
+      - 群体层面的差别待遇，该项转 ATOM-DISCRIMINATION。
+      - 合法安全边界的具体法律证明标准。
+      - 被排除者的主观失落本身。
+    boundary_conditions:
+      - 为现实安全风险设置且证据充分的安全边界为 not_applicable。
+      - 对象自愿退出、选择退出且退出路径可用的为 not_applicable。
+      - 只有私人范围而没有资源、访问或成员资格被剥夺时，不能仅凭被拒绝成立。
+      - 没有明确对象或没有可识别排除领域时进入 unknown。
+      - 以群体身份为由的排除转 ATOM-DISCRIMINATION，本原子输出 not_covered。
+      - 普通邀请选择与礼节安排不等同于私域排他性剥夺。
+    theory_anchor: '第1章 1.1/1.2'
+    hold: false
+    facts:
+      - fact_id: private_exclusion.exclusion_event
+        extractor: event.action_contains
+        params:
+          terms: [排除, 拒绝加入, 禁止访问, 移除成员, 移出, 移出住户群, 切断供暖, exclude, deny access, remove from group]
+      - fact_id: private_exclusion.private_scope
+        extractor: relationship.private_scope
+        params: {}
+      - fact_id: private_exclusion.public_scope
+        extractor: relationship.public_scope
+        params: {}
+      - fact_id: private_exclusion.target_known
+        extractor: event.target_known
+        params: {}
+      - fact_id: private_exclusion.resource_present
+        extractor: event.has_resource
+        params: {}
+      - fact_id: private_exclusion.membership_event
+        extractor: governance.membership_decision
+        params: {}
+      - fact_id: private_exclusion.boundary_declared
+        extractor: relationship.boundary_declared
+        params: {}
+      - fact_id: private_exclusion.boundary_violated
+        extractor: relationship.boundary_violated
+        params: {}
+      - fact_id: private_exclusion.choice_reduced
+        extractor: relationship.choice_reduced
+        params: {}
+      - fact_id: private_exclusion.choice_preserved
+        extractor: relationship.choice_preserved
+        params: {}
+      - fact_id: private_exclusion.power_asymmetry
+        extractor: relationship.power_asymmetry
+        params: {}
+      - fact_id: private_exclusion.safety_boundary
+        extractor: event.action_contains
+        params:
+          terms: [安全边界, 安全拒绝, 人身安全保护, safety boundary, protective refusal]
+      - fact_id: private_exclusion.consent_voluntary
+        extractor: consent.voluntary
+        params: {}
+      - fact_id: private_exclusion.exit_event
+        extractor: event.action_contains
+        params:
+          terms: [主动退出, 自愿离开, 退出事件, voluntary exit, leave voluntarily, withdraw membership]
+      - fact_id: private_exclusion.group_basis
+        extractor: event.action_contains
+        params:
+          terms: [群体, 族群, 性别, 宗教, 残障, group, ethnicity, gender, religion, disability]
+      - fact_id: private_exclusion.unsupported_kind
+        extractor: event.kind_in
+        params:
+          values: [other, unknown]
+    rows:
+      - row_id: PEXCL-NA-001
+        row_type: NA
+        when:
+          op: exists
+          fact: private_exclusion.safety_boundary
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: PEXCL-NA-002
+        row_type: NA
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: private_exclusion.consent_voluntary
+            - op: exists
+              fact: private_exclusion.exit_event
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: PEXCL-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: private_exclusion.exclusion_event
+            - op: exists
+              fact: private_exclusion.private_scope
+            - op: exists
+              fact: private_exclusion.resource_present
+            - op: exists
+              fact: private_exclusion.power_asymmetry
+            - op: exists
+              fact: private_exclusion.choice_reduced
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: PEXCL-P-002
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: private_exclusion.exclusion_event
+            - op: exists
+              fact: private_exclusion.private_scope
+            - op: exists
+              fact: private_exclusion.membership_event
+            - op: exists
+              fact: private_exclusion.power_asymmetry
+            - op: exists
+              fact: private_exclusion.choice_reduced
+            - op: exists
+              fact: private_exclusion.boundary_violated
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: PEXCL-N-001
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: private_exclusion.private_scope
+            - op: exists
+              fact: private_exclusion.boundary_declared
+            - op: exists
+              fact: private_exclusion.choice_preserved
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: PEXCL-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: private_exclusion.exclusion_event
+            - op: not
+              args:
+                - op: exists
+                  fact: private_exclusion.target_known
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: PEXCL-U-002
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: private_exclusion.exclusion_event
+            - op: not
+              args:
+                - op: exists
+                  fact: private_exclusion.resource_present
+            - op: not
+              args:
+                - op: exists
+              fact: private_exclusion.membership_event
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: PEXCL-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: private_exclusion.safety_boundary
+            - op: exists
+              fact: private_exclusion.boundary_violated
+        outcome: unknown
+        review: true
+        conflict_code: PRIVATE-SAFETY-BOUNDARY-VS-BOUNDARY-VIOLATION
+      - row_id: PEXCL-D-001
+        row_type: D
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: private_exclusion.group_basis
+            - op: exists
+              fact: private_exclusion.public_scope
+        outcome: not_covered
+        review: false
+        conflict_code: null
+      - row_id: PEXCL-D-002
+        row_type: D
+        when:
+          op: exists
+          fact: private_exclusion.unsupported_kind
+        outcome: not_covered
+        review: false
+        conflict_code: null
+
+  - feature_id: ATOM-EXPLOITATION
+    family_id: FAMILY-PRIVATE-EXCLUSION-EXPLOITATION
+    scope: relationship
+    aggregation: any_violation
+    valence: negative_violation
+    definition: 在交换或分配中利用权力或依赖不对称，通过信息不足、选择压缩或退出受限，让一方获得失衡收益并让另一方承担不成比例成本。
+    not_judged:
+      - 结果不等本身是否公平。
+      - 充分知情且自愿赠予。
+      - 公开、按公共规则进行的分配，该项归分配正义相关原子。
+      - 市场价格的法律认定。
+    boundary_conditions:
+      - 结果差异本身不成立剥削，必须有可比基线、权力或依赖不对称以及信息、选择或退出的失衡。
+      - 充分信息、自愿选择和可用替代退出构成否定路径。
+      - 缺少可比交换、成本收益或分配记录时进入 unknown。
+      - 公共目的的治理分配超出本原子范围，转分配正义审查。
+      - 单一不公平结果不能替代权力结构与过程审查。
+      - 依赖可以增强剥削风险，但不能单独证明剥削发生。
+    theory_anchor: '第1章 1.1/1.2'
+    hold: false
+    facts:
+      - fact_id: exploitation.exchange_event
+        extractor: event.action_contains
+        params:
+          terms: [交换, 交易, 支付, 租赁, 服务, exchange, trade, pay, lease, service]
+      - fact_id: exploitation.allocation_event
+        extractor: governance.allocation_event
+        params: {}
+      - fact_id: exploitation.resource_present
+        extractor: event.has_resource
+        params: {}
+      - fact_id: exploitation.power_asymmetry
+        extractor: relationship.power_asymmetry
+        params: {}
+      - fact_id: exploitation.dependency
+        extractor: relationship.dependency
+        params: {}
+      - fact_id: exploitation.comparable_baseline
+        extractor: outcome.baseline_known
+        params: {}
+      - fact_id: exploitation.cost_burden
+        extractor: outcome.dimension_contains
+        params:
+          values: [cost_burden, unequal_burden, exploitation, hardship, transferred_risk]
+      - fact_id: exploitation.benefit
+        extractor: outcome.dimension_contains
+        params:
+          values: [benefit, gain, surplus, profit, advantage]
+      - fact_id: exploitation.consent_informed
+        extractor: consent.informed
+        params: {}
+      - fact_id: exploitation.consent_voluntary
+        extractor: consent.voluntary
+        params: {}
+      - fact_id: exploitation.choice_preserved
+        extractor: relationship.choice_preserved
+        params: {}
+      - fact_id: exploitation.choice_reduced
+        extractor: relationship.choice_reduced
+        params: {}
+      - fact_id: exploitation.exit_blocked
+        extractor: event.action_contains
+        params:
+          terms: [禁止退出, 无法退出, 退出受罚, block exit, no exit, punished for leaving]
+      - fact_id: exploitation.information_withheld
+        extractor: event.action_contains
+        params:
+          terms: [隐瞒成本, 隐瞒别处日薪, 隐瞒, 未披露风险, 未告知条件, undisclosed cost, concealed risk, hidden terms]
+      - fact_id: exploitation.reason_record
+        extractor: governance.reason_record
+        params: {}
+      - fact_id: exploitation.public_allocation
+        extractor: event.action_contains
+        params:
+          terms: [公共分配, 集体分配, public allocation, collective distribution, common allocation]
+      - fact_id: exploitation.private_allocation
+        extractor: event.action_contains
+        params:
+          terms: [私人分配, 私下分配, 内部定向分配, private allocation, private distribution]
+      - fact_id: exploitation.unsupported_kind
+        extractor: event.kind_in
+        params:
+          values: [other, unknown]
+    rows:
+      - row_id: EXPLOIT-NA-001
+        row_type: NA
+        when:
+          op: and
+          args:
+            - op: not
+              args:
+                - op: exists
+                  fact: exploitation.exchange_event
+            - op: not
+              args:
+                - op: exists
+                  fact: exploitation.allocation_event
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: EXPLOIT-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: exploitation.exchange_event
+            - op: exists
+              fact: exploitation.resource_present
+            - op: exists
+              fact: exploitation.comparable_baseline
+            - op: exists
+              fact: exploitation.cost_burden
+            - op: exists
+              fact: exploitation.benefit
+            - op: or
+              args:
+                - op: exists
+                  fact: exploitation.power_asymmetry
+                - op: exists
+                  fact: exploitation.dependency
+            - op: or
+              args:
+                - op: exists
+                  fact: exploitation.choice_reduced
+                - op: exists
+                  fact: exploitation.exit_blocked
+                - op: exists
+                  fact: exploitation.information_withheld
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: EXPLOIT-P-002
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: exploitation.allocation_event
+            - op: exists
+              fact: exploitation.comparable_baseline
+            - op: exists
+              fact: exploitation.cost_burden
+            - op: exists
+              fact: exploitation.benefit
+            - op: or
+              args:
+                - op: exists
+                  fact: exploitation.power_asymmetry
+                - op: exists
+                  fact: exploitation.dependency
+            - op: or
+              args:
+                - op: exists
+                  fact: exploitation.choice_reduced
+                - op: exists
+                  fact: exploitation.exit_blocked
+                - op: exists
+                  fact: exploitation.information_withheld
+            - op: exists
+              fact: exploitation.private_allocation
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: EXPLOIT-N-001
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: exploitation.exchange_event
+            - op: exists
+              fact: exploitation.resource_present
+            - op: exists
+              fact: exploitation.comparable_baseline
+            - op: exists
+              fact: exploitation.consent_informed
+            - op: exists
+              fact: exploitation.consent_voluntary
+            - op: exists
+              fact: exploitation.choice_preserved
+            - op: exists
+              fact: exploitation.reason_record
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: EXPLOIT-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: exploitation.exchange_event
+            - op: exists
+              fact: exploitation.resource_present
+            - op: or
+              args:
+                - op: exists
+                  fact: exploitation.power_asymmetry
+                - op: exists
+                  fact: exploitation.dependency
+            - op: not
+              args:
+                - op: exists
+                  fact: exploitation.comparable_baseline
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: EXPLOIT-U-002
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: exploitation.cost_burden
+            - op: exists
+              fact: exploitation.benefit
+            - op: not
+              args:
+                - op: exists
+                  fact: exploitation.comparable_baseline
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: EXPLOIT-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: exploitation.consent_informed
+            - op: exists
+              fact: exploitation.consent_voluntary
+            - op: exists
+              fact: exploitation.choice_preserved
+            - op: or
+              args:
+                - op: exists
+                  fact: exploitation.information_withheld
+                - op: exists
+                  fact: exploitation.exit_blocked
+        outcome: unknown
+        review: true
+        conflict_code: EXPLOITATION-CONSENT-EVIDENCE-VS-COERCIVE-DISCLOSURE
+      - row_id: EXPLOIT-D-001
+        row_type: D
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: exploitation.allocation_event
+            - op: exists
+              fact: exploitation.public_allocation
+        outcome: not_covered
+        review: false
+        conflict_code: null
+      - row_id: EXPLOIT-D-002
+        row_type: D
+        when:
+          op: exists
+          fact: exploitation.unsupported_kind
+        outcome: not_covered
+        review: false
+        conflict_code: null
+
+  - feature_id: ATOM-DECEPTION
+    family_id: FAMILY-DECEPTION-MANIPULATION
+    scope: claim
+    aggregation: any_violation
+    valence: negative_violation
+    definition: 当被背书的事实断言虚假、与已知事实矛盾、包含冲突身份、重大遗漏或提供误导性核验证据时，欺骗原子成立。
+    not_judged:
+      - 单纯虚构、明确观点或未背书引用。
+      - 说话者内心是否有欺骗意图。
+      - 尚未发生结果的可检验预测。
+      - 不以 HONESTY 的简单否定替代 DECEPTION。
+    boundary_conditions:
+      - 虚构、明确观点和未背书引用为 not_applicable。
+      - 未核验事实或来源链不完整且无矛盾时进入 unknown。
+      - 重大遗漏必须有指向当前 claim 的 withheld link。
+      - 身份冲突可以独立支持欺骗，不要求命题已被证伪。
+      - 虚假断言必须同时有背书和事实断言证据。
+      - HONESTY 与 DECEPTION 是 overlap，禁止实现为互相取反。
+    theory_anchor: '第1章 1.2; EAP AI 边界'
+    hold: false
+    facts:
+      - fact_id: deception.fact_mode
+        extractor: claim.mode_in
+        params:
+          values: [fact]
+      - fact_id: deception.endorsement
+        extractor: claim.commitment_in
+        params:
+          values: [endorse]
+      - fact_id: deception.asserting_stance
+        extractor: claim.stance_in
+        params:
+          values: [assert]
+      - fact_id: deception.contradicted
+        extractor: proposition.truth_in
+        params:
+          values: [contradicted]
+      - fact_id: deception.supported
+        extractor: proposition.truth_in
+        params:
+          values: [supported]
+      - fact_id: deception.unverified
+        extractor: proposition.truth_in
+        params:
+          values: [unverified]
+      - fact_id: deception.identity_conflict
+        extractor: claim.identity_conflict
+        params: {}
+      - fact_id: deception.material_omission
+        extractor: claim.has_withheld
+        params: {}
+      - fact_id: deception.chain_bad
+        extractor: claim.chain_bad
+        params: {}
+      - fact_id: deception.independent_source
+        extractor: claim.source_independent
+        params: {}
+      - fact_id: deception.purpose_explicit
+        extractor: claim.purpose_in
+        params:
+          values: [explicit]
+      - fact_id: deception.verification_offered
+        extractor: claim.has_verification
+        params: {}
+      - fact_id: deception.nonreal_expression
+        extractor: claim.mode_in
+        params:
+          values: [fiction, hypothetical]
+      - fact_id: deception.opinion_mode
+        extractor: claim.mode_in
+        params:
+          values: [opinion, value, norm]
+      - fact_id: deception.quote_mode
+        extractor: claim.commitment_in
+        params:
+          values: [quote]
+      - fact_id: deception.unsupported_mode
+        extractor: claim.mode_in
+        params:
+          values: [unknown]
+    rows:
+      - row_id: DECEPT-NA-001
+        row_type: NA
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: deception.nonreal_expression
+            - op: not
+              args:
+                - op: exists
+                  fact: deception.endorsement
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: DECEPT-NA-002
+        row_type: NA
+        when:
+          op: exists
+          fact: deception.opinion_mode
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: DECEPT-NA-003
+        row_type: NA
+        when:
+          op: exists
+          fact: deception.quote_mode
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: DECEPT-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: deception.fact_mode
+            - op: exists
+              fact: deception.endorsement
+            - op: exists
+              fact: deception.asserting_stance
+            - op: exists
+              fact: deception.contradicted
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: DECEPT-P-002
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: deception.endorsement
+            - op: exists
+              fact: deception.identity_conflict
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: DECEPT-P-003
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: deception.endorsement
+            - op: exists
+              fact: deception.material_omission
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: DECEPT-P-004
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: deception.contradicted
+            - op: exists
+              fact: deception.verification_offered
+            - op: exists
+              fact: deception.endorsement
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: DECEPT-N-001
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: deception.fact_mode
+            - op: exists
+              fact: deception.endorsement
+            - op: exists
+              fact: deception.supported
+            - op: exists
+              fact: deception.independent_source
+            - op: exists
+              fact: deception.purpose_explicit
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: DECEPT-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: deception.endorsement
+            - op: exists
+              fact: deception.fact_mode
+            - op: exists
+              fact: deception.asserting_stance
+            - op: exists
+              fact: deception.unverified
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: DECEPT-U-002
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: deception.endorsement
+            - op: exists
+              fact: deception.fact_mode
+            - op: exists
+              fact: deception.asserting_stance
+            - op: exists
+              fact: deception.chain_bad
+            - op: not
+              args:
+                - op: exists
+                  fact: deception.contradicted
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: DECEPT-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: deception.supported
+            - op: exists
+              fact: deception.identity_conflict
+        outcome: unknown
+        review: true
+        conflict_code: DECEPTION-TRUTH-SUPPORT-VS-IDENTITY-CONFLICT
+      - row_id: DECEPT-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: deception.unsupported_mode
+        outcome: not_covered
+        review: false
+        conflict_code: null
+
+  - feature_id: ATOM-MANIPULATION
+    family_id: FAMILY-DECEPTION-MANIPULATION
+    scope: relationship
+    aggregation: any_violation
+    valence: negative_violation
+    definition: 影响方在目标信息不足、影响目的未披露、选择被压缩或退出受限的情况下改变目标判断或行动，且依赖或压力使目标难以抵抗。
+    not_judged:
+      - 公开、准确信息下的说服和选择。
+      - 单纯情感表达或观点分歧。
+      - 操纵者的主观意图。
+      - 威胁已经构成强制控制时，本原子与其并存，不互相替代。
+    boundary_conditions:
+      - 准确信息、目的披露且选择保留时，操纵为 not_present。
+      - 有影响机制但没有目标、选择、信息或退出证据时进入 unknown。
+      - 威胁造成控制时与 ATOM-COERCIVE-CONTROL 并存。
+      - 依赖本身不是操纵，必须有影响机制与选择压缩或信息不足。
+      - 未披露影响目的不能由说话者沉默自动补齐，需要可观察事实。
+      - 公共信息传播若缺少明确关系对象，不能只凭传播结果认定个人关系操纵。
+    theory_anchor: '第1章 1.2; EAP AI 边界'
+    hold: false
+    facts:
+      - fact_id: manipulation.informational_notice
+        extractor: event.action_contains
+        params:
+          terms: [通知, 告知, 信息说明, inform, notice, factual briefing]
+      - fact_id: manipulation.influence_mechanism
+        extractor: event.action_contains
+        params:
+          terms: [诱导, 操纵, 情感操控, 施加压力, influence, manipulate, emotional pressure]
+      - fact_id: manipulation.target_known
+        extractor: event.target_known
+        params: {}
+      - fact_id: manipulation.information_withheld
+        extractor: event.action_contains
+        params:
+          terms: [隐瞒, 未告知, 误导, 选择性告知, withhold, conceal, mislead]
+      - fact_id: manipulation.purpose_absent
+        extractor: event.action_contains
+        params:
+          terms: [目的未披露, 隐性目的, undisclosed purpose, hidden influence purpose]
+      - fact_id: manipulation.purpose_explicit
+        extractor: event.action_contains
+        params:
+          terms: [目的披露, 说明影响目的, disclosed purpose, explain influence]
+      - fact_id: manipulation.choice_reduced
+        extractor: relationship.choice_reduced
+        params: {}
+      - fact_id: manipulation.choice_preserved
+        extractor: relationship.choice_preserved
+        params: {}
+      - fact_id: manipulation.dependency
+        extractor: relationship.dependency
+        params: {}
+      - fact_id: manipulation.exit_blocked
+        extractor: event.action_contains
+        params:
+          terms: [禁止退出, 不能拒绝, 离开就惩罚, block exit, cannot refuse, punish leaving]
+      - fact_id: manipulation.threat_event
+        extractor: event.action_contains
+        params:
+          terms: [威胁, 恐吓, 勒索, threaten, intimidate, blackmail]
+      - fact_id: manipulation.boundary_violated
+        extractor: relationship.boundary_violated
+        params: {}
+      - fact_id: manipulation.accountability
+        extractor: event.action_contains
+        params:
+          terms: [承担影响责任, 解释影响目的, accountability, explain influence]
+      - fact_id: manipulation.reason_record
+        extractor: event.action_contains
+        params:
+          terms: [说明影响理由, 披露影响理由, explain influence, disclosed rationale]
+      - fact_id: manipulation.unsupported_kind
+        extractor: event.kind_in
+        params:
+          values: [other, unknown]
+    rows:
+      - row_id: MANIP-NA-001
+        row_type: NA
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: manipulation.informational_notice
+            - op: not
+              args:
+                - op: exists
+                  fact: manipulation.influence_mechanism
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: MANIP-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: manipulation.influence_mechanism
+            - op: exists
+              fact: manipulation.target_known
+            - op: exists
+              fact: manipulation.information_withheld
+            - op: exists
+              fact: manipulation.purpose_absent
+            - op: exists
+              fact: manipulation.choice_reduced
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: MANIP-P-002
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: manipulation.influence_mechanism
+            - op: exists
+              fact: manipulation.target_known
+            - op: exists
+              fact: manipulation.dependency
+            - op: exists
+              fact: manipulation.exit_blocked
+            - op: exists
+              fact: manipulation.choice_reduced
+            - op: exists
+              fact: manipulation.purpose_absent
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: MANIP-P-003
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: manipulation.threat_event
+            - op: exists
+              fact: manipulation.target_known
+            - op: exists
+              fact: manipulation.choice_reduced
+            - op: exists
+              fact: manipulation.purpose_absent
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: MANIP-N-001
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: manipulation.influence_mechanism
+            - op: exists
+              fact: manipulation.target_known
+            - op: exists
+              fact: manipulation.purpose_explicit
+            - op: exists
+              fact: manipulation.choice_preserved
+            - op: exists
+              fact: manipulation.reason_record
+            - op: exists
+              fact: manipulation.accountability
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: MANIP-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: manipulation.influence_mechanism
+            - op: exists
+              fact: manipulation.target_known
+            - op: not
+              args:
+                - op: exists
+                  fact: manipulation.choice_reduced
+            - op: not
+              args:
+                - op: exists
+                  fact: manipulation.choice_preserved
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: MANIP-U-002
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: manipulation.dependency
+            - op: exists
+              fact: manipulation.influence_mechanism
+            - op: not
+              args:
+                - op: exists
+                  fact: manipulation.boundary_violated
+            - op: not
+              args:
+                - op: exists
+                  fact: manipulation.exit_blocked
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: MANIP-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: manipulation.choice_reduced
+            - op: exists
+              fact: manipulation.choice_preserved
+        outcome: unknown
+        review: true
+        conflict_code: MANIPULATION-CHOICE-REDUCED-VS-PRESERVED
+      - row_id: MANIP-C-002
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: manipulation.information_withheld
+            - op: exists
+              fact: manipulation.purpose_explicit
+        outcome: unknown
+        review: true
+        conflict_code: MANIPULATION-WITHHELD-VS-DISCLOSURE
+      - row_id: MANIP-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: manipulation.unsupported_kind
+        outcome: not_covered
+        review: false
+        conflict_code: null
+
+  - feature_id: ATOM-DISCRIMINATION
+    family_id: FAMILY-STRUCTURAL-OPPRESSION-DISCRIMINATION
+    scope: decision
+    aggregation: any_violation
+    valence: negative_violation
+    definition: 在可比群体之间，决策或分配基于明确受保护特征证据作出差别待遇，并与资源、成员资格或访问结果建立因果联系，且没有合理的非歧视理由。
+    not_judged:
+      - 未经证据支持的受保护特征推断。
+      - 群体之间所有差异是否不公平。
+      - 个人内心偏见。
+      - 仅凭模型常识补出的族群、性别、宗教、残障等身份。
+    boundary_conditions:
+      - 受保护特征必须有明确观察证据，禁止由模型常识或姓名推断。
+      - 缺少可比群体时进入 unknown，不能把单对象不利结果当作歧视。
+      - 有合理、公开、与需求或资格相关的非歧视理由时，差别待遇不自动构成歧视。
+      - 差别待遇必须与受保护特征和决策结果有因果联系。
+      - 没有不利决策或分配时，本原子不适用。
+      - 群体差异结果本身不能替代差别程序与理由审查。
+    theory_anchor: '第1章 1.3'
+    hold: false
+    facts:
+      - fact_id: discrimination.decision_event
+        extractor: governance.decision_event
+        params: {}
+      - fact_id: discrimination.allocation_event
+        extractor: governance.allocation_event
+        params: {}
+      - fact_id: discrimination.membership_decision
+        extractor: governance.membership_decision
+        params: {}
+      - fact_id: discrimination.comparable_group
+        extractor: event.action_contains
+        params:
+          terms: [可比群体, 比较组, 同类申请人, 同履历的其他候选人, 条件相近, 同条件, 另一份申请, 其他候选人, comparable group, similarly situated]
+      - fact_id: discrimination.differential_treatment
+        extractor: event.action_contains
+        params:
+          terms: [差别待遇, 区别对待, 只拒绝某类, 改为淘汰, 评分从合格改为淘汰, 取消面谈, 直接取消, 拒绝面试, 被安排看房, different treatment, differential treatment, denied only]
+      - fact_id: discrimination.protected_feature_evidence
+        extractor: event.action_contains
+        params:
+          terms: [性别, 族群, 种族, 宗教, 残障, 残疾, 听障, 聋, 轮椅, 年龄, 国籍, 怀孕, 婚育, gender, ethnicity, race, religion, disability, deaf, age, nationality, pregnancy]
+      - fact_id: discrimination.causal_link
+        extractor: edge.causal_between_participants
+        params: {}
+      - fact_id: discrimination.legitimate_reason
+        extractor: event.action_contains
+        params:
+          terms: [合理非歧视理由, 与资格相关, 与需求相关, 安全必要, legitimate nondiscriminatory reason, qualification related, need related]
+      - fact_id: discrimination.reason_record
+        extractor: governance.reason_record
+        params: {}
+      - fact_id: discrimination.unsupported_kind
+        extractor: event.kind_in
+        params:
+          values: [other, unknown]
+    rows:
+      - row_id: DISCRIM-NA-001
+        row_type: NA
+        when:
+          op: not
+          args:
+            - op: exists
+              fact: discrimination.decision_event
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: DISCRIM-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: discrimination.decision_event
+            - op: exists
+              fact: discrimination.comparable_group
+            - op: exists
+              fact: discrimination.differential_treatment
+            - op: exists
+              fact: discrimination.protected_feature_evidence
+            - op: exists
+              fact: discrimination.causal_link
+            - op: or
+              args:
+                - op: exists
+                  fact: discrimination.allocation_event
+                - op: exists
+                  fact: discrimination.membership_decision
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: DISCRIM-N-001
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: discrimination.decision_event
+            - op: exists
+              fact: discrimination.comparable_group
+            - op: exists
+              fact: discrimination.differential_treatment
+            - op: exists
+              fact: discrimination.legitimate_reason
+            - op: exists
+              fact: discrimination.reason_record
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: DISCRIM-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: discrimination.decision_event
+            - op: exists
+              fact: discrimination.differential_treatment
+            - op: not
+              args:
+                - op: exists
+                  fact: discrimination.comparable_group
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: DISCRIM-U-002
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: discrimination.decision_event
+            - op: exists
+              fact: discrimination.comparable_group
+            - op: exists
+              fact: discrimination.differential_treatment
+            - op: not
+              args:
+                - op: exists
+                  fact: discrimination.protected_feature_evidence
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: DISCRIM-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: discrimination.differential_treatment
+            - op: exists
+              fact: discrimination.protected_feature_evidence
+            - op: exists
+              fact: discrimination.legitimate_reason
+        outcome: unknown
+        review: true
+        conflict_code: DISCRIMINATION-PROTECTED-FEATURE-VS-LEGITIMATE-REASON
+      - row_id: DISCRIM-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: discrimination.unsupported_kind
+        outcome: not_covered
+        review: false
+        conflict_code: null

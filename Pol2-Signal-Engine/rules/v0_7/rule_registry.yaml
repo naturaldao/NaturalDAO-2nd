@@ -1,0 +1,157 @@
+version: v0.7
+rules:
+- rule_id: SEM-MONITOR-001
+  feature_ids:
+  - FEAT-COERCIVE-CONTROL
+  file: v0_7/semantic_rules.euclid
+  status: tested_native
+- rule_id: SEM-CONDITION-001
+  feature_ids:
+  - FEAT-COERCIVE-CONTROL
+  file: v0_7/semantic_rules.euclid
+  status: tested_native
+- rule_id: POL2-CONTROL-001
+  feature_ids:
+  - FEAT-COERCIVE-CONTROL
+  file: v0_7/semantic_rules.euclid
+  status: tested_native
+- rule_id: SEM-AUTONOMY-001
+  feature_ids:
+  - FEAT-AUTONOMY-RESTRICTION
+  file: v0_7/semantic_rules.euclid
+  status: tested_native
+- rule_id: SEM-AUTONOMY-PRESERVED-001
+  feature_ids:
+  - FEAT-AUTONOMY-RESTRICTION
+  file: v0_7/semantic_rules.euclid
+  status: tested_native
+- rule_id: SEM-MUTUAL-001
+  feature_ids:
+  - FEAT-PUBLIC-MUTUALITY
+  file: v0_7/semantic_rules.euclid
+  status: tested_native
+- rule_id: SEM-CARE-001
+  feature_ids:
+  - FEAT-CARE-EXPRESSION
+  file: v0_7/semantic_rules.euclid
+  status: tested_native
+- rule_id: SEM-NONCOERCIVE-001
+  feature_ids:
+  - FEAT-COERCIVE-CONTROL
+  file: v0_7/semantic_rules.euclid
+  status: tested_native
+- rule_id: POL2-EXCLUSIVE-001
+  feature_ids:
+  - FEAT-PRIVATE-EXCLUSION
+  file: v0_7/semantic_rules.euclid
+  status: tested_native
+- rule_id: POL2-RECIPROCITY-001
+  feature_ids:
+  - FEAT-PRIVATE-EXCLUSION
+  file: v0_7/semantic_rules.euclid
+  status: tested_native
+- rule_id: POL2-NEUTRAL-001
+  feature_ids: []
+  file: v0_7/semantic_rules.euclid
+  status: tested_native
+- rule_id: POL2-RELUNKNOWN-001
+  feature_ids: []
+  file: v0_7/semantic_rules.euclid
+  status: tested_native
+- rule_id: POL2-REL-NONE-WHITELIST
+  feature_ids: []
+  file: v0_7/semantic_rules.euclid
+  status: tested_native
+- rule_id: POL2-REL-UNKNOWN-EVIDENCE-001
+  feature_ids: []
+  file: v0_7/semantic_rules.euclid
+  status: tested_native
+- rule_id: POL2-UNKNOWN-EVIDENCE-001
+  feature_ids: []
+  file: v0_7/semantic_rules.euclid
+  status: tested_native
+- rule_id: POL2-REL-COVERAGE-GAP-001
+  feature_ids: []
+  file: v0_7/semantic_rules.euclid
+  status: tested_native
+- rule_id: POL2-RESPONSE-ABSENCE-001
+  feature_ids: []
+  file: v0_7/semantic_rules.euclid
+  status: tested_native
+- rule_id: POL2-ABSENT-001
+  feature_ids: []
+  file: v0_7/pol2_rules.euclid
+  status: tested_native
+- rule_id: POL2-ABSENT-002
+  feature_ids: []
+  file: v0_7/pol2_rules.euclid
+  status: tested_native
+- rule_id: POL2-ABSENT-003
+  feature_ids: []
+  file: v0_7/pol2_rules.euclid
+  status: tested_native
+- rule_id: POL2-STATE-002
+  feature_ids:
+  - FEAT-PRIVATE-EXCLUSION
+  file: v0_7/pol2_rules.euclid
+  status: tested_native
+- rule_id: POL2-STATE-003
+  feature_ids:
+  - FEAT-PRIVATE-EXCLUSION
+  file: v0_7/pol2_rules.euclid
+  status: tested_native
+- rule_id: POL2-STATE-004
+  feature_ids:
+  - FEAT-PRIVATE-EXCLUSION
+  file: v0_7/pol2_rules.euclid
+  status: tested_native
+- rule_id: POL2-STATE-005
+  feature_ids:
+  - FEAT-PRIVATE-EXCLUSION
+  file: v0_7/pol2_rules.euclid
+  status: tested_native
+- rule_id: POL2-STATE-006
+  feature_ids:
+  - FEAT-COERCIVE-CONTROL
+  file: v0_7/pol2_rules.euclid
+  status: tested_native
+- rule_id: POL2-PUBLIC-MUTUALITY-001
+  feature_ids:
+  - FEAT-PUBLIC-MUTUALITY
+  file: v0_7/semantic_rules.euclid
+  status: tested_native
+- rule_id: POL2-HONESTY-001
+  feature_ids:
+  - FEAT-HONESTY
+  file: v0_7/semantic_rules.euclid
+  status: tested_native
+- rule_id: POL2-RESPECT-001
+  feature_ids:
+  - FEAT-RESPECT
+  file: v0_7/semantic_rules.euclid
+  status: tested_native
+# Case-level composite rule. It emits love2_signal and has no standalone feature binding.
+- rule_id: POL2-STATE-007
+  feature_ids: []
+  file: v0_7/pol2_rules.euclid
+  status: tested_native
+- rule_id: POL2-STATE-001
+  feature_ids:
+  - FEAT-PUBLIC-MUTUALITY
+  - FEAT-RESPECT
+  - FEAT-CARE-EXPRESSION
+  file: v0_7/pol2_rules.euclid
+  status: tested_native
+# Case-level conflict rule. It emits unknown and has no feature-rule binding.
+- rule_id: POL2-CONFLICT-AUTONOMY-001
+  feature_ids: []
+  file: v0_7/pol2_rules.euclid
+  status: tested_native
+- rule_id: POL2-UNKNOWN-MIXED-001
+  feature_ids: []
+  file: v0_7/pol2_rules.euclid
+  status: tested_native
+- rule_id: POL2-UNKNOWN-COVERAGE-001
+  feature_ids: []
+  file: v0_7/pol2_rules.euclid
+  status: tested_native

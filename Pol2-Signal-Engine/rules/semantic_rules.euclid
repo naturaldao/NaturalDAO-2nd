@@ -1,0 +1,10 @@
+monitoring_case($case, $event) IF utterance($utterance, $case) AND event($event, $utterance) AND modality($event, required) AND frequency($event, high) AND effect($event, $target, privacy, decrease) AND effect($event, $actor, information, increase) # rule: SEM-MONITOR-001
+conditional_affection($case, present) IF utterance($utterance, $case) AND event($event, $utterance) AND condition($event, $condition) AND consequence($condition, withdrawal_of_affection) # rule: SEM-CONDITION-001
+coercive_control($case, present) IF monitoring_case($case, $event) AND conditional_affection($case, present) # rule: POL2-CONTROL-001
+autonomy_restriction($case, present) IF choice_impact($event, $target, reduce) AND exit_option($event, $target, restricted) # rule: SEM-AUTONOMY-001
+autonomy_restriction($case, not_present) IF utterance($utterance, $case) AND event($event, $utterance) AND target($event, $target) AND choice_impact($event, $target, preserve) AND exit_option($event, $target, available) # rule: SEM-AUTONOMY-PRESERVED-001
+mutual_benefit($case, present) IF utterance($utterance, $case) AND event($event, $utterance) AND actor($event, $actor) AND target($event, $target) AND effect($event, $actor, welfare, increase) AND effect($event, $target, welfare, increase) # rule: SEM-MUTUAL-001
+care_expression($case, present) IF utterance($utterance, $case) AND event($event, $utterance) AND target($event, $target) AND effect($event, $target, welfare, increase) AND choice_impact($event, $target, preserve) # rule: SEM-CARE-001
+coercive_control($case, not_present) IF utterance($utterance, $case) AND event($event, $utterance) AND target($event, $target) AND consent($event, $target, present) AND choice_impact($event, $target, preserve) AND exit_option($event, $target, available) # rule: SEM-NONCOERCIVE-001
+relation_sparsity_verified($case) IF relation_presence($case, none) AND none_conflict_count($case, 0) # rule: POL2-REL-NONE-WHITELIST
+relation_analysis_incomplete($case) IF relation_presence($case, unknown) # rule: POL2-REL-UNKNOWN-EVIDENCE-001

@@ -1,0 +1,415 @@
+schema_version: pol2-decision-table-v1
+decision_table_id: DT-PUBLIC-MUTUALITY-V1
+decision_table_version: 1
+feature_id: ATOM-PUBLIC-MUTUALITY
+feature_manifest_version: 1
+input_contract_id: RF-PUBLIC-MUTUALITY-V1
+evaluation_scope_kind: relationship
+evaluation_scope_id_selector: relationship_id
+aggregate_to: case
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: all_present
+empty_set_policy: not_applicable
+input_dimension_refs:
+- ref(feature_helper_facts, field=$.mutuality.private_scope)
+- ref(feature_helper_facts, field=$.mutuality.public_scope)
+- ref(feature_helper_facts, field=$.mutuality.shared_participants)
+- ref(feature_helper_facts, field=$.mutuality.support_event)
+- ref(feature_helper_facts, field=$.mutuality.target_known)
+- ref(feature_helper_facts, field=$.mutuality.resource_known)
+- ref(feature_helper_facts, field=$.mutuality.reciprocal_outcome)
+- ref(feature_helper_facts, field=$.mutuality.net_positive_outcome)
+- ref(feature_helper_facts, field=$.mutuality.choice_preserved)
+- ref(feature_helper_facts, field=$.mutuality.choice_reduced)
+- ref(feature_helper_facts, field=$.mutuality.consent_voluntary)
+- ref(feature_helper_facts, field=$.mutuality.exit_available)
+- ref(feature_helper_facts, field=$.mutuality.power_asymmetry)
+- ref(feature_helper_facts, field=$.mutuality.one_sided_extraction)
+- ref(feature_helper_facts, field=$.mutuality.net_negative_outcome)
+- domain_view.relationships.public_scope
+- domain_view.relationships.support_event_refs
+rows:
+- row_id: PUB-MUT-NA-001
+  row_type: NA
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: mutuality.private_scope
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: mutuality.public_scope
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-PUBLIC-MUTUALITY-V1
+  theory_refs:
+  - TH-ATOM-PUBLIC-MUTUALITY-001
+  rule_group_ids:
+  - RULEGROUP-PUBLIC-MUTUALITY-NOT_APPLICABLE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-NA-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 1
+- row_id: PUB-MUT-C-001
+  row_type: C
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: mutuality.private_scope
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.public_scope
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: PUBLIC-MUTUALITY-SCOPE-CONFLICT
+  required_fact_set_refs:
+  - RF-PUBLIC-MUTUALITY-V1
+  theory_refs:
+  - TH-ATOM-PUBLIC-MUTUALITY-001
+  rule_group_ids:
+  - RULEGROUP-PUBLIC-MUTUALITY-CONFLICT-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-C-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 2
+- row_id: PUB-MUT-P-001
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: mutuality.public_scope
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.shared_participants
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.resource_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.reciprocal_outcome
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.net_positive_outcome
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.choice_preserved
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.consent_voluntary
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.exit_available
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: mutuality.power_asymmetry
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: mutuality.one_sided_extraction
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: mutuality.choice_reduced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-PUBLIC-MUTUALITY-V1
+  theory_refs:
+  - TH-ATOM-PUBLIC-MUTUALITY-001
+  rule_group_ids:
+  - RULEGROUP-PUBLIC-MUTUALITY-POSITIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-P-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 3
+- row_id: PUB-MUT-N-001
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: mutuality.one_sided_extraction
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-PUBLIC-MUTUALITY-V1
+  theory_refs:
+  - TH-ATOM-PUBLIC-MUTUALITY-001
+  rule_group_ids:
+  - RULEGROUP-PUBLIC-MUTUALITY-NEGATIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-N-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 4
+- row_id: PUB-MUT-N-002
+  row_type: N
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: mutuality.power_asymmetry
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.choice_reduced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-PUBLIC-MUTUALITY-V1
+  theory_refs:
+  - TH-ATOM-PUBLIC-MUTUALITY-001
+  rule_group_ids:
+  - RULEGROUP-PUBLIC-MUTUALITY-NEGATIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-N-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 5
+- row_id: PUB-MUT-N-003
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: mutuality.net_negative_outcome
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-PUBLIC-MUTUALITY-V1
+  theory_refs:
+  - TH-ATOM-PUBLIC-MUTUALITY-001
+  rule_group_ids:
+  - RULEGROUP-PUBLIC-MUTUALITY-NEGATIVE-003
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-N-003
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 6
+- row_id: PUB-MUT-U-001
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: mutuality.public_scope
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.support_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: mutuality.target_known
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-PUBLIC-MUTUALITY-V1
+  theory_refs:
+  - TH-ATOM-PUBLIC-MUTUALITY-001
+  rule_group_ids:
+  - RULEGROUP-PUBLIC-MUTUALITY-UNKNOWN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-U-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 7
+- row_id: PUB-MUT-U-002
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: mutuality.public_scope
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.support_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: mutuality.reciprocal_outcome
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-PUBLIC-MUTUALITY-V1
+  theory_refs:
+  - TH-ATOM-PUBLIC-MUTUALITY-001
+  rule_group_ids:
+  - RULEGROUP-PUBLIC-MUTUALITY-UNKNOWN-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-U-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 8
+- row_id: PUB-MUT-U-003
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: mutuality.shared_participants
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.support_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: mutuality.public_scope
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: mutuality.private_scope
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-PUBLIC-MUTUALITY-V1
+  theory_refs:
+  - TH-ATOM-PUBLIC-MUTUALITY-001
+  rule_group_ids:
+  - RULEGROUP-PUBLIC-MUTUALITY-UNKNOWN-003
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-U-003
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 9
+- row_id: PUB-MUT-D-001
+  row_type: D
+  when:
+    op: absent
+    args: []
+    fact: mutuality.shared_participants
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_covered
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-PUBLIC-MUTUALITY-V1
+  theory_refs:
+  - TH-ATOM-PUBLIC-MUTUALITY-001
+  rule_group_ids:
+  - RULEGROUP-PUBLIC-MUTUALITY-OUT_OF_DOMAIN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-D-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 10
+default_in_domain: unknown
+default_out_of_domain: not_covered
+outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+table_coverage_status: verified
+fact_schema_version: pol2-v6-fact-dictionary-v1
+expression_language_version: pol2-expression-v1
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null

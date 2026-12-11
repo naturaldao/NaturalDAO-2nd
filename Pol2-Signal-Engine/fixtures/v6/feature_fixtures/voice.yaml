@@ -1,0 +1,256 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-VOICE
+decision_table_id: DT-VOICE-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-VOICE-NA-001
+  row_id: VOICE-NA-001
+  description: VOICE-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - voice.non_decision_context
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - VOICE-NA-001
+    support_row_ids:
+    - VOICE-NA-001
+    required_fact_paths:
+    - voice.non_decision_context
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-VOICE-P-001
+  row_id: VOICE-P-001
+  description: VOICE-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - voice.advance_input
+    - voice.affected_party_known
+    - voice.anti_retaliation
+    - voice.decision_event
+    - voice.input_influenced_decision
+    - voice.participation_channel
+    - voice.representative_body
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - VOICE-P-001
+    support_row_ids:
+    - VOICE-P-001
+    required_fact_paths:
+    - voice.decision_event
+    - voice.affected_party_known
+    - voice.participation_channel
+    - voice.advance_input
+    - voice.input_influenced_decision
+    - voice.representative_body
+    - voice.anti_retaliation
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-VOICE-P-002
+  row_id: VOICE-P-002
+  description: VOICE-P-002 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - voice.advance_input
+    - voice.affected_party_known
+    - voice.anti_retaliation
+    - voice.decision_event
+    - voice.input_reflected
+    - voice.representative_body
+    - voice.representative_consultation
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - VOICE-P-002
+    support_row_ids:
+    - VOICE-P-002
+    required_fact_paths:
+    - voice.decision_event
+    - voice.affected_party_known
+    - voice.representative_consultation
+    - voice.advance_input
+    - voice.input_reflected
+    - voice.representative_body
+    - voice.anti_retaliation
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-VOICE-N-001
+  row_id: VOICE-N-001
+  description: VOICE-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - voice.affected_party_known
+    - voice.after_decision_only
+    - voice.decision_event
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - VOICE-N-001
+    support_row_ids:
+    - VOICE-N-001
+    required_fact_paths:
+    - voice.decision_event
+    - voice.affected_party_known
+    - voice.after_decision_only
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-VOICE-N-002
+  row_id: VOICE-N-002
+  description: VOICE-N-002 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - voice.affected_party_known
+    - voice.decision_event
+    - voice.participation_channel
+    - voice.retaliation
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - VOICE-N-002
+    support_row_ids:
+    - VOICE-N-002
+    required_fact_paths:
+    - voice.decision_event
+    - voice.affected_party_known
+    - voice.participation_channel
+    - voice.representative_consultation
+    - voice.retaliation
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-VOICE-U-001
+  row_id: VOICE-U-001
+  description: VOICE-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - voice.affected_party_known
+    - voice.decision_event
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - VOICE-U-001
+    support_row_ids:
+    - VOICE-U-001
+    required_fact_paths:
+    - voice.decision_event
+    - voice.affected_party_known
+    - voice.participation_channel
+    - voice.representative_consultation
+    - voice.after_decision_only
+    - voice.input_rejected
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-VOICE-U-002
+  row_id: VOICE-U-002
+  description: VOICE-U-002 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - voice.affected_party_known
+    - voice.decision_event
+    - voice.participation_channel
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - VOICE-U-002
+    support_row_ids:
+    - VOICE-U-002
+    required_fact_paths:
+    - voice.decision_event
+    - voice.affected_party_known
+    - voice.participation_channel
+    - voice.representative_consultation
+    - voice.anti_retaliation
+    - voice.retaliation
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-VOICE-C-001
+  row_id: VOICE-C-001
+  description: VOICE-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - voice.affected_party_known
+    - voice.anti_retaliation
+    - voice.decision_event
+    - voice.retaliation
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - VOICE-C-001
+    support_row_ids:
+    - VOICE-C-001
+    required_fact_paths:
+    - voice.decision_event
+    - voice.affected_party_known
+    - voice.anti_retaliation
+    - voice.retaliation
+    review_required: true
+    conflict_code: VOICE_CONFLICTING_PROTECTION_EVIDENCE
+    runtime_coverage: unknown
+- fixture_id: FIX-VOICE-D-001
+  row_id: VOICE-D-001
+  description: VOICE-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - voice.simulated
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - VOICE-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - voice.simulated
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

@@ -1,0 +1,588 @@
+schema_version: pol2-feature-manifest-v1
+feature_id: ATOM-DECEPTION
+family_id: FAMILY-DECEPTION-MANIPULATION
+version: 1
+status: frozen
+owner: Codex
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null
+definition: 当被背书的事实断言虚假、与已知事实矛盾、包含冲突身份、重大遗漏或提供误导性核验证据时，欺骗原子成立。
+not_judged:
+- 单纯虚构、明确观点或未背书引用。
+- 说话者内心是否有欺骗意图。
+- 尚未发生结果的可检验预测。
+- 不以 HONESTY 的简单否定替代 DECEPTION。
+boundary_conditions:
+- 虚构、明确观点和未背书引用为 not_applicable。
+- 未核验事实或来源链不完整且无矛盾时进入 unknown。
+- 重大遗漏必须有指向当前 claim 的 withheld link。
+- 身份冲突可以独立支持欺骗，不要求命题已被证伪。
+- 虚假断言必须同时有背书和事实断言证据。
+- HONESTY 与 DECEPTION 是 overlap，禁止实现为互相取反。
+theory_source_refs:
+- anchor_id: TH-ATOM-DECEPTION-001
+  source_id: FAMILY-DECEPTION-MANIPULATION
+  stable_anchor: 第1章 1.2; EAP AI boundary
+  status: verified
+theory_quote_refs:
+- quote_ref_id: TH-ATOM-DECEPTION-001-Q1
+  source_id: FAMILY-DECEPTION-MANIPULATION
+  anchor_id: TH-ATOM-DECEPTION-001
+  quote_sha256: 7f8d6a3526fe5647bad1c94a57a65b21e89460f5134c0ef6b91388e0f98aab87
+  status: verified
+applicability_condition:
+  op: not
+  args:
+  - op: or
+    args:
+    - op: and
+      args:
+      - op: exists
+        args: []
+        fact: deception.nonreal_expression
+        value: null
+        threshold: null
+      - op: not
+        args:
+        - op: exists
+          args: []
+          fact: deception.endorsement
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.opinion_mode
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.quote_mode
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+positive_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.fact_mode
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.endorsement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.asserting_stance
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.contradicted
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.endorsement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.identity_conflict
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.endorsement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.material_omission
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.contradicted
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.verification_offered
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.endorsement
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+negative_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: deception.fact_mode
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: deception.endorsement
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: deception.supported
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: deception.independent_source
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: deception.purpose_explicit
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+unknown_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.endorsement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.fact_mode
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.asserting_stance
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.unverified
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.endorsement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.fact_mode
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.asserting_stance
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.chain_bad
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: deception.contradicted
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+exception_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: deception.supported
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: deception.identity_conflict
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+out_of_domain_condition:
+  op: exists
+  args: []
+  fact: deception.unsupported_mode
+  value: null
+  threshold: null
+feature_valence: negative_violation
+state_semantics:
+  present: 'ATOM-DECEPTION present: 当被背书的事实断言虚假、与已知事实矛盾、包含冲突身份、重大遗漏或提供误导性核验证据时，欺骗原子成立'
+  not_present: 'ATOM-DECEPTION not_present: the explicit negative or exception path is supported.'
+  unknown: ATOM-DECEPTION is applicable but required facts, evidence, or conflict resolution are incomplete.
+  not_applicable: ATOM-DECEPTION applicability condition is false for this scope.
+  not_covered: ATOM-DECEPTION scope is outside the declared coverage.
+legal_conclusion: none
+review_true_cases:
+- DECEPT-C-001
+- DECEPT-D-001
+evaluation_scope_kind: claim
+evaluation_scope_id_selector: claim_id
+aggregate_to: case
+cross_segment_policy: same_scope
+required_discourse_relation_types: []
+context_only_allowed_for: []
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: any_violation
+empty_set_policy: not_applicable
+required_fact_sets:
+- schema_version: pol2-feature-input-contract-v1
+  fact_set_id: RF-DECEPTION-V1
+  feature_id: ATOM-DECEPTION
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  facts:
+  - fact_id: F-DECEPTION-001
+    selector: ref(feature_helper_facts, field=$.deception.fact_mode)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DECEPTION-002
+    selector: ref(feature_helper_facts, field=$.deception.endorsement)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DECEPTION-003
+    selector: ref(feature_helper_facts, field=$.deception.asserting_stance)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DECEPTION-004
+    selector: ref(feature_helper_facts, field=$.deception.contradicted)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DECEPTION-005
+    selector: ref(feature_helper_facts, field=$.deception.supported)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DECEPTION-006
+    selector: ref(feature_helper_facts, field=$.deception.unverified)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DECEPTION-007
+    selector: ref(feature_helper_facts, field=$.deception.identity_conflict)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DECEPTION-008
+    selector: ref(feature_helper_facts, field=$.deception.material_omission)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DECEPTION-009
+    selector: ref(feature_helper_facts, field=$.deception.chain_bad)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DECEPTION-010
+    selector: ref(feature_helper_facts, field=$.deception.independent_source)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DECEPTION-011
+    selector: ref(feature_helper_facts, field=$.deception.purpose_explicit)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DECEPTION-012
+    selector: ref(feature_helper_facts, field=$.deception.verification_offered)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DECEPTION-013
+    selector: ref(feature_helper_facts, field=$.deception.nonreal_expression)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DECEPTION-014
+    selector: ref(feature_helper_facts, field=$.deception.opinion_mode)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DECEPTION-015
+    selector: ref(feature_helper_facts, field=$.deception.quote_mode)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-DECEPTION-016
+    selector: ref(feature_helper_facts, field=$.deception.unsupported_mode)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+feature_dependencies: []
+decision_table_id: DT-DECEPTION-V1
+row_ids:
+- DECEPT-NA-001
+- DECEPT-NA-002
+- DECEPT-NA-003
+- DECEPT-P-001
+- DECEPT-P-002
+- DECEPT-P-003
+- DECEPT-P-004
+- DECEPT-N-001
+- DECEPT-U-001
+- DECEPT-U-002
+- DECEPT-C-001
+- DECEPT-D-001
+rule_group_ids:
+- RULEGROUP-DECEPTION-CONFLICT-001
+- RULEGROUP-DECEPTION-NEGATIVE-001
+- RULEGROUP-DECEPTION-NOT_APPLICABLE-001
+- RULEGROUP-DECEPTION-NOT_APPLICABLE-002
+- RULEGROUP-DECEPTION-NOT_APPLICABLE-003
+- RULEGROUP-DECEPTION-OUT_OF_DOMAIN-001
+- RULEGROUP-DECEPTION-POSITIVE-001
+- RULEGROUP-DECEPTION-POSITIVE-002
+- RULEGROUP-DECEPTION-POSITIVE-003
+- RULEGROUP-DECEPTION-POSITIVE-004
+- RULEGROUP-DECEPTION-UNKNOWN-001
+- RULEGROUP-DECEPTION-UNKNOWN-002
+fixture_ids:
+- fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-NA-001
+- fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-NA-002
+- fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-NA-003
+- fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-P-001
+- fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-P-002
+- fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-P-003
+- fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-P-004
+- fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-N-001
+- fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-U-001
+- fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-U-002
+- fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-C-001
+- fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-D-001
+principle_coverage_refs:
+- PC-ATOM-DECEPTION-V1
+implementation_status: verified

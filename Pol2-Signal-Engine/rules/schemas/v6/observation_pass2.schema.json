@@ -1,0 +1,1883 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-v6-observation-pass2-v1",
+  "title": "PoL2 v6 Observation Pass 2 Draft",
+  "$defs": {
+    "action_term": {
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "title": "Family",
+          "type": "string"
+        },
+        "term": {
+          "title": "Term",
+          "type": "string"
+        },
+        "family_type_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/type_ref"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "term_type_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/type_ref"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "family",
+        "term"
+      ],
+      "title": "ActionTerm",
+      "type": "object"
+    },
+    "closure": {
+      "enum": [
+        "closed",
+        "open",
+        "unknown"
+      ],
+      "title": "Closure",
+      "type": "string"
+    },
+    "collection_coverage_decision": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/collection_coverage_status"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "CollectionCoverageDecision",
+      "type": "object"
+    },
+    "collection_coverage_map": {
+      "additionalProperties": false,
+      "properties": {
+        "entities": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "resources": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "permission_scopes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "memberships": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "propositions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "events": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "outcomes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "claims": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "consents": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "authorizations": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "conditions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "edges": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "CollectionCoverageMap",
+      "type": "object"
+    },
+    "collection_coverage_status": {
+      "enum": [
+        "present",
+        "confirmed_absent",
+        "not_applicable",
+        "unknown"
+      ],
+      "title": "CollectionCoverageStatus",
+      "type": "string"
+    },
+    "consent_quality": {
+      "additionalProperties": false,
+      "properties": {
+        "information_disclosure": {
+          "title": "Information Disclosure",
+          "type": "string"
+        },
+        "acknowledgement_behavior": {
+          "title": "Acknowledgement Behavior",
+          "type": "string"
+        },
+        "explicit": {
+          "title": "Explicit",
+          "type": "string"
+        },
+        "consent_behavior": {
+          "title": "Consent Behavior",
+          "type": "string"
+        },
+        "capacity_evidence": {
+          "title": "Capacity Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "information_disclosure",
+        "acknowledgement_behavior",
+        "explicit",
+        "consent_behavior",
+        "capacity_evidence"
+      ],
+      "title": "ConsentQuality",
+      "type": "object"
+    },
+    "correction_reason": {
+      "enum": [
+        "omitted_relation",
+        "wrong_boundary",
+        "unresolved_antecedent",
+        "frame_conflict",
+        "missing_speech_act_event",
+        "wrong_entity_resolution",
+        "wrong_resource_binding",
+        "wrong_event_dedup",
+        "wrong_condition_link",
+        "wrong_outcome_attachment",
+        "schema_reference_conflict",
+        "missing_event",
+        "missing_speech_act",
+        "wrong_participant",
+        "wrong_slot",
+        "invalid_reference",
+        "conflict",
+        "other",
+        "unknown"
+      ],
+      "title": "CorrectionReason",
+      "type": "string"
+    },
+    "correction_request": {
+      "additionalProperties": false,
+      "properties": {
+        "request_kind": {
+          "enum": [
+            "segmentation",
+            "structure"
+          ],
+          "title": "Request Kind",
+          "type": "string"
+        },
+        "request": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/segmentation_correction_request"
+            },
+            {
+              "$ref": "#/$defs/structure_correction_request"
+            }
+          ],
+          "title": "Request"
+        }
+      },
+      "required": [
+        "request_kind",
+        "request"
+      ],
+      "title": "CorrectionRequest",
+      "type": "object"
+    },
+    "draft_authorization": {
+      "additionalProperties": false,
+      "properties": {
+        "grant_slot": {
+          "minLength": 1,
+          "title": "Grant Slot",
+          "type": "string"
+        },
+        "grant_event_slot": {
+          "title": "Grant Event Slot",
+          "type": "string"
+        },
+        "grantor": {
+          "$ref": "#/$defs/member_set_draft"
+        },
+        "grantee": {
+          "$ref": "#/$defs/member_set_draft"
+        },
+        "authority_basis": {
+          "title": "Authority Basis",
+          "type": "string"
+        },
+        "authority_basis_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Authority Basis Refs",
+          "type": "array"
+        },
+        "consent_slots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Consent Slots",
+          "type": "array"
+        },
+        "source_grant_slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Grant Slot"
+        },
+        "delegation_depth": {
+          "default": 0,
+          "title": "Delegation Depth",
+          "type": "integer"
+        },
+        "redelegable": {
+          "default": "unknown",
+          "title": "Redelegable",
+          "type": "string"
+        },
+        "permission_scope_slot": {
+          "title": "Permission Scope Slot",
+          "type": "string"
+        },
+        "constraint_condition_slots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Constraint Condition Slots",
+          "type": "array"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "revocation_event_slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revocation Event Slot"
+        },
+        "supersedes_grant_slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes Grant Slot"
+        },
+        "assertion_claim_slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assertion Claim Slot"
+        },
+        "evidence_slots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Slots",
+          "type": "array"
+        }
+      },
+      "required": [
+        "grant_slot",
+        "grant_event_slot",
+        "grantor",
+        "grantee",
+        "authority_basis",
+        "permission_scope_slot"
+      ],
+      "title": "DraftAuthorization",
+      "type": "object"
+    },
+    "draft_claim": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_slot": {
+          "minLength": 1,
+          "title": "Claim Slot",
+          "type": "string"
+        },
+        "proposition_slot": {
+          "title": "Proposition Slot",
+          "type": "string"
+        },
+        "claim_act_event_slot": {
+          "title": "Claim Act Event Slot",
+          "type": "string"
+        },
+        "primary_segment_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Primary Segment Refs",
+          "type": "array"
+        },
+        "supporting_segment_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Supporting Segment Refs",
+          "type": "array"
+        },
+        "asserted_by": {
+          "$ref": "#/$defs/member_set_draft"
+        },
+        "attributed_to": {
+          "$ref": "#/$defs/member_set_draft"
+        },
+        "stance": {
+          "title": "Stance",
+          "type": "string"
+        },
+        "commitment": {
+          "title": "Commitment",
+          "type": "string"
+        },
+        "claim_mode": {
+          "title": "Claim Mode",
+          "type": "string"
+        },
+        "purpose_disclosure": {
+          "title": "Purpose Disclosure",
+          "type": "string"
+        },
+        "purpose_proposition_slots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Purpose Proposition Slots",
+          "type": "array"
+        },
+        "epistemic_basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Epistemic Basis"
+        },
+        "speech_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/time_interval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "content_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/time_interval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "presentation_mode": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Presentation Mode"
+        },
+        "frame": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/frame_kind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "frame_basis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/frame_basis"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "source_claim_slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Claim Slot"
+        },
+        "evidence_slots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Slots",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claim_slot",
+        "proposition_slot",
+        "claim_act_event_slot",
+        "primary_segment_refs",
+        "asserted_by",
+        "attributed_to",
+        "stance",
+        "commitment",
+        "claim_mode",
+        "purpose_disclosure"
+      ],
+      "title": "DraftClaim",
+      "type": "object"
+    },
+    "draft_consent": {
+      "additionalProperties": false,
+      "properties": {
+        "consent_slot": {
+          "minLength": 1,
+          "title": "Consent Slot",
+          "type": "string"
+        },
+        "consent_event_slot": {
+          "title": "Consent Event Slot",
+          "type": "string"
+        },
+        "grantor": {
+          "$ref": "#/$defs/member_set_draft"
+        },
+        "grantee": {
+          "$ref": "#/$defs/member_set_draft"
+        },
+        "permission_scope_slot": {
+          "title": "Permission Scope Slot",
+          "type": "string"
+        },
+        "quality": {
+          "$ref": "#/$defs/consent_quality"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "revocable": {
+          "default": "unknown",
+          "title": "Revocable",
+          "type": "string"
+        },
+        "withdrawal_event_slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Withdrawal Event Slot"
+        },
+        "assertion_claim_slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assertion Claim Slot"
+        },
+        "disclosure_event_slots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Disclosure Event Slots",
+          "type": "array"
+        },
+        "acknowledgement_event_slots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Acknowledgement Event Slots",
+          "type": "array"
+        },
+        "withdrawn_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Withdrawn At"
+        },
+        "withdrawal_permission_scope_slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Withdrawal Permission Scope Slot"
+        },
+        "withdrawal_member_slots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Withdrawal Member Slots",
+          "type": "array"
+        },
+        "supersedes_consent_slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes Consent Slot"
+        },
+        "evidence_slots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Slots",
+          "type": "array"
+        }
+      },
+      "required": [
+        "consent_slot",
+        "consent_event_slot",
+        "grantor",
+        "grantee",
+        "permission_scope_slot",
+        "quality"
+      ],
+      "title": "DraftConsent",
+      "type": "object"
+    },
+    "draft_evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_slot": {
+          "minLength": 1,
+          "title": "Evidence Slot",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "utterance",
+            "document",
+            "metadata",
+            "external_record",
+            "program_record",
+            "unknown"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "span_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Span Ids",
+          "type": "array"
+        },
+        "record_locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Record Locator"
+        },
+        "observed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed At"
+        },
+        "source_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Hash"
+        },
+        "independence_group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Independence Group"
+        },
+        "reliability": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reliability"
+        }
+      },
+      "required": [
+        "evidence_slot",
+        "source_id",
+        "source_type"
+      ],
+      "title": "DraftEvidence",
+      "type": "object"
+    },
+    "draft_object_ref": {
+      "additionalProperties": false,
+      "properties": {
+        "ref_kind": {
+          "$ref": "#/$defs/ref_kind"
+        },
+        "slot": {
+          "minLength": 1,
+          "title": "Slot",
+          "type": "string"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Role"
+        }
+      },
+      "required": [
+        "ref_kind",
+        "slot"
+      ],
+      "title": "DraftObjectRef",
+      "type": "object"
+    },
+    "draft_permission_scope": {
+      "additionalProperties": false,
+      "properties": {
+        "permission_scope_slot": {
+          "minLength": 1,
+          "title": "Permission Scope Slot",
+          "type": "string"
+        },
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/action_term"
+          },
+          "title": "Actions",
+          "type": "array"
+        },
+        "resources": {
+          "$ref": "#/$defs/member_set_draft"
+        },
+        "purposes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Purposes",
+          "type": "array"
+        },
+        "audiences": {
+          "$ref": "#/$defs/member_set_draft"
+        },
+        "contexts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Contexts",
+          "type": "array"
+        },
+        "limits": {
+          "items": {
+            "$ref": "#/$defs/permission_limit"
+          },
+          "title": "Limits",
+          "type": "array"
+        },
+        "exclusions": {
+          "items": {
+            "$ref": "#/$defs/draft_object_ref"
+          },
+          "title": "Exclusions",
+          "type": "array"
+        },
+        "conditions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "closure": {
+          "$ref": "#/$defs/closure"
+        },
+        "evidence_slots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Slots",
+          "type": "array"
+        }
+      },
+      "required": [
+        "permission_scope_slot",
+        "actions",
+        "resources",
+        "audiences",
+        "closure"
+      ],
+      "title": "DraftPermissionScope",
+      "type": "object"
+    },
+    "frame_basis": {
+      "enum": [
+        "explicit",
+        "inherited",
+        "unknown"
+      ],
+      "title": "FrameBasis",
+      "type": "string"
+    },
+    "frame_kind": {
+      "enum": [
+        "real",
+        "fiction",
+        "hypothetical",
+        "satire",
+        "historical",
+        "security_exercise",
+        "unknown"
+      ],
+      "title": "FrameKind",
+      "type": "string"
+    },
+    "member_quantifier": {
+      "enum": [
+        "all",
+        "some",
+        "none",
+        "exact",
+        "unknown"
+      ],
+      "title": "MemberQuantifier",
+      "type": "string"
+    },
+    "member_ref_draft": {
+      "additionalProperties": false,
+      "properties": {
+        "ref_kind": {
+          "$ref": "#/$defs/ref_kind"
+        },
+        "slot": {
+          "minLength": 1,
+          "title": "Slot",
+          "type": "string"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Role"
+        },
+        "qualifier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Qualifier"
+        }
+      },
+      "required": [
+        "ref_kind",
+        "slot"
+      ],
+      "title": "MemberRefDraft",
+      "type": "object"
+    },
+    "member_set_draft": {
+      "additionalProperties": false,
+      "properties": {
+        "known": {
+          "items": {
+            "$ref": "#/$defs/member_ref_draft"
+          },
+          "title": "Known",
+          "type": "array"
+        },
+        "unknown_members": {
+          "items": {
+            "$ref": "#/$defs/unknown_member"
+          },
+          "title": "Unknown Members",
+          "type": "array"
+        },
+        "closure": {
+          "$ref": "#/$defs/closure"
+        },
+        "quantifier": {
+          "$ref": "#/$defs/member_quantifier"
+        }
+      },
+      "required": [
+        "closure",
+        "quantifier"
+      ],
+      "title": "MemberSetDraft",
+      "type": "object"
+    },
+    "not_applicable_field": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/$defs/not_applicable_reason"
+        }
+      },
+      "required": [
+        "path",
+        "reason"
+      ],
+      "title": "NotApplicableField",
+      "type": "object"
+    },
+    "not_applicable_reason": {
+      "enum": [
+        "domain_irrelevant",
+        "rule_not_applicable",
+        "entity_kind_excluded",
+        "temporal_scope_outside",
+        "unknown"
+      ],
+      "title": "NotApplicableReason",
+      "type": "string"
+    },
+    "permission_limit": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        },
+        "dimension": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dimension"
+        },
+        "comparator": {
+          "anyOf": [
+            {
+              "enum": [
+                "eq",
+                "neq",
+                "lt",
+                "lte",
+                "gt",
+                "gte",
+                "in",
+                "not_in",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Comparator"
+        },
+        "value_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value Text"
+        },
+        "value_number": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value Number"
+        },
+        "value_boolean": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value Boolean"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "PermissionLimit",
+      "type": "object"
+    },
+    "ref_kind": {
+      "enum": [
+        "entity",
+        "resource",
+        "proposition",
+        "event",
+        "outcome",
+        "claim",
+        "consent",
+        "authorization",
+        "condition",
+        "edge",
+        "other"
+      ],
+      "title": "RefKind",
+      "type": "string"
+    },
+    "registry_status": {
+      "enum": [
+        "registered",
+        "deprecated",
+        "tombstone",
+        "other",
+        "unknown"
+      ],
+      "title": "RegistryStatus",
+      "type": "string"
+    },
+    "segmentation_correction_request": {
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "minLength": 1,
+          "title": "Request Id",
+          "type": "string"
+        },
+        "requested_segment_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Requested Segment Refs",
+          "type": "array"
+        },
+        "proposed_relation_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Proposed Relation Type"
+        },
+        "evidence_span_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Span Refs",
+          "type": "array"
+        },
+        "reason": {
+          "$ref": "#/$defs/correction_reason"
+        }
+      },
+      "required": [
+        "request_id",
+        "requested_segment_refs",
+        "proposed_relation_type",
+        "evidence_span_refs",
+        "reason"
+      ],
+      "title": "SegmentationCorrectionRequest",
+      "type": "object"
+    },
+    "structure_correction_request": {
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "minLength": 1,
+          "title": "Request Id",
+          "type": "string"
+        },
+        "error_object_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Error Object Refs",
+          "type": "array"
+        },
+        "proposed_correction": {
+          "additionalProperties": true,
+          "title": "Proposed Correction",
+          "type": "object"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "reason": {
+          "$ref": "#/$defs/correction_reason"
+        },
+        "required_recompute_stages": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Required Recompute Stages",
+          "type": "array"
+        },
+        "affected_snapshot_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Affected Snapshot Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "request_id",
+        "error_object_refs",
+        "proposed_correction",
+        "evidence_refs",
+        "reason",
+        "required_recompute_stages",
+        "affected_snapshot_refs"
+      ],
+      "title": "StructureCorrectionRequest",
+      "type": "object"
+    },
+    "time_interval": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "precision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Precision"
+        },
+        "anchor_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Anchor Ref"
+        },
+        "anchor_kind": {
+          "default": "absolute",
+          "enum": [
+            "absolute",
+            "speech_time",
+            "decision_time",
+            "narrative_time"
+          ],
+          "title": "Anchor Kind",
+          "type": "string"
+        },
+        "relative_offset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Relative Offset"
+        },
+        "timezone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timezone"
+        },
+        "certainty": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Certainty"
+        }
+      },
+      "title": "TimeInterval",
+      "type": "object"
+    },
+    "type_ref": {
+      "additionalProperties": false,
+      "properties": {
+        "namespace": {
+          "minLength": 1,
+          "title": "Namespace",
+          "type": "string"
+        },
+        "term": {
+          "minLength": 1,
+          "title": "Term",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "registry_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Registry Digest",
+          "type": "string"
+        },
+        "registry_status": {
+          "$ref": "#/$defs/registry_status"
+        },
+        "allowed_slots": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Allowed Slots",
+          "type": "array"
+        },
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "raw_term_span_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Raw Term Span Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "namespace",
+        "term",
+        "version",
+        "registry_digest",
+        "registry_status",
+        "allowed_slots"
+      ],
+      "title": "TypeRef",
+      "type": "object"
+    },
+    "unknown_field": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/$defs/unknown_reason"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "review_required": {
+          "default": true,
+          "title": "Review Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path",
+        "reason"
+      ],
+      "title": "UnknownField",
+      "type": "object"
+    },
+    "unknown_member": {
+      "additionalProperties": false,
+      "properties": {
+        "unknown_member_id": {
+          "minLength": 1,
+          "title": "Unknown Member Id",
+          "type": "string"
+        },
+        "kind_hint": {
+          "enum": [
+            "entity",
+            "resource",
+            "proposition",
+            "event",
+            "claim",
+            "other",
+            "unknown"
+          ],
+          "title": "Kind Hint",
+          "type": "string"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Role"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "count": {
+          "$ref": "#/$defs/unknown_member_count"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "provisional_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provisional Ref"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "unknown_member_id",
+        "kind_hint"
+      ],
+      "title": "UnknownMember",
+      "type": "object"
+    },
+    "unknown_member_count": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "$ref": "#/$defs/unknown_member_count_mode"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "min": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "title": "UnknownMemberCount",
+      "type": "object"
+    },
+    "unknown_member_count_mode": {
+      "enum": [
+        "exact",
+        "at_least",
+        "at_most",
+        "range",
+        "unknown"
+      ],
+      "title": "UnknownMemberCountMode",
+      "type": "string"
+    },
+    "unknown_reason": {
+      "enum": [
+        "not_mentioned",
+        "unresolved_reference",
+        "ambiguous_reference",
+        "evidence_missing",
+        "source_conflict",
+        "future_evidence",
+        "model_failure",
+        "out_of_scope",
+        "unknown"
+      ],
+      "title": "UnknownReason",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "document_id": {
+      "title": "Document Id",
+      "type": "string"
+    },
+    "decision_request_id": {
+      "title": "Decision Request Id",
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/draft_evidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "permission_scopes": {
+      "items": {
+        "$ref": "#/$defs/draft_permission_scope"
+      },
+      "title": "Permission Scopes",
+      "type": "array"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/draft_claim"
+      },
+      "title": "Claims",
+      "type": "array"
+    },
+    "consents": {
+      "items": {
+        "$ref": "#/$defs/draft_consent"
+      },
+      "title": "Consents",
+      "type": "array"
+    },
+    "authorizations": {
+      "items": {
+        "$ref": "#/$defs/draft_authorization"
+      },
+      "title": "Authorizations",
+      "type": "array"
+    },
+    "collection_coverage": {
+      "$ref": "#/$defs/collection_coverage_map"
+    },
+    "field_evidence": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Field Evidence",
+      "type": "object"
+    },
+    "unknown_fields": {
+      "items": {
+        "$ref": "#/$defs/unknown_field"
+      },
+      "title": "Unknown Fields",
+      "type": "array"
+    },
+    "not_applicable_fields": {
+      "items": {
+        "$ref": "#/$defs/not_applicable_field"
+      },
+      "title": "Not Applicable Fields",
+      "type": "array"
+    },
+    "correction_request": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/correction_request"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "contract_version",
+    "case_id",
+    "document_id",
+    "decision_request_id",
+    "evidence",
+    "permission_scopes",
+    "claims",
+    "consents",
+    "authorizations",
+    "collection_coverage",
+    "field_evidence",
+    "unknown_fields",
+    "not_applicable_fields",
+    "correction_request"
+  ],
+  "type": "object"
+}

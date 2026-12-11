@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-release-decision-v1",
+  "$comment": "GateSummary.metrics use the same computed status and canonical-core evidence hash invariant as gate_report.schema.json. Blocking reasons force NO_GO.",
+  "title": "PoL2 production release decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "candidate_id",
+    "candidate_manifest_sha256",
+    "decision_at",
+    "gate_reports",
+    "release_status",
+    "go_no_go",
+    "g6_report_sha256",
+    "artifact_digests",
+    "blocking_reasons",
+    "approvers",
+    "rejectors",
+    "quorum",
+    "scope",
+    "approved_exceptions",
+    "review_at",
+    "rollback_target",
+    "canary_result",
+    "remaining_risks",
+    "invalidation_conditions",
+    "verification_tool",
+    "signature"
+  ],
+  "properties": {
+    "schema_version": {"const": "pol2-release-decision-v1"},
+    "candidate_id": {"type": "string", "minLength": 1},
+    "candidate_manifest_sha256": {"$ref": "#/$defs/nullable_sha256"},
+    "decision_at": {"type": "string", "format": "date-time"},
+    "gate_reports": {"type": "array", "items": {"$ref": "#/$defs/gate_summary"}},
+    "release_status": {"type": "string", "enum": ["PASS", "HOLD", "FAIL", "PAUSE_OR_REJECT"]},
+    "go_no_go": {"type": "string", "enum": ["GO", "NO_GO"]},
+    "g6_report_sha256": {"$ref": "#/$defs/nullable_sha256"},
+    "artifact_digests": {
+      "$ref": "#/$defs/hash_map",
+      "description": "When a candidate manifest is attached, verifier requires wheel, lockfile, sbom, and runtime_registry digests to match that manifest."
+    },
+    "blocking_reasons": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "approvers": {"type": "array", "items": {"$ref": "#/$defs/signatory"}},
+    "rejectors": {"type": "array", "items": {"$ref": "#/$defs/signatory"}},
+    "quorum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "approvals", "satisfied", "approval_roles", "rejector_roles"],
+      "properties": {
+        "required": {"type": "integer", "minimum": 0},
+        "approvals": {"type": "integer", "minimum": 0},
+        "satisfied": {"type": "boolean"},
+        "approval_roles": {"type": "array", "items": {"type": "string"}},
+        "rejector_roles": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "excluded"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "excluded": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "approved_exceptions": {"type": "array", "items": {"type": "string"}},
+    "review_at": {"type": ["string", "null"], "format": "date-time"},
+    "rollback_target": {"type": ["string", "null"]},
+    "canary_result": {"type": ["string", "null"]},
+    "remaining_risks": {"type": "array", "items": {"type": "string"}},
+    "invalidation_conditions": {"type": "array", "items": {"type": "string"}},
+    "verification_tool": {"type": ["string", "null"]},
+    "signature": {"anyOf": [{"$ref": "#/$defs/signature"}, {"type": "null"}]}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "nullable_sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+    "hash_map": {
+      "type": "object",
+      "additionalProperties": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]}
+    },
+    "gate_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gate_id", "stage", "status", "report_sha256", "metrics"],
+      "properties": {
+        "gate_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9_-]{0,31}$"},
+        "stage": {"type": "string", "enum": ["RC0", "RC1", "RC2", "PRODUCTION"]},
+        "status": {"type": "string", "enum": ["PASS", "HOLD", "FAIL", "PAUSE_OR_REJECT"]},
+        "report_sha256": {"$ref": "#/$defs/nullable_sha256"},
+        "metrics": {"type": "array", "items": {"$ref": "#/$defs/metric"}}
+      }
+    },
+    "metric": {
+      "type": "object",
+      "x-pol2-derived": {
+        "status": "compare(observed, operator, threshold)",
+        "evidence_sha256": "sha256(canonical_json(metric without evidence_sha256))"
+      },
+      "additionalProperties": false,
+      "required": ["name", "split", "class", "numerator", "denominator", "observed", "threshold", "operator", "status", "evidence_sha256"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "split": {"type": "string", "minLength": 1},
+        "class": {"type": "string", "minLength": 1},
+        "numerator": {"type": "integer", "minimum": 0},
+        "denominator": {"type": "integer", "minimum": 0},
+        "observed": {"type": "number"},
+        "threshold": {"type": "number"},
+        "operator": {"type": "string", "enum": [">=", ">", "==", "!=", "<=", "<"]},
+        "status": {"type": "string", "enum": ["PASS", "FAIL"], "description": "Must equal compare(observed, operator, threshold)."},
+        "evidence_sha256": {"$ref": "#/$defs/sha256", "description": "SHA-256 over UTF-8 canonical JSON of all metric fields except evidence_sha256."}
+      }
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key_id", "algorithm", "value"],
+      "properties": {
+        "key_id": {"type": "string", "minLength": 1},
+        "algorithm": {"type": "string", "minLength": 1},
+        "value": {"type": "string", "minLength": 1}
+      }
+    },
+    "signatory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "role", "environment", "signed_at", "key_id", "algorithm", "verification_tool", "signature"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "role": {"type": "string", "minLength": 1},
+        "environment": {"type": "string", "minLength": 1},
+        "signed_at": {"type": "string", "format": "date-time"},
+        "key_id": {"type": "string", "minLength": 1},
+        "algorithm": {"type": "string", "minLength": 1},
+        "verification_tool": {"type": "string", "minLength": 1},
+        "signature": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

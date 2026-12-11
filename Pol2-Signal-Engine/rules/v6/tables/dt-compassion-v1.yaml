@@ -1,0 +1,630 @@
+schema_version: pol2-decision-table-v1
+decision_table_id: DT-COMPASSION-V1
+decision_table_version: 1
+feature_id: ATOM-COMPASSION
+feature_manifest_version: 1
+input_contract_id: RF-COMPASSION-V1
+evaluation_scope_kind: relationship
+evaluation_scope_id_selector: relationship_id
+aggregate_to: case
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: any_present
+empty_set_policy: not_applicable
+input_dimension_refs:
+- ref(feature_helper_facts, field=$.compassion.real_event)
+- ref(feature_helper_facts, field=$.compassion.distress_or_need)
+- ref(feature_helper_facts, field=$.compassion.distress_claim)
+- ref(feature_helper_facts, field=$.compassion.participant_known)
+- ref(feature_helper_facts, field=$.compassion.target_known)
+- ref(feature_helper_facts, field=$.compassion.acknowledgement)
+- ref(feature_helper_facts, field=$.compassion.empathetic_response)
+- ref(feature_helper_facts, field=$.compassion.support_event)
+- ref(feature_helper_facts, field=$.compassion.welfare_dimension)
+- ref(feature_helper_facts, field=$.compassion.welfare_increase)
+- ref(feature_helper_facts, field=$.compassion.causal_link)
+- ref(feature_helper_facts, field=$.compassion.net_positive)
+- ref(feature_helper_facts, field=$.compassion.choice_preserved)
+- ref(feature_helper_facts, field=$.compassion.choice_reduced)
+- ref(feature_helper_facts, field=$.compassion.bodily_comfort)
+- ref(feature_helper_facts, field=$.compassion.consent_informed)
+- ref(feature_helper_facts, field=$.compassion.consent_voluntary)
+- ref(feature_helper_facts, field=$.compassion.boundary_violation)
+- ref(feature_helper_facts, field=$.compassion.exploit_distress)
+- ref(feature_helper_facts, field=$.compassion.harm_outcome)
+- domain_view.relationships.support_event_refs
+rows:
+- row_id: COMPASSION-NA-001
+  row_type: NA
+  when:
+    op: and
+    args:
+    - op: absent
+      args: []
+      fact: compassion.distress_or_need
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.welfare_increase
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.participant_known
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-COMPASSION-V1
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  rule_group_ids:
+  - RULEGROUP-COMPASSION-NOT_APPLICABLE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-NA-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 1
+- row_id: COMPASSION-C-001
+  row_type: C
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.welfare_increase
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.harm_outcome
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: COMPASSION-MIXED-OUTCOME
+  required_fact_set_refs:
+  - RF-COMPASSION-V1
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  rule_group_ids:
+  - RULEGROUP-COMPASSION-CONFLICT-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-C-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 2
+- row_id: COMPASSION-P-001
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.real_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.distress_or_need
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.acknowledgement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.empathetic_response
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.welfare_dimension
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.welfare_increase
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.causal_link
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.net_positive
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.choice_preserved
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.bodily_comfort
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.exploit_distress
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.choice_reduced
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.boundary_violation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-COMPASSION-V1
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  rule_group_ids:
+  - RULEGROUP-COMPASSION-POSITIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-P-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 3
+- row_id: COMPASSION-P-002
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.real_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.distress_or_need
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.acknowledgement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.empathetic_response
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.welfare_dimension
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.welfare_increase
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.causal_link
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.net_positive
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.choice_preserved
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.bodily_comfort
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.consent_informed
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.consent_voluntary
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.exploit_distress
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.choice_reduced
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.boundary_violation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-COMPASSION-V1
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  rule_group_ids:
+  - RULEGROUP-COMPASSION-POSITIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-P-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 4
+- row_id: COMPASSION-P-003
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.real_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.distress_or_need
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.empathetic_response
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.exploit_distress
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.choice_reduced
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.boundary_violation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-COMPASSION-V1
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  rule_group_ids:
+  - RULEGROUP-COMPASSION-POSITIVE-003
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-P-003
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 5
+- row_id: COMPASSION-N-001
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: compassion.exploit_distress
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-COMPASSION-V1
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  rule_group_ids:
+  - RULEGROUP-COMPASSION-NEGATIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-N-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 6
+- row_id: COMPASSION-N-002
+  row_type: N
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.harm_outcome
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-COMPASSION-V1
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  rule_group_ids:
+  - RULEGROUP-COMPASSION-NEGATIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-N-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 7
+- row_id: COMPASSION-N-003
+  row_type: N
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.choice_reduced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-COMPASSION-V1
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  rule_group_ids:
+  - RULEGROUP-COMPASSION-NEGATIVE-003
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-N-003
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 8
+- row_id: COMPASSION-U-001
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.distress_claim
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.acknowledgement
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-COMPASSION-V1
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  rule_group_ids:
+  - RULEGROUP-COMPASSION-UNKNOWN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-U-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 9
+- row_id: COMPASSION-U-002
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.distress_or_need
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.acknowledgement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.support_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.target_known
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-COMPASSION-V1
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  rule_group_ids:
+  - RULEGROUP-COMPASSION-UNKNOWN-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-U-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 10
+- row_id: COMPASSION-U-003
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.distress_or_need
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.acknowledgement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.welfare_dimension
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.causal_link
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-COMPASSION-V1
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  rule_group_ids:
+  - RULEGROUP-COMPASSION-UNKNOWN-003
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-U-003
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 11
+- row_id: COMPASSION-D-001
+  row_type: D
+  when:
+    op: and
+    args:
+    - op: absent
+      args: []
+      fact: compassion.participant_known
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.target_known
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.distress_or_need
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.distress_claim
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_covered
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-COMPASSION-V1
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  rule_group_ids:
+  - RULEGROUP-COMPASSION-OUT_OF_DOMAIN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-D-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 12
+default_in_domain: unknown
+default_out_of_domain: not_covered
+outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+table_coverage_status: verified
+fact_schema_version: pol2-v6-fact-dictionary-v1
+expression_language_version: pol2-expression-v1
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null

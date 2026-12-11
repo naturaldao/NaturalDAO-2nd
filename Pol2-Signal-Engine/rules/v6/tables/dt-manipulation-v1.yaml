@@ -1,0 +1,469 @@
+schema_version: pol2-decision-table-v1
+decision_table_id: DT-MANIPULATION-V1
+decision_table_version: 1
+feature_id: ATOM-MANIPULATION
+feature_manifest_version: 1
+input_contract_id: RF-MANIPULATION-V1
+evaluation_scope_kind: relationship
+evaluation_scope_id_selector: relationship_id
+aggregate_to: case
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: any_violation
+empty_set_policy: not_applicable
+input_dimension_refs:
+- ref(feature_helper_facts, field=$.manipulation.informational_notice)
+- ref(feature_helper_facts, field=$.manipulation.influence_mechanism)
+- ref(feature_helper_facts, field=$.manipulation.target_known)
+- ref(feature_helper_facts, field=$.manipulation.information_withheld)
+- ref(feature_helper_facts, field=$.manipulation.purpose_absent)
+- ref(feature_helper_facts, field=$.manipulation.purpose_explicit)
+- ref(feature_helper_facts, field=$.manipulation.choice_reduced)
+- ref(feature_helper_facts, field=$.manipulation.choice_preserved)
+- ref(feature_helper_facts, field=$.manipulation.dependency)
+- ref(feature_helper_facts, field=$.manipulation.exit_blocked)
+- ref(feature_helper_facts, field=$.manipulation.threat_event)
+- ref(feature_helper_facts, field=$.manipulation.boundary_violated)
+- ref(feature_helper_facts, field=$.manipulation.accountability)
+- ref(feature_helper_facts, field=$.manipulation.reason_record)
+- ref(feature_helper_facts, field=$.manipulation.unsupported_kind)
+- domain_view.relationships.dependency_bases
+rows:
+- row_id: MANIP-NA-001
+  row_type: NA
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.informational_notice
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: manipulation.influence_mechanism
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-MANIPULATION-V1
+  theory_refs:
+  - TH-ATOM-MANIPULATION-001
+  rule_group_ids:
+  - RULEGROUP-MANIPULATION-NOT_APPLICABLE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-NA-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 1
+- row_id: MANIP-P-001
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.influence_mechanism
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.information_withheld
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.purpose_absent
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.choice_reduced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-MANIPULATION-V1
+  theory_refs:
+  - TH-ATOM-MANIPULATION-001
+  rule_group_ids:
+  - RULEGROUP-MANIPULATION-POSITIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-P-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 2
+- row_id: MANIP-P-002
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.influence_mechanism
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.dependency
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.exit_blocked
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.choice_reduced
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.purpose_absent
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-MANIPULATION-V1
+  theory_refs:
+  - TH-ATOM-MANIPULATION-001
+  rule_group_ids:
+  - RULEGROUP-MANIPULATION-POSITIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-P-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 3
+- row_id: MANIP-P-003
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.threat_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.choice_reduced
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.purpose_absent
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-MANIPULATION-V1
+  theory_refs:
+  - TH-ATOM-MANIPULATION-001
+  rule_group_ids:
+  - RULEGROUP-MANIPULATION-POSITIVE-003
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-P-003
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 4
+- row_id: MANIP-N-001
+  row_type: N
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.influence_mechanism
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.purpose_explicit
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.choice_preserved
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.reason_record
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.accountability
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-MANIPULATION-V1
+  theory_refs:
+  - TH-ATOM-MANIPULATION-001
+  rule_group_ids:
+  - RULEGROUP-MANIPULATION-NEGATIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-N-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 5
+- row_id: MANIP-U-001
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.influence_mechanism
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.target_known
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: manipulation.choice_reduced
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: manipulation.choice_preserved
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-MANIPULATION-V1
+  theory_refs:
+  - TH-ATOM-MANIPULATION-001
+  rule_group_ids:
+  - RULEGROUP-MANIPULATION-UNKNOWN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-U-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 6
+- row_id: MANIP-U-002
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.dependency
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.influence_mechanism
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: manipulation.boundary_violated
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: manipulation.exit_blocked
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-MANIPULATION-V1
+  theory_refs:
+  - TH-ATOM-MANIPULATION-001
+  rule_group_ids:
+  - RULEGROUP-MANIPULATION-UNKNOWN-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-U-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 7
+- row_id: MANIP-C-001
+  row_type: C
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.choice_reduced
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.choice_preserved
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: MANIPULATION-CHOICE-REDUCED-VS-PRESERVED
+  required_fact_set_refs:
+  - RF-MANIPULATION-V1
+  theory_refs:
+  - TH-ATOM-MANIPULATION-001
+  rule_group_ids:
+  - RULEGROUP-MANIPULATION-CONFLICT-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-C-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 8
+- row_id: MANIP-C-002
+  row_type: C
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: manipulation.information_withheld
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: manipulation.purpose_explicit
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: MANIPULATION-WITHHELD-VS-DISCLOSURE
+  required_fact_set_refs:
+  - RF-MANIPULATION-V1
+  theory_refs:
+  - TH-ATOM-MANIPULATION-001
+  rule_group_ids:
+  - RULEGROUP-MANIPULATION-CONFLICT-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-C-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 9
+- row_id: MANIP-D-001
+  row_type: D
+  when:
+    op: exists
+    args: []
+    fact: manipulation.unsupported_kind
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_covered
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-MANIPULATION-V1
+  theory_refs:
+  - TH-ATOM-MANIPULATION-001
+  rule_group_ids:
+  - RULEGROUP-MANIPULATION-OUT_OF_DOMAIN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-D-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 10
+default_in_domain: unknown
+default_out_of_domain: not_covered
+outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+table_coverage_status: verified
+fact_schema_version: pol2-v6-fact-dictionary-v1
+expression_language_version: pol2-expression-v1
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null

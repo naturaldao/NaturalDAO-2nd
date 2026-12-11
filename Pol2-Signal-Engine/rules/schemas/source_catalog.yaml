@@ -1,0 +1,8 @@
+type: csv
+primary_key: source_id
+fields:
+  source_id: {required: true, unique: true}
+  source_span: {required: true}
+  source_hash: {required: true}
+  chapter_path: {required: true}
+  source_order: {required: true, type: integer}

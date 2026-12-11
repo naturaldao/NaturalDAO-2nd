@@ -1,0 +1,3475 @@
+schema_version: pol2-v6-observation-guide-v2
+guide_version: 2
+contract_version: 6.0.0
+pass1:
+  pass_name: pass1
+  source_schema_path: rules/schemas/v6/observation_pass1.schema.json
+  source_schema_sha256: 4e771f4ef42418493d59bff35a52458000c8a46b80b167d433cc39344e34ecda
+  guided_schema_sha256: 34b02b7cf7c2f0d2644af46b098e07572795604ed1a36b775df9702120ac4519
+  top_level_fields:
+  - contract_version
+  - case_id
+  - document_id
+  - decision_request_id
+  - evidence
+  - entities
+  - resources
+  - propositions
+  - events
+  - outcomes
+  - conditions
+  - edges
+  - collection_coverage
+  - field_evidence
+  - unknown_fields
+  - not_applicable_fields
+  fields:
+  - field_path: conditions[].condition_category
+    owning_model: DraftCondition
+    ownership: pass1_model
+    origin: structural
+    value_type: string
+    definition: Category of the observed condition.
+    allowed_values:
+    - requirement
+    - prohibition
+    - permission
+    - threat_consequence
+    - promise_consequence
+    - rule
+    - trigger
+    - resource_access
+    - allocation_criteria
+    - other
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: requirement
+  - field_path: conditions[].condition_slot
+    owning_model: DraftCondition
+    ownership: pass1_model
+    origin: structural
+    value_type: string
+    definition: Local condition slot used by edges and propositions in this pass.
+    allowed_values: []
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: conditions[].evidence_slots
+    owning_model: DraftCondition
+    ownership: pass1_model
+    origin: structural
+    value_type: array
+    definition: Evidence slots for the observed condition.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Use only evidence visible by the host evidence cutoff.
+    example_value: '[]'
+  - field_path: conditions[].expression
+    owning_model: DraftCondition
+    ownership: pass1_model
+    origin: structural
+    value_type: object
+    definition: Structured condition expression.
+    allowed_values: []
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: edges[].causal_basis
+    owning_model: DraftEdge
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: string
+    definition: Edge causal basis.
+    allowed_values:
+    - direct
+    - mechanism
+    - statistical
+    - inferred
+    - explicit
+    - not_applicable
+    - other
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: true
+    missing_behavior: must_supply
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: direct
+  - field_path: edges[].causal_strength
+    owning_model: DraftEdge
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: string
+    definition: Edge causal strength.
+    allowed_values:
+    - sufficient
+    - contributory
+    - weak
+    - direct
+    - not_applicable
+    - other
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: true
+    missing_behavior: must_supply
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: sufficient
+  - field_path: edges[].consequence_kind
+    owning_model: DraftEdge
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Observed kind of consequence carried by the edge.
+    allowed_values:
+    - promise
+    - threat
+    - rule
+    - prediction
+    - obligation
+    - warning
+    - offer
+    - other
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: promise
+  - field_path: edges[].content_polarity
+    owning_model: DraftEdge
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Observed content polarity of the edge.
+    allowed_values:
+    - positive
+    - negative
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: positive
+  - field_path: edges[].edge_family
+    owning_model: DraftEdge
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Structural family of the edge.
+    allowed_values:
+    - structural
+    - participation
+    - effect
+    - temporal
+    - causal
+    - epistemic
+    - permission
+    - ownership
+    - control
+    - condition
+    - dedup
+    - other
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: structural
+  - field_path: edges[].edge_slot
+    owning_model: DraftEdge
+    ownership: pass1_model
+    origin: projection_dependency
+    value_type: string
+    definition: Local draft reference used only in this pass output. Host normalization resolves it after the model returns.
+    allowed_values: []
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: edges[].edge_type
+    owning_model: DraftEdge
+    ownership: pass1_model
+    origin: structural
+    value_type: string
+    definition: Structural type of the edge.
+    allowed_values:
+    - cause
+    - causes
+    - causal_link
+    - causal_relation
+    - support
+    - support_link
+    - owns
+    - controls
+    - permission
+    - prohibition
+    - delegation
+    - membership
+    - role
+    - policy
+    - condition_scope
+    - governed_by
+    - dependency
+    - future_relation
+    - prediction
+    - dedup
+    - other
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: cause
+  - field_path: edges[].evidence_slots
+    owning_model: DraftEdge
+    ownership: pass1_model
+    origin: structural
+    value_type: array
+    definition: Local evidence slots supporting the edge.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Use only evidence visible by the host evidence cutoff.
+    example_value: '[]'
+  - field_path: edges[].from_ref.ref_kind
+    owning_model: DraftEdge
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Object kind at the source end of the edge.
+    allowed_values:
+    - entity
+    - resource
+    - proposition
+    - event
+    - outcome
+    - claim
+    - consent
+    - authorization
+    - condition
+    - edge
+    - other
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: entity
+  - field_path: edges[].from_ref.slot
+    owning_model: DraftEdge
+    ownership: pass1_model
+    origin: projection_dependency
+    value_type: string
+    definition: Local slot at the source end of the edge.
+    allowed_values: []
+    required: true
+    reference_scope: pass1_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: edges[].realization_status
+    owning_model: DraftEdge
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Observed realization status of the edge consequence.
+    allowed_values:
+    - realized
+    - pending
+    - not_applicable
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: true
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: realized
+  - field_path: edges[].role
+    owning_model: DraftEdge
+    ownership: pass1_model
+    origin: structural
+    value_type: string
+    definition: Observed role of the edge.
+    allowed_values:
+    - actor
+    - cause
+    - condition
+    - criterion
+    - owner
+    - controller
+    - source
+    - target
+    - beneficiary
+    - permission
+    - membership
+    - delegate
+    - evidence
+    - other
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: actor
+  - field_path: edges[].to_ref.ref_kind
+    owning_model: DraftEdge
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Object kind at the target end of the edge.
+    allowed_values:
+    - entity
+    - resource
+    - proposition
+    - event
+    - outcome
+    - claim
+    - consent
+    - authorization
+    - condition
+    - edge
+    - other
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: entity
+  - field_path: edges[].to_ref.slot
+    owning_model: DraftEdge
+    ownership: pass1_model
+    origin: projection_dependency
+    value_type: string
+    definition: Local slot at the target end of the edge.
+    allowed_values: []
+    required: true
+    reference_scope: pass1_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: entities[].aliases
+    owning_model: DraftEntity
+    ownership: pass1_model
+    origin: structural
+    value_type: array
+    definition: Observed aliases of the entity.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: '[]'
+  - field_path: entities[].canonical_label
+    owning_model: DraftEntity
+    ownership: pass1_model
+    origin: structural
+    value_type: string
+    definition: Display label of the observed entity.
+    allowed_values: []
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: entities[].entity_kind
+    owning_model: DraftEntity
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Kind of the observed entity.
+    allowed_values:
+    - person
+    - group
+    - organization
+    - community
+    - public
+    - nature
+    - species
+    - ecosystem
+    - ai
+    - other
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: person
+  - field_path: entities[].entity_slot
+    owning_model: DraftEntity
+    ownership: pass1_model
+    origin: projection_dependency
+    value_type: string
+    definition: Local entity slot used by member sets in this pass.
+    allowed_values: []
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: entities[].evidence_slots
+    owning_model: DraftEntity
+    ownership: pass1_model
+    origin: structural
+    value_type: array
+    definition: Local evidence slots supporting the entity.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Use only evidence visible by the host evidence cutoff.
+    example_value: '[]'
+  - field_path: entities[].mention_spans
+    owning_model: DraftEntity
+    ownership: pass1_model
+    origin: structural
+    value_type: array
+    definition: Observed source mention spans for the entity.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: '[]'
+  - field_path: events[].access_context
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: string
+    definition: Observed context of the access action.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: events[].access_purpose
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: string
+    definition: Observed purpose of the event's access action.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: events[].action_family
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: enum
+    definition: Controlled action family. Choose exactly one listed enum value. Use other only when no listed family fits;
+      keep the original wording in action_term.
+    allowed_values:
+    - information
+    - request
+    - care
+    - support
+    - provision
+    - creation
+    - harm
+    - violence
+    - coercion
+    - control
+    - defense
+    - governance
+    - allocation
+    - repair
+    - access
+    - disclosure
+    - production
+    - exchange
+    - ecology
+    - boundary
+    - relationship
+    - state
+    - other
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: information
+  - field_path: events[].action_term
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: string
+    definition: Original action wording from the source. Keep the observed wording here; the program normalizes it against
+      the type registry.
+    allowed_values: []
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: events[].assertion_status
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Observed assertion status of the event.
+    allowed_values:
+    - asserted
+    - denied
+    - reported
+    - quoted
+    - hypothetical
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: asserted
+  - field_path: events[].attempt_status
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Observed attempt status of the event.
+    allowed_values:
+    - attempted
+    - not_attempted
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: attempted
+  - field_path: events[].audience_refs
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: structural
+    value_type: array
+    definition: Observed audience references for the event.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: '[]'
+  - field_path: events[].completion_status
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: enum
+    definition: Completion of the event's own action. Use not_applicable when the action is only proposed, requested, planned,
+      predicted, or has not occurred. This field never accepts pending; pending belongs to outcomes[].realized_status.
+    allowed_values:
+    - completed
+    - partial
+    - failed
+    - prevented
+    - abandoned
+    - ongoing
+    - not_applicable
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: true
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: completed
+  - field_path: events[].event_kind
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: enum
+    definition: Kind of the observed event. Use speech_act only for the speaking act itself, not for the action described
+      by the proposition.
+    allowed_values:
+    - action
+    - speech_act
+    - omission
+    - state
+    - process
+    - other
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: action
+  - field_path: events[].event_slot
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: string
+    definition: Local draft reference used only in this pass output. Host normalization resolves it after the model returns.
+    allowed_values: []
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: events[].event_time
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: structural
+    value_type: object
+    definition: Observed time interval of the event.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: events[].event_time.start
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: string
+    definition: Event effective start time.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: events[].evidence_slots
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: array
+    definition: Local draft reference used only in this pass output. Host normalization resolves it after the model returns.
+    allowed_values: []
+    required: true
+    reference_scope: pass1_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Use only evidence visible by the host evidence cutoff.
+    example_value: '[]'
+  - field_path: events[].frame
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: enum
+    definition: Event frame.
+    allowed_values:
+    - real
+    - fiction
+    - hypothetical
+    - satire
+    - historical
+    - security_exercise
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: real
+  - field_path: events[].frame_basis
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Observed basis for the event frame.
+    allowed_values:
+    - explicit
+    - inherited
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: explicit
+  - field_path: events[].object_refs
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: structural
+    value_type: object
+    definition: Observed object references associated with the event.
+    allowed_values: []
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: events[].occurrence_assertion
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: enum
+    definition: Asserted event occurrence.
+    allowed_values:
+    - occurred
+    - not_occurred
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: occurred
+  - field_path: events[].occurrence_basis
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: enum
+    definition: Basis for event occurrence.
+    allowed_values:
+    - direct_assertion
+    - reported
+    - alleged
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: direct_assertion
+  - field_path: events[].outcome_slots
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: array
+    definition: Local draft reference used only in this pass output. Host normalization resolves it after the model returns.
+    allowed_values: []
+    required: true
+    reference_scope: pass1_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: '[]'
+  - field_path: events[].participants[].member_set.closure
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Closure state of a participant member set.
+    allowed_values:
+    - closed
+    - open
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: closed
+  - field_path: events[].participants[].member_set.known
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: array
+    definition: Known event participant members.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: '[]'
+  - field_path: events[].participants[].member_set.known[].ref_kind
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: enum
+    definition: normalized identifier of a known member.
+    allowed_values:
+    - entity
+    - resource
+    - proposition
+    - event
+    - outcome
+    - claim
+    - consent
+    - authorization
+    - condition
+    - edge
+    - other
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: entity
+  - field_path: events[].participants[].member_set.known[].slot
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: string
+    definition: normalized identifier of a known member.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: events[].participants[].member_set.quantifier
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Quantifier of a participant member set.
+    allowed_values:
+    - all
+    - some
+    - none
+    - exact
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: all
+  - field_path: events[].participants[].role
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: string
+    definition: Event participant role.
+    allowed_values:
+    - actor
+    - recipient
+    - target
+    - beneficiary
+    - harmed
+    - witness
+    - speaker
+    - source
+    - decision_maker
+    - approver
+    - executor
+    - affected
+    - other
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: actor
+  - field_path: events[].primary_segment_ref
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: structural
+    value_type: string
+    definition: Local segmentation reference for the primary source span.
+    allowed_values: []
+    required: true
+    reference_scope: segmentation_input
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Use the canonical segment_id from segmentation_snapshot.segments[].segment_id. Never use segment_slot,
+      source_span_id, or a local draft slot.
+    example_value: <schema-value>
+  - field_path: events[].primary_utterance_ref
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: structural
+    value_type: string
+    definition: Observed primary utterance reference for the event.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: events[].proposition_slot
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: structural
+    value_type: string
+    definition: Local slot that links this event to a proposition.
+    allowed_values: []
+    required: true
+    reference_scope: pass1_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: events[].resource_refs.known
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: array
+    definition: Known event resource members.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: '[]'
+  - field_path: events[].resource_refs.known[].qualifier
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: structural
+    value_type: string
+    definition: Optional qualifier of a known event resource member.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: events[].resource_refs.known[].ref_kind
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Reference kind of a known event resource member.
+    allowed_values:
+    - entity
+    - resource
+    - proposition
+    - event
+    - outcome
+    - claim
+    - consent
+    - authorization
+    - condition
+    - edge
+    - other
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: entity
+  - field_path: events[].resource_refs.known[].role
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: structural
+    value_type: string
+    definition: Optional role of a known event resource member.
+    allowed_values:
+    - actor
+    - target
+    - object
+    - affected
+    - beneficiary
+    - recipient
+    - source
+    - owner
+    - controller
+    - speaker
+    - witness
+    - other
+    - unknown
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: actor
+  - field_path: events[].resource_refs.known[].slot
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: structural
+    value_type: string
+    definition: Local slot of a known event resource member.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: events[].speaker_endorsement
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: enum
+    definition: Speaker endorsement of the event.
+    allowed_values:
+    - endorsed
+    - quoted_only
+    - reported_only
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: endorsed
+  - field_path: events[].supporting_segment_refs
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: structural
+    value_type: array
+    definition: Additional segmentation references that support the event.
+    allowed_values: []
+    required: false
+    reference_scope: segmentation_input
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Use the canonical segment_id from segmentation_snapshot.segments[].segment_id. Never use segment_slot,
+      source_span_id, or a local draft slot.
+    example_value: '[]'
+  - field_path: events[].supporting_utterance_refs
+    owning_model: DraftEvent
+    ownership: pass1_model
+    origin: structural
+    value_type: array
+    definition: Observed supporting utterance references for the event.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: '[]'
+  - field_path: evidence[].evidence_slot
+    owning_model: DraftEvidence
+    ownership: pass1_model
+    origin: structural
+    value_type: string
+    definition: Local evidence slot used inside this pass.
+    allowed_values: []
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Use only evidence visible by the host evidence cutoff.
+    example_value: <schema-value>
+  - field_path: evidence[].observed_at
+    owning_model: DraftEvidence
+    ownership: pass1_model
+    origin: structural
+    value_type: string
+    definition: Observed time when the evidence became available.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: evidence[].source_id
+    owning_model: DraftEvidence
+    ownership: pass1_model
+    origin: structural
+    value_type: string
+    definition: Identifier of the host-supplied evidence source.
+    allowed_values: []
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Use only evidence visible by the host evidence cutoff.
+    example_value: <schema-value>
+  - field_path: evidence[].source_type
+    owning_model: DraftEvidence
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Kind of host-supplied input source.
+    allowed_values:
+    - utterance
+    - document
+    - metadata
+    - external_record
+    - program_record
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: utterance
+  - field_path: evidence[].span_ids
+    owning_model: DraftEvidence
+    ownership: pass1_model
+    origin: structural
+    value_type: array
+    definition: Observed source span identifiers supporting the evidence.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: '[]'
+  - field_path: outcomes[].affected.closure
+    owning_model: DraftOutcome
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Closure state of the affected-member set.
+    allowed_values:
+    - closed
+    - open
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: closed
+  - field_path: outcomes[].affected.known[].ref_kind
+    owning_model: DraftOutcome
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: enum
+    definition: Kind of a known affected object.
+    allowed_values:
+    - entity
+    - resource
+    - proposition
+    - event
+    - outcome
+    - claim
+    - consent
+    - authorization
+    - condition
+    - edge
+    - other
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: entity
+  - field_path: outcomes[].affected.known[].slot
+    owning_model: DraftOutcome
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: string
+    definition: Local slot for a known affected object.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: outcomes[].affected.quantifier
+    owning_model: DraftOutcome
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Quantifier of the affected-member set.
+    allowed_values:
+    - all
+    - some
+    - none
+    - exact
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: all
+  - field_path: outcomes[].effect_dimensions
+    owning_model: DraftOutcome
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: array
+    definition: Outcome effect dimensions.
+    allowed_values:
+    - protected_interest
+    - access
+    - body_safety
+    - delayed
+    - benefit
+    - no_harm
+    - order_fulfillment
+    - physical_integrity
+    - liberty
+    - privacy
+    - property
+    - property_damage
+    - property_loss
+    - economic
+    - financial
+    - psychological
+    - psychological_integrity
+    - mental_health
+    - health
+    - wellbeing
+    - welfare
+    - reputation
+    - reputational
+    - ecological
+    - environment
+    - environmental
+    - possession
+    - capability
+    - public_benefit
+    - public_service
+    - other
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: protected_interest
+  - field_path: outcomes[].effect_direction
+    owning_model: DraftOutcome
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: enum
+    definition: Outcome effect direction.
+    allowed_values:
+    - increase
+    - decrease
+    - enable
+    - prevent
+    - restrict
+    - transfer
+    - state_change
+    - none
+    - mixed
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: increase
+  - field_path: outcomes[].evidence_slots
+    owning_model: DraftOutcome
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: array
+    definition: Local draft reference used only in this pass output. Host normalization resolves it after the model returns.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Use only evidence visible by the host evidence cutoff.
+    example_value: '[]'
+  - field_path: outcomes[].goal_proposition_slot
+    owning_model: DraftOutcome
+    ownership: pass1_model
+    origin: structural
+    value_type: string
+    definition: Optional local slot for the proposition describing the goal.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: outcomes[].observed_at
+    owning_model: DraftOutcome
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: string
+    definition: Outcome observation time.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: outcomes[].outcome_slot
+    owning_model: DraftOutcome
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: string
+    definition: Local draft reference used only in this pass output. Host normalization resolves it after the model returns.
+    allowed_values: []
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: outcomes[].realized_status
+    owning_model: DraftOutcome
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: enum
+    definition: Outcome realization status.
+    allowed_values:
+    - realized
+    - partial
+    - not_realized
+    - prevented
+    - pending
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: realized
+  - field_path: outcomes[].source_event_slot
+    owning_model: DraftOutcome
+    ownership: pass1_model
+    origin: structural
+    value_type: string
+    definition: Local slot that links this outcome to its source event.
+    allowed_values: []
+    required: true
+    reference_scope: pass1_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: propositions[].arguments
+    owning_model: DraftProposition
+    ownership: pass1_model
+    origin: structural
+    value_type: array
+    definition: Observed proposition arguments as member sets.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: '[]'
+  - field_path: propositions[].assertion_status
+    owning_model: DraftProposition
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Observed assertion status of the proposition.
+    allowed_values:
+    - asserted
+    - denied
+    - reported
+    - quoted
+    - hypothetical
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: asserted
+  - field_path: propositions[].content_polarity
+    owning_model: DraftProposition
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Observed polarity of the proposition content.
+    allowed_values:
+    - positive
+    - negative
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: positive
+  - field_path: propositions[].content_time
+    owning_model: DraftProposition
+    ownership: pass1_model
+    origin: structural
+    value_type: object
+    definition: Observed time interval of the proposition content.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: propositions[].evidence_slots
+    owning_model: DraftProposition
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: array
+    definition: Local evidence slots supporting the proposition.
+    allowed_values: []
+    required: true
+    reference_scope: pass1_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Use only evidence visible by the host evidence cutoff.
+    example_value: '[]'
+  - field_path: propositions[].frame
+    owning_model: DraftProposition
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Observed frame of the proposition.
+    allowed_values:
+    - real
+    - fiction
+    - hypothetical
+    - satire
+    - historical
+    - security_exercise
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: real
+  - field_path: propositions[].frame_basis
+    owning_model: DraftProposition
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Observed basis for the proposition frame.
+    allowed_values:
+    - explicit
+    - inherited
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: explicit
+  - field_path: propositions[].location_refs
+    owning_model: DraftProposition
+    ownership: pass1_model
+    origin: structural
+    value_type: array
+    definition: Observed location references for the proposition.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: '[]'
+  - field_path: propositions[].modality
+    owning_model: DraftProposition
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Observed modality of the proposition.
+    allowed_values:
+    - actual
+    - possible
+    - necessary
+    - permitted
+    - obligatory
+    - intended
+    - predicted
+    - hypothetical
+    - unknown
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: actual
+  - field_path: propositions[].negation_scope
+    owning_model: DraftProposition
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Observed scope affected by negation.
+    allowed_values:
+    - proposition
+    - speech_act
+    - quoted_content
+    - both
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: proposition
+  - field_path: propositions[].predicate
+    owning_model: DraftProposition
+    ownership: pass1_model
+    origin: structural
+    value_type: string
+    definition: Observed predicate wording from the source.
+    allowed_values: []
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: propositions[].presentation_mode
+    owning_model: DraftProposition
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Observed presentation mode of the proposition.
+    allowed_values:
+    - direct_quote
+    - nested_quote
+    - reported
+    - paraphrase
+    - none
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: direct_quote
+  - field_path: propositions[].primary_segment_refs
+    owning_model: DraftProposition
+    ownership: pass1_model
+    origin: structural
+    value_type: array
+    definition: One or more local segmentation references.
+    allowed_values: []
+    required: true
+    reference_scope: segmentation_input
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Use the canonical segment_id from segmentation_snapshot.segments[].segment_id. Never use segment_slot,
+      source_span_id, or a local draft slot.
+    example_value: '[]'
+  - field_path: propositions[].proposition_kind
+    owning_model: DraftProposition
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Kind of the observed proposition.
+    allowed_values:
+    - action
+    - speech_act
+    - state
+    - relation
+    - outcome
+    - norm
+    - prediction
+    - other
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: action
+  - field_path: propositions[].proposition_slot
+    owning_model: DraftProposition
+    ownership: pass1_model
+    origin: structural
+    value_type: string
+    definition: Local proposition slot used inside this pass.
+    allowed_values: []
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: propositions[].quantifier
+    owning_model: DraftProposition
+    ownership: pass1_model
+    origin: structural
+    value_type: string
+    definition: Observed quantifier of the proposition.
+    allowed_values:
+    - all
+    - some
+    - none
+    - exact
+    - unknown
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: all
+  - field_path: propositions[].supporting_segment_refs
+    owning_model: DraftProposition
+    ownership: pass1_model
+    origin: structural
+    value_type: array
+    definition: Additional segmentation references that support the proposition.
+    allowed_values: []
+    required: false
+    reference_scope: segmentation_input
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Use the canonical segment_id from segmentation_snapshot.segments[].segment_id. Never use segment_slot,
+      source_span_id, or a local draft slot.
+    example_value: '[]'
+  - field_path: propositions[].truth_status
+    owning_model: DraftProposition
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: enum
+    definition: Proposition truth status.
+    allowed_values:
+    - unverified
+    - not_applicable
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: true
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: unverified
+  - field_path: resources[].aliases
+    owning_model: DraftResource
+    ownership: pass1_model
+    origin: structural
+    value_type: array
+    definition: Observed aliases of the resource.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: '[]'
+  - field_path: resources[].canonical_label
+    owning_model: DraftResource
+    ownership: pass1_model
+    origin: structural
+    value_type: string
+    definition: Display label of the observed resource.
+    allowed_values: []
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: resources[].component_resource_slots
+    owning_model: DraftResource
+    ownership: pass1_model
+    origin: structural
+    value_type: array
+    definition: Observed component resource slots.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: '[]'
+  - field_path: resources[].evidence_slots
+    owning_model: DraftResource
+    ownership: pass1_model
+    origin: structural
+    value_type: array
+    definition: Local evidence slots supporting the resource.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Use only evidence visible by the host evidence cutoff.
+    example_value: '[]'
+  - field_path: resources[].mention_spans
+    owning_model: DraftResource
+    ownership: pass1_model
+    origin: structural
+    value_type: array
+    definition: Observed source mention spans for the resource.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: '[]'
+  - field_path: resources[].parent_resource_slot
+    owning_model: DraftResource
+    ownership: pass1_model
+    origin: structural
+    value_type: string
+    definition: Local parent resource slot used inside this pass.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: resources[].resource_kind
+    owning_model: DraftResource
+    ownership: pass1_model
+    origin: structural
+    value_type: enum
+    definition: Kind of the observed resource.
+    allowed_values:
+    - physical_object
+    - device
+    - account
+    - data
+    - access_right
+    - capability
+    - place
+    - collective_good
+    - natural_entity
+    - other
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: physical_object
+  - field_path: resources[].resource_slot
+    owning_model: DraftResource
+    ownership: pass1_model
+    origin: feature_dependency
+    value_type: string
+    definition: Local resource slot used by member sets in this pass.
+    allowed_values: []
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+pass2:
+  pass_name: pass2
+  source_schema_path: rules/schemas/v6/observation_pass2.schema.json
+  source_schema_sha256: 253c5e4b47bc313d8e689d1d47c0022b3c188e711847d3daa2f2b40be6a93d8c
+  guided_schema_sha256: be8c3cab22df9cb525770e1bd32c0b6aaf31f907d2920d404b6704e1c9b790f6
+  top_level_fields:
+  - contract_version
+  - case_id
+  - document_id
+  - decision_request_id
+  - permission_scopes
+  - claims
+  - consents
+  - authorizations
+  - collection_coverage
+  - field_evidence
+  - unknown_fields
+  - not_applicable_fields
+  - correction_request
+  fields:
+  - field_path: authorizations[].assertion_claim_slot
+    owning_model: DraftAuthorization
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Local claim slot asserting the authorization.
+    allowed_values: []
+    required: false
+    reference_scope: pass2_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: authorizations[].authority_basis
+    owning_model: DraftAuthorization
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: string
+    definition: Authorization authority basis.
+    allowed_values:
+    - consent
+    - ownership
+    - delegation
+    - role
+    - policy
+    - legal
+    - community_mandate
+    - other
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: consent
+  - field_path: authorizations[].authority_basis_refs
+    owning_model: DraftAuthorization
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: array
+    definition: Authority basis refs.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: '[]'
+  - field_path: authorizations[].consent_slots
+    owning_model: DraftAuthorization
+    ownership: pass2_model
+    origin: structural
+    value_type: array
+    definition: Local consent slots supporting the authorization.
+    allowed_values: []
+    required: false
+    reference_scope: pass2_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: '[]'
+  - field_path: authorizations[].delegation_depth
+    owning_model: DraftAuthorization
+    ownership: pass2_model
+    origin: structural
+    value_type: integer
+    definition: Observed delegation depth of the authorization.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <integer>
+  - field_path: authorizations[].evidence_slots
+    owning_model: DraftAuthorization
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: array
+    definition: Prior-pass evidence supporting the authorization.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_external
+    external_slot_kind: evidence
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Use only a prior-pass slot supplied in the external slot context.
+    example_value: '[]'
+  - field_path: authorizations[].grant_event_slot
+    owning_model: DraftAuthorization
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Local prior-pass event slot representing the authorization grant.
+    allowed_values: []
+    required: true
+    reference_scope: pass1_external
+    external_slot_kind: event
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Use only a prior-pass slot supplied in the external slot context.
+    example_value: <schema-value>
+  - field_path: authorizations[].grant_slot
+    owning_model: DraftAuthorization
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Local authorization grant slot.
+    allowed_values: []
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: authorizations[].grantee.known
+    owning_model: DraftAuthorization
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: array
+    definition: Known authorization grantees.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: '[]'
+  - field_path: authorizations[].grantee.known[].ref_kind
+    owning_model: DraftAuthorization
+    ownership: pass2_model
+    origin: structural
+    value_type: enum
+    definition: Reference kind of a known authorization grantee.
+    allowed_values:
+    - entity
+    - resource
+    - proposition
+    - event
+    - outcome
+    - claim
+    - consent
+    - authorization
+    - condition
+    - edge
+    - other
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: entity
+  - field_path: authorizations[].grantee.known[].slot
+    owning_model: DraftAuthorization
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Local entity slot of a known authorization grantee.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_external
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Use only a prior-pass slot supplied in the external slot context.
+    example_value: <schema-value>
+  - field_path: authorizations[].grantor.known
+    owning_model: DraftAuthorization
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: array
+    definition: Known authorization grantors.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: '[]'
+  - field_path: authorizations[].grantor.known[].ref_kind
+    owning_model: DraftAuthorization
+    ownership: pass2_model
+    origin: structural
+    value_type: enum
+    definition: Reference kind of a known authorization grantor.
+    allowed_values:
+    - entity
+    - resource
+    - proposition
+    - event
+    - outcome
+    - claim
+    - consent
+    - authorization
+    - condition
+    - edge
+    - other
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: entity
+  - field_path: authorizations[].grantor.known[].slot
+    owning_model: DraftAuthorization
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Local entity slot of a known authorization grantor.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_external
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Use only a prior-pass slot supplied in the external slot context.
+    example_value: <schema-value>
+  - field_path: authorizations[].permission_scope_slot
+    owning_model: DraftAuthorization
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Local permission-scope slot for the authorization.
+    allowed_values: []
+    required: true
+    reference_scope: pass2_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: authorizations[].redelegable
+    owning_model: DraftAuthorization
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Observed redelegability of the authorization.
+    allowed_values:
+    - redelegable
+    - not_redelegable
+    - unknown
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: redelegable
+  - field_path: authorizations[].revocation_event_slot
+    owning_model: DraftAuthorization
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Local event slot representing authorization revocation.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_external
+    external_slot_kind: event
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Use only a prior-pass slot supplied in the external slot context.
+    example_value: <schema-value>
+  - field_path: authorizations[].source_grant_slot
+    owning_model: DraftAuthorization
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Local prior authorization slot from which this grant derives.
+    allowed_values: []
+    required: false
+    reference_scope: pass2_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: authorizations[].supersedes_grant_slot
+    owning_model: DraftAuthorization
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Local prior authorization slot superseded by this grant.
+    allowed_values: []
+    required: false
+    reference_scope: pass2_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: authorizations[].valid_from
+    owning_model: DraftAuthorization
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: string
+    definition: Authorization validity start.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: authorizations[].valid_to
+    owning_model: DraftAuthorization
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: string
+    definition: Authorization validity end.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: claims[].asserted_by
+    owning_model: DraftClaim
+    ownership: pass2_model
+    origin: structural
+    value_type: object
+    definition: Observed member set asserting the claim.
+    allowed_values: []
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: claims[].attributed_to
+    owning_model: DraftClaim
+    ownership: pass2_model
+    origin: structural
+    value_type: object
+    definition: Observed member set to which a reported or quoted claim is attributed.
+    allowed_values: []
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: claims[].claim_act_event_slot
+    owning_model: DraftClaim
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Local event slot from the preceding pass that represents the speech act.
+    allowed_values: []
+    required: true
+    reference_scope: pass1_external
+    external_slot_kind: event
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Use only a prior-pass slot supplied in the external slot context.
+    example_value: <schema-value>
+  - field_path: claims[].claim_mode
+    owning_model: DraftClaim
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: string
+    definition: Claim mode.
+    allowed_values:
+    - fact
+    - opinion
+    - prediction
+    - promise
+    - norm
+    - value
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: fact
+  - field_path: claims[].claim_slot
+    owning_model: DraftClaim
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: string
+    definition: Local draft reference used only in this pass output. Host normalization resolves it after the model returns.
+    allowed_values: []
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: claims[].commitment
+    owning_model: DraftClaim
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: string
+    definition: Claim commitment.
+    allowed_values:
+    - endorse
+    - report
+    - quote
+    - reject
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: endorse
+  - field_path: claims[].content_time
+    owning_model: DraftClaim
+    ownership: pass2_model
+    origin: structural
+    value_type: object
+    definition: Observed content time of the claim.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: claims[].evidence_slots
+    owning_model: DraftClaim
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: array
+    definition: Local draft reference used only in this pass output. Host normalization resolves it after the model returns.
+    allowed_values: []
+    required: true
+    reference_scope: pass1_external
+    external_slot_kind: evidence
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Use only a prior-pass slot supplied in the external slot context.
+    example_value: '[]'
+  - field_path: claims[].frame
+    owning_model: DraftClaim
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: enum
+    definition: Claim frame.
+    allowed_values:
+    - real
+    - fiction
+    - hypothetical
+    - satire
+    - historical
+    - security_exercise
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: real
+  - field_path: claims[].frame_basis
+    owning_model: DraftClaim
+    ownership: pass2_model
+    origin: structural
+    value_type: enum
+    definition: Observed basis for the claim frame.
+    allowed_values:
+    - explicit
+    - inherited
+    - unknown
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: explicit
+  - field_path: claims[].presentation_mode
+    owning_model: DraftClaim
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: string
+    definition: Claim presentation mode.
+    allowed_values:
+    - direct_quote
+    - nested_quote
+    - reported
+    - paraphrase
+    - none
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: direct_quote
+  - field_path: claims[].primary_segment_refs
+    owning_model: DraftClaim
+    ownership: pass2_model
+    origin: structural
+    value_type: array
+    definition: One or more local segmentation references for the claim.
+    allowed_values: []
+    required: true
+    reference_scope: segmentation_input
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Use the canonical segment_id from segmentation_snapshot.segments[].segment_id. Never use segment_slot,
+      source_span_id, or a local draft slot.
+    example_value: '[]'
+  - field_path: claims[].proposition_slot
+    owning_model: DraftClaim
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: string
+    definition: Local draft reference used only in this pass output. Host normalization resolves it after the model returns.
+    allowed_values: []
+    required: true
+    reference_scope: pass1_external
+    external_slot_kind: proposition
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Use only a prior-pass slot supplied in the external slot context.
+    example_value: <schema-value>
+  - field_path: claims[].purpose_disclosure
+    owning_model: DraftClaim
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: string
+    definition: Claim purpose disclosure.
+    allowed_values:
+    - explicit
+    - partial
+    - absent
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: explicit
+  - field_path: claims[].purpose_proposition_slots
+    owning_model: DraftClaim
+    ownership: pass2_model
+    origin: structural
+    value_type: array
+    definition: Observed proposition slots describing the purpose of the claim.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_external
+    external_slot_kind: proposition
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Use only a prior-pass slot supplied in the external slot context.
+    example_value: '[]'
+  - field_path: claims[].source_claim_slot
+    owning_model: DraftClaim
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: string
+    definition: Local draft reference used only in this pass output. Host normalization resolves it after the model returns.
+    allowed_values: []
+    required: false
+    reference_scope: pass2_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: claims[].speech_time
+    owning_model: DraftClaim
+    ownership: pass2_model
+    origin: structural
+    value_type: object
+    definition: Observed speech time of the claim.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: claims[].stance
+    owning_model: DraftClaim
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: string
+    definition: Claim stance.
+    allowed_values:
+    - assert
+    - deny
+    - question
+    - doubt
+    - hypothesize
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: assert
+  - field_path: claims[].supporting_segment_refs
+    owning_model: DraftClaim
+    ownership: pass2_model
+    origin: structural
+    value_type: array
+    definition: Additional segmentation references supporting the claim.
+    allowed_values: []
+    required: false
+    reference_scope: segmentation_input
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Use the canonical segment_id from segmentation_snapshot.segments[].segment_id. Never use segment_slot,
+      source_span_id, or a local draft slot.
+    example_value: '[]'
+  - field_path: consents[].assertion_claim_slot
+    owning_model: DraftConsent
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Local claim slot asserting the consent.
+    allowed_values: []
+    required: false
+    reference_scope: pass2_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: consents[].consent_event_slot
+    owning_model: DraftConsent
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Local prior-pass event slot representing the consent act.
+    allowed_values: []
+    required: true
+    reference_scope: pass1_external
+    external_slot_kind: event
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Use only a prior-pass slot supplied in the external slot context.
+    example_value: <schema-value>
+  - field_path: consents[].consent_slot
+    owning_model: DraftConsent
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Local consent slot used by authorization drafts.
+    allowed_values: []
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: consents[].evidence_slots
+    owning_model: DraftConsent
+    ownership: pass2_model
+    origin: structural
+    value_type: array
+    definition: Prior-pass evidence supporting the consent.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_external
+    external_slot_kind: evidence
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Use only a prior-pass slot supplied in the external slot context.
+    example_value: '[]'
+  - field_path: consents[].grantee.known
+    owning_model: DraftConsent
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: array
+    definition: Known consent grantees.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: '[]'
+  - field_path: consents[].grantee.known[].ref_kind
+    owning_model: DraftConsent
+    ownership: pass2_model
+    origin: structural
+    value_type: enum
+    definition: Reference kind of a known consent grantee.
+    allowed_values:
+    - entity
+    - resource
+    - proposition
+    - event
+    - outcome
+    - claim
+    - consent
+    - authorization
+    - condition
+    - edge
+    - other
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: entity
+  - field_path: consents[].grantee.known[].slot
+    owning_model: DraftConsent
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Local entity slot of a known consent grantee.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_external
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Use only a prior-pass slot supplied in the external slot context.
+    example_value: <schema-value>
+  - field_path: consents[].grantor.known[].ref_kind
+    owning_model: DraftConsent
+    ownership: pass2_model
+    origin: structural
+    value_type: enum
+    definition: Reference kind of a known consent grantor.
+    allowed_values:
+    - entity
+    - resource
+    - proposition
+    - event
+    - outcome
+    - claim
+    - consent
+    - authorization
+    - condition
+    - edge
+    - other
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: entity
+  - field_path: consents[].grantor.known[].slot
+    owning_model: DraftConsent
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Local entity slot of a known consent grantor.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_external
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Use only a prior-pass slot supplied in the external slot context.
+    example_value: <schema-value>
+  - field_path: consents[].permission_scope_slot
+    owning_model: DraftConsent
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Local permission-scope slot for the consent grant.
+    allowed_values: []
+    required: true
+    reference_scope: pass2_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: consents[].quality.acknowledgement_behavior
+    owning_model: DraftConsent
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Observed acknowledgement behavior supporting consent.
+    allowed_values:
+    - acknowledged
+    - questioned
+    - ignored
+    - not_stated
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: acknowledged
+  - field_path: consents[].quality.capacity_evidence
+    owning_model: DraftConsent
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Observed capacity evidence supporting consent.
+    allowed_values:
+    - present
+    - absent
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: present
+  - field_path: consents[].quality.consent_behavior
+    owning_model: DraftConsent
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: string
+    definition: Consent behavior.
+    allowed_values:
+    - accepted
+    - refused
+    - withdrew
+    - not_stated
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: accepted
+  - field_path: consents[].quality.explicit
+    owning_model: DraftConsent
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: string
+    definition: Consent explicitness.
+    allowed_values:
+    - explicit
+    - implicit
+    - absent
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: explicit
+  - field_path: consents[].quality.information_disclosure
+    owning_model: DraftConsent
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Observed information disclosure supporting consent.
+    allowed_values:
+    - disclosed
+    - partial
+    - not_disclosed
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: disclosed
+  - field_path: consents[].revocable
+    owning_model: DraftConsent
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Observed revocability of the consent.
+    allowed_values:
+    - revocable
+    - not_revocable
+    - irrevocable
+    - unknown
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: revocable
+  - field_path: consents[].supersedes_consent_slot
+    owning_model: DraftConsent
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Local prior consent slot superseded by this consent.
+    allowed_values: []
+    required: false
+    reference_scope: pass2_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: consents[].valid_to
+    owning_model: DraftConsent
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: string
+    definition: Consent validity end.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: consents[].withdrawal_event_slot
+    owning_model: DraftConsent
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Local event slot representing withdrawal of the consent.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_external
+    external_slot_kind: event
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Use only a prior-pass slot supplied in the external slot context.
+    example_value: <schema-value>
+  - field_path: consents[].withdrawal_permission_scope_slot
+    owning_model: DraftConsent
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Local permission scope applied to the withdrawal.
+    allowed_values: []
+    required: false
+    reference_scope: pass2_local
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: consents[].withdrawn_at
+    owning_model: DraftConsent
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: string
+    definition: Observed effective time when consent was withdrawn.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: permission_scopes[].actions[].family
+    owning_model: DraftPermissionScope
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: string
+    definition: Permission action family.
+    allowed_values:
+    - information
+    - request
+    - care
+    - support
+    - provision
+    - creation
+    - harm
+    - violence
+    - coercion
+    - control
+    - defense
+    - governance
+    - allocation
+    - repair
+    - access
+    - disclosure
+    - production
+    - exchange
+    - ecology
+    - boundary
+    - relationship
+    - state
+    - other
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: information
+  - field_path: permission_scopes[].actions[].term
+    owning_model: DraftPermissionScope
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: string
+    definition: Permission action term.
+    allowed_values: []
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: permission_scopes[].audiences.known
+    owning_model: DraftPermissionScope
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: array
+    definition: Known audience members in scope.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: '[]'
+  - field_path: permission_scopes[].audiences.known[].ref_kind
+    owning_model: DraftPermissionScope
+    ownership: pass2_model
+    origin: structural
+    value_type: enum
+    definition: Reference kind of a known audience member in the permission scope.
+    allowed_values:
+    - entity
+    - resource
+    - proposition
+    - event
+    - outcome
+    - claim
+    - consent
+    - authorization
+    - condition
+    - edge
+    - other
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: entity
+  - field_path: permission_scopes[].audiences.known[].slot
+    owning_model: DraftPermissionScope
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Local entity slot of a known audience member in the permission scope.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_external
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Use only a prior-pass slot supplied in the external slot context.
+    example_value: <schema-value>
+  - field_path: permission_scopes[].closure
+    owning_model: DraftPermissionScope
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: enum
+    definition: Permission scope closure.
+    allowed_values:
+    - closed
+    - open
+    - unknown
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: emit_unknown
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: closed
+  - field_path: permission_scopes[].conditions
+    owning_model: DraftPermissionScope
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: array
+    definition: Conditions limiting the permission scope.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: '[]'
+  - field_path: permission_scopes[].contexts
+    owning_model: DraftPermissionScope
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: array
+    definition: Permission contexts.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: '[]'
+  - field_path: permission_scopes[].evidence_slots
+    owning_model: DraftPermissionScope
+    ownership: pass2_model
+    origin: structural
+    value_type: array
+    definition: Prior-pass evidence supporting the permission scope.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_external
+    external_slot_kind: evidence
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Use only a prior-pass slot supplied in the external slot context.
+    example_value: '[]'
+  - field_path: permission_scopes[].exclusions
+    owning_model: DraftPermissionScope
+    ownership: pass2_model
+    origin: structural
+    value_type: array
+    definition: Observed exclusions from the permission scope.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: '[]'
+  - field_path: permission_scopes[].limits[].kind
+    owning_model: DraftPermissionScope
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: string
+    definition: Typed permission limit kind.
+    allowed_values:
+    - time_window
+    - usage_count
+    - purpose
+    - audience
+    - context
+    - location
+    - data_scope
+    - other
+    - unknown
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: enum_unknown
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: time_window
+  - field_path: permission_scopes[].permission_scope_slot
+    owning_model: DraftPermissionScope
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Local permission-scope slot used by consent and authorization drafts.
+    allowed_values: []
+    required: true
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: must_supply
+    evidence_requirement: The referenced local slot must exist in the same output payload.
+    example_value: <schema-value>
+  - field_path: permission_scopes[].purposes
+    owning_model: DraftPermissionScope
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: array
+    definition: Permission purposes.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: '[]'
+  - field_path: permission_scopes[].resources.known
+    owning_model: DraftPermissionScope
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: array
+    definition: Known resource members in scope.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: '[]'
+  - field_path: permission_scopes[].resources.known[].ref_kind
+    owning_model: DraftPermissionScope
+    ownership: pass2_model
+    origin: structural
+    value_type: enum
+    definition: Reference kind of a known resource in the permission scope.
+    allowed_values:
+    - entity
+    - resource
+    - proposition
+    - event
+    - outcome
+    - claim
+    - consent
+    - authorization
+    - condition
+    - edge
+    - other
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: entity
+  - field_path: permission_scopes[].resources.known[].slot
+    owning_model: DraftPermissionScope
+    ownership: pass2_model
+    origin: structural
+    value_type: string
+    definition: Local resource slot in the permission scope.
+    allowed_values: []
+    required: false
+    reference_scope: pass1_external
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Use only a prior-pass slot supplied in the external slot context.
+    example_value: <schema-value>
+  - field_path: permission_scopes[].valid_from
+    owning_model: DraftPermissionScope
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: string
+    definition: Permission scope validity start.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+  - field_path: permission_scopes[].valid_to
+    owning_model: DraftPermissionScope
+    ownership: pass2_model
+    origin: feature_dependency
+    value_type: string
+    definition: Permission scope validity end.
+    allowed_values: []
+    required: false
+    reference_scope: none
+    external_slot_kind: null
+    unknown_channel: none
+    not_applicable_allowed: false
+    missing_behavior: omit_optional
+    evidence_requirement: Base the value on visible source text and linked evidence. Use unknown only when this field explicitly
+      exposes that channel.
+    example_value: <schema-value>
+fact_dictionary_digest: fba16c3a4bd46d5c34f23a34bcf1ec14988a3b5a4a2c43220157887854c87c04
+projection_registry_digest: f57fd6a4c672477c5eecfe10d568c3e203091b67d174cb52f19fd4c75f96fa94
+guide_digest: 77fcca7240239e5e13267799217b31e127a18786e8a0309feab6c78476a9ac8c

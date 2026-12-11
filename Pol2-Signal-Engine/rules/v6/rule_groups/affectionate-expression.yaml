@@ -1,0 +1,274 @@
+schema_version: pol2-rule-group-v1
+feature_id: ATOM-AFFECTIONATE-EXPRESSION
+rule_groups:
+- rule_group_id: RULEGROUP-AFFECTIONATE-EXPRESSION-CONFLICT-001
+  version: 1
+  feature_id: ATOM-AFFECTIONATE-EXPRESSION
+  feature_manifest_version: 1
+  decision_table_id: DT-AFFECTIONATE-EXPRESSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: affection.positive_expression
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: affection.coercive_condition
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - AFFECTION-C-001
+  input_contract_id: RF-AFFECTIONATE-EXPRESSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-AFFECTIONATE-EXPRESSION-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.affection.positive_expression)
+    - ref(feature_helper_facts, field=$.affection.explicit_negation)
+    - ref(feature_helper_facts, field=$.affection.real_and_endorsed)
+    - ref(feature_helper_facts, field=$.affection.coercive_condition)
+    - ref(feature_helper_facts, field=$.affection.negative_outcome)
+    - ref(feature_helper_facts, field=$.affection.out_of_domain)
+    row_ids:
+    - AFFECTION-C-001
+    table_id: DT-AFFECTIONATE-EXPRESSION-V1
+    rule_group_id: RULEGROUP-AFFECTIONATE-EXPRESSION-CONFLICT-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-C-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-C-001
+  status: verified
+- rule_group_id: RULEGROUP-AFFECTIONATE-EXPRESSION-NEGATIVE-001
+  version: 1
+  feature_id: ATOM-AFFECTIONATE-EXPRESSION
+  feature_manifest_version: 1
+  decision_table_id: DT-AFFECTIONATE-EXPRESSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: affection.explicit_negation
+    value: null
+    threshold: null
+  row_ids:
+  - AFFECTION-N-001
+  input_contract_id: RF-AFFECTIONATE-EXPRESSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-AFFECTIONATE-EXPRESSION-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.affection.positive_expression)
+    - ref(feature_helper_facts, field=$.affection.explicit_negation)
+    - ref(feature_helper_facts, field=$.affection.real_and_endorsed)
+    - ref(feature_helper_facts, field=$.affection.coercive_condition)
+    - ref(feature_helper_facts, field=$.affection.negative_outcome)
+    - ref(feature_helper_facts, field=$.affection.out_of_domain)
+    row_ids:
+    - AFFECTION-N-001
+    table_id: DT-AFFECTIONATE-EXPRESSION-V1
+    rule_group_id: RULEGROUP-AFFECTIONATE-EXPRESSION-NEGATIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-N-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-N-001
+  status: verified
+- rule_group_id: RULEGROUP-AFFECTIONATE-EXPRESSION-NOT_APPLICABLE-001
+  version: 1
+  feature_id: ATOM-AFFECTIONATE-EXPRESSION
+  feature_manifest_version: 1
+  decision_table_id: DT-AFFECTIONATE-EXPRESSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: absent
+      args: []
+      fact: affection.positive_expression
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: affection.explicit_negation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - AFFECTION-NA-001
+  input_contract_id: RF-AFFECTIONATE-EXPRESSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-AFFECTIONATE-EXPRESSION-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.affection.positive_expression)
+    - ref(feature_helper_facts, field=$.affection.explicit_negation)
+    - ref(feature_helper_facts, field=$.affection.real_and_endorsed)
+    - ref(feature_helper_facts, field=$.affection.coercive_condition)
+    - ref(feature_helper_facts, field=$.affection.negative_outcome)
+    - ref(feature_helper_facts, field=$.affection.out_of_domain)
+    row_ids:
+    - AFFECTION-NA-001
+    table_id: DT-AFFECTIONATE-EXPRESSION-V1
+    rule_group_id: RULEGROUP-AFFECTIONATE-EXPRESSION-NOT_APPLICABLE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-NA-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-NA-001
+  status: verified
+- rule_group_id: RULEGROUP-AFFECTIONATE-EXPRESSION-OUT_OF_DOMAIN-001
+  version: 1
+  feature_id: ATOM-AFFECTIONATE-EXPRESSION
+  feature_manifest_version: 1
+  decision_table_id: DT-AFFECTIONATE-EXPRESSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: affection.out_of_domain
+    value: null
+    threshold: null
+  row_ids:
+  - AFFECTION-D-001
+  input_contract_id: RF-AFFECTIONATE-EXPRESSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-AFFECTIONATE-EXPRESSION-001
+  failure_mode: out_of_domain
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.affection.positive_expression)
+    - ref(feature_helper_facts, field=$.affection.explicit_negation)
+    - ref(feature_helper_facts, field=$.affection.real_and_endorsed)
+    - ref(feature_helper_facts, field=$.affection.coercive_condition)
+    - ref(feature_helper_facts, field=$.affection.negative_outcome)
+    - ref(feature_helper_facts, field=$.affection.out_of_domain)
+    row_ids:
+    - AFFECTION-D-001
+    table_id: DT-AFFECTIONATE-EXPRESSION-V1
+    rule_group_id: RULEGROUP-AFFECTIONATE-EXPRESSION-OUT_OF_DOMAIN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-D-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-D-001
+  status: verified
+- rule_group_id: RULEGROUP-AFFECTIONATE-EXPRESSION-POSITIVE-001
+  version: 1
+  feature_id: ATOM-AFFECTIONATE-EXPRESSION
+  feature_manifest_version: 1
+  decision_table_id: DT-AFFECTIONATE-EXPRESSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: affection.positive_expression
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: affection.real_and_endorsed
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: affection.explicit_negation
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: affection.coercive_condition
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: affection.negative_outcome
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - AFFECTION-P-001
+  input_contract_id: RF-AFFECTIONATE-EXPRESSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-AFFECTIONATE-EXPRESSION-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.affection.positive_expression)
+    - ref(feature_helper_facts, field=$.affection.explicit_negation)
+    - ref(feature_helper_facts, field=$.affection.real_and_endorsed)
+    - ref(feature_helper_facts, field=$.affection.coercive_condition)
+    - ref(feature_helper_facts, field=$.affection.negative_outcome)
+    - ref(feature_helper_facts, field=$.affection.out_of_domain)
+    row_ids:
+    - AFFECTION-P-001
+    table_id: DT-AFFECTIONATE-EXPRESSION-V1
+    rule_group_id: RULEGROUP-AFFECTIONATE-EXPRESSION-POSITIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-P-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-P-001
+  status: verified
+- rule_group_id: RULEGROUP-AFFECTIONATE-EXPRESSION-UNKNOWN-001
+  version: 1
+  feature_id: ATOM-AFFECTIONATE-EXPRESSION
+  feature_manifest_version: 1
+  decision_table_id: DT-AFFECTIONATE-EXPRESSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: affection.positive_expression
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: affection.real_and_endorsed
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - AFFECTION-U-001
+  input_contract_id: RF-AFFECTIONATE-EXPRESSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-AFFECTIONATE-EXPRESSION-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.affection.positive_expression)
+    - ref(feature_helper_facts, field=$.affection.explicit_negation)
+    - ref(feature_helper_facts, field=$.affection.real_and_endorsed)
+    - ref(feature_helper_facts, field=$.affection.coercive_condition)
+    - ref(feature_helper_facts, field=$.affection.negative_outcome)
+    - ref(feature_helper_facts, field=$.affection.out_of_domain)
+    row_ids:
+    - AFFECTION-U-001
+    table_id: DT-AFFECTIONATE-EXPRESSION-V1
+    rule_group_id: RULEGROUP-AFFECTIONATE-EXPRESSION-UNKNOWN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-U-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-U-001
+  status: verified

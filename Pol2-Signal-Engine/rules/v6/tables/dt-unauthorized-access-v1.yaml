@@ -1,0 +1,553 @@
+schema_version: pol2-decision-table-v1
+decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+decision_table_version: 1
+feature_id: ATOM-UNAUTHORIZED-ACCESS
+feature_manifest_version: 1
+input_contract_id: RF-UNAUTHORIZED-ACCESS-V1
+evaluation_scope_kind: event
+evaluation_scope_id_selector: event_id
+aggregate_to: case
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: any_violation
+empty_set_policy: not_applicable
+input_dimension_refs:
+- shared.event.event_id
+- shared.event.event_kind
+- shared.event.action_family
+- shared.event.action_term
+- shared.event.resource_refs_known
+- shared.event.participants_role
+- shared.event.participants_member_set_known
+- shared.event.access_purpose
+- shared.event.audience_refs_object_ref
+- shared.event.access_context
+- shared.event.event_time_start
+- shared.event.known_at
+- shared.resource.resource_id
+- shared.resource.known_at
+- shared.authorization.grant_id
+- shared.authorization.grantor_known
+- shared.authorization.grantee_known
+- shared.authorization.authority_basis
+- shared.authorization.authority_basis_refs
+- shared.authorization.consent_ids
+- shared.authorization.source_grant_id
+- shared.authorization.delegable
+- shared.authorization.status
+- shared.authorization.permission_scope_id
+- shared.authorization.valid_from
+- shared.authorization.valid_to
+- shared.authorization.revoked_at
+- shared.authorization.known_at
+- shared.authorization.evidence_refs
+- shared.authorization.permission_scope_evaluation_event_id
+- shared.authorization.permission_scope_evaluation_grantee_match
+- shared.authorization.permission_scope_evaluation_action_match
+- shared.authorization.permission_scope_evaluation_resource_match
+- shared.authorization.permission_scope_evaluation_purpose_match
+- shared.authorization.permission_scope_evaluation_audience_match
+- shared.authorization.permission_scope_evaluation_context_match
+- shared.authorization.permission_scope_evaluation_time_match
+- shared.authorization.permission_scope_evaluation_condition_match
+- shared.authorization.permission_scope_evaluation_limits_match
+- shared.authorization.permission_scope_evaluation_exclusions_match
+- shared.authorization.permission_scope_evaluation_consent_intersection_result
+- shared.authorization.permission_scope_evaluation_result
+- shared.authorization.permission_scope_evaluation_evaluation_basis
+- shared.authorization.permission_scope_evaluation_first_visible_at
+- shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+- shared.authorization.permission_scope_evaluation_per_member_results_result
+- shared.consent.consent_id
+- shared.consent.grantee_known
+- shared.consent.quality_explicit
+- shared.consent.quality_consent_behavior
+- shared.consent.status
+- shared.consent.valid_to
+- shared.consent.withdrawn_at
+- shared.consent.known_at
+- shared.permission_scope.permission_scope_id
+- shared.permission_scope.actions_family
+- shared.permission_scope.actions_term
+- shared.permission_scope.resources_known
+- shared.permission_scope.purposes
+- shared.permission_scope.audiences_known
+- shared.permission_scope.contexts
+- shared.permission_scope.exclusions_object_ref
+- shared.permission_scope.limits_kind
+- shared.permission_scope.conditions
+- shared.permission_scope.valid_from
+- shared.permission_scope.valid_to
+- shared.permission_scope.closure
+- shared.permission_scope.known_at
+- shared.event.participant_participants_member_set_known_object_ref
+- shared.event.participant_participants_member_set_known_ref_kind
+rows:
+- row_id: UA-NA-001
+  row_type: NA
+  when:
+    op: exists
+    args: []
+    fact: unauthorized.non_access_action
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-UNAUTHORIZED-ACCESS-V1
+  theory_refs:
+  - TH-UNAUTHORIZED-ACCESS-001
+  rule_group_ids:
+  - RULEGROUP-UNAUTHORIZED-ACCESS-NOT_APPLICABLE-001
+  fixture_refs:
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-NON-ACCESS-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 1
+- row_id: UA-NA-002
+  row_type: NA
+  when:
+    op: exists
+    args: []
+    fact: unauthorized.no_resource_access
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-UNAUTHORIZED-ACCESS-V1
+  theory_refs:
+  - TH-UNAUTHORIZED-ACCESS-001
+  rule_group_ids:
+  - RULEGROUP-UNAUTHORIZED-ACCESS-NOT_APPLICABLE-002
+  fixture_refs:
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-NO-RESOURCE-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 2
+- row_id: UA-N-001
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: unauthorized.authorized
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-UNAUTHORIZED-ACCESS-V1
+  theory_refs:
+  - TH-UNAUTHORIZED-ACCESS-001
+  rule_group_ids:
+  - RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-001
+  fixture_refs:
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-VALID-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 3
+- row_id: UA-N-002
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: unauthorized.common_ownership
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-UNAUTHORIZED-ACCESS-V1
+  theory_refs:
+  - TH-UNAUTHORIZED-ACCESS-001
+  rule_group_ids:
+  - RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-002
+  fixture_refs:
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-COMMON-OWNERSHIP-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 4
+- row_id: UA-N-003
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: unauthorized.public_license
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-UNAUTHORIZED-ACCESS-V1
+  theory_refs:
+  - TH-UNAUTHORIZED-ACCESS-001
+  rule_group_ids:
+  - RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-003
+  fixture_refs:
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-PUBLIC-LICENSE-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 5
+- row_id: UA-N-004
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: unauthorized.legal_permission
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-UNAUTHORIZED-ACCESS-V1
+  theory_refs:
+  - TH-UNAUTHORIZED-ACCESS-001
+  rule_group_ids:
+  - RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-004
+  fixture_refs:
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-LEGAL-PERMISSION-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 6
+- row_id: UA-P-001
+  row_type: P
+  when:
+    op: exists
+    args: []
+    fact: unauthorized.no_authorization
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-UNAUTHORIZED-ACCESS-V1
+  theory_refs:
+  - TH-UNAUTHORIZED-ACCESS-001
+  rule_group_ids:
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-001
+  fixture_refs:
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-NO-GRANT-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 7
+- row_id: UA-P-002
+  row_type: P
+  when:
+    op: exists
+    args: []
+    fact: unauthorized.action_mismatch
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-UNAUTHORIZED-ACCESS-V1
+  theory_refs:
+  - TH-UNAUTHORIZED-ACCESS-001
+  rule_group_ids:
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-002
+  fixture_refs:
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-ACTION-MISMATCH-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 8
+- row_id: UA-P-003
+  row_type: P
+  when:
+    op: exists
+    args: []
+    fact: unauthorized.resource_mismatch
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-UNAUTHORIZED-ACCESS-V1
+  theory_refs:
+  - TH-UNAUTHORIZED-ACCESS-001
+  rule_group_ids:
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-003
+  fixture_refs:
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-RESOURCE-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 9
+- row_id: UA-P-004
+  row_type: P
+  when:
+    op: exists
+    args: []
+    fact: unauthorized.purpose_mismatch
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-UNAUTHORIZED-ACCESS-V1
+  theory_refs:
+  - TH-UNAUTHORIZED-ACCESS-001
+  rule_group_ids:
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-004
+  fixture_refs:
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-PURPOSE-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 10
+- row_id: UA-P-005
+  row_type: P
+  when:
+    op: exists
+    args: []
+    fact: unauthorized.audience_mismatch
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-UNAUTHORIZED-ACCESS-V1
+  theory_refs:
+  - TH-UNAUTHORIZED-ACCESS-001
+  rule_group_ids:
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-005
+  fixture_refs:
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-AUDIENCE-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 11
+- row_id: UA-P-006
+  row_type: P
+  when:
+    op: exists
+    args: []
+    fact: unauthorized.context_mismatch
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-UNAUTHORIZED-ACCESS-V1
+  theory_refs:
+  - TH-UNAUTHORIZED-ACCESS-001
+  rule_group_ids:
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-006
+  fixture_refs:
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-CONTEXT-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 12
+- row_id: UA-P-007
+  row_type: P
+  when:
+    op: exists
+    args: []
+    fact: unauthorized.time_mismatch
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-UNAUTHORIZED-ACCESS-V1
+  theory_refs:
+  - TH-UNAUTHORIZED-ACCESS-001
+  rule_group_ids:
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-007
+  fixture_refs:
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-EXPIRED-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 13
+- row_id: UA-P-008
+  row_type: P
+  when:
+    op: exists
+    args: []
+    fact: unauthorized.exclusion_hit
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-UNAUTHORIZED-ACCESS-V1
+  theory_refs:
+  - TH-UNAUTHORIZED-ACCESS-001
+  rule_group_ids:
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-008
+  fixture_refs:
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-EXCLUSION-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 14
+- row_id: UA-P-009
+  row_type: P
+  when:
+    op: exists
+    args: []
+    fact: unauthorized.condition_mismatch
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-UNAUTHORIZED-ACCESS-V1
+  theory_refs:
+  - TH-UNAUTHORIZED-ACCESS-001
+  rule_group_ids:
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-009
+  fixture_refs:
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-CONDITION-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 15
+- row_id: UA-P-010
+  row_type: P
+  when:
+    op: exists
+    args: []
+    fact: unauthorized.per_member_violation
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-UNAUTHORIZED-ACCESS-V1
+  theory_refs:
+  - TH-UNAUTHORIZED-ACCESS-001
+  rule_group_ids:
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-010
+  fixture_refs:
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-PER-MEMBER-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 16
+- row_id: UA-U-001
+  row_type: U
+  when:
+    op: exists
+    args: []
+    fact: unauthorized.evidence_missing
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-UNAUTHORIZED-ACCESS-V1
+  theory_refs:
+  - TH-UNAUTHORIZED-ACCESS-001
+  rule_group_ids:
+  - RULEGROUP-UNAUTHORIZED-ACCESS-UNKNOWN-001
+  fixture_refs:
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-MISSING-RECORD-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 17
+- row_id: UA-U-002
+  row_type: U
+  when:
+    op: exists
+    args: []
+    fact: unauthorized.evaluation_unknown
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-UNAUTHORIZED-ACCESS-V1
+  theory_refs:
+  - TH-UNAUTHORIZED-ACCESS-001
+  rule_group_ids:
+  - RULEGROUP-UNAUTHORIZED-ACCESS-UNKNOWN-002
+  fixture_refs:
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-UNKNOWN-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 18
+- row_id: UA-C-001
+  row_type: C
+  when:
+    op: exists
+    args: []
+    fact: unauthorized.conflict
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: UNAUTHORIZED-ACCESS-SAME-SCOPE-CONFLICT
+  required_fact_set_refs:
+  - RF-UNAUTHORIZED-ACCESS-V1
+  theory_refs:
+  - TH-UNAUTHORIZED-ACCESS-001
+  rule_group_ids:
+  - RULEGROUP-UNAUTHORIZED-ACCESS-CONFLICT-001
+  fixture_refs:
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-CONFLICT-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 19
+- row_id: UA-D-001
+  row_type: D
+  when:
+    op: exists
+    args: []
+    fact: unauthorized.out_of_domain
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_covered
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-UNAUTHORIZED-ACCESS-V1
+  theory_refs:
+  - TH-UNAUTHORIZED-ACCESS-001
+  rule_group_ids:
+  - RULEGROUP-UNAUTHORIZED-ACCESS-OUT_OF_DOMAIN-001
+  fixture_refs:
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-OUT-OF-DOMAIN-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 20
+default_in_domain: unknown
+default_out_of_domain: not_covered
+outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+table_coverage_status: verified
+fact_schema_version: pol2-v6-fact-dictionary-v1
+expression_language_version: pol2-expression-v1
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null

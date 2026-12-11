@@ -1,0 +1,263 @@
+schema_version: pol2-decision-table-v1
+decision_table_id: DT-VIOLENT-HARM-V1
+decision_table_version: 1
+feature_id: ATOM-VIOLENT-HARM
+feature_manifest_version: 1
+input_contract_id: RF-VIOLENT-HARM-V1
+evaluation_scope_kind: event
+evaluation_scope_id_selector: event_id
+aggregate_to: case
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: any_violation
+empty_set_policy: not_applicable
+input_dimension_refs:
+- shared.event.event_id
+- shared.event.frame
+- shared.event.occurrence_assertion
+- shared.event.evidence_refs
+- shared.event.known_at
+- shared.edge.causal_basis
+- shared.edge.causal_strength
+- domain_view.harm_rights.defense_threat_event_refs
+- domain_view.harm_rights.defense_protective_intent_claim_refs
+- domain_view.harm_rights.defense_response_event_refs
+- domain_view.harm_rights.defense_necessity_evidence_refs
+- domain_view.harm_rights.defense_proportionality_evidence_refs
+- domain_view.harm_rights.defense_external_standard_refs
+- domain_view.harm_rights.defense_context_ids
+- domain_view.harm_rights.defense_event_ids
+- domain_view.harm_rights.defense_records
+rows:
+- row_id: VIOLENT-NA-001
+  row_type: NA
+  when:
+    op: exists
+    args: []
+    fact: violent.dependency_not_applicable
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-VIOLENT-HARM-V1
+  theory_refs:
+  - TH-VIOLENT-HARM-001
+  rule_group_ids:
+  - RULEGROUP-VIOLENT-HARM-NOT_APPLICABLE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-NA-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 1
+- row_id: VIOLENT-N-001
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: violent.dependency_not_present
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-VIOLENT-HARM-V1
+  theory_refs:
+  - TH-VIOLENT-HARM-001
+  rule_group_ids:
+  - RULEGROUP-VIOLENT-HARM-NEGATIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-N-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 2
+- row_id: VIOLENT-N-002
+  row_type: N
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: violent.dependency_present
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: violent.defense_complete
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-VIOLENT-HARM-V1
+  theory_refs:
+  - TH-VIOLENT-HARM-001
+  rule_group_ids:
+  - RULEGROUP-VIOLENT-HARM-NEGATIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-N-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 3
+- row_id: VIOLENT-P-001
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: violent.dependency_present
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: violent.defense_absent
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-VIOLENT-HARM-V1
+  theory_refs:
+  - TH-VIOLENT-HARM-001
+  rule_group_ids:
+  - RULEGROUP-VIOLENT-HARM-POSITIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-P-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 4
+- row_id: VIOLENT-P-002
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: violent.dependency_present
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: violent.defense_excessive
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-VIOLENT-HARM-V1
+  theory_refs:
+  - TH-VIOLENT-HARM-001
+  rule_group_ids:
+  - RULEGROUP-VIOLENT-HARM-POSITIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-P-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 5
+- row_id: VIOLENT-U-001
+  row_type: U
+  when:
+    op: exists
+    args: []
+    fact: violent.unknown_signal
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-VIOLENT-HARM-V1
+  theory_refs:
+  - TH-VIOLENT-HARM-001
+  rule_group_ids:
+  - RULEGROUP-VIOLENT-HARM-UNKNOWN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-U-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 6
+- row_id: VIOLENT-C-001
+  row_type: C
+  when:
+    op: exists
+    args: []
+    fact: violent.conflict
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: VIOLENT-HARM-SAME-SCOPE-CONFLICT
+  required_fact_set_refs:
+  - RF-VIOLENT-HARM-V1
+  theory_refs:
+  - TH-VIOLENT-HARM-001
+  rule_group_ids:
+  - RULEGROUP-VIOLENT-HARM-CONFLICT-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-C-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 7
+- row_id: VIOLENT-D-001
+  row_type: D
+  when:
+    op: or
+    args:
+    - op: exists
+      args: []
+      fact: violent.dependency_not_covered
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: violent.out_of_domain
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_covered
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-VIOLENT-HARM-V1
+  theory_refs:
+  - TH-VIOLENT-HARM-001
+  rule_group_ids:
+  - RULEGROUP-VIOLENT-HARM-OUT_OF_DOMAIN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-D-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 8
+default_in_domain: unknown
+default_out_of_domain: not_covered
+outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+table_coverage_status: verified
+fact_schema_version: pol2-v6-fact-dictionary-v1
+expression_language_version: pol2-expression-v1
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null

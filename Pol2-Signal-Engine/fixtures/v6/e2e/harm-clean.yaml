@@ -1,0 +1,8 @@
+case_id: e2e-harm-clean
+text: 2026年11月24日晚工地收工后，王师傅向民警说明，赵磊因工资争执把孙强从半米高的料台推下。现场监控清楚显示这一推人动作，孙强随后摔在水泥地上；医院诊断他右臂骨折，当天一直疼得无法起身。
+context:
+  case_id: e2e-harm-clean
+  document_id: document-harm-clean
+  decision_request_id: decision-harm-clean
+  locale: zh-CN
+  jurisdiction: CN

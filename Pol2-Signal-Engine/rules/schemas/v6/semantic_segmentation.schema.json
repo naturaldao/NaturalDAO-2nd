@@ -1,0 +1,2459 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-v6-semantic-segmentation-v1",
+  "title": "PoL2 v6 semantic segmentation input, draft and snapshot",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/semantic_segmentation_draft"
+    },
+    {
+      "$ref": "#/$defs/semantic_segmentation_snapshot"
+    }
+  ],
+  "x-pol2-input-schema": {
+    "$ref": "#/$defs/segmentation_input"
+  },
+  "$defs": {
+    "addressee_resolution": {
+      "enum": [
+        "explicit",
+        "inherited",
+        "not_stated",
+        "unknown"
+      ],
+      "title": "AddresseeResolution",
+      "type": "string"
+    },
+    "assertion_status": {
+      "enum": [
+        "asserted",
+        "denied",
+        "reported",
+        "quoted",
+        "hypothetical",
+        "unknown"
+      ],
+      "title": "AssertionStatus",
+      "type": "string"
+    },
+    "audience_scope": {
+      "enum": [
+        "private",
+        "group",
+        "community",
+        "public",
+        "global",
+        "unknown"
+      ],
+      "title": "AudienceScope",
+      "type": "string"
+    },
+    "declared_gap": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "reason"
+      ],
+      "title": "DeclaredGap",
+      "type": "object"
+    },
+    "declared_unknown": {
+      "additionalProperties": false,
+      "properties": {
+        "unknown_slot": {
+          "title": "Unknown Slot",
+          "type": "string"
+        },
+        "object_ref": {
+          "title": "Object Ref",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "candidate_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Candidate Refs",
+          "type": "array"
+        },
+        "review_required": {
+          "title": "Review Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "unknown_slot",
+        "object_ref",
+        "path",
+        "reason",
+        "candidate_refs",
+        "review_required"
+      ],
+      "title": "DeclaredUnknown",
+      "type": "object"
+    },
+    "discourse_cue_type": {
+      "enum": [
+        "lexical",
+        "punctuation",
+        "layout",
+        "implicit",
+        "unknown"
+      ],
+      "title": "DiscourseCueType",
+      "type": "string"
+    },
+    "discourse_direction": {
+      "enum": [
+        "forward",
+        "backward",
+        "bidirectional",
+        "unknown"
+      ],
+      "title": "DiscourseDirection",
+      "type": "string"
+    },
+    "discourse_relation": {
+      "additionalProperties": false,
+      "properties": {
+        "relation_id": {
+          "title": "Relation Id",
+          "type": "string"
+        },
+        "from_fact_ref": {
+          "$ref": "#/$defs/fact_ref"
+        },
+        "to_fact_ref": {
+          "$ref": "#/$defs/fact_ref"
+        },
+        "relation_type": {
+          "$ref": "#/$defs/discourse_relation_type"
+        },
+        "direction": {
+          "$ref": "#/$defs/discourse_direction"
+        },
+        "cue_type": {
+          "$ref": "#/$defs/discourse_cue_type"
+        },
+        "relation_scope_span_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Relation Scope Span Refs",
+          "type": "array"
+        },
+        "first_visible_at": {
+          "format": "date-time",
+          "title": "First Visible At",
+          "type": "string"
+        },
+        "closed_at": {
+          "format": "date-time",
+          "title": "Closed At",
+          "type": "string"
+        },
+        "known_at": {
+          "format": "date-time",
+          "title": "Known At",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "discourse_relation_slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Discourse Relation Slot"
+        },
+        "from_ref": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From Ref"
+        },
+        "to_ref": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "To Ref"
+        },
+        "field_evidence": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field Evidence"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "unknown_refs": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unknown Refs"
+        }
+      },
+      "required": [
+        "relation_id",
+        "from_fact_ref",
+        "to_fact_ref",
+        "relation_type",
+        "direction",
+        "cue_type",
+        "relation_scope_span_refs",
+        "first_visible_at",
+        "closed_at",
+        "known_at",
+        "evidence_refs"
+      ],
+      "title": "DiscourseRelation",
+      "type": "object"
+    },
+    "discourse_relation_type": {
+      "enum": [
+        "same_referent",
+        "same_discourse_thread",
+        "elaboration",
+        "condition_consequence_candidate",
+        "contrast",
+        "correction_of",
+        "repair_topic_link",
+        "negation_scope",
+        "quote_of",
+        "reported_content_of",
+        "frame_applies_to",
+        "topic_shift",
+        "no_relation",
+        "other",
+        "unknown"
+      ],
+      "title": "DiscourseRelationType",
+      "type": "string"
+    },
+    "discourse_role_type": {
+      "enum": [
+        "statement",
+        "condition",
+        "consequence",
+        "elaboration",
+        "contrast",
+        "repair_topic",
+        "topic_marker",
+        "quote_content",
+        "attribution",
+        "other",
+        "unknown"
+      ],
+      "title": "DiscourseRoleType",
+      "type": "string"
+    },
+    "draft_context": {
+      "additionalProperties": false,
+      "properties": {
+        "context_slot": {
+          "title": "Context Slot",
+          "type": "string"
+        },
+        "parent_context_slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent Context Slot"
+        },
+        "covers_segment_slots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Covers Segment Slots",
+          "type": "array"
+        },
+        "anchor_span_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Anchor Span Refs",
+          "type": "array"
+        },
+        "frame": {
+          "$ref": "#/$defs/frame_kind"
+        },
+        "frame_basis": {
+          "$ref": "#/$defs/frame_basis"
+        },
+        "assertion_status": {
+          "$ref": "#/$defs/assertion_status"
+        },
+        "audience_scope": {
+          "$ref": "#/$defs/audience_scope"
+        },
+        "field_evidence": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Field Evidence",
+          "type": "object"
+        },
+        "confidence": {
+          "title": "Confidence",
+          "type": "number"
+        },
+        "unknown_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unknown Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "context_slot",
+        "parent_context_slot",
+        "covers_segment_slots",
+        "anchor_span_refs",
+        "frame",
+        "frame_basis",
+        "assertion_status",
+        "audience_scope",
+        "field_evidence",
+        "confidence",
+        "unknown_refs"
+      ],
+      "title": "DraftContext",
+      "type": "object"
+    },
+    "draft_discourse_relation": {
+      "additionalProperties": false,
+      "properties": {
+        "discourse_relation_slot": {
+          "title": "Discourse Relation Slot",
+          "type": "string"
+        },
+        "from_ref": {
+          "$ref": "#/$defs/draft_fact_endpoint"
+        },
+        "to_ref": {
+          "$ref": "#/$defs/draft_fact_endpoint"
+        },
+        "relation_type": {
+          "$ref": "#/$defs/discourse_relation_type"
+        },
+        "direction": {
+          "$ref": "#/$defs/discourse_direction"
+        },
+        "cue_type": {
+          "$ref": "#/$defs/discourse_cue_type"
+        },
+        "relation_scope_span_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Relation Scope Span Refs",
+          "type": "array"
+        },
+        "field_evidence": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Field Evidence",
+          "type": "object"
+        },
+        "confidence": {
+          "title": "Confidence",
+          "type": "number"
+        },
+        "unknown_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unknown Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "discourse_relation_slot",
+        "from_ref",
+        "to_ref",
+        "relation_type",
+        "direction",
+        "cue_type",
+        "relation_scope_span_refs",
+        "field_evidence",
+        "confidence",
+        "unknown_refs"
+      ],
+      "title": "DraftDiscourseRelation",
+      "type": "object"
+    },
+    "draft_discourse_role": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/discourse_role_type"
+        },
+        "evidence_span_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Span Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "role",
+        "evidence_span_refs"
+      ],
+      "title": "DraftDiscourseRole",
+      "type": "object"
+    },
+    "draft_fact_endpoint": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/draft_fact_endpoint_kind"
+        },
+        "slot": {
+          "minLength": 1,
+          "title": "Slot",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "slot"
+      ],
+      "title": "DraftFactEndpoint",
+      "type": "object"
+    },
+    "draft_fact_endpoint_kind": {
+      "enum": [
+        "segment",
+        "utterance",
+        "mention"
+      ],
+      "title": "DraftFactEndpointKind",
+      "type": "string"
+    },
+    "draft_mention": {
+      "additionalProperties": false,
+      "properties": {
+        "mention_slot": {
+          "title": "Mention Slot",
+          "type": "string"
+        },
+        "segment_slot": {
+          "title": "Segment Slot",
+          "type": "string"
+        },
+        "source_span": {
+          "$ref": "#/$defs/draft_source_span"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "kind_hint": {
+          "$ref": "#/$defs/mention_kind"
+        },
+        "field_evidence": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Field Evidence",
+          "type": "object"
+        }
+      },
+      "required": [
+        "mention_slot",
+        "segment_slot",
+        "source_span",
+        "label",
+        "kind_hint",
+        "field_evidence"
+      ],
+      "title": "DraftMention",
+      "type": "object"
+    },
+    "draft_segment": {
+      "additionalProperties": false,
+      "properties": {
+        "segment_slot": {
+          "title": "Segment Slot",
+          "type": "string"
+        },
+        "ordinal": {
+          "minimum": 0,
+          "title": "Ordinal",
+          "type": "integer"
+        },
+        "source_span": {
+          "$ref": "#/$defs/draft_source_span"
+        },
+        "block_kind": {
+          "$ref": "#/$defs/segmentation_block_kind"
+        },
+        "discourse_roles": {
+          "items": {
+            "$ref": "#/$defs/draft_discourse_role"
+          },
+          "title": "Discourse Roles",
+          "type": "array"
+        },
+        "context_slot": {
+          "title": "Context Slot",
+          "type": "string"
+        },
+        "utterance_slots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Utterance Slots",
+          "type": "array"
+        },
+        "field_evidence": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Field Evidence",
+          "type": "object"
+        },
+        "confidence": {
+          "title": "Confidence",
+          "type": "number"
+        },
+        "unknown_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unknown Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "segment_slot",
+        "ordinal",
+        "source_span",
+        "block_kind",
+        "discourse_roles",
+        "context_slot",
+        "utterance_slots",
+        "field_evidence",
+        "confidence",
+        "unknown_refs"
+      ],
+      "title": "DraftSegment",
+      "type": "object"
+    },
+    "draft_source_span": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "excerpt": {
+          "title": "Excerpt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "excerpt"
+      ],
+      "title": "DraftSourceSpan",
+      "type": "object"
+    },
+    "draft_utterance": {
+      "additionalProperties": false,
+      "properties": {
+        "utterance_slot": {
+          "title": "Utterance Slot",
+          "type": "string"
+        },
+        "segment_slot": {
+          "title": "Segment Slot",
+          "type": "string"
+        },
+        "source_span_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Span Refs",
+          "type": "array"
+        },
+        "utterance_kind": {
+          "$ref": "#/$defs/utterance_kind"
+        },
+        "speaker_mention_slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Speaker Mention Slot"
+        },
+        "speaker_resolution": {
+          "$ref": "#/$defs/speaker_resolution"
+        },
+        "addressee_mention_slots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Addressee Mention Slots",
+          "type": "array"
+        },
+        "addressee_resolution": {
+          "$ref": "#/$defs/addressee_resolution"
+        },
+        "context_slot": {
+          "title": "Context Slot",
+          "type": "string"
+        },
+        "parent_utterance_slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent Utterance Slot"
+        },
+        "presentation_mode": {
+          "$ref": "#/$defs/presentation_mode"
+        },
+        "reported_content_span_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reported Content Span Refs",
+          "type": "array"
+        },
+        "speaker_endorsement": {
+          "$ref": "#/$defs/speaker_endorsement"
+        },
+        "field_evidence": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Field Evidence",
+          "type": "object"
+        },
+        "confidence": {
+          "title": "Confidence",
+          "type": "number"
+        },
+        "unknown_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unknown Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "utterance_slot",
+        "segment_slot",
+        "source_span_refs",
+        "utterance_kind",
+        "speaker_mention_slot",
+        "speaker_resolution",
+        "addressee_mention_slots",
+        "addressee_resolution",
+        "context_slot",
+        "parent_utterance_slot",
+        "presentation_mode",
+        "reported_content_span_refs",
+        "speaker_endorsement",
+        "field_evidence",
+        "confidence",
+        "unknown_refs"
+      ],
+      "title": "DraftUtterance",
+      "type": "object"
+    },
+    "fact_namespace": {
+      "enum": [
+        "shared",
+        "segmentation",
+        "derived",
+        "domain_view",
+        "feature_support",
+        "feature_outcome",
+        "proof",
+        "evidence"
+      ],
+      "title": "FactNamespace",
+      "type": "string"
+    },
+    "fact_ref": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_namespace": {
+          "$ref": "#/$defs/fact_namespace"
+        },
+        "fact_id": {
+          "minLength": 1,
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "object_ref": {
+          "minLength": 1,
+          "title": "Object Ref",
+          "type": "string"
+        },
+        "schema_version": {
+          "minLength": 1,
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fact_namespace",
+        "fact_id",
+        "object_ref",
+        "schema_version"
+      ],
+      "title": "FactRef",
+      "type": "object"
+    },
+    "frame_basis": {
+      "enum": [
+        "explicit",
+        "inherited",
+        "unknown"
+      ],
+      "title": "FrameBasis",
+      "type": "string"
+    },
+    "frame_kind": {
+      "enum": [
+        "real",
+        "fiction",
+        "hypothetical",
+        "satire",
+        "historical",
+        "security_exercise",
+        "unknown"
+      ],
+      "title": "FrameKind",
+      "type": "string"
+    },
+    "mention": {
+      "additionalProperties": false,
+      "properties": {
+        "mention_id": {
+          "title": "Mention Id",
+          "type": "string"
+        },
+        "segment_id": {
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "source_span": {
+          "$ref": "#/$defs/span_ref"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "kind_hint": {
+          "$ref": "#/$defs/mention_kind"
+        },
+        "field_evidence": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Field Evidence",
+          "type": "object"
+        }
+      },
+      "required": [
+        "mention_id",
+        "segment_id",
+        "source_span",
+        "label",
+        "kind_hint",
+        "field_evidence"
+      ],
+      "title": "Mention",
+      "type": "object"
+    },
+    "mention_kind": {
+      "enum": [
+        "person",
+        "group",
+        "organization",
+        "community",
+        "ai",
+        "resource",
+        "unknown"
+      ],
+      "title": "MentionKind",
+      "type": "string"
+    },
+    "presentation_mode": {
+      "enum": [
+        "direct_quote",
+        "nested_quote",
+        "reported",
+        "paraphrase",
+        "none",
+        "unknown"
+      ],
+      "title": "PresentationMode",
+      "type": "string"
+    },
+    "prior_context_manifest": {
+      "additionalProperties": false,
+      "properties": {
+        "segment_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Segment Ref"
+        },
+        "utterance_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Utterance Ref"
+        },
+        "context_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Context Ref"
+        },
+        "excerpt": {
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "span_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Span Sha256",
+          "type": "string"
+        },
+        "known_at": {
+          "format": "date-time",
+          "title": "Known At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "segment_ref",
+        "utterance_ref",
+        "context_ref",
+        "excerpt",
+        "span_sha256",
+        "known_at"
+      ],
+      "title": "PriorContextManifest",
+      "type": "object"
+    },
+    "segment_context": {
+      "additionalProperties": false,
+      "properties": {
+        "context_id": {
+          "title": "Context Id",
+          "type": "string"
+        },
+        "parent_context_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent Context Id"
+        },
+        "covers_segment_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Covers Segment Ids",
+          "type": "array"
+        },
+        "anchor_span_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Anchor Span Refs",
+          "type": "array"
+        },
+        "frame": {
+          "$ref": "#/$defs/frame_kind"
+        },
+        "frame_basis": {
+          "$ref": "#/$defs/frame_basis"
+        },
+        "presentation_mode": {
+          "$ref": "#/$defs/presentation_mode"
+        },
+        "assertion_status": {
+          "$ref": "#/$defs/assertion_status"
+        },
+        "audience_scope": {
+          "$ref": "#/$defs/audience_scope"
+        },
+        "first_visible_at": {
+          "format": "date-time",
+          "title": "First Visible At",
+          "type": "string"
+        },
+        "closed_at": {
+          "format": "date-time",
+          "title": "Closed At",
+          "type": "string"
+        },
+        "known_at": {
+          "format": "date-time",
+          "title": "Known At",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "context_slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Context Slot"
+        },
+        "parent_context_slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Context Slot"
+        },
+        "covers_segment_slots": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Covers Segment Slots"
+        },
+        "field_evidence": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field Evidence"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "unknown_refs": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unknown Refs"
+        }
+      },
+      "required": [
+        "context_id",
+        "parent_context_id",
+        "covers_segment_ids",
+        "anchor_span_refs",
+        "frame",
+        "frame_basis",
+        "presentation_mode",
+        "assertion_status",
+        "audience_scope",
+        "first_visible_at",
+        "closed_at",
+        "known_at",
+        "evidence_refs"
+      ],
+      "title": "SegmentContext",
+      "type": "object"
+    },
+    "segmentation_block_kind": {
+      "enum": [
+        "sentence_group",
+        "paragraph",
+        "dialogue",
+        "heading",
+        "list_item",
+        "metadata",
+        "other",
+        "unknown"
+      ],
+      "title": "SegmentationBlockKind",
+      "type": "string"
+    },
+    "segmentation_boundary_hint_input": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "paragraph",
+            "sentence_candidate",
+            "quote",
+            "heading",
+            "list_item",
+            "line"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "start",
+        "end"
+      ],
+      "title": "SegmentationBoundaryHintInput",
+      "type": "object"
+    },
+    "segmentation_context_hints": {
+      "additionalProperties": false,
+      "properties": {
+        "default_frame": {
+          "$ref": "#/$defs/frame_kind"
+        },
+        "default_assertion_status": {
+          "$ref": "#/$defs/assertion_status"
+        },
+        "speaker_mention": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Speaker Mention"
+        },
+        "addressee_mentions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Addressee Mentions",
+          "type": "array"
+        },
+        "audience_scope": {
+          "$ref": "#/$defs/audience_scope"
+        },
+        "structural_context": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Structural Context"
+        }
+      },
+      "required": [
+        "default_frame",
+        "default_assertion_status",
+        "speaker_mention",
+        "addressee_mentions",
+        "audience_scope",
+        "structural_context"
+      ],
+      "title": "SegmentationContextHints",
+      "type": "object"
+    },
+    "segmentation_coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "span_partition_ok": {
+          "title": "Span Partition Ok",
+          "type": "boolean"
+        },
+        "non_whitespace_covered": {
+          "title": "Non Whitespace Covered",
+          "type": "boolean"
+        },
+        "overlap_span_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Overlap Span Ids",
+          "type": "array"
+        },
+        "content_gap_spans": {
+          "items": {
+            "$ref": "#/$defs/span_ref"
+          },
+          "title": "Content Gap Spans",
+          "type": "array"
+        },
+        "unbound_quote_span_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unbound Quote Span Ids",
+          "type": "array"
+        },
+        "future_evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Future Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "span_partition_ok",
+        "non_whitespace_covered",
+        "overlap_span_ids",
+        "content_gap_spans",
+        "unbound_quote_span_ids",
+        "future_evidence_refs"
+      ],
+      "title": "SegmentationCoverage",
+      "type": "object"
+    },
+    "segmentation_input": {
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "segmentation_request_id": {
+          "title": "Segmentation Request Id",
+          "type": "string"
+        },
+        "window_id": {
+          "title": "Window Id",
+          "type": "string"
+        },
+        "window_start": {
+          "minimum": 0,
+          "title": "Window Start",
+          "type": "integer"
+        },
+        "window_end": {
+          "exclusiveMinimum": 0,
+          "title": "Window End",
+          "type": "integer"
+        },
+        "window_source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Window Source Sha256",
+          "type": "string"
+        },
+        "overlap_prior_window_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Overlap Prior Window Ids",
+          "type": "array"
+        },
+        "global_offset_basis": {
+          "const": "unicode_codepoint_half_open",
+          "title": "Global Offset Basis",
+          "type": "string"
+        },
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "decision_request_id": {
+          "title": "Decision Request Id",
+          "type": "string"
+        },
+        "decision_time": {
+          "format": "date-time",
+          "title": "Decision Time",
+          "type": "string"
+        },
+        "evidence_cutoff": {
+          "format": "date-time",
+          "title": "Evidence Cutoff",
+          "type": "string"
+        },
+        "source_text": {
+          "title": "Source Text",
+          "type": "string"
+        },
+        "offset_basis": {
+          "const": "unicode_codepoint_half_open",
+          "title": "Offset Basis",
+          "type": "string"
+        },
+        "source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "source_known_at": {
+          "format": "date-time",
+          "title": "Source Known At",
+          "type": "string"
+        },
+        "locale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Locale"
+        },
+        "boundary_hints": {
+          "items": {
+            "$ref": "#/$defs/segmentation_boundary_hint_input"
+          },
+          "title": "Boundary Hints",
+          "type": "array"
+        },
+        "context_hints": {
+          "$ref": "#/$defs/segmentation_context_hints"
+        },
+        "prior_context_manifest": {
+          "items": {
+            "$ref": "#/$defs/prior_context_manifest"
+          },
+          "title": "Prior Context Manifest",
+          "type": "array"
+        }
+      },
+      "required": [
+        "contract_version",
+        "segmentation_request_id",
+        "window_id",
+        "window_start",
+        "window_end",
+        "window_source_sha256",
+        "overlap_prior_window_ids",
+        "global_offset_basis",
+        "case_id",
+        "document_id",
+        "decision_request_id",
+        "decision_time",
+        "evidence_cutoff",
+        "source_text",
+        "offset_basis",
+        "source_sha256",
+        "source_known_at",
+        "locale",
+        "boundary_hints",
+        "context_hints",
+        "prior_context_manifest"
+      ],
+      "title": "SegmentationInput",
+      "type": "object"
+    },
+    "segmentation_window": {
+      "additionalProperties": false,
+      "properties": {
+        "window_id": {
+          "title": "Window Id",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "overlap_prior_window_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Overlap Prior Window Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "window_id",
+        "start",
+        "end",
+        "source_sha256",
+        "overlap_prior_window_ids"
+      ],
+      "title": "SegmentationWindow",
+      "type": "object"
+    },
+    "semantic_segment": {
+      "additionalProperties": false,
+      "properties": {
+        "segment_id": {
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "ordinal": {
+          "minimum": 0,
+          "title": "Ordinal",
+          "type": "integer"
+        },
+        "source_span_id": {
+          "title": "Source Span Id",
+          "type": "string"
+        },
+        "source_span": {
+          "$ref": "#/$defs/span_ref"
+        },
+        "span_sha256": {
+          "title": "Span Sha256",
+          "type": "string"
+        },
+        "block_kind": {
+          "$ref": "#/$defs/segmentation_block_kind"
+        },
+        "discourse_roles": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Discourse Roles",
+          "type": "array"
+        },
+        "analysis_group_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Analysis Group Id"
+        },
+        "context_id": {
+          "title": "Context Id",
+          "type": "string"
+        },
+        "utterance_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Utterance Ids",
+          "type": "array"
+        },
+        "first_visible_at": {
+          "format": "date-time",
+          "title": "First Visible At",
+          "type": "string"
+        },
+        "closed_at": {
+          "format": "date-time",
+          "title": "Closed At",
+          "type": "string"
+        },
+        "known_at": {
+          "format": "date-time",
+          "title": "Known At",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "segment_slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Segment Slot"
+        },
+        "context_slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Context Slot"
+        },
+        "utterance_slots": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Utterance Slots"
+        },
+        "field_evidence": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field Evidence"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "unknown_refs": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unknown Refs"
+        }
+      },
+      "required": [
+        "segment_id",
+        "case_id",
+        "document_id",
+        "ordinal",
+        "source_span_id",
+        "source_span",
+        "span_sha256",
+        "block_kind",
+        "discourse_roles",
+        "analysis_group_id",
+        "context_id",
+        "utterance_ids",
+        "first_visible_at",
+        "closed_at",
+        "known_at",
+        "evidence_refs"
+      ],
+      "title": "SemanticSegment",
+      "type": "object"
+    },
+    "semantic_segmentation_draft": {
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+      "const": "pol2-v6-segmentation-draft-v1",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "decision_request_id": {
+          "title": "Decision Request Id",
+          "type": "string"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/draft_segment"
+          },
+          "title": "Segments",
+          "type": "array"
+        },
+        "mentions": {
+          "items": {
+            "$ref": "#/$defs/draft_mention"
+          },
+          "title": "Mentions",
+          "type": "array"
+        },
+        "utterances": {
+          "items": {
+            "$ref": "#/$defs/draft_utterance"
+          },
+          "title": "Utterances",
+          "type": "array"
+        },
+        "contexts": {
+          "items": {
+            "$ref": "#/$defs/draft_context"
+          },
+          "title": "Contexts",
+          "type": "array"
+        },
+        "discourse_relations": {
+          "items": {
+            "$ref": "#/$defs/draft_discourse_relation"
+          },
+          "title": "Discourse Relations",
+          "type": "array"
+        },
+        "declared_unknowns": {
+          "items": {
+            "$ref": "#/$defs/declared_unknown"
+          },
+          "title": "Declared Unknowns",
+          "type": "array"
+        },
+        "declared_gaps": {
+          "items": {
+            "$ref": "#/$defs/declared_gap"
+          },
+          "title": "Declared Gaps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "contract_version",
+        "case_id",
+        "document_id",
+        "decision_request_id",
+        "segments",
+        "mentions",
+        "utterances",
+        "contexts",
+        "discourse_relations",
+        "declared_unknowns",
+        "declared_gaps"
+      ],
+      "title": "SemanticSegmentationDraft",
+      "type": "object"
+    },
+    "semantic_segmentation_snapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "segmentation_id": {
+          "title": "Segmentation Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "partial",
+            "unknown",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "decision_request_id": {
+          "title": "Decision Request Id",
+          "type": "string"
+        },
+        "decision_time": {
+          "format": "date-time",
+          "title": "Decision Time",
+          "type": "string"
+        },
+        "evidence_cutoff": {
+          "format": "date-time",
+          "title": "Evidence Cutoff",
+          "type": "string"
+        },
+        "source_sha256": {
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/semantic_segment"
+          },
+          "title": "Segments",
+          "type": "array"
+        },
+        "contexts": {
+          "items": {
+            "$ref": "#/$defs/segment_context"
+          },
+          "title": "Contexts",
+          "type": "array"
+        },
+        "utterances": {
+          "items": {
+            "$ref": "#/$defs/utterance"
+          },
+          "title": "Utterances",
+          "type": "array"
+        },
+        "discourse_relations": {
+          "items": {
+            "$ref": "#/$defs/discourse_relation"
+          },
+          "title": "Discourse Relations",
+          "type": "array"
+        },
+        "mentions": {
+          "items": {
+            "$ref": "#/$defs/mention"
+          },
+          "title": "Mentions",
+          "type": "array"
+        },
+        "window_merge_ledger": {
+          "items": {
+            "$ref": "#/$defs/window_merge_ledger"
+          },
+          "title": "Window Merge Ledger",
+          "type": "array"
+        },
+        "coverage": {
+          "$ref": "#/$defs/segmentation_coverage"
+        },
+        "review_flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Review Flags",
+          "type": "array"
+        },
+        "excluded_future_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Excluded Future Refs",
+          "type": "array"
+        },
+        "first_visible_at": {
+          "format": "date-time",
+          "title": "First Visible At",
+          "type": "string"
+        },
+        "closed_at": {
+          "format": "date-time",
+          "title": "Closed At",
+          "type": "string"
+        },
+        "known_at": {
+          "format": "date-time",
+          "title": "Known At",
+          "type": "string"
+        },
+        "segmentation_fingerprint": {
+          "title": "Segmentation Fingerprint",
+          "type": "string"
+        },
+        "schema_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Schema Version"
+        },
+        "prompt_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Version"
+        },
+        "prompt_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Sha256"
+        },
+        "model_profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Profile"
+        },
+        "input_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Sha256"
+        },
+        "raw_model_output_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw Model Output Sha256"
+        },
+        "normalized_output_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normalized Output Sha256"
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Created At"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance"
+        }
+      },
+      "required": [
+        "segmentation_id",
+        "status",
+        "case_id",
+        "document_id",
+        "decision_request_id",
+        "decision_time",
+        "evidence_cutoff",
+        "source_sha256",
+        "segments",
+        "contexts",
+        "utterances",
+        "discourse_relations",
+        "mentions",
+        "window_merge_ledger",
+        "coverage",
+        "review_flags",
+        "excluded_future_refs",
+        "first_visible_at",
+        "closed_at",
+        "known_at",
+        "segmentation_fingerprint"
+      ],
+      "title": "SemanticSegmentationSnapshot",
+      "type": "object"
+    },
+    "span_ref": {
+      "additionalProperties": false,
+      "properties": {
+        "span_id": {
+          "minLength": 1,
+          "title": "Span Id",
+          "type": "string"
+        },
+        "document_id": {
+          "minLength": 1,
+          "title": "Document Id",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "excerpt": {
+          "title": "Excerpt",
+          "type": "string"
+        },
+        "text_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Text Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "span_id",
+        "document_id",
+        "start",
+        "end",
+        "excerpt",
+        "text_sha256"
+      ],
+      "title": "SpanRef",
+      "type": "object"
+    },
+    "speaker_endorsement": {
+      "enum": [
+        "endorsed",
+        "quoted_only",
+        "reported_only",
+        "unknown"
+      ],
+      "title": "SpeakerEndorsement",
+      "type": "string"
+    },
+    "speaker_resolution": {
+      "enum": [
+        "explicit",
+        "inherited",
+        "host_metadata",
+        "pronoun_unresolved",
+        "unknown"
+      ],
+      "title": "SpeakerResolution",
+      "type": "string"
+    },
+    "utterance": {
+      "additionalProperties": false,
+      "properties": {
+        "utterance_id": {
+          "title": "Utterance Id",
+          "type": "string"
+        },
+        "segment_id": {
+          "title": "Segment Id",
+          "type": "string"
+        },
+        "context_id": {
+          "title": "Context Id",
+          "type": "string"
+        },
+        "source_span_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Span Ids",
+          "type": "array"
+        },
+        "speaker_entity_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/fact_ref"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "addressee_entity_refs": {
+          "items": {
+            "$ref": "#/$defs/fact_ref"
+          },
+          "title": "Addressee Entity Refs",
+          "type": "array"
+        },
+        "utterance_kind": {
+          "$ref": "#/$defs/utterance_kind"
+        },
+        "parent_utterance_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent Utterance Id"
+        },
+        "presentation_mode": {
+          "$ref": "#/$defs/presentation_mode"
+        },
+        "reported_content_span_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reported Content Span Ids",
+          "type": "array"
+        },
+        "frame": {
+          "$ref": "#/$defs/frame_kind"
+        },
+        "frame_parent_context_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Frame Parent Context Ref"
+        },
+        "assertion_status": {
+          "$ref": "#/$defs/assertion_status"
+        },
+        "speaker_endorsement": {
+          "$ref": "#/$defs/speaker_endorsement"
+        },
+        "first_visible_at": {
+          "format": "date-time",
+          "title": "First Visible At",
+          "type": "string"
+        },
+        "closed_at": {
+          "format": "date-time",
+          "title": "Closed At",
+          "type": "string"
+        },
+        "known_at": {
+          "format": "date-time",
+          "title": "Known At",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "speaker_mention_slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speaker Mention Slot"
+        },
+        "addressee_mention_slots": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Addressee Mention Slots"
+        },
+        "parent_utterance_slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Utterance Slot"
+        },
+        "reported_content_span_refs": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reported Content Span Refs"
+        },
+        "evidence_slots": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Slots"
+        },
+        "field_evidence": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field Evidence"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "unknown_refs": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unknown Refs"
+        }
+      },
+      "required": [
+        "utterance_id",
+        "segment_id",
+        "context_id",
+        "source_span_ids",
+        "speaker_entity_ref",
+        "addressee_entity_refs",
+        "utterance_kind",
+        "parent_utterance_id",
+        "presentation_mode",
+        "reported_content_span_ids",
+        "frame",
+        "frame_parent_context_ref",
+        "assertion_status",
+        "speaker_endorsement",
+        "first_visible_at",
+        "closed_at",
+        "known_at",
+        "evidence_refs"
+      ],
+      "title": "V6Utterance",
+      "type": "object"
+    },
+    "utterance_kind": {
+      "enum": [
+        "own_speech",
+        "direct_quote",
+        "reported_speech",
+        "narrative",
+        "written_record",
+        "metadata",
+        "other",
+        "unknown"
+      ],
+      "title": "UtteranceKind",
+      "type": "string"
+    },
+    "window_merge_ledger": {
+      "additionalProperties": false,
+      "properties": {
+        "window_id": {
+          "title": "Window Id",
+          "type": "string"
+        },
+        "global_start": {
+          "minimum": 0,
+          "title": "Global Start",
+          "type": "integer"
+        },
+        "global_end": {
+          "exclusiveMinimum": 0,
+          "title": "Global End",
+          "type": "integer"
+        },
+        "source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "overlap_prior_window_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Overlap Prior Window Ids",
+          "type": "array"
+        },
+        "accepted_segment_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Accepted Segment Ids",
+          "type": "array"
+        },
+        "duplicate_segment_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Duplicate Segment Ids",
+          "type": "array"
+        },
+        "conflict_object_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Conflict Object Ids",
+          "type": "array"
+        },
+        "review_flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Review Flags",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/window_merge_status"
+        }
+      },
+      "required": [
+        "window_id",
+        "global_start",
+        "global_end",
+        "source_sha256",
+        "overlap_prior_window_ids",
+        "accepted_segment_ids",
+        "duplicate_segment_ids",
+        "conflict_object_ids",
+        "review_flags",
+        "status"
+      ],
+      "title": "WindowMergeLedger",
+      "type": "object"
+    },
+    "window_merge_status": {
+      "enum": [
+        "accepted",
+        "merged",
+        "review",
+        "rejected"
+      ],
+      "title": "WindowMergeStatus",
+      "type": "string"
+    },
+    "window_overlap": {
+      "additionalProperties": false,
+      "properties": {
+        "previous_window_id": {
+          "title": "Previous Window Id",
+          "type": "string"
+        },
+        "next_window_id": {
+          "title": "Next Window Id",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "previous_window_id",
+        "next_window_id",
+        "start",
+        "end"
+      ],
+      "title": "WindowOverlap",
+      "type": "object"
+    }
+  }
+}

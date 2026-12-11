@@ -1,0 +1,28 @@
+{
+  "contract_id": "pol2-model-input-v5.0",
+  "contract_version": "v5.0",
+  "contract_type": "model_input",
+  "canonicalization": "SHA-256 over UTF-8 canonical JSON (sorted keys, compact separators)",
+  "root_fields": ["case_id", "utterances"],
+  "utterance_fields": [
+    "utterance_id",
+    "text",
+    "span_ids",
+    "speaker",
+    "addressee",
+    "context",
+    "world_mode",
+    "quote_mode",
+    "speaker_endorsement"
+  ],
+  "forbidden_fields": [
+    "split",
+    "family",
+    "expected",
+    "expected_*",
+    "gold",
+    "rule_id",
+    "source_path"
+  ],
+  "change_policy": "Any field or canonicalization change requires a new contract_id and a new candidate."
+}

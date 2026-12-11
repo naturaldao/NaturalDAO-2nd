@@ -1,0 +1,10 @@
+type: csv
+primary_key: [theory_unit_id, candidate_feature_id, rule_id, test_id]
+fields:
+  theory_unit_id: {required: true}
+  candidate_feature_id: {required_when: [candidate_only, rule_linked, tested, frozen]}
+  rule_id: {required_when: [rule_linked, tested, frozen]}
+  test_id: {required_when: [tested, frozen]}
+  status: {required: true, enum: [candidate_only, rule_linked, tested, frozen, gap, hold]}
+empty_value: ""
+list_empty_value: "[]"

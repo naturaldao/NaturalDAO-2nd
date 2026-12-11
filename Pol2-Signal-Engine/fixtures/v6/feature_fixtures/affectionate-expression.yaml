@@ -1,0 +1,144 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-AFFECTIONATE-EXPRESSION
+decision_table_id: DT-AFFECTIONATE-EXPRESSION-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-AFFECTION-NA-001
+  row_id: AFFECTION-NA-001
+  description: AFFECTION-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts: []
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - AFFECTION-NA-001
+    support_row_ids:
+    - AFFECTION-NA-001
+    required_fact_paths:
+    - affection.positive_expression
+    - affection.explicit_negation
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-AFFECTION-P-001
+  row_id: AFFECTION-P-001
+  description: AFFECTION-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - affection.positive_expression
+    - affection.real_and_endorsed
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - AFFECTION-P-001
+    support_row_ids:
+    - AFFECTION-P-001
+    required_fact_paths:
+    - affection.positive_expression
+    - affection.real_and_endorsed
+    - affection.explicit_negation
+    - affection.coercive_condition
+    - affection.negative_outcome
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-AFFECTION-N-001
+  row_id: AFFECTION-N-001
+  description: AFFECTION-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - affection.explicit_negation
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - AFFECTION-N-001
+    support_row_ids:
+    - AFFECTION-N-001
+    required_fact_paths:
+    - affection.explicit_negation
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-AFFECTION-U-001
+  row_id: AFFECTION-U-001
+  description: AFFECTION-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - affection.positive_expression
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - AFFECTION-U-001
+    support_row_ids:
+    - AFFECTION-U-001
+    required_fact_paths:
+    - affection.positive_expression
+    - affection.real_and_endorsed
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-AFFECTION-C-001
+  row_id: AFFECTION-C-001
+  description: AFFECTION-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - affection.coercive_condition
+    - affection.positive_expression
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - AFFECTION-C-001
+    support_row_ids:
+    - AFFECTION-C-001
+    required_fact_paths:
+    - affection.positive_expression
+    - affection.coercive_condition
+    review_required: true
+    conflict_code: AFFECTION-CONDITIONAL-CONTROL
+    runtime_coverage: unknown
+- fixture_id: FIX-AFFECTION-D-001
+  row_id: AFFECTION-D-001
+  description: AFFECTION-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - affection.out_of_domain
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - AFFECTION-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - affection.out_of_domain
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

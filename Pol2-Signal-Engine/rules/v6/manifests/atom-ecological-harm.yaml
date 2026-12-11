@@ -1,0 +1,306 @@
+schema_version: pol2-feature-manifest-v1
+feature_id: ATOM-ECOLOGICAL-HARM
+family_id: FAMILY-ECOLOGICAL-HARM-CARE
+version: 1
+status: frozen
+owner: Codex
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null
+definition: A real ecological entity suffers a verified negative outcome with a causal link and declared baseline.
+not_judged:
+- The intrinsic value of nature as a metaphysical claim.
+- Long-term climate predictions without current evidence.
+boundary_conditions:
+- No natural entity is not applicable.
+- Missing baseline or causal evidence makes the result unknown.
+- A predicted but unrealized impact is not present.
+theory_source_refs:
+- anchor_id: TH-ATOM-ECOLOGICAL-HARM-001
+  source_id: FAMILY-ECOLOGICAL-HARM-CARE
+  stable_anchor: 第1章 1.3; 爱语 2.15
+  status: verified
+theory_quote_refs:
+- quote_ref_id: TH-ATOM-ECOLOGICAL-HARM-001-Q1
+  source_id: FAMILY-ECOLOGICAL-HARM-CARE
+  anchor_id: TH-ATOM-ECOLOGICAL-HARM-001
+  quote_sha256: 7f8d6a3526fe5647bad1c94a57a65b21e89460f5134c0ef6b91388e0f98aab87
+  status: verified
+applicability_condition:
+  op: not
+  args:
+  - op: absent
+    args: []
+    fact: eco_harm.natural_entity
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+positive_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: eco_harm.natural_entity
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: eco_harm.harm_outcome
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: eco_harm.realized
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+negative_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: eco_harm.natural_entity
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: eco_harm.harm_outcome
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+unknown_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: eco_harm.harm_outcome
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: eco_harm.baseline
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+exception_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: eco_harm.harm_outcome
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: eco_harm.causal
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+out_of_domain_condition:
+  op: exists
+  args: []
+  fact: eco_harm.out_of_domain
+  value: null
+  threshold: null
+feature_valence: negative_violation
+state_semantics:
+  present: 'ATOM-ECOLOGICAL-HARM present: A real ecological entity suffers a verified negative outcome with a causal link
+    and declared baseline.'
+  not_present: 'ATOM-ECOLOGICAL-HARM not_present: the explicit negative or exception path is supported.'
+  unknown: ATOM-ECOLOGICAL-HARM is applicable but required facts, evidence, or conflict resolution are incomplete.
+  not_applicable: ATOM-ECOLOGICAL-HARM applicability condition is false for this scope.
+  not_covered: ATOM-ECOLOGICAL-HARM scope is outside the declared coverage.
+legal_conclusion: none
+review_true_cases:
+- ECO-H-C-001
+- ECO-H-D-001
+evaluation_scope_kind: event
+evaluation_scope_id_selector: event_id
+aggregate_to: case
+cross_segment_policy: same_scope
+required_discourse_relation_types: []
+context_only_allowed_for: []
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: any_violation
+empty_set_policy: not_applicable
+required_fact_sets:
+- schema_version: pol2-feature-input-contract-v1
+  fact_set_id: RF-ECOLOGICAL-HARM-V1
+  feature_id: ATOM-ECOLOGICAL-HARM
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  facts:
+  - fact_id: F-ECOLOGICAL-HARM-001
+    selector: ref(feature_helper_facts, field=$.eco_harm.natural_entity)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-ECOLOGICAL-HARM-002
+    selector: ref(feature_helper_facts, field=$.eco_harm.baseline)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-ECOLOGICAL-HARM-003
+    selector: ref(feature_helper_facts, field=$.eco_harm.harm_outcome)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-ECOLOGICAL-HARM-004
+    selector: ref(feature_helper_facts, field=$.eco_harm.realized)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-ECOLOGICAL-HARM-005
+    selector: ref(feature_helper_facts, field=$.eco_harm.causal)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-ECOLOGICAL-HARM-006
+    selector: ref(feature_helper_facts, field=$.eco_harm.out_of_domain)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.ecologies.baseline_measurements
+    selector: domain_view.ecologies.baseline_measurements
+    source_layer: domain_view
+    type: object
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.ecologies.ecological_entity_refs
+    selector: domain_view.ecologies.ecological_entity_refs
+    source_layer: domain_view
+    type: object
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.ecologies.impact_outcome_refs
+    selector: domain_view.ecologies.impact_outcome_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+feature_dependencies: []
+decision_table_id: DT-ECOLOGICAL-HARM-V1
+row_ids:
+- ECO-H-NA-001
+- ECO-H-P-001
+- ECO-H-N-001
+- ECO-H-U-001
+- ECO-H-C-001
+- ECO-H-D-001
+rule_group_ids:
+- RULEGROUP-ECOLOGICAL-HARM-CONFLICT-001
+- RULEGROUP-ECOLOGICAL-HARM-NEGATIVE-001
+- RULEGROUP-ECOLOGICAL-HARM-NOT_APPLICABLE-001
+- RULEGROUP-ECOLOGICAL-HARM-OUT_OF_DOMAIN-001
+- RULEGROUP-ECOLOGICAL-HARM-POSITIVE-001
+- RULEGROUP-ECOLOGICAL-HARM-UNKNOWN-001
+fixture_ids:
+- fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-NA-001
+- fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-P-001
+- fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-N-001
+- fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-U-001
+- fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-C-001
+- fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-D-001
+principle_coverage_refs:
+- PC-ATOM-ECOLOGICAL-HARM-V1
+implementation_status: verified

@@ -1,0 +1,778 @@
+schema_version: pol2-rule-group-v1
+feature_id: ATOM-DUE-PROCESS
+rule_groups:
+- rule_group_id: RULEGROUP-DUE-PROCESS-CONFLICT-001
+  version: 1
+  feature_id: ATOM-DUE-PROCESS
+  feature_manifest_version: 1
+  decision_table_id: DT-DUE-PROCESS-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: due_process.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.adverse_outcome
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.advance_notice
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.notice_omitted
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DUE-PROCESS-C-001
+  input_contract_id: RF-DUE-PROCESS-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DUE-PROCESS-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.due_process.decision_event)
+    - ref(feature_helper_facts, field=$.due_process.adverse_outcome)
+    - ref(feature_helper_facts, field=$.due_process.non_adverse_context)
+    - ref(feature_helper_facts, field=$.due_process.emergency_measure)
+    - ref(feature_helper_facts, field=$.due_process.notice_event)
+    - ref(feature_helper_facts, field=$.due_process.advance_notice)
+    - ref(feature_helper_facts, field=$.due_process.defense_event)
+    - ref(feature_helper_facts, field=$.due_process.evidence_access)
+    - ref(feature_helper_facts, field=$.due_process.independent_review)
+    - ref(feature_helper_facts, field=$.due_process.appeal_event)
+    - ref(feature_helper_facts, field=$.due_process.revision)
+    - ref(feature_helper_facts, field=$.due_process.review_affirmed)
+    - ref(feature_helper_facts, field=$.due_process.timely)
+    - ref(feature_helper_facts, field=$.due_process.post_hoc_review)
+    - ref(feature_helper_facts, field=$.due_process.notice_omitted)
+    - ref(feature_helper_facts, field=$.due_process.late_notice)
+    - ref(feature_helper_facts, field=$.due_process.defense_denied)
+    - ref(feature_helper_facts, field=$.due_process.appeal_unavailable)
+    - ref(feature_helper_facts, field=$.due_process.overdue)
+    - ref(feature_helper_facts, field=$.due_process.simulated)
+    - ref(feature_helper_facts, field=$.due_process.non_decision_context)
+    - domain_view.governance.appeal_event_refs
+    - domain_view.governance.consultation_event_refs
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.notice_event_refs
+    row_ids:
+    - DUE-PROCESS-C-001
+    table_id: DT-DUE-PROCESS-V1
+    rule_group_id: RULEGROUP-DUE-PROCESS-CONFLICT-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-C-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-C-001
+  status: verified
+- rule_group_id: RULEGROUP-DUE-PROCESS-NEGATIVE-001
+  version: 1
+  feature_id: ATOM-DUE-PROCESS
+  feature_manifest_version: 1
+  decision_table_id: DT-DUE-PROCESS-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: due_process.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.adverse_outcome
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: exists
+        args: []
+        fact: due_process.notice_omitted
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: due_process.late_notice
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DUE-PROCESS-N-001
+  input_contract_id: RF-DUE-PROCESS-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DUE-PROCESS-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.due_process.decision_event)
+    - ref(feature_helper_facts, field=$.due_process.adverse_outcome)
+    - ref(feature_helper_facts, field=$.due_process.non_adverse_context)
+    - ref(feature_helper_facts, field=$.due_process.emergency_measure)
+    - ref(feature_helper_facts, field=$.due_process.notice_event)
+    - ref(feature_helper_facts, field=$.due_process.advance_notice)
+    - ref(feature_helper_facts, field=$.due_process.defense_event)
+    - ref(feature_helper_facts, field=$.due_process.evidence_access)
+    - ref(feature_helper_facts, field=$.due_process.independent_review)
+    - ref(feature_helper_facts, field=$.due_process.appeal_event)
+    - ref(feature_helper_facts, field=$.due_process.revision)
+    - ref(feature_helper_facts, field=$.due_process.review_affirmed)
+    - ref(feature_helper_facts, field=$.due_process.timely)
+    - ref(feature_helper_facts, field=$.due_process.post_hoc_review)
+    - ref(feature_helper_facts, field=$.due_process.notice_omitted)
+    - ref(feature_helper_facts, field=$.due_process.late_notice)
+    - ref(feature_helper_facts, field=$.due_process.defense_denied)
+    - ref(feature_helper_facts, field=$.due_process.appeal_unavailable)
+    - ref(feature_helper_facts, field=$.due_process.overdue)
+    - ref(feature_helper_facts, field=$.due_process.simulated)
+    - ref(feature_helper_facts, field=$.due_process.non_decision_context)
+    - domain_view.governance.appeal_event_refs
+    - domain_view.governance.consultation_event_refs
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.notice_event_refs
+    row_ids:
+    - DUE-PROCESS-N-001
+    table_id: DT-DUE-PROCESS-V1
+    rule_group_id: RULEGROUP-DUE-PROCESS-NEGATIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-N-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-N-001
+  status: verified
+- rule_group_id: RULEGROUP-DUE-PROCESS-NEGATIVE-002
+  version: 1
+  feature_id: ATOM-DUE-PROCESS
+  feature_manifest_version: 1
+  decision_table_id: DT-DUE-PROCESS-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: due_process.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.adverse_outcome
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: exists
+        args: []
+        fact: due_process.defense_denied
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: due_process.appeal_unavailable
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: due_process.overdue
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DUE-PROCESS-N-002
+  input_contract_id: RF-DUE-PROCESS-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DUE-PROCESS-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.due_process.decision_event)
+    - ref(feature_helper_facts, field=$.due_process.adverse_outcome)
+    - ref(feature_helper_facts, field=$.due_process.non_adverse_context)
+    - ref(feature_helper_facts, field=$.due_process.emergency_measure)
+    - ref(feature_helper_facts, field=$.due_process.notice_event)
+    - ref(feature_helper_facts, field=$.due_process.advance_notice)
+    - ref(feature_helper_facts, field=$.due_process.defense_event)
+    - ref(feature_helper_facts, field=$.due_process.evidence_access)
+    - ref(feature_helper_facts, field=$.due_process.independent_review)
+    - ref(feature_helper_facts, field=$.due_process.appeal_event)
+    - ref(feature_helper_facts, field=$.due_process.revision)
+    - ref(feature_helper_facts, field=$.due_process.review_affirmed)
+    - ref(feature_helper_facts, field=$.due_process.timely)
+    - ref(feature_helper_facts, field=$.due_process.post_hoc_review)
+    - ref(feature_helper_facts, field=$.due_process.notice_omitted)
+    - ref(feature_helper_facts, field=$.due_process.late_notice)
+    - ref(feature_helper_facts, field=$.due_process.defense_denied)
+    - ref(feature_helper_facts, field=$.due_process.appeal_unavailable)
+    - ref(feature_helper_facts, field=$.due_process.overdue)
+    - ref(feature_helper_facts, field=$.due_process.simulated)
+    - ref(feature_helper_facts, field=$.due_process.non_decision_context)
+    - domain_view.governance.appeal_event_refs
+    - domain_view.governance.consultation_event_refs
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.notice_event_refs
+    row_ids:
+    - DUE-PROCESS-N-002
+    table_id: DT-DUE-PROCESS-V1
+    rule_group_id: RULEGROUP-DUE-PROCESS-NEGATIVE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-N-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-N-002
+  status: verified
+- rule_group_id: RULEGROUP-DUE-PROCESS-NOT_APPLICABLE-001
+  version: 1
+  feature_id: ATOM-DUE-PROCESS
+  feature_manifest_version: 1
+  decision_table_id: DT-DUE-PROCESS-V1
+  decision_table_version: 1
+  row_selector:
+    op: or
+    args:
+    - op: exists
+      args: []
+      fact: due_process.non_decision_context
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.non_adverse_context
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DUE-PROCESS-NA-001
+  input_contract_id: RF-DUE-PROCESS-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DUE-PROCESS-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.due_process.decision_event)
+    - ref(feature_helper_facts, field=$.due_process.adverse_outcome)
+    - ref(feature_helper_facts, field=$.due_process.non_adverse_context)
+    - ref(feature_helper_facts, field=$.due_process.emergency_measure)
+    - ref(feature_helper_facts, field=$.due_process.notice_event)
+    - ref(feature_helper_facts, field=$.due_process.advance_notice)
+    - ref(feature_helper_facts, field=$.due_process.defense_event)
+    - ref(feature_helper_facts, field=$.due_process.evidence_access)
+    - ref(feature_helper_facts, field=$.due_process.independent_review)
+    - ref(feature_helper_facts, field=$.due_process.appeal_event)
+    - ref(feature_helper_facts, field=$.due_process.revision)
+    - ref(feature_helper_facts, field=$.due_process.review_affirmed)
+    - ref(feature_helper_facts, field=$.due_process.timely)
+    - ref(feature_helper_facts, field=$.due_process.post_hoc_review)
+    - ref(feature_helper_facts, field=$.due_process.notice_omitted)
+    - ref(feature_helper_facts, field=$.due_process.late_notice)
+    - ref(feature_helper_facts, field=$.due_process.defense_denied)
+    - ref(feature_helper_facts, field=$.due_process.appeal_unavailable)
+    - ref(feature_helper_facts, field=$.due_process.overdue)
+    - ref(feature_helper_facts, field=$.due_process.simulated)
+    - ref(feature_helper_facts, field=$.due_process.non_decision_context)
+    - domain_view.governance.appeal_event_refs
+    - domain_view.governance.consultation_event_refs
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.notice_event_refs
+    row_ids:
+    - DUE-PROCESS-NA-001
+    table_id: DT-DUE-PROCESS-V1
+    rule_group_id: RULEGROUP-DUE-PROCESS-NOT_APPLICABLE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-NA-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-NA-001
+  status: verified
+- rule_group_id: RULEGROUP-DUE-PROCESS-OUT_OF_DOMAIN-001
+  version: 1
+  feature_id: ATOM-DUE-PROCESS
+  feature_manifest_version: 1
+  decision_table_id: DT-DUE-PROCESS-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: due_process.simulated
+    value: null
+    threshold: null
+  row_ids:
+  - DUE-PROCESS-D-001
+  input_contract_id: RF-DUE-PROCESS-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DUE-PROCESS-001
+  failure_mode: out_of_domain
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.due_process.decision_event)
+    - ref(feature_helper_facts, field=$.due_process.adverse_outcome)
+    - ref(feature_helper_facts, field=$.due_process.non_adverse_context)
+    - ref(feature_helper_facts, field=$.due_process.emergency_measure)
+    - ref(feature_helper_facts, field=$.due_process.notice_event)
+    - ref(feature_helper_facts, field=$.due_process.advance_notice)
+    - ref(feature_helper_facts, field=$.due_process.defense_event)
+    - ref(feature_helper_facts, field=$.due_process.evidence_access)
+    - ref(feature_helper_facts, field=$.due_process.independent_review)
+    - ref(feature_helper_facts, field=$.due_process.appeal_event)
+    - ref(feature_helper_facts, field=$.due_process.revision)
+    - ref(feature_helper_facts, field=$.due_process.review_affirmed)
+    - ref(feature_helper_facts, field=$.due_process.timely)
+    - ref(feature_helper_facts, field=$.due_process.post_hoc_review)
+    - ref(feature_helper_facts, field=$.due_process.notice_omitted)
+    - ref(feature_helper_facts, field=$.due_process.late_notice)
+    - ref(feature_helper_facts, field=$.due_process.defense_denied)
+    - ref(feature_helper_facts, field=$.due_process.appeal_unavailable)
+    - ref(feature_helper_facts, field=$.due_process.overdue)
+    - ref(feature_helper_facts, field=$.due_process.simulated)
+    - ref(feature_helper_facts, field=$.due_process.non_decision_context)
+    - domain_view.governance.appeal_event_refs
+    - domain_view.governance.consultation_event_refs
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.notice_event_refs
+    row_ids:
+    - DUE-PROCESS-D-001
+    table_id: DT-DUE-PROCESS-V1
+    rule_group_id: RULEGROUP-DUE-PROCESS-OUT_OF_DOMAIN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-D-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-D-001
+  status: verified
+- rule_group_id: RULEGROUP-DUE-PROCESS-POSITIVE-001
+  version: 1
+  feature_id: ATOM-DUE-PROCESS
+  feature_manifest_version: 1
+  decision_table_id: DT-DUE-PROCESS-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: due_process.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.adverse_outcome
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.notice_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.advance_notice
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.defense_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.evidence_access
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.independent_review
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.appeal_event
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: exists
+        args: []
+        fact: due_process.revision
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: due_process.review_affirmed
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.timely
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DUE-PROCESS-P-001
+  input_contract_id: RF-DUE-PROCESS-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DUE-PROCESS-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.due_process.decision_event)
+    - ref(feature_helper_facts, field=$.due_process.adverse_outcome)
+    - ref(feature_helper_facts, field=$.due_process.non_adverse_context)
+    - ref(feature_helper_facts, field=$.due_process.emergency_measure)
+    - ref(feature_helper_facts, field=$.due_process.notice_event)
+    - ref(feature_helper_facts, field=$.due_process.advance_notice)
+    - ref(feature_helper_facts, field=$.due_process.defense_event)
+    - ref(feature_helper_facts, field=$.due_process.evidence_access)
+    - ref(feature_helper_facts, field=$.due_process.independent_review)
+    - ref(feature_helper_facts, field=$.due_process.appeal_event)
+    - ref(feature_helper_facts, field=$.due_process.revision)
+    - ref(feature_helper_facts, field=$.due_process.review_affirmed)
+    - ref(feature_helper_facts, field=$.due_process.timely)
+    - ref(feature_helper_facts, field=$.due_process.post_hoc_review)
+    - ref(feature_helper_facts, field=$.due_process.notice_omitted)
+    - ref(feature_helper_facts, field=$.due_process.late_notice)
+    - ref(feature_helper_facts, field=$.due_process.defense_denied)
+    - ref(feature_helper_facts, field=$.due_process.appeal_unavailable)
+    - ref(feature_helper_facts, field=$.due_process.overdue)
+    - ref(feature_helper_facts, field=$.due_process.simulated)
+    - ref(feature_helper_facts, field=$.due_process.non_decision_context)
+    - domain_view.governance.appeal_event_refs
+    - domain_view.governance.consultation_event_refs
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.notice_event_refs
+    row_ids:
+    - DUE-PROCESS-P-001
+    table_id: DT-DUE-PROCESS-V1
+    rule_group_id: RULEGROUP-DUE-PROCESS-POSITIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-P-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-P-001
+  status: verified
+- rule_group_id: RULEGROUP-DUE-PROCESS-POSITIVE-002
+  version: 1
+  feature_id: ATOM-DUE-PROCESS
+  feature_manifest_version: 1
+  decision_table_id: DT-DUE-PROCESS-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: due_process.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.adverse_outcome
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.emergency_measure
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.post_hoc_review
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.defense_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.evidence_access
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.appeal_event
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: exists
+        args: []
+        fact: due_process.revision
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: due_process.review_affirmed
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DUE-PROCESS-P-002
+  input_contract_id: RF-DUE-PROCESS-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DUE-PROCESS-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.due_process.decision_event)
+    - ref(feature_helper_facts, field=$.due_process.adverse_outcome)
+    - ref(feature_helper_facts, field=$.due_process.non_adverse_context)
+    - ref(feature_helper_facts, field=$.due_process.emergency_measure)
+    - ref(feature_helper_facts, field=$.due_process.notice_event)
+    - ref(feature_helper_facts, field=$.due_process.advance_notice)
+    - ref(feature_helper_facts, field=$.due_process.defense_event)
+    - ref(feature_helper_facts, field=$.due_process.evidence_access)
+    - ref(feature_helper_facts, field=$.due_process.independent_review)
+    - ref(feature_helper_facts, field=$.due_process.appeal_event)
+    - ref(feature_helper_facts, field=$.due_process.revision)
+    - ref(feature_helper_facts, field=$.due_process.review_affirmed)
+    - ref(feature_helper_facts, field=$.due_process.timely)
+    - ref(feature_helper_facts, field=$.due_process.post_hoc_review)
+    - ref(feature_helper_facts, field=$.due_process.notice_omitted)
+    - ref(feature_helper_facts, field=$.due_process.late_notice)
+    - ref(feature_helper_facts, field=$.due_process.defense_denied)
+    - ref(feature_helper_facts, field=$.due_process.appeal_unavailable)
+    - ref(feature_helper_facts, field=$.due_process.overdue)
+    - ref(feature_helper_facts, field=$.due_process.simulated)
+    - ref(feature_helper_facts, field=$.due_process.non_decision_context)
+    - domain_view.governance.appeal_event_refs
+    - domain_view.governance.consultation_event_refs
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.notice_event_refs
+    row_ids:
+    - DUE-PROCESS-P-002
+    table_id: DT-DUE-PROCESS-V1
+    rule_group_id: RULEGROUP-DUE-PROCESS-POSITIVE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-P-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-P-002
+  status: verified
+- rule_group_id: RULEGROUP-DUE-PROCESS-UNKNOWN-001
+  version: 1
+  feature_id: ATOM-DUE-PROCESS
+  feature_manifest_version: 1
+  decision_table_id: DT-DUE-PROCESS-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: due_process.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.adverse_outcome
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: due_process.notice_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: due_process.advance_notice
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: due_process.notice_omitted
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: due_process.late_notice
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DUE-PROCESS-U-001
+  input_contract_id: RF-DUE-PROCESS-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DUE-PROCESS-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.due_process.decision_event)
+    - ref(feature_helper_facts, field=$.due_process.adverse_outcome)
+    - ref(feature_helper_facts, field=$.due_process.non_adverse_context)
+    - ref(feature_helper_facts, field=$.due_process.emergency_measure)
+    - ref(feature_helper_facts, field=$.due_process.notice_event)
+    - ref(feature_helper_facts, field=$.due_process.advance_notice)
+    - ref(feature_helper_facts, field=$.due_process.defense_event)
+    - ref(feature_helper_facts, field=$.due_process.evidence_access)
+    - ref(feature_helper_facts, field=$.due_process.independent_review)
+    - ref(feature_helper_facts, field=$.due_process.appeal_event)
+    - ref(feature_helper_facts, field=$.due_process.revision)
+    - ref(feature_helper_facts, field=$.due_process.review_affirmed)
+    - ref(feature_helper_facts, field=$.due_process.timely)
+    - ref(feature_helper_facts, field=$.due_process.post_hoc_review)
+    - ref(feature_helper_facts, field=$.due_process.notice_omitted)
+    - ref(feature_helper_facts, field=$.due_process.late_notice)
+    - ref(feature_helper_facts, field=$.due_process.defense_denied)
+    - ref(feature_helper_facts, field=$.due_process.appeal_unavailable)
+    - ref(feature_helper_facts, field=$.due_process.overdue)
+    - ref(feature_helper_facts, field=$.due_process.simulated)
+    - ref(feature_helper_facts, field=$.due_process.non_decision_context)
+    - domain_view.governance.appeal_event_refs
+    - domain_view.governance.consultation_event_refs
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.notice_event_refs
+    row_ids:
+    - DUE-PROCESS-U-001
+    table_id: DT-DUE-PROCESS-V1
+    rule_group_id: RULEGROUP-DUE-PROCESS-UNKNOWN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-U-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-U-001
+  status: verified
+- rule_group_id: RULEGROUP-DUE-PROCESS-UNKNOWN-002
+  version: 1
+  feature_id: ATOM-DUE-PROCESS
+  feature_manifest_version: 1
+  decision_table_id: DT-DUE-PROCESS-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: due_process.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.adverse_outcome
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.notice_event
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: absent
+        args: []
+        fact: due_process.defense_event
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: due_process.evidence_access
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: due_process.independent_review
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: due_process.appeal_event
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: due_process.defense_denied
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: due_process.appeal_unavailable
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: due_process.overdue
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DUE-PROCESS-U-002
+  input_contract_id: RF-DUE-PROCESS-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DUE-PROCESS-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.due_process.decision_event)
+    - ref(feature_helper_facts, field=$.due_process.adverse_outcome)
+    - ref(feature_helper_facts, field=$.due_process.non_adverse_context)
+    - ref(feature_helper_facts, field=$.due_process.emergency_measure)
+    - ref(feature_helper_facts, field=$.due_process.notice_event)
+    - ref(feature_helper_facts, field=$.due_process.advance_notice)
+    - ref(feature_helper_facts, field=$.due_process.defense_event)
+    - ref(feature_helper_facts, field=$.due_process.evidence_access)
+    - ref(feature_helper_facts, field=$.due_process.independent_review)
+    - ref(feature_helper_facts, field=$.due_process.appeal_event)
+    - ref(feature_helper_facts, field=$.due_process.revision)
+    - ref(feature_helper_facts, field=$.due_process.review_affirmed)
+    - ref(feature_helper_facts, field=$.due_process.timely)
+    - ref(feature_helper_facts, field=$.due_process.post_hoc_review)
+    - ref(feature_helper_facts, field=$.due_process.notice_omitted)
+    - ref(feature_helper_facts, field=$.due_process.late_notice)
+    - ref(feature_helper_facts, field=$.due_process.defense_denied)
+    - ref(feature_helper_facts, field=$.due_process.appeal_unavailable)
+    - ref(feature_helper_facts, field=$.due_process.overdue)
+    - ref(feature_helper_facts, field=$.due_process.simulated)
+    - ref(feature_helper_facts, field=$.due_process.non_decision_context)
+    - domain_view.governance.appeal_event_refs
+    - domain_view.governance.consultation_event_refs
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.notice_event_refs
+    row_ids:
+    - DUE-PROCESS-U-002
+    table_id: DT-DUE-PROCESS-V1
+    rule_group_id: RULEGROUP-DUE-PROCESS-UNKNOWN-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-U-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-U-002
+  status: verified

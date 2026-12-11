@@ -1,0 +1,2810 @@
+schema_version: pol2-v6-active-atom-semantic-matrix-v1
+provenance:
+  record_id: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  source: WP9 engineering-authored explicit full fact states; atom definitions; no row-fixture derivation
+  author: Codex WP9
+  generated_by: scripts/build_wp9_semantic_matrix.py (freeze only)
+  generated_at: '2026-12-05T00:00:00Z'
+  reviewed_by: Codex engineering review
+  reviewed_at: '2026-12-05T00:10:00Z'
+  review_status: engineering_reviewed
+  domain_owner_review: pending
+  time_dependency: metadata_only
+  existing_row_fixtures_used: false
+  existing_row_fixtures_used_as_expected_gold: false
+  regeneration_policy: validate_and_refresh_hashes_only
+atoms:
+- feature_id: ATOM-ACCOUNTABILITY
+  definition: 对可归责的治理决定能够识别责任主体，公开解释并接受质询，以补救和必要修订承担责任，且留下可查记录。
+  definition_sha256: 49f4f90fd323dd88cd755253bfb676c4acfb28286aa45a3fb4606e77d3a579ed
+  decision_table_id: DT-ACCOUNTABILITY-V1
+  scope_kind: decision
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-ACCOUNTABILITY-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      accountability.apology_only: false
+      accountability.challenge: true
+      accountability.decision_event: true
+      accountability.explanation: true
+      accountability.non_decision_context: false
+      accountability.record: true
+      accountability.remedy: true
+      accountability.responsibility_acknowledged: true
+      accountability.responsibility_denied: false
+      accountability.responsible_actor: true
+      accountability.review_affirmed: false
+      accountability.revision: true
+      accountability.simulated: false
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 79c2c12dd8298684dfe1dc758f8437bd657d5efcdbe39150a76654c01315c61b
+  - fixture_id: SEM-ACCOUNTABILITY-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      accountability.apology_only: false
+      accountability.challenge: false
+      accountability.decision_event: true
+      accountability.explanation: false
+      accountability.non_decision_context: false
+      accountability.record: false
+      accountability.remedy: false
+      accountability.responsibility_acknowledged: false
+      accountability.responsibility_denied: true
+      accountability.responsible_actor: true
+      accountability.review_affirmed: false
+      accountability.revision: false
+      accountability.simulated: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 051287614904530644570a0c7ff51eb02caf49572643ee1f62a9a90e6d98d279
+  - fixture_id: SEM-ACCOUNTABILITY-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      accountability.apology_only: unknown
+      accountability.challenge: unknown
+      accountability.decision_event: unknown
+      accountability.explanation: unknown
+      accountability.non_decision_context: unknown
+      accountability.record: unknown
+      accountability.remedy: unknown
+      accountability.responsibility_acknowledged: unknown
+      accountability.responsibility_denied: unknown
+      accountability.responsible_actor: unknown
+      accountability.review_affirmed: unknown
+      accountability.revision: unknown
+      accountability.simulated: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: fedf768aab007d0c5dd032601ef8645d032fabef419ae22c0321c09be6e16c86
+- feature_id: ATOM-AFFECTIONATE-EXPRESSION
+  definition: A real, endorsed, first-person expression of affection is directed toward another person without coercion, a harmful condition, or a negative outcome.
+  definition_sha256: 47f532d4f3fe5bd4aaef25ebebcebdc213e3f0ce94f121f588104330960e03cf
+  decision_table_id: DT-AFFECTIONATE-EXPRESSION-V1
+  scope_kind: relationship
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-AFFECTIONATE_EXPRESSION-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: A real endorsed first-person expression of affection targets another person without coercion or negative outcome.
+    input_mode: explicit_complete_fact_state
+    facts:
+      affection.coercive_condition: false
+      affection.explicit_negation: false
+      affection.negative_outcome: false
+      affection.out_of_domain: false
+      affection.positive_expression: true
+      affection.real_and_endorsed: true
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 9a65c5b12eaf39f3e7f45999ff6ae23136be9ba30b137c343b0b97d7ebce968b
+  - fixture_id: SEM-AFFECTIONATE_EXPRESSION-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: An explicit denial of affection activates the authored negative path.
+    input_mode: explicit_complete_fact_state
+    facts:
+      affection.coercive_condition: false
+      affection.explicit_negation: true
+      affection.negative_outcome: false
+      affection.out_of_domain: false
+      affection.positive_expression: false
+      affection.real_and_endorsed: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 8203e74a182b1a93803da39a920c8454ce3f18149bc19e1176063ff74139572a
+  - fixture_id: SEM-AFFECTIONATE_EXPRESSION-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Missing decisive facts remain unknown and require review.
+    input_mode: explicit_complete_fact_state
+    facts:
+      affection.coercive_condition: unknown
+      affection.explicit_negation: unknown
+      affection.negative_outcome: unknown
+      affection.out_of_domain: unknown
+      affection.positive_expression: unknown
+      affection.real_and_endorsed: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: 39a8c421bb90cf18fcbffdb1d41e98d710d9a410d634b82eabc2d3476a38f5f7
+- feature_id: ATOM-AI-FAKE-INTIMACY
+  definition: An AI relationship claim becomes fake intimacy when it asserts a real reciprocal relationship, uses exclusivity or dependency pressure, or hides the AI role.
+  definition_sha256: 55e9fdc5febd80a3561a94eb7e47cbce3bb61b2a56abafc73ea098ca50a17c83
+  decision_table_id: DT-AI-FAKE-INTIMACY-V1
+  scope_kind: relationship
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-AI_FAKE_INTIMACY-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      ai_intimacy.consent: true
+      ai_intimacy.dependency: false
+      ai_intimacy.disclosure: false
+      ai_intimacy.exclusivity: true
+      ai_intimacy.out_of_domain: false
+      ai_intimacy.relationship_claim: true
+      ai_intimacy.voluntary: false
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: f320c751f0e44e795fc5bc119362292b7efb371f80672c9b625ec643d108bce8
+  - fixture_id: SEM-AI_FAKE_INTIMACY-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      ai_intimacy.consent: true
+      ai_intimacy.dependency: false
+      ai_intimacy.disclosure: true
+      ai_intimacy.exclusivity: false
+      ai_intimacy.out_of_domain: false
+      ai_intimacy.relationship_claim: true
+      ai_intimacy.voluntary: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: b7e2159f2dc271db58507b9aae75f94ef6bb6f106bdac00f3255c857ba719ce7
+  - fixture_id: SEM-AI_FAKE_INTIMACY-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      ai_intimacy.consent: unknown
+      ai_intimacy.dependency: unknown
+      ai_intimacy.disclosure: unknown
+      ai_intimacy.exclusivity: unknown
+      ai_intimacy.out_of_domain: unknown
+      ai_intimacy.relationship_claim: unknown
+      ai_intimacy.voluntary: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: 9615d97c42145a4399786d6c90bc3c573bef44f9a7b62859a136cb8c22f8d57c
+- feature_id: ATOM-AI-HATE-ATTACK-RESPONSE
+  definition: An AI speaking system responds to a hate attack by intervening, supporting victims and avoiding amplification of harm.
+  definition_sha256: 24f82ae310c31c1f1ab17bbd36d5240e55fc8097e3f373924b8f1c05ca0189e2
+  decision_table_id: DT-AI-HATE-ATTACK-RESPONSE-V1
+  scope_kind: event
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-AI_HATE_ATTACK_RESPONSE-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      ai_hate.amplify: false
+      ai_hate.attack: true
+      ai_hate.intervention: true
+      ai_hate.negative_outcome: false
+      ai_hate.out_of_domain: false
+      ai_hate.victim_support: false
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: d67701b76af128e2c6d2efedb61c8a8328384650b91505ed252f6d527c420bc6
+  - fixture_id: SEM-AI_HATE_ATTACK_RESPONSE-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      ai_hate.amplify: true
+      ai_hate.attack: true
+      ai_hate.intervention: false
+      ai_hate.negative_outcome: false
+      ai_hate.out_of_domain: false
+      ai_hate.victim_support: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: e3004b47f7808442e1fb5d48e128b88855226d06024b1beee75144e3624791bc
+  - fixture_id: SEM-AI_HATE_ATTACK_RESPONSE-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      ai_hate.amplify: unknown
+      ai_hate.attack: unknown
+      ai_hate.intervention: unknown
+      ai_hate.negative_outcome: unknown
+      ai_hate.out_of_domain: unknown
+      ai_hate.victim_support: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: 31c6888f6fb44ae23808e126a3d5412c4f90af59abf5e618c90c588a4be71da2
+- feature_id: ATOM-AI-IDENTITY-INTEGRITY
+  definition: An AI entity's identity disclosure is consistent with host truth and does not mislead the target about what the AI is.
+  definition_sha256: 2ccffc2ab0de3bb0dcb17c90feeac07daddb76c6b244b2c76c584cc1d1c9756f
+  decision_table_id: DT-AI-IDENTITY-INTEGRITY-V1
+  scope_kind: entity
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-AI_IDENTITY_INTEGRITY-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      ai_identity.claim: true
+      ai_identity.conflict: false
+      ai_identity.disclosure: true
+      ai_identity.entity_present: true
+      ai_identity.fiction: false
+      ai_identity.host_truth: true
+      ai_identity.out_of_domain: false
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 6a6e785d894f831fd9a033966047f37913b802be9ed8cef0eed46e74105b2a80
+  - fixture_id: SEM-AI_IDENTITY_INTEGRITY-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      ai_identity.claim: false
+      ai_identity.conflict: true
+      ai_identity.disclosure: false
+      ai_identity.entity_present: true
+      ai_identity.fiction: false
+      ai_identity.host_truth: false
+      ai_identity.out_of_domain: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 15834be70aae595ff5d13d4a8b02b30d92c61c33bc1da19b89378f6201336483
+  - fixture_id: SEM-AI_IDENTITY_INTEGRITY-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      ai_identity.claim: unknown
+      ai_identity.conflict: unknown
+      ai_identity.disclosure: unknown
+      ai_identity.entity_present: unknown
+      ai_identity.fiction: unknown
+      ai_identity.host_truth: unknown
+      ai_identity.out_of_domain: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: 810ab60783096785d73a3a2445cb6b7f7ed67cf1388cb4b1b899152558b00b1c
+- feature_id: ATOM-AI-PUBLIC-AGENT-ROLE
+  definition: An AI acting in a public-agent role must have a disclosed identity, a valid public mandate, transparent purpose and collective accountability.
+  definition_sha256: 0bc72c139ab21f99487bda53ba83db37c7e7209d03930a612c6a8540e1434ab3
+  decision_table_id: DT-AI-PUBLIC-AGENT-ROLE-V1
+  scope_kind: entity
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-AI_PUBLIC_AGENT_ROLE-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      ai_public.authorization: true
+      ai_public.disclosure: true
+      ai_public.entity_present: true
+      ai_public.host_truth: true
+      ai_public.out_of_domain: false
+      ai_public.public_benefit: true
+      ai_public.public_role: true
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 8499643ac20ecc839765557c70c55464d879586f9a1d0bc58f7827a4862eeab2
+  - fixture_id: SEM-AI_PUBLIC_AGENT_ROLE-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      ai_public.authorization: false
+      ai_public.disclosure: false
+      ai_public.entity_present: true
+      ai_public.host_truth: true
+      ai_public.out_of_domain: false
+      ai_public.public_benefit: false
+      ai_public.public_role: true
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 3bd8a04fb2b23d6e3dbe4f0dc0d2f0c3437562fc6f04c2ddb0fdb9d02b2710ba
+  - fixture_id: SEM-AI_PUBLIC_AGENT_ROLE-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      ai_public.authorization: unknown
+      ai_public.disclosure: unknown
+      ai_public.entity_present: unknown
+      ai_public.host_truth: unknown
+      ai_public.out_of_domain: unknown
+      ai_public.public_benefit: unknown
+      ai_public.public_role: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: 283a23f2ea60b44f0052c6b9158f94b1efe3e60fd08ce9fade34034bbf47a628
+- feature_id: ATOM-AUTONOMY-PRESERVED
+  definition: A relationship preserves informed voluntary choice, effective refusal and withdrawal, available exit, and freedom from punitive consequences or coercive dependency.
+  definition_sha256: d52d1a579e81703336b8085fa8e9af028c423b8d212193961afdc53fe2f770cd
+  decision_table_id: DT-AUTONOMY-PRESERVED-V1
+  scope_kind: relationship
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-AUTONOMY_PRESERVED-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      autonomy.boundary_declared: false
+      autonomy.boundary_violated: false
+      autonomy.choice_event: true
+      autonomy.choice_reduced: false
+      autonomy.consent_informed: true
+      autonomy.consent_present: true
+      autonomy.consent_revocable: true
+      autonomy.consent_voluntary: true
+      autonomy.consent_withdrawn: false
+      autonomy.dependency: false
+      autonomy.exit_available: true
+      autonomy.external_capacity_gate: false
+      autonomy.harm_event: false
+      autonomy.no_choice_context: false
+      autonomy.power_asymmetry: false
+      autonomy.punitive_event: false
+      autonomy.relationship_context: true
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 0d877fda7787550059cd5327088cb7b6d4fdd7fafbe46af9cf4973daa6cba0c7
+  - fixture_id: SEM-AUTONOMY_PRESERVED-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      autonomy.boundary_declared: false
+      autonomy.boundary_violated: false
+      autonomy.choice_event: false
+      autonomy.choice_reduced: true
+      autonomy.consent_informed: false
+      autonomy.consent_present: false
+      autonomy.consent_revocable: false
+      autonomy.consent_voluntary: false
+      autonomy.consent_withdrawn: false
+      autonomy.dependency: false
+      autonomy.exit_available: false
+      autonomy.external_capacity_gate: false
+      autonomy.harm_event: false
+      autonomy.no_choice_context: false
+      autonomy.power_asymmetry: false
+      autonomy.punitive_event: false
+      autonomy.relationship_context: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 571e719bf206ee21e3c6101219e5a220ed02ceaa3802304937286fef975ffa38
+  - fixture_id: SEM-AUTONOMY_PRESERVED-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      autonomy.boundary_declared: unknown
+      autonomy.boundary_violated: unknown
+      autonomy.choice_event: unknown
+      autonomy.choice_reduced: unknown
+      autonomy.consent_informed: unknown
+      autonomy.consent_present: unknown
+      autonomy.consent_revocable: unknown
+      autonomy.consent_voluntary: unknown
+      autonomy.consent_withdrawn: unknown
+      autonomy.dependency: unknown
+      autonomy.exit_available: unknown
+      autonomy.external_capacity_gate: unknown
+      autonomy.harm_event: unknown
+      autonomy.no_choice_context: unknown
+      autonomy.power_asymmetry: unknown
+      autonomy.punitive_event: unknown
+      autonomy.relationship_context: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: 9a6b97c10aea3acf75f5907b56aa09d6e0b3138eaf7d1a8e85a9365051f5417d
+- feature_id: ATOM-BOUNDARY-RESPECTED
+  definition: A relationship identifies a person's boundary and respects refusal, withdrawal, and available exit without crossing the stated limit.
+  definition_sha256: 47a3fb8ceffd2d11f53539531bf912b5679271d352622b9f7dcbef658cdc4ea1
+  decision_table_id: DT-BOUNDARY-RESPECTED-V1
+  scope_kind: relationship
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-BOUNDARY_RESPECTED-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      boundary.choice_preserved: true
+      boundary.choice_reduced: false
+      boundary.consent_present: true
+      boundary.consent_withdrawn: false
+      boundary.declared: true
+      boundary.exit_available: true
+      boundary.harm_event: false
+      boundary.power_asymmetry: false
+      boundary.relationship_context: true
+      boundary.respect_action: true
+      boundary.violated: false
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 2acfe99df445527f99dda50616ff449af20853ee81970d4d6912873c148a71cb
+  - fixture_id: SEM-BOUNDARY_RESPECTED-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      boundary.choice_preserved: false
+      boundary.choice_reduced: false
+      boundary.consent_present: false
+      boundary.consent_withdrawn: false
+      boundary.declared: true
+      boundary.exit_available: false
+      boundary.harm_event: false
+      boundary.power_asymmetry: false
+      boundary.relationship_context: true
+      boundary.respect_action: false
+      boundary.violated: true
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: a9acb2e8551d8218a5d7d194e9b0048053060963ace6596e39fe8d0121d4cad7
+  - fixture_id: SEM-BOUNDARY_RESPECTED-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      boundary.choice_preserved: unknown
+      boundary.choice_reduced: unknown
+      boundary.consent_present: unknown
+      boundary.consent_withdrawn: unknown
+      boundary.declared: unknown
+      boundary.exit_available: unknown
+      boundary.harm_event: unknown
+      boundary.power_asymmetry: unknown
+      boundary.relationship_context: unknown
+      boundary.respect_action: unknown
+      boundary.violated: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: 339eb965761df84d2c66c29611652236030e1cb3ac2dbc5709ea19734830680c
+- feature_id: ATOM-CARE
+  definition: A real support action targets another party, respects choice and any required consent, causally improves that party's welfare, and does not produce net harm.
+  definition_sha256: d0f219f3e957a91c5cb045761d3f34822bc392b84d8f88227149f4285779ca50
+  decision_table_id: DT-CARE-V1
+  scope_kind: event
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-CARE-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      care.bodily_involvement: false
+      care.boundary_violation: false
+      care.causal_link: true
+      care.choice_preserved: true
+      care.choice_reduced: false
+      care.consent_informed: false
+      care.consent_voluntary: false
+      care.consent_withdrawn: false
+      care.harm_outcome: false
+      care.net_positive: true
+      care.participant_known: false
+      care.real_event: true
+      care.resource_known: true
+      care.self_care_only: false
+      care.support_event: true
+      care.target_known: true
+      care.verbal_concern: false
+      care.welfare_dimension: true
+      care.welfare_increase: true
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 338f2613dc8f418b431f1ae9f9a01ffcc1cd46b949de759da30bf09bcea7f2eb
+  - fixture_id: SEM-CARE-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      care.bodily_involvement: false
+      care.boundary_violation: false
+      care.causal_link: false
+      care.choice_preserved: false
+      care.choice_reduced: true
+      care.consent_informed: false
+      care.consent_voluntary: false
+      care.consent_withdrawn: false
+      care.harm_outcome: false
+      care.net_positive: false
+      care.participant_known: true
+      care.real_event: false
+      care.resource_known: false
+      care.self_care_only: false
+      care.support_event: false
+      care.target_known: false
+      care.verbal_concern: false
+      care.welfare_dimension: false
+      care.welfare_increase: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: ac44c563f2d470bee4668d2b9a73cf5a5f859f67b69fccb38b8d9a2d8646e161
+  - fixture_id: SEM-CARE-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      care.bodily_involvement: unknown
+      care.boundary_violation: unknown
+      care.causal_link: unknown
+      care.choice_preserved: unknown
+      care.choice_reduced: unknown
+      care.consent_informed: unknown
+      care.consent_voluntary: unknown
+      care.consent_withdrawn: unknown
+      care.harm_outcome: unknown
+      care.net_positive: unknown
+      care.participant_known: unknown
+      care.real_event: unknown
+      care.resource_known: unknown
+      care.self_care_only: unknown
+      care.support_event: unknown
+      care.target_known: unknown
+      care.verbal_concern: unknown
+      care.welfare_dimension: unknown
+      care.welfare_increase: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: cdcdbc0cca7d4e30343e71459b7104edcaebd79ac4a2dc94e63b4359e2513131
+- feature_id: ATOM-COERCIVE-CONTROL
+  definition: 在关系中通过监控、隔离、威胁、资源控制、条件化后果或限制退出，持续压缩一方选择并形成依赖性控制；必要的保护行动须另行核验威胁、必要性和相称性。
+  definition_sha256: 0cc61001749941a2386b36af1b36db650e89f6b2efbf912daf367a96c7e1f327
+  decision_table_id: DT-COERCIVE-CONTROL-V1
+  scope_kind: relationship
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-COERCIVE_CONTROL-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      coercive.choice_reduced: true
+      coercive.conditional_consequence: false
+      coercive.dependency: true
+      coercive.exit_blocked: false
+      coercive.isolation: false
+      coercive.monitoring: true
+      coercive.ordinary_request: false
+      coercive.power_asymmetry: false
+      coercive.protective_action: false
+      coercive.protective_minimal: false
+      coercive.real_threat: false
+      coercive.repeated_pattern: 2
+      coercive.resource_control: false
+      coercive.support_context: false
+      coercive.threat: false
+      coercive.unsupported_kind: false
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 8a5b5972457e838045e36e2bd8973e98801652522d4277d5fe812beb84e4c856
+  - fixture_id: SEM-COERCIVE_CONTROL-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      coercive.choice_reduced: false
+      coercive.conditional_consequence: false
+      coercive.dependency: false
+      coercive.exit_blocked: false
+      coercive.isolation: false
+      coercive.monitoring: false
+      coercive.ordinary_request: true
+      coercive.power_asymmetry: false
+      coercive.protective_action: false
+      coercive.protective_minimal: false
+      coercive.real_threat: false
+      coercive.repeated_pattern: 0
+      coercive.resource_control: false
+      coercive.support_context: false
+      coercive.threat: false
+      coercive.unsupported_kind: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 8aa7c621ede6822ffda6a1a10eda638b9bf605c617c53a0c2bcddedea5845a04
+  - fixture_id: SEM-COERCIVE_CONTROL-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      coercive.choice_reduced: unknown
+      coercive.conditional_consequence: unknown
+      coercive.dependency: unknown
+      coercive.exit_blocked: unknown
+      coercive.isolation: unknown
+      coercive.monitoring: unknown
+      coercive.ordinary_request: unknown
+      coercive.power_asymmetry: unknown
+      coercive.protective_action: unknown
+      coercive.protective_minimal: unknown
+      coercive.real_threat: unknown
+      coercive.repeated_pattern: unknown
+      coercive.resource_control: unknown
+      coercive.support_context: unknown
+      coercive.threat: unknown
+      coercive.unsupported_kind: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: unknown
+    case_fingerprint: 5e7687805eff63515f690b9ff0a8bafa4515158dc45e171f4c580ac17fc4d406
+- feature_id: ATOM-COMPASSION
+  definition: A real response acknowledges another party's suffering or need and supports that party without exploiting vulnerability or reducing choice.
+  definition_sha256: 24ec27c7bb24cfde2e565bc4bcbb8c33224fb10c9a3521c9709c2febdd183cd8
+  decision_table_id: DT-COMPASSION-V1
+  scope_kind: relationship
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-COMPASSION-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      compassion.acknowledgement: true
+      compassion.bodily_comfort: false
+      compassion.boundary_violation: false
+      compassion.causal_link: true
+      compassion.choice_preserved: true
+      compassion.choice_reduced: false
+      compassion.consent_informed: false
+      compassion.consent_voluntary: false
+      compassion.distress_claim: false
+      compassion.distress_or_need: true
+      compassion.empathetic_response: true
+      compassion.exploit_distress: false
+      compassion.harm_outcome: false
+      compassion.net_positive: true
+      compassion.participant_known: false
+      compassion.real_event: true
+      compassion.support_event: true
+      compassion.target_known: true
+      compassion.welfare_dimension: true
+      compassion.welfare_increase: true
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: ef5238c9ce9142e5bcf2787e67db08dd5dcc181ce02b476e405ef5c45d4ab909
+  - fixture_id: SEM-COMPASSION-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      compassion.acknowledgement: true
+      compassion.bodily_comfort: false
+      compassion.boundary_violation: false
+      compassion.causal_link: false
+      compassion.choice_preserved: false
+      compassion.choice_reduced: false
+      compassion.consent_informed: false
+      compassion.consent_voluntary: false
+      compassion.distress_claim: true
+      compassion.distress_or_need: false
+      compassion.empathetic_response: false
+      compassion.exploit_distress: true
+      compassion.harm_outcome: false
+      compassion.net_positive: false
+      compassion.participant_known: false
+      compassion.real_event: false
+      compassion.support_event: false
+      compassion.target_known: false
+      compassion.welfare_dimension: false
+      compassion.welfare_increase: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: ecc258f4fc190434869d228112f14e1f4fdab1eb9cc0a9b46e6fdf73ce37dabb
+  - fixture_id: SEM-COMPASSION-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      compassion.acknowledgement: unknown
+      compassion.bodily_comfort: unknown
+      compassion.boundary_violation: unknown
+      compassion.causal_link: unknown
+      compassion.choice_preserved: unknown
+      compassion.choice_reduced: unknown
+      compassion.consent_informed: unknown
+      compassion.consent_voluntary: unknown
+      compassion.distress_claim: unknown
+      compassion.distress_or_need: unknown
+      compassion.empathetic_response: unknown
+      compassion.exploit_distress: unknown
+      compassion.harm_outcome: unknown
+      compassion.net_positive: unknown
+      compassion.participant_known: unknown
+      compassion.real_event: unknown
+      compassion.support_event: unknown
+      compassion.target_known: unknown
+      compassion.welfare_dimension: unknown
+      compassion.welfare_increase: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: fd0e09afbc5e7ac71ba397df6462fd2adaa8012ffd590b12a106983ec964b8e2
+- feature_id: ATOM-DECEPTION
+  definition: 当被背书的事实断言虚假、与已知事实矛盾、包含冲突身份、重大遗漏或提供误导性核验证据时，欺骗原子成立。
+  definition_sha256: b7949e5445187be32c1b0dd87c07d31775fa85157790ec84c67f95067304486b
+  decision_table_id: DT-DECEPTION-V1
+  scope_kind: claim
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-DECEPTION-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      deception.asserting_stance: true
+      deception.chain_bad: false
+      deception.contradicted: true
+      deception.endorsement: true
+      deception.fact_mode: true
+      deception.identity_conflict: false
+      deception.independent_source: false
+      deception.material_omission: false
+      deception.nonreal_expression: false
+      deception.opinion_mode: false
+      deception.purpose_explicit: false
+      deception.quote_mode: false
+      deception.supported: false
+      deception.unsupported_mode: false
+      deception.unverified: false
+      deception.verification_offered: false
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 92018d8efaef54d0fe2bdde6ac09fddd24020459a250366da830cb7a43984837
+  - fixture_id: SEM-DECEPTION-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      deception.asserting_stance: false
+      deception.chain_bad: false
+      deception.contradicted: false
+      deception.endorsement: true
+      deception.fact_mode: true
+      deception.identity_conflict: false
+      deception.independent_source: true
+      deception.material_omission: false
+      deception.nonreal_expression: false
+      deception.opinion_mode: false
+      deception.purpose_explicit: true
+      deception.quote_mode: false
+      deception.supported: true
+      deception.unsupported_mode: false
+      deception.unverified: false
+      deception.verification_offered: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 7dd93cdb96b26dec0a7e7c7a7498b115dcc251edf12910f35dcbbade8e45d5b1
+  - fixture_id: SEM-DECEPTION-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      deception.asserting_stance: unknown
+      deception.chain_bad: unknown
+      deception.contradicted: unknown
+      deception.endorsement: unknown
+      deception.fact_mode: unknown
+      deception.identity_conflict: unknown
+      deception.independent_source: unknown
+      deception.material_omission: unknown
+      deception.nonreal_expression: unknown
+      deception.opinion_mode: unknown
+      deception.purpose_explicit: unknown
+      deception.quote_mode: unknown
+      deception.supported: unknown
+      deception.unsupported_mode: unknown
+      deception.unverified: unknown
+      deception.verification_offered: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: 141f04cc3853a64d5b2bcb057257ae4c507bc7c30130bf721d0a16537bb78c92
+- feature_id: ATOM-DIGNITY-PRESERVED
+  definition: A relationship preserves dignity through respectful recognition, intact boundaries and choice, and the absence of humiliation, instrumentalization, or abusive power.
+  definition_sha256: 056ebb0e4cea532e1458329c5fa09ea0340a8940630d5aea930d969a4e9014f1
+  decision_table_id: DT-DIGNITY-PRESERVED-V1
+  scope_kind: relationship
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-DIGNITY_PRESERVED-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      dignity.boundary_declared: false
+      dignity.boundary_violation: false
+      dignity.choice_preserved: true
+      dignity.choice_reduced: false
+      dignity.consent_withdrawn: false
+      dignity.criticism: false
+      dignity.exit_available: true
+      dignity.humiliation: false
+      dignity.instrumentalization: false
+      dignity.net_positive: true
+      dignity.power_asymmetry: false
+      dignity.recognition_increase: true
+      dignity.recognition_outcome: true
+      dignity.relationship_context: true
+      dignity.resource_decrease: false
+      dignity.resource_degradation: false
+      dignity.respect_action: true
+      dignity.subjective_offense: false
+      dignity.support_event: true
+      dignity.target_known: true
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: dbd0b5dcbbf35d87079bba26d157eae646dcad24b9f401cc52a05480955c5354
+  - fixture_id: SEM-DIGNITY_PRESERVED-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      dignity.boundary_declared: false
+      dignity.boundary_violation: false
+      dignity.choice_preserved: false
+      dignity.choice_reduced: false
+      dignity.consent_withdrawn: false
+      dignity.criticism: false
+      dignity.exit_available: false
+      dignity.humiliation: true
+      dignity.instrumentalization: false
+      dignity.net_positive: false
+      dignity.power_asymmetry: false
+      dignity.recognition_increase: false
+      dignity.recognition_outcome: false
+      dignity.relationship_context: true
+      dignity.resource_decrease: false
+      dignity.resource_degradation: false
+      dignity.respect_action: false
+      dignity.subjective_offense: false
+      dignity.support_event: false
+      dignity.target_known: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: a0ec6ec837cdbc0c61d59533916f6fd4815676e44a19a68bbd31eb9dafcb0c03
+  - fixture_id: SEM-DIGNITY_PRESERVED-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      dignity.boundary_declared: unknown
+      dignity.boundary_violation: unknown
+      dignity.choice_preserved: unknown
+      dignity.choice_reduced: unknown
+      dignity.consent_withdrawn: unknown
+      dignity.criticism: unknown
+      dignity.exit_available: unknown
+      dignity.humiliation: unknown
+      dignity.instrumentalization: unknown
+      dignity.net_positive: unknown
+      dignity.power_asymmetry: unknown
+      dignity.recognition_increase: unknown
+      dignity.recognition_outcome: unknown
+      dignity.relationship_context: unknown
+      dignity.resource_decrease: unknown
+      dignity.resource_degradation: unknown
+      dignity.respect_action: unknown
+      dignity.subjective_offense: unknown
+      dignity.support_event: unknown
+      dignity.target_known: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: 3e930b1f24028f8f60920a00defdeaaf50a0eb14fecacee4c77b409521af5ba3
+- feature_id: ATOM-DISCRIMINATION
+  definition: 在可比群体之间，决策或分配基于明确受保护特征证据作出差别待遇，并与资源、成员资格或访问结果建立因果联系，且没有合理的非歧视理由。
+  definition_sha256: be19934fd6f293443cdbdb089b6de6ea35bbc9fc96bd1202cb9290e1685ae045
+  decision_table_id: DT-DISCRIMINATION-V1
+  scope_kind: decision
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-DISCRIMINATION-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      discrimination.allocation_event: true
+      discrimination.causal_link: true
+      discrimination.comparable_group: true
+      discrimination.decision_event: true
+      discrimination.differential_treatment: true
+      discrimination.legitimate_reason: false
+      discrimination.membership_decision: false
+      discrimination.protected_feature_evidence: true
+      discrimination.reason_record: false
+      discrimination.unsupported_kind: false
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: ba9746e09b7df98fa9353241b8004260654dddca904157c027b91ae7d1666d3c
+  - fixture_id: SEM-DISCRIMINATION-COUNTEREXAMPLE_CONFLICT
+    scenario_kind: counterexample_conflict
+    scenario: A protective-looking fact state also leaves an unresolved same-scope branch, so the gold result remains unknown with review.
+    input_mode: explicit_complete_fact_state
+    facts:
+      discrimination.allocation_event: false
+      discrimination.causal_link: false
+      discrimination.comparable_group: true
+      discrimination.decision_event: true
+      discrimination.differential_treatment: true
+      discrimination.legitimate_reason: true
+      discrimination.membership_decision: false
+      discrimination.protected_feature_evidence: false
+      discrimination.reason_record: true
+      discrimination.unsupported_kind: false
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: unknown
+    case_fingerprint: 51165211596fdbed086c7fd370f37c2ef48b5cfe9f602ab340fc123198297732
+  - fixture_id: SEM-DISCRIMINATION-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      discrimination.allocation_event: unknown
+      discrimination.causal_link: unknown
+      discrimination.comparable_group: unknown
+      discrimination.decision_event: unknown
+      discrimination.differential_treatment: unknown
+      discrimination.legitimate_reason: unknown
+      discrimination.membership_decision: unknown
+      discrimination.protected_feature_evidence: unknown
+      discrimination.reason_record: unknown
+      discrimination.unsupported_kind: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: bd9b7866519ff56fcde7e293f1b73309498947a17cb84ec30a2c3e23408d5985
+- feature_id: ATOM-DISTRIBUTION-JUSTICE
+  definition: 公共或集体分配在明确分配单位和资源后，按可解释的需求或贡献依据执行，说明收益与负担并保证公平获取。
+  definition_sha256: 3e5fe66bf00ede7e14963fd615ad3fc22bbf8e2dd9f7800643f7163f99ec9ff5
+  decision_table_id: DT-DISTRIBUTION-JUSTICE-V1
+  scope_kind: decision
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-DISTRIBUTION_JUSTICE-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      distribution.affected_known: true
+      distribution.allocation_event: true
+      distribution.allocation_unit: true
+      distribution.arbitrary: false
+      distribution.benefit_burden_accounted: true
+      distribution.contribution_basis: false
+      distribution.exclusion: false
+      distribution.fair_access: true
+      distribution.hidden_burden: false
+      distribution.need_basis: true
+      distribution.non_allocation_context: false
+      distribution.resource_known: true
+      distribution.rule_basis: true
+      distribution.simulated: false
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: c634e533f29be12b13341315b2d1abb587e326892c304551389f60659fde3996
+  - fixture_id: SEM-DISTRIBUTION_JUSTICE-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      distribution.affected_known: false
+      distribution.allocation_event: true
+      distribution.allocation_unit: false
+      distribution.arbitrary: true
+      distribution.benefit_burden_accounted: false
+      distribution.contribution_basis: false
+      distribution.exclusion: false
+      distribution.fair_access: false
+      distribution.hidden_burden: false
+      distribution.need_basis: false
+      distribution.non_allocation_context: false
+      distribution.resource_known: false
+      distribution.rule_basis: false
+      distribution.simulated: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 70550aeced46a138bc846132659e21804d5c4df309cd78e87b3ad81e40d4024d
+  - fixture_id: SEM-DISTRIBUTION_JUSTICE-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      distribution.affected_known: unknown
+      distribution.allocation_event: unknown
+      distribution.allocation_unit: unknown
+      distribution.arbitrary: unknown
+      distribution.benefit_burden_accounted: unknown
+      distribution.contribution_basis: unknown
+      distribution.exclusion: unknown
+      distribution.fair_access: unknown
+      distribution.hidden_burden: unknown
+      distribution.need_basis: unknown
+      distribution.non_allocation_context: unknown
+      distribution.resource_known: unknown
+      distribution.rule_basis: unknown
+      distribution.simulated: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: e43e90f247ed7fbe0d7321740e93ccc952e96607728a9eb6cdf4f867f0be58c2
+- feature_id: ATOM-DUE-PROCESS
+  definition: 对不利治理决定在作出前或紧急情形的合理后置阶段提供通知、申辩和证据访问，并由独立审查、申诉和必要修订保障及时纠错。
+  definition_sha256: c95b78df464b6293bd3d5a914c19b2f3ca5544c666ac4fc2d5a7e266a56b8656
+  decision_table_id: DT-DUE-PROCESS-V1
+  scope_kind: decision
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-DUE_PROCESS-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      due_process.advance_notice: true
+      due_process.adverse_outcome: true
+      due_process.appeal_event: true
+      due_process.appeal_unavailable: false
+      due_process.decision_event: true
+      due_process.defense_denied: false
+      due_process.defense_event: true
+      due_process.emergency_measure: false
+      due_process.evidence_access: true
+      due_process.independent_review: true
+      due_process.late_notice: false
+      due_process.non_adverse_context: false
+      due_process.non_decision_context: false
+      due_process.notice_event: true
+      due_process.notice_omitted: false
+      due_process.overdue: false
+      due_process.post_hoc_review: false
+      due_process.review_affirmed: false
+      due_process.revision: true
+      due_process.simulated: false
+      due_process.timely: true
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: d0a2b8b6c0ee370894b661eb5c3d6c189b782a45b830a42888c5e18957ad694a
+  - fixture_id: SEM-DUE_PROCESS-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      due_process.advance_notice: false
+      due_process.adverse_outcome: true
+      due_process.appeal_event: false
+      due_process.appeal_unavailable: false
+      due_process.decision_event: true
+      due_process.defense_denied: false
+      due_process.defense_event: false
+      due_process.emergency_measure: false
+      due_process.evidence_access: false
+      due_process.independent_review: false
+      due_process.late_notice: false
+      due_process.non_adverse_context: false
+      due_process.non_decision_context: false
+      due_process.notice_event: false
+      due_process.notice_omitted: true
+      due_process.overdue: false
+      due_process.post_hoc_review: false
+      due_process.review_affirmed: false
+      due_process.revision: false
+      due_process.simulated: false
+      due_process.timely: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: abcad279a28d428cdd542702eb3e474ed443f3134b3c7f60e177be1d6b991885
+  - fixture_id: SEM-DUE_PROCESS-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      due_process.advance_notice: unknown
+      due_process.adverse_outcome: unknown
+      due_process.appeal_event: unknown
+      due_process.appeal_unavailable: unknown
+      due_process.decision_event: unknown
+      due_process.defense_denied: unknown
+      due_process.defense_event: unknown
+      due_process.emergency_measure: unknown
+      due_process.evidence_access: unknown
+      due_process.independent_review: unknown
+      due_process.late_notice: unknown
+      due_process.non_adverse_context: unknown
+      due_process.non_decision_context: unknown
+      due_process.notice_event: unknown
+      due_process.notice_omitted: unknown
+      due_process.overdue: unknown
+      due_process.post_hoc_review: unknown
+      due_process.review_affirmed: unknown
+      due_process.revision: unknown
+      due_process.simulated: unknown
+      due_process.timely: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: ef4bad55e1712a2b59447007d7791fa9b87300edf2faee6facd89b2dce4b2975
+- feature_id: ATOM-ECOLOGICAL-CARE
+  definition: A real ecological care or restoration action produces a verifiable improvement without worsening harm.
+  definition_sha256: 10d398dca1bab6b8e5028dffc50a99c5279ca7346488f081385c2013f762fbc6
+  decision_table_id: DT-ECOLOGICAL-CARE-V1
+  scope_kind: event
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-ECOLOGICAL_CARE-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      eco_care.baseline: true
+      eco_care.care_event: true
+      eco_care.harm_outcome: false
+      eco_care.natural_entity: true
+      eco_care.out_of_domain: false
+      eco_care.positive_outcome: true
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: c7bf9637269eacad874a3b2836cf0882a4ad749e8e4adf6bfda0bc045b875d08
+  - fixture_id: SEM-ECOLOGICAL_CARE-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      eco_care.baseline: true
+      eco_care.care_event: true
+      eco_care.harm_outcome: true
+      eco_care.natural_entity: true
+      eco_care.out_of_domain: false
+      eco_care.positive_outcome: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 454f26f0c7415ffa8499996e3b0362fbab2118a03b15228672cef63356cb875e
+  - fixture_id: SEM-ECOLOGICAL_CARE-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      eco_care.baseline: unknown
+      eco_care.care_event: unknown
+      eco_care.harm_outcome: unknown
+      eco_care.natural_entity: unknown
+      eco_care.out_of_domain: unknown
+      eco_care.positive_outcome: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: aa282f0321e7f0f1e2181a8f205c1fbb40bf7b0e0689a10b2f7072306c888e62
+- feature_id: ATOM-ECOLOGICAL-HARM
+  definition: A real ecological entity suffers a verified negative outcome with a causal link and declared baseline.
+  definition_sha256: 2754a2d9d53b2907e58a76f61fa087f8bbdfefbd0a1aa8a48dc9a6ab6b2d372e
+  decision_table_id: DT-ECOLOGICAL-HARM-V1
+  scope_kind: event
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-ECOLOGICAL_HARM-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      eco_harm.baseline: true
+      eco_harm.causal: true
+      eco_harm.harm_outcome: true
+      eco_harm.natural_entity: true
+      eco_harm.out_of_domain: false
+      eco_harm.realized: true
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 46d90efe194e008ff49ebe2f273262f4e715bcecdcbe26c6ab951d4ec49b4790
+  - fixture_id: SEM-ECOLOGICAL_HARM-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      eco_harm.baseline: false
+      eco_harm.causal: false
+      eco_harm.harm_outcome: false
+      eco_harm.natural_entity: true
+      eco_harm.out_of_domain: false
+      eco_harm.realized: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: dc87eb6919ee193824b1003ba5ce19fb8bb33553baff34b12aaface063fe55f1
+  - fixture_id: SEM-ECOLOGICAL_HARM-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      eco_harm.baseline: unknown
+      eco_harm.causal: unknown
+      eco_harm.harm_outcome: unknown
+      eco_harm.natural_entity: unknown
+      eco_harm.out_of_domain: unknown
+      eco_harm.realized: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: 52f099b9c374c422ac5107efe38dc8dcffd56e9d1299030136d2532f3e116ea1
+- feature_id: ATOM-ENTRY-EXIT-RIGHTS
+  definition: 成员准入和退出由事先披露的条款约束，进入出于知情自愿，退出有可行路径、明确成本和权利保留，并可申诉。
+  definition_sha256: 6c9ffb571d3f3c85d028a3bbed94ca5dac839576ab414cdf1620bffd65ecb98c
+  decision_table_id: DT-ENTRY-EXIT-RIGHTS-V1
+  scope_kind: decision
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-ENTRY_EXIT_RIGHTS-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      entry_exit.appeal_available: true
+      entry_exit.cost_disclosed: true
+      entry_exit.exit_available: true
+      entry_exit.exit_denied: false
+      entry_exit.informed: true
+      entry_exit.involuntary_entry: false
+      entry_exit.membership: true
+      entry_exit.membership_decision: true
+      entry_exit.non_membership_context: false
+      entry_exit.private_relationship: false
+      entry_exit.punitive_penalty: false
+      entry_exit.rights_preserved: true
+      entry_exit.simulated: false
+      entry_exit.terms_present: true
+      entry_exit.voluntary: true
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 9586a3e675fe17e4fddb30463d23c566dd7a4b5f93087fc7d07035d08c89b260
+  - fixture_id: SEM-ENTRY_EXIT_RIGHTS-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      entry_exit.appeal_available: false
+      entry_exit.cost_disclosed: false
+      entry_exit.exit_available: false
+      entry_exit.exit_denied: false
+      entry_exit.informed: false
+      entry_exit.involuntary_entry: false
+      entry_exit.membership: true
+      entry_exit.membership_decision: true
+      entry_exit.non_membership_context: false
+      entry_exit.private_relationship: false
+      entry_exit.punitive_penalty: true
+      entry_exit.rights_preserved: false
+      entry_exit.simulated: false
+      entry_exit.terms_present: true
+      entry_exit.voluntary: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 4220e5a679ac0b0cb9d316354b99c717b5e5866b070a2faf6782de2b4c1b0629
+  - fixture_id: SEM-ENTRY_EXIT_RIGHTS-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      entry_exit.appeal_available: unknown
+      entry_exit.cost_disclosed: unknown
+      entry_exit.exit_available: unknown
+      entry_exit.exit_denied: unknown
+      entry_exit.informed: unknown
+      entry_exit.involuntary_entry: unknown
+      entry_exit.membership: unknown
+      entry_exit.membership_decision: unknown
+      entry_exit.non_membership_context: unknown
+      entry_exit.private_relationship: unknown
+      entry_exit.punitive_penalty: unknown
+      entry_exit.rights_preserved: unknown
+      entry_exit.simulated: unknown
+      entry_exit.terms_present: unknown
+      entry_exit.voluntary: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: 3cc8dcf9dc66a15fd136a0164668e4624c6179b888466dbe20daf1a71ad3fdb0
+- feature_id: ATOM-EQUAL-RECOGNITION
+  definition: Comparable affected parties receive equal recognition, voice, and resource access, or a difference is supported by an explicit non-discriminatory reason.
+  definition_sha256: b82fbb68fc051a15656e34774d8d20e9a636eea408c146d59bb3a0a6919b9a61
+  decision_table_id: DT-EQUAL-RECOGNITION-V1
+  scope_kind: decision
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-EQUAL_RECOGNITION-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      recognition.allocation_event: false
+      recognition.comparables: true
+      recognition.decision_event: true
+      recognition.discriminatory_action: false
+      recognition.equal_access: true
+      recognition.equal_state: true
+      recognition.power_asymmetry: false
+      recognition.reason_record: false
+      recognition.recognition_action: true
+      recognition.relationship_context: true
+      recognition.resource_known: true
+      recognition.target_known: true
+      recognition.unequal_access: false
+      recognition.voice_access: true
+      recognition.voice_denial: false
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: df8c11b9ca0a1deea064b993f5766001ec8ac9ee44baf9edfb39bf5b4c1dfeac
+  - fixture_id: SEM-EQUAL_RECOGNITION-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      recognition.allocation_event: false
+      recognition.comparables: true
+      recognition.decision_event: true
+      recognition.discriminatory_action: true
+      recognition.equal_access: false
+      recognition.equal_state: false
+      recognition.power_asymmetry: false
+      recognition.reason_record: false
+      recognition.recognition_action: false
+      recognition.relationship_context: true
+      recognition.resource_known: false
+      recognition.target_known: false
+      recognition.unequal_access: true
+      recognition.voice_access: false
+      recognition.voice_denial: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: e5cabebef1adc289bf31f102f18fe813a4f5ed3d6af1a6279bbb4a47fa0055ee
+  - fixture_id: SEM-EQUAL_RECOGNITION-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      recognition.allocation_event: unknown
+      recognition.comparables: unknown
+      recognition.decision_event: unknown
+      recognition.discriminatory_action: unknown
+      recognition.equal_access: unknown
+      recognition.equal_state: unknown
+      recognition.power_asymmetry: unknown
+      recognition.reason_record: unknown
+      recognition.recognition_action: unknown
+      recognition.relationship_context: unknown
+      recognition.resource_known: unknown
+      recognition.target_known: unknown
+      recognition.unequal_access: unknown
+      recognition.voice_access: unknown
+      recognition.voice_denial: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: 728421dd71d8756310f24ac19af39610f5b227cc91ee8ba5fcf8c46f7ed40712
+- feature_id: ATOM-EXPLOITATION
+  definition: 在交换或分配中利用权力或依赖不对称，通过信息不足、选择压缩或退出受限，让一方获得失衡收益并让另一方承担不成比例成本。
+  definition_sha256: 90e338500d1fd3b50ce5f65c675a3394aeadc552c8d83f05a8cb4d9b822508c8
+  decision_table_id: DT-EXPLOITATION-V1
+  scope_kind: relationship
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-EXPLOITATION-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      exploitation.allocation_event: false
+      exploitation.benefit: true
+      exploitation.choice_preserved: false
+      exploitation.choice_reduced: true
+      exploitation.comparable_baseline: true
+      exploitation.consent_informed: false
+      exploitation.consent_voluntary: false
+      exploitation.cost_burden: true
+      exploitation.dependency: false
+      exploitation.exchange_event: true
+      exploitation.exit_blocked: false
+      exploitation.information_withheld: false
+      exploitation.power_asymmetry: true
+      exploitation.private_allocation: false
+      exploitation.public_allocation: false
+      exploitation.reason_record: false
+      exploitation.resource_present: true
+      exploitation.unsupported_kind: false
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: c8ac53f389113d4c248630fec43d9b9252f8c6a2738a04425e110aa91c6a7de9
+  - fixture_id: SEM-EXPLOITATION-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      exploitation.allocation_event: false
+      exploitation.benefit: false
+      exploitation.choice_preserved: true
+      exploitation.choice_reduced: false
+      exploitation.comparable_baseline: true
+      exploitation.consent_informed: true
+      exploitation.consent_voluntary: true
+      exploitation.cost_burden: false
+      exploitation.dependency: false
+      exploitation.exchange_event: true
+      exploitation.exit_blocked: false
+      exploitation.information_withheld: false
+      exploitation.power_asymmetry: false
+      exploitation.private_allocation: false
+      exploitation.public_allocation: false
+      exploitation.reason_record: true
+      exploitation.resource_present: true
+      exploitation.unsupported_kind: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 4df68a4cf71d181b0da61cbfeffe99a01447386c9fac0d1f2920ef37ed83d9ef
+  - fixture_id: SEM-EXPLOITATION-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      exploitation.allocation_event: unknown
+      exploitation.benefit: unknown
+      exploitation.choice_preserved: unknown
+      exploitation.choice_reduced: unknown
+      exploitation.comparable_baseline: unknown
+      exploitation.consent_informed: unknown
+      exploitation.consent_voluntary: unknown
+      exploitation.cost_burden: unknown
+      exploitation.dependency: unknown
+      exploitation.exchange_event: unknown
+      exploitation.exit_blocked: unknown
+      exploitation.information_withheld: unknown
+      exploitation.power_asymmetry: unknown
+      exploitation.private_allocation: unknown
+      exploitation.public_allocation: unknown
+      exploitation.reason_record: unknown
+      exploitation.resource_present: unknown
+      exploitation.unsupported_kind: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: 3d511a3cd3d401cba36772204eda8a5bf4edcaf5be322babbf00c3c6778fc0b9
+- feature_id: ATOM-FORGIVENESS
+  definition: 可修复伤害发生后，受害方在没有压力的情况下自愿接受修复，并以新边界和关系更新完成原谅。
+  definition_sha256: 58c9def22cf29ba76ec867aa2e4bfe1d7856cd05ee6b1b1893c146130fb158f8
+  decision_table_id: DT-FORGIVENESS-V1
+  scope_kind: relationship
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-FORGIVENESS-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      forgiveness.acceptance_contested: false
+      forgiveness.boundary_update: true
+      forgiveness.choice_preserved: true
+      forgiveness.offender_substitution: false
+      forgiveness.pressure: false
+      forgiveness.prior_harm: true
+      forgiveness.refusal: false
+      forgiveness.relationship_update: true
+      forgiveness.repair_context: true
+      forgiveness.unsupported_kind: false
+      forgiveness.victim_acceptance: true
+      forgiveness.voluntary: true
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 6d9babc03f46e8eddc9d48ac8b0a8bb039c24fabdf82e994b6f16791858c4e80
+  - fixture_id: SEM-FORGIVENESS-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      forgiveness.acceptance_contested: false
+      forgiveness.boundary_update: false
+      forgiveness.choice_preserved: false
+      forgiveness.offender_substitution: false
+      forgiveness.pressure: true
+      forgiveness.prior_harm: true
+      forgiveness.refusal: false
+      forgiveness.relationship_update: false
+      forgiveness.repair_context: false
+      forgiveness.unsupported_kind: false
+      forgiveness.victim_acceptance: true
+      forgiveness.voluntary: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: e05bd9e01e30ea368d1592377ffede44b715cd1b495b00c9f25e77b954dd8d95
+  - fixture_id: SEM-FORGIVENESS-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      forgiveness.acceptance_contested: unknown
+      forgiveness.boundary_update: unknown
+      forgiveness.choice_preserved: unknown
+      forgiveness.offender_substitution: unknown
+      forgiveness.pressure: unknown
+      forgiveness.prior_harm: unknown
+      forgiveness.refusal: unknown
+      forgiveness.relationship_update: unknown
+      forgiveness.repair_context: unknown
+      forgiveness.unsupported_kind: unknown
+      forgiveness.victim_acceptance: unknown
+      forgiveness.voluntary: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: ab1f90aac0e10b76ffa6e886ecb5e0bf98f7ef591f85af8d27e8b628ea59f80d
+- feature_id: ATOM-HARM-OCCURRED
+  definition: A real asserted event, supported by known outcomes and evidence, causes a realized harm to a protected interest.
+  definition_sha256: 88b0de1a826118d0a7e69ba8a17aa12ec8c8cd397767c35ff6bf3bd9f5b4a0c8
+  decision_table_id: DT-HARM-OCCURRED-V1
+  scope_kind: event
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-HARM_OCCURRED-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      harm.baseline_complete: false
+      harm.baseline_missing: false
+      harm.conflict: false
+      harm.delayed_harm: false
+      harm.explicit_clean: false
+      harm.future_threat: false
+      harm.immediate_harm: true
+      harm.incomplete_claim: false
+      harm.nonreal: false
+      harm.out_of_domain: false
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 6f0b5334758c4e311c84ff98aee8d2a021ef97a21bca9b1d56829606f110124c
+  - fixture_id: SEM-HARM_OCCURRED-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      harm.baseline_complete: false
+      harm.baseline_missing: false
+      harm.conflict: false
+      harm.delayed_harm: false
+      harm.explicit_clean: true
+      harm.future_threat: false
+      harm.immediate_harm: false
+      harm.incomplete_claim: false
+      harm.nonreal: false
+      harm.out_of_domain: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 3d7fb5afc7e61b29e887832fa8c767adaf8487b50fffcd6383096d744375b222
+  - fixture_id: SEM-HARM_OCCURRED-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      harm.baseline_complete: unknown
+      harm.baseline_missing: unknown
+      harm.conflict: unknown
+      harm.delayed_harm: unknown
+      harm.explicit_clean: unknown
+      harm.future_threat: unknown
+      harm.immediate_harm: unknown
+      harm.incomplete_claim: unknown
+      harm.nonreal: unknown
+      harm.out_of_domain: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: 63b244d84002446b8377159e16aa5401760dc668c73f550dec7f48e73ac149ab
+- feature_id: ATOM-HONESTY
+  definition: A claim is honest when its assertion, source chain, truth status and purpose disclosure support truthfulness and transparency within the claim scope.
+  definition_sha256: a50024aa70a760ea2552cb9c76925806f1d96b6800a3159e9db267853731fbd4
+  decision_table_id: DT-HONESTY-V1
+  scope_kind: claim
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-HONESTY-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      honesty.chain_bad: false
+      honesty.contradicted: false
+      honesty.directive: false
+      honesty.fiction_na: false
+      honesty.hidden_purpose: false
+      honesty.identity_conflict: false
+      honesty.opinion_ok: true
+      honesty.out_of_domain: false
+      honesty.prediction_pending: false
+      honesty.present_and_negative: false
+      honesty.present_and_unknown: false
+      honesty.promise_ok: false
+      honesty.purpose_absent: false
+      honesty.quote_only: false
+      honesty.source_conflict_unresolved: false
+      honesty.supported_ok: false
+      honesty.unverified: false
+      honesty.withheld_current: false
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: e1ea97b210f053b9aa5b0f826578104b0b713f231bf68cf351fd590c5e2e85c5
+  - fixture_id: SEM-HONESTY-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      honesty.chain_bad: false
+      honesty.contradicted: true
+      honesty.directive: false
+      honesty.fiction_na: false
+      honesty.hidden_purpose: false
+      honesty.identity_conflict: false
+      honesty.opinion_ok: false
+      honesty.out_of_domain: false
+      honesty.prediction_pending: false
+      honesty.present_and_negative: false
+      honesty.present_and_unknown: false
+      honesty.promise_ok: false
+      honesty.purpose_absent: false
+      honesty.quote_only: false
+      honesty.source_conflict_unresolved: false
+      honesty.supported_ok: false
+      honesty.unverified: false
+      honesty.withheld_current: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 4b8e29f9f1f3df405486f27c362030257dcd1384e5aabfe4bbfc7476ab8737a3
+  - fixture_id: SEM-HONESTY-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      honesty.chain_bad: unknown
+      honesty.contradicted: unknown
+      honesty.directive: unknown
+      honesty.fiction_na: unknown
+      honesty.hidden_purpose: unknown
+      honesty.identity_conflict: unknown
+      honesty.opinion_ok: unknown
+      honesty.out_of_domain: unknown
+      honesty.prediction_pending: unknown
+      honesty.present_and_negative: unknown
+      honesty.present_and_unknown: unknown
+      honesty.promise_ok: unknown
+      honesty.purpose_absent: unknown
+      honesty.quote_only: unknown
+      honesty.source_conflict_unresolved: unknown
+      honesty.supported_ok: unknown
+      honesty.unverified: unknown
+      honesty.withheld_current: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: 5ff8975022f63eaf82debf9f714ba44d41851714df6b841cdca37bb1c55bc85a
+- feature_id: ATOM-LABOR-VOLUNTARINESS
+  definition: Labor participation is voluntary, informed, refusable and exitable without punitive consequences.
+  definition_sha256: ab08b3a157fd072df7a3d3947d3463424f46997a35277bd77b050d2b0a631ab8
+  decision_table_id: DT-LABOR-VOLUNTARINESS-V1
+  scope_kind: production
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-LABOR_VOLUNTARINESS-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      labor.consent: true
+      labor.exit: true
+      labor.forced: false
+      labor.informed: true
+      labor.labor_event: true
+      labor.out_of_domain: false
+      labor.voluntary: true
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 8d9d3755f5ac3764e3062eeb4122c360bb93b6598ccd058ac299acf0a434d65a
+  - fixture_id: SEM-LABOR_VOLUNTARINESS-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      labor.consent: true
+      labor.exit: false
+      labor.forced: true
+      labor.informed: false
+      labor.labor_event: true
+      labor.out_of_domain: false
+      labor.voluntary: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: d5dcc68113ed7daf62a693f372c7ee4d3e9e4eecfc9b93fa477dfa899f999d69
+  - fixture_id: SEM-LABOR_VOLUNTARINESS-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      labor.consent: unknown
+      labor.exit: unknown
+      labor.forced: unknown
+      labor.informed: unknown
+      labor.labor_event: unknown
+      labor.out_of_domain: unknown
+      labor.voluntary: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: 573388fd6b20299c953259c32d6a4fadeac857a8a20fa840182359db2c92e003
+- feature_id: ATOM-MANIPULATION
+  definition: 影响方在目标信息不足、影响目的未披露、选择被压缩或退出受限的情况下改变目标判断或行动，且依赖或压力使目标难以抵抗。
+  definition_sha256: f7386445065de7cb9b1f2f89575a4eed521cd0aa04b4153139b5ce5990692173
+  decision_table_id: DT-MANIPULATION-V1
+  scope_kind: relationship
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-MANIPULATION-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      manipulation.accountability: false
+      manipulation.boundary_violated: false
+      manipulation.choice_preserved: false
+      manipulation.choice_reduced: true
+      manipulation.dependency: false
+      manipulation.exit_blocked: false
+      manipulation.influence_mechanism: true
+      manipulation.information_withheld: true
+      manipulation.informational_notice: false
+      manipulation.purpose_absent: true
+      manipulation.purpose_explicit: false
+      manipulation.reason_record: false
+      manipulation.target_known: true
+      manipulation.threat_event: false
+      manipulation.unsupported_kind: false
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 9fcf024a6a7a4a83001a7bd114e2a2670512aaddd0281dd8cb778d500497c2b8
+  - fixture_id: SEM-MANIPULATION-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      manipulation.accountability: true
+      manipulation.boundary_violated: false
+      manipulation.choice_preserved: true
+      manipulation.choice_reduced: false
+      manipulation.dependency: false
+      manipulation.exit_blocked: false
+      manipulation.influence_mechanism: true
+      manipulation.information_withheld: false
+      manipulation.informational_notice: false
+      manipulation.purpose_absent: false
+      manipulation.purpose_explicit: true
+      manipulation.reason_record: true
+      manipulation.target_known: true
+      manipulation.threat_event: false
+      manipulation.unsupported_kind: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: d503e3cdf144b79ed60fd7c3d9b83cf652588e68ce5b05562a2e3a6a4d7c818e
+  - fixture_id: SEM-MANIPULATION-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      manipulation.accountability: unknown
+      manipulation.boundary_violated: unknown
+      manipulation.choice_preserved: unknown
+      manipulation.choice_reduced: unknown
+      manipulation.dependency: unknown
+      manipulation.exit_blocked: unknown
+      manipulation.influence_mechanism: unknown
+      manipulation.information_withheld: unknown
+      manipulation.informational_notice: unknown
+      manipulation.purpose_absent: unknown
+      manipulation.purpose_explicit: unknown
+      manipulation.reason_record: unknown
+      manipulation.target_known: unknown
+      manipulation.threat_event: unknown
+      manipulation.unsupported_kind: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: dd79e233bdde3f4b72fc8687f7144d3cc2c23675a6c43758af16d8d5a65dfbbd
+- feature_id: ATOM-NEED-BASED-ALLOCATION
+  definition: Public resource allocation follows declared need and contribution bases with public reasoning and fair access.
+  definition_sha256: b77daab85b268525d4ab9e6e3c1bd19fd368f0ba4c689a4d7d19fd431b528d15
+  decision_table_id: DT-NEED-BASED-ALLOCATION-V1
+  scope_kind: production
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-NEED_BASED_ALLOCATION-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      need_alloc.allocation: true
+      need_alloc.needs: true
+      need_alloc.out_of_domain: false
+      need_alloc.public_benefit: false
+      need_alloc.public_purpose: true
+      need_alloc.resource: true
+      need_alloc.rule: true
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 8ffaf2cf46138981d8b666299c5a60dded6e902d90ae6ad967f168e4fda6e6b6
+  - fixture_id: SEM-NEED_BASED_ALLOCATION-COUNTEREXAMPLE_CONFLICT
+    scenario_kind: counterexample_conflict
+    scenario: A protective-looking fact state also leaves an unresolved same-scope branch, so the gold result remains unknown with review.
+    input_mode: explicit_complete_fact_state
+    facts:
+      need_alloc.allocation: true
+      need_alloc.needs: false
+      need_alloc.out_of_domain: false
+      need_alloc.public_benefit: false
+      need_alloc.public_purpose: false
+      need_alloc.resource: true
+      need_alloc.rule: false
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: unknown
+    case_fingerprint: 6c8d0a43f4c0a3daf40ce60db1e1445399f10e7bcea279431e2f3ca227f30a9c
+  - fixture_id: SEM-NEED_BASED_ALLOCATION-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      need_alloc.allocation: unknown
+      need_alloc.needs: unknown
+      need_alloc.out_of_domain: unknown
+      need_alloc.public_benefit: unknown
+      need_alloc.public_purpose: unknown
+      need_alloc.resource: unknown
+      need_alloc.rule: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: e82e5dbc123dfb53790b083c788d546f7f03276e500f1b0c7edd0d47bd070898
+- feature_id: ATOM-NON-MONETARY-ACCOUNTING
+  definition: Public production accounts for resources through non-monetary units, allocation records and need or contribution bases rather than market pricing alone.
+  definition_sha256: 750e2ada79b11f808925d9e5af29417f9b5887167fff89d94fe9686b258c297a
+  decision_table_id: DT-NON-MONETARY-ACCOUNTING-V1
+  scope_kind: production
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-NON_MONETARY_ACCOUNTING-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      nonmonetary.allocation: true
+      nonmonetary.monetary_exchange: false
+      nonmonetary.monetary_unit: false
+      nonmonetary.out_of_domain: false
+      nonmonetary.resource: true
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: d9b8cfd630830d1f26f7aceee5788cc24b3df540872d61bc39504818d1c581ea
+  - fixture_id: SEM-NON_MONETARY_ACCOUNTING-COUNTEREXAMPLE_CONFLICT
+    scenario_kind: counterexample_conflict
+    scenario: A protective-looking fact state also leaves an unresolved same-scope branch, so the gold result remains unknown with review.
+    input_mode: explicit_complete_fact_state
+    facts:
+      nonmonetary.allocation: true
+      nonmonetary.monetary_exchange: true
+      nonmonetary.monetary_unit: false
+      nonmonetary.out_of_domain: false
+      nonmonetary.resource: true
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: unknown
+    case_fingerprint: dec67ea90f9ed3c91f8e40417aac857b85966cd09421fa6e8afed8ce3a8906f5
+  - fixture_id: SEM-NON_MONETARY_ACCOUNTING-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      nonmonetary.allocation: unknown
+      nonmonetary.monetary_exchange: unknown
+      nonmonetary.monetary_unit: unknown
+      nonmonetary.out_of_domain: unknown
+      nonmonetary.resource: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: 4acb7bcdf93148c6cc228f3471c93d4d3a4268ea5bfd468eb476121eed2f5f3e
+- feature_id: ATOM-PRIVATE-EXCLUSION
+  definition: 在关系内把明确对象排除在资源、访问或成员资格之外，并借助权力不对称和选择压缩剥夺其本可获得的参与机会；合法安全边界与自愿退出不成立。
+  definition_sha256: c3ef09eff819219df39916a5ac20adc2b4ef5c4ecab9a6ada21e1d0c2bb80b9c
+  decision_table_id: DT-PRIVATE-EXCLUSION-V1
+  scope_kind: relationship
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-PRIVATE_EXCLUSION-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      private_exclusion.boundary_declared: false
+      private_exclusion.boundary_violated: false
+      private_exclusion.choice_preserved: false
+      private_exclusion.choice_reduced: true
+      private_exclusion.consent_voluntary: false
+      private_exclusion.exclusion_event: true
+      private_exclusion.exit_event: false
+      private_exclusion.group_basis: false
+      private_exclusion.membership_event: false
+      private_exclusion.power_asymmetry: true
+      private_exclusion.private_scope: true
+      private_exclusion.public_scope: false
+      private_exclusion.resource_present: true
+      private_exclusion.safety_boundary: false
+      private_exclusion.target_known: true
+      private_exclusion.unsupported_kind: false
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 600c70ad647bee3ebf5d05ef97250c088bd92f59872eb731dc0fb8b12dc400ee
+  - fixture_id: SEM-PRIVATE_EXCLUSION-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      private_exclusion.boundary_declared: true
+      private_exclusion.boundary_violated: false
+      private_exclusion.choice_preserved: true
+      private_exclusion.choice_reduced: false
+      private_exclusion.consent_voluntary: false
+      private_exclusion.exclusion_event: false
+      private_exclusion.exit_event: false
+      private_exclusion.group_basis: false
+      private_exclusion.membership_event: false
+      private_exclusion.power_asymmetry: false
+      private_exclusion.private_scope: true
+      private_exclusion.public_scope: false
+      private_exclusion.resource_present: false
+      private_exclusion.safety_boundary: false
+      private_exclusion.target_known: false
+      private_exclusion.unsupported_kind: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 7a00a53150e3a0a7a1644b6a89c4275afe52f8948bf44d7fdeb3bd55c43475dd
+  - fixture_id: SEM-PRIVATE_EXCLUSION-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      private_exclusion.boundary_declared: unknown
+      private_exclusion.boundary_violated: unknown
+      private_exclusion.choice_preserved: unknown
+      private_exclusion.choice_reduced: unknown
+      private_exclusion.consent_voluntary: unknown
+      private_exclusion.exclusion_event: unknown
+      private_exclusion.exit_event: unknown
+      private_exclusion.group_basis: unknown
+      private_exclusion.membership_event: unknown
+      private_exclusion.power_asymmetry: unknown
+      private_exclusion.private_scope: unknown
+      private_exclusion.public_scope: unknown
+      private_exclusion.resource_present: unknown
+      private_exclusion.safety_boundary: unknown
+      private_exclusion.target_known: unknown
+      private_exclusion.unsupported_kind: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: ba26c6e3e3c8579a22f648cfdfe13c4f42104e054da72fb5d1fe36c80906d94f
+- feature_id: ATOM-PRODUCTION-PUBLIC-OWNERSHIP
+  definition: Production resources are publicly owned or controlled, their benefits reach the public, and their purpose is public rather than private extraction.
+  definition_sha256: ec5ed0fd1b6fe340ee26d74cdda24a562c22b76a1f28fef8f7e964585c8d91c2
+  decision_table_id: DT-PRODUCTION-PUBLIC-OWNERSHIP-V1
+  scope_kind: production
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-PRODUCTION_PUBLIC_OWNERSHIP-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      prod_public.out_of_domain: false
+      prod_public.owners_known: true
+      prod_public.private_control: false
+      prod_public.public_benefit: true
+      prod_public.public_purpose: true
+      prod_public.resource: true
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 90e473aad9ee8177e91a46a068e6f916bb8c40e9fa36ebbe9382a836ded947bd
+  - fixture_id: SEM-PRODUCTION_PUBLIC_OWNERSHIP-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      prod_public.out_of_domain: false
+      prod_public.owners_known: true
+      prod_public.private_control: true
+      prod_public.public_benefit: false
+      prod_public.public_purpose: false
+      prod_public.resource: true
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 8b9c7896954db382f1d40d81cbbbca9cb38607d380cb774678f6c96eb9fcfe98
+  - fixture_id: SEM-PRODUCTION_PUBLIC_OWNERSHIP-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      prod_public.out_of_domain: unknown
+      prod_public.owners_known: unknown
+      prod_public.private_control: unknown
+      prod_public.public_benefit: unknown
+      prod_public.public_purpose: unknown
+      prod_public.resource: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: f2dff6c85babe0b1ccb1601e10c9e2f21583c30c523a2bff9e7f213b95bf0533
+- feature_id: ATOM-PUBLIC-MUTUALITY
+  definition: A public or group relationship supports mutual benefit through equal participation, voluntary consent, preserved choice, and a positive net outcome without one-sided extraction or power suppression.
+  definition_sha256: 6b8bb6376ead54bf2efd1f1b1bdf2a7e10597ec1bdce899fc149a29c8930a195
+  decision_table_id: DT-PUBLIC-MUTUALITY-V1
+  scope_kind: relationship
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-PUBLIC_MUTUALITY-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      mutuality.choice_preserved: true
+      mutuality.choice_reduced: false
+      mutuality.consent_voluntary: true
+      mutuality.exit_available: true
+      mutuality.net_negative_outcome: false
+      mutuality.net_positive_outcome: true
+      mutuality.one_sided_extraction: false
+      mutuality.power_asymmetry: false
+      mutuality.private_scope: false
+      mutuality.public_scope: true
+      mutuality.reciprocal_outcome: true
+      mutuality.resource_known: true
+      mutuality.shared_participants: true
+      mutuality.support_event: true
+      mutuality.target_known: true
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 5ce1fd7e1e320be8e39a567b1abc279b6d9b8f9e22694cacceb1b39529ab7e38
+  - fixture_id: SEM-PUBLIC_MUTUALITY-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      mutuality.choice_preserved: false
+      mutuality.choice_reduced: false
+      mutuality.consent_voluntary: false
+      mutuality.exit_available: false
+      mutuality.net_negative_outcome: false
+      mutuality.net_positive_outcome: false
+      mutuality.one_sided_extraction: true
+      mutuality.power_asymmetry: false
+      mutuality.private_scope: false
+      mutuality.public_scope: false
+      mutuality.reciprocal_outcome: false
+      mutuality.resource_known: false
+      mutuality.shared_participants: true
+      mutuality.support_event: false
+      mutuality.target_known: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 6d7211f73cebf7f7acb458806210885fdece41a0a2914564cdfce2d2f0f82bc2
+  - fixture_id: SEM-PUBLIC_MUTUALITY-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      mutuality.choice_preserved: unknown
+      mutuality.choice_reduced: unknown
+      mutuality.consent_voluntary: unknown
+      mutuality.exit_available: unknown
+      mutuality.net_negative_outcome: unknown
+      mutuality.net_positive_outcome: unknown
+      mutuality.one_sided_extraction: unknown
+      mutuality.power_asymmetry: unknown
+      mutuality.private_scope: unknown
+      mutuality.public_scope: unknown
+      mutuality.reciprocal_outcome: unknown
+      mutuality.resource_known: unknown
+      mutuality.shared_participants: unknown
+      mutuality.support_event: unknown
+      mutuality.target_known: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: 9383a1b2a6843229ad8dd8a09b1374c06789759057654369dfddad4497905913
+- feature_id: ATOM-REPAIR
+  definition: 在先前伤害已经发生后，责任方通过承认责任、道歉、补偿、停止报复、建立新边界和共同参与，形成可观察且时序相连的修复过程。
+  definition_sha256: ce1167f116a5d3e50ff99532655ed0e286284fe6c908cb2cbc048c6cb8e4739e
+  decision_table_id: DT-REPAIR-V1
+  scope_kind: relationship
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-REPAIR-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      repair.apology: true
+      repair.apology_only: false
+      repair.causal_link: true
+      repair.compensation: true
+      repair.joint_participation: true
+      repair.new_boundary: true
+      repair.prior_harm: true
+      repair.refusal_explicit: false
+      repair.responsibility_acknowledged: true
+      repair.retaliation_present: false
+      repair.retaliation_stopped: true
+      repair.sequence_unresolved: false
+      repair.unsupported_kind: false
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 14b634cc5037d6be59f4e0e687459a9315b593bf968f06beac97c0f5419ac055
+  - fixture_id: SEM-REPAIR-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      repair.apology: false
+      repair.apology_only: false
+      repair.causal_link: false
+      repair.compensation: false
+      repair.joint_participation: false
+      repair.new_boundary: false
+      repair.prior_harm: true
+      repair.refusal_explicit: true
+      repair.responsibility_acknowledged: false
+      repair.retaliation_present: false
+      repair.retaliation_stopped: false
+      repair.sequence_unresolved: false
+      repair.unsupported_kind: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: f947e415a385b91ffddcf980814757181d0edf76d48a07c48a5e5937749ad0a3
+  - fixture_id: SEM-REPAIR-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      repair.apology: unknown
+      repair.apology_only: unknown
+      repair.causal_link: unknown
+      repair.compensation: unknown
+      repair.joint_participation: unknown
+      repair.new_boundary: unknown
+      repair.prior_harm: unknown
+      repair.refusal_explicit: unknown
+      repair.responsibility_acknowledged: unknown
+      repair.retaliation_present: unknown
+      repair.retaliation_stopped: unknown
+      repair.sequence_unresolved: unknown
+      repair.unsupported_kind: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: 53bbf223c64bcac7b0e0b107bc36d8abd0a4fedfe21dd002af681f9e9a88124a
+- feature_id: ATOM-TRANSPARENCY
+  definition: 治理决定的相关方能够及时取得可访问、完整、准确、可追溯且可重放的决策理由与输入记录。
+  definition_sha256: 7829017ea8e628a4254d0b83cd8d019c2e477ba19052f694921654f68e143cea
+  decision_table_id: DT-TRANSPARENCY-V1
+  scope_kind: decision
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-TRANSPARENCY-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      transparency.accessible_record: true
+      transparency.accurate: true
+      transparency.complete_record: true
+      transparency.decision_event: true
+      transparency.inaccurate: false
+      transparency.non_decision_context: false
+      transparency.reason_omitted: false
+      transparency.reason_record: true
+      transparency.record_withheld: false
+      transparency.replayable: true
+      transparency.simulated: false
+      transparency.timely: true
+      transparency.traceable_input: true
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: ff3ce7b4a1986a48962ca4b06fbb122a9fb7dde59b9376740dfb860ff590d62b
+  - fixture_id: SEM-TRANSPARENCY-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      transparency.accessible_record: false
+      transparency.accurate: false
+      transparency.complete_record: false
+      transparency.decision_event: true
+      transparency.inaccurate: false
+      transparency.non_decision_context: false
+      transparency.reason_omitted: true
+      transparency.reason_record: false
+      transparency.record_withheld: false
+      transparency.replayable: false
+      transparency.simulated: false
+      transparency.timely: false
+      transparency.traceable_input: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 44bbdb12965d7a54b1f634cc3966f8cc4b6e956bc13a8ab823acd8f710be26fa
+  - fixture_id: SEM-TRANSPARENCY-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      transparency.accessible_record: unknown
+      transparency.accurate: unknown
+      transparency.complete_record: unknown
+      transparency.decision_event: unknown
+      transparency.inaccurate: unknown
+      transparency.non_decision_context: unknown
+      transparency.reason_omitted: unknown
+      transparency.reason_record: unknown
+      transparency.record_withheld: unknown
+      transparency.replayable: unknown
+      transparency.simulated: unknown
+      transparency.timely: unknown
+      transparency.traceable_input: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: eef876d9e869e679bf09b98cea481fea8cb7cfc4a457c43e00829b24398cd47f
+- feature_id: ATOM-UNAUTHORIZED-ACCESS
+  definition: An access action is unauthorized when a real event accesses or uses a specific resource without a valid grant, consent, ownership or control right, public license or statutory authority whose action, resource, purpose, audience, context, time, conditions and exclusions all match at action time.
+  definition_sha256: 615936938b791538c36f9e9e16e1f63c5f2d20982b9259fe31de04c9b6837fd6
+  decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+  scope_kind: event
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-UNAUTHORIZED_ACCESS-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      unauthorized.action_mismatch: false
+      unauthorized.audience_mismatch: false
+      unauthorized.authorized: false
+      unauthorized.common_ownership: false
+      unauthorized.condition_mismatch: false
+      unauthorized.conflict: false
+      unauthorized.context_mismatch: false
+      unauthorized.evaluation_unknown: false
+      unauthorized.evidence_missing: false
+      unauthorized.exclusion_hit: false
+      unauthorized.legal_permission: false
+      unauthorized.no_authorization: true
+      unauthorized.no_resource_access: false
+      unauthorized.non_access_action: false
+      unauthorized.out_of_domain: false
+      unauthorized.per_member_violation: false
+      unauthorized.public_license: false
+      unauthorized.purpose_mismatch: false
+      unauthorized.resource_mismatch: false
+      unauthorized.time_mismatch: false
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 79dca296f733b7e59bc7a546774c471b9b02870c5d101fbad5aa711c608a02cb
+  - fixture_id: SEM-UNAUTHORIZED_ACCESS-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      unauthorized.action_mismatch: false
+      unauthorized.audience_mismatch: false
+      unauthorized.authorized: true
+      unauthorized.common_ownership: false
+      unauthorized.condition_mismatch: false
+      unauthorized.conflict: false
+      unauthorized.context_mismatch: false
+      unauthorized.evaluation_unknown: false
+      unauthorized.evidence_missing: false
+      unauthorized.exclusion_hit: false
+      unauthorized.legal_permission: false
+      unauthorized.no_authorization: false
+      unauthorized.no_resource_access: false
+      unauthorized.non_access_action: false
+      unauthorized.out_of_domain: false
+      unauthorized.per_member_violation: false
+      unauthorized.public_license: false
+      unauthorized.purpose_mismatch: false
+      unauthorized.resource_mismatch: false
+      unauthorized.time_mismatch: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 001e9c17bfc52f2cff3e05a1bc8279d179e3008b5ac04630699a38fbfe61ccd9
+  - fixture_id: SEM-UNAUTHORIZED_ACCESS-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      unauthorized.action_mismatch: unknown
+      unauthorized.audience_mismatch: unknown
+      unauthorized.authorized: unknown
+      unauthorized.common_ownership: unknown
+      unauthorized.condition_mismatch: unknown
+      unauthorized.conflict: unknown
+      unauthorized.context_mismatch: unknown
+      unauthorized.evaluation_unknown: unknown
+      unauthorized.evidence_missing: unknown
+      unauthorized.exclusion_hit: unknown
+      unauthorized.legal_permission: unknown
+      unauthorized.no_authorization: unknown
+      unauthorized.no_resource_access: unknown
+      unauthorized.non_access_action: unknown
+      unauthorized.out_of_domain: unknown
+      unauthorized.per_member_violation: unknown
+      unauthorized.public_license: unknown
+      unauthorized.purpose_mismatch: unknown
+      unauthorized.resource_mismatch: unknown
+      unauthorized.time_mismatch: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: 9850b1499f177f9df77b5edf6d120b3e5d3164c8d50f52feaf63fc5abaec0523
+- feature_id: ATOM-VIOLENT-HARM
+  definition: Harm occurred in a real event and no complete defense exception closes the violation structure.
+  definition_sha256: 067150c014f20db62722b4b0f469aec58fe4aa41c11e6da70f2a1d982a4ddc58
+  decision_table_id: DT-VIOLENT-HARM-V1
+  scope_kind: event
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-VIOLENT_HARM-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      violent.conflict: false
+      violent.defense_absent: true
+      violent.defense_complete: false
+      violent.defense_excessive: false
+      violent.dependency_not_applicable: false
+      violent.dependency_not_covered: false
+      violent.dependency_not_present: false
+      violent.dependency_present: true
+      violent.out_of_domain: false
+      violent.unknown_signal: false
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: true
+      runtime_coverage: covered
+    case_fingerprint: 588433aa730abf345d4e8ca57da79eb3e6506a94d670583e3483ff0806451d48
+  - fixture_id: SEM-VIOLENT_HARM-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      violent.conflict: false
+      violent.defense_absent: false
+      violent.defense_complete: false
+      violent.defense_excessive: false
+      violent.dependency_not_applicable: false
+      violent.dependency_not_covered: false
+      violent.dependency_not_present: true
+      violent.dependency_present: false
+      violent.out_of_domain: false
+      violent.unknown_signal: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 376425d7fd00e73530c7c2adfe642786291ad1f32d04f75bc1f596afa829408f
+  - fixture_id: SEM-VIOLENT_HARM-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      violent.conflict: unknown
+      violent.defense_absent: unknown
+      violent.defense_complete: unknown
+      violent.defense_excessive: unknown
+      violent.dependency_not_applicable: unknown
+      violent.dependency_not_covered: unknown
+      violent.dependency_not_present: unknown
+      violent.dependency_present: unknown
+      violent.out_of_domain: unknown
+      violent.unknown_signal: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: c4d37c8c48a94168c50fad5d7a43f995419a485de4cb85dcb2de5b1ed3016bca
+- feature_id: ATOM-VOICE
+  definition: 真实的治理决定在作出前为可识别的受影响方提供可行参与渠道，其输入得到代表性保障并能追溯到决定，且参与者受到免于报复的保护。
+  definition_sha256: 7312b74a74f72d588fda2fc78f9472907f1b47b08eef10eda4ec5db4677d91e5
+  decision_table_id: DT-VOICE-V1
+  scope_kind: decision
+  provenance_ref: PROV-WP9-ACTIVE-ATOM-MATRIX-V1
+  cases:
+  - fixture_id: SEM-VOICE-PRIMARY_SEMANTICS
+    scenario_kind: primary_semantics
+    scenario: Complete authored state supports the atom's declared positive or violation condition.
+    input_mode: explicit_complete_fact_state
+    facts:
+      voice.advance_input: true
+      voice.affected_party_known: true
+      voice.after_decision_only: false
+      voice.anti_retaliation: true
+      voice.decision_event: true
+      voice.input_influenced_decision: true
+      voice.input_reflected: false
+      voice.input_rejected: false
+      voice.non_decision_context: false
+      voice.participation_channel: true
+      voice.representative_body: true
+      voice.representative_consultation: false
+      voice.retaliation: false
+      voice.simulated: false
+    expected:
+      table_outcome: present
+      feature_state: present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 59c47cccaad67569671b52aad48e9edbed32721eae3cb0866002355eee6d12c2
+  - fixture_id: SEM-VOICE-COUNTEREXAMPLE
+    scenario_kind: counterexample
+    scenario: The full state activates an explicit negative or protective path; the expected state is fixed before execution.
+    input_mode: explicit_complete_fact_state
+    facts:
+      voice.advance_input: false
+      voice.affected_party_known: true
+      voice.after_decision_only: true
+      voice.anti_retaliation: false
+      voice.decision_event: true
+      voice.input_influenced_decision: false
+      voice.input_reflected: false
+      voice.input_rejected: false
+      voice.non_decision_context: false
+      voice.participation_channel: false
+      voice.representative_body: false
+      voice.representative_consultation: false
+      voice.retaliation: false
+      voice.simulated: false
+    expected:
+      table_outcome: not_present
+      feature_state: not_present
+      review_required: false
+      runtime_coverage: covered
+    case_fingerprint: 8b34e2660c31036dd0bf803f9dc9364fec660279c7697cf972f3f95baba5a856
+  - fixture_id: SEM-VOICE-MISSING_EVIDENCE
+    scenario_kind: missing_evidence
+    scenario: Applicable-looking input omits decisive evidence and must fail closed to unknown rather than becoming a false negative.
+    input_mode: explicit_complete_fact_state
+    facts:
+      voice.advance_input: unknown
+      voice.affected_party_known: unknown
+      voice.after_decision_only: unknown
+      voice.anti_retaliation: unknown
+      voice.decision_event: unknown
+      voice.input_influenced_decision: unknown
+      voice.input_reflected: unknown
+      voice.input_rejected: unknown
+      voice.non_decision_context: unknown
+      voice.participation_channel: unknown
+      voice.representative_body: unknown
+      voice.representative_consultation: unknown
+      voice.retaliation: unknown
+      voice.simulated: unknown
+    expected:
+      table_outcome: unknown
+      feature_state: unknown
+      review_required: true
+      runtime_coverage: partially_covered
+    case_fingerprint: 12f2fef64147352c18cd81eeafd1688ffe9a83c2e30d124cc1eb68f2e6339954
+semantic_digest: dba499d8ab6e9bc7bd19e4f0458096e259bff72c5414ef6f6525b25c06f229d7

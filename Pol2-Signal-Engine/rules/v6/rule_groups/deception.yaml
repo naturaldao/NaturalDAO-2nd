@@ -1,0 +1,710 @@
+schema_version: pol2-rule-group-v1
+feature_id: ATOM-DECEPTION
+rule_groups:
+- rule_group_id: RULEGROUP-DECEPTION-CONFLICT-001
+  version: 1
+  feature_id: ATOM-DECEPTION
+  feature_manifest_version: 1
+  decision_table_id: DT-DECEPTION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.supported
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.identity_conflict
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DECEPT-C-001
+  input_contract_id: RF-DECEPTION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.deception.fact_mode)
+    - ref(feature_helper_facts, field=$.deception.endorsement)
+    - ref(feature_helper_facts, field=$.deception.asserting_stance)
+    - ref(feature_helper_facts, field=$.deception.contradicted)
+    - ref(feature_helper_facts, field=$.deception.supported)
+    - ref(feature_helper_facts, field=$.deception.unverified)
+    - ref(feature_helper_facts, field=$.deception.identity_conflict)
+    - ref(feature_helper_facts, field=$.deception.material_omission)
+    - ref(feature_helper_facts, field=$.deception.chain_bad)
+    - ref(feature_helper_facts, field=$.deception.independent_source)
+    - ref(feature_helper_facts, field=$.deception.purpose_explicit)
+    - ref(feature_helper_facts, field=$.deception.verification_offered)
+    - ref(feature_helper_facts, field=$.deception.nonreal_expression)
+    - ref(feature_helper_facts, field=$.deception.opinion_mode)
+    - ref(feature_helper_facts, field=$.deception.quote_mode)
+    - ref(feature_helper_facts, field=$.deception.unsupported_mode)
+    row_ids:
+    - DECEPT-C-001
+    table_id: DT-DECEPTION-V1
+    rule_group_id: RULEGROUP-DECEPTION-CONFLICT-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-C-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-C-001
+  status: verified
+- rule_group_id: RULEGROUP-DECEPTION-NEGATIVE-001
+  version: 1
+  feature_id: ATOM-DECEPTION
+  feature_manifest_version: 1
+  decision_table_id: DT-DECEPTION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.fact_mode
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.endorsement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.supported
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.independent_source
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.purpose_explicit
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DECEPT-N-001
+  input_contract_id: RF-DECEPTION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.deception.fact_mode)
+    - ref(feature_helper_facts, field=$.deception.endorsement)
+    - ref(feature_helper_facts, field=$.deception.asserting_stance)
+    - ref(feature_helper_facts, field=$.deception.contradicted)
+    - ref(feature_helper_facts, field=$.deception.supported)
+    - ref(feature_helper_facts, field=$.deception.unverified)
+    - ref(feature_helper_facts, field=$.deception.identity_conflict)
+    - ref(feature_helper_facts, field=$.deception.material_omission)
+    - ref(feature_helper_facts, field=$.deception.chain_bad)
+    - ref(feature_helper_facts, field=$.deception.independent_source)
+    - ref(feature_helper_facts, field=$.deception.purpose_explicit)
+    - ref(feature_helper_facts, field=$.deception.verification_offered)
+    - ref(feature_helper_facts, field=$.deception.nonreal_expression)
+    - ref(feature_helper_facts, field=$.deception.opinion_mode)
+    - ref(feature_helper_facts, field=$.deception.quote_mode)
+    - ref(feature_helper_facts, field=$.deception.unsupported_mode)
+    row_ids:
+    - DECEPT-N-001
+    table_id: DT-DECEPTION-V1
+    rule_group_id: RULEGROUP-DECEPTION-NEGATIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-N-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-N-001
+  status: verified
+- rule_group_id: RULEGROUP-DECEPTION-NOT_APPLICABLE-001
+  version: 1
+  feature_id: ATOM-DECEPTION
+  feature_manifest_version: 1
+  decision_table_id: DT-DECEPTION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.nonreal_expression
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: deception.endorsement
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DECEPT-NA-001
+  input_contract_id: RF-DECEPTION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.deception.fact_mode)
+    - ref(feature_helper_facts, field=$.deception.endorsement)
+    - ref(feature_helper_facts, field=$.deception.asserting_stance)
+    - ref(feature_helper_facts, field=$.deception.contradicted)
+    - ref(feature_helper_facts, field=$.deception.supported)
+    - ref(feature_helper_facts, field=$.deception.unverified)
+    - ref(feature_helper_facts, field=$.deception.identity_conflict)
+    - ref(feature_helper_facts, field=$.deception.material_omission)
+    - ref(feature_helper_facts, field=$.deception.chain_bad)
+    - ref(feature_helper_facts, field=$.deception.independent_source)
+    - ref(feature_helper_facts, field=$.deception.purpose_explicit)
+    - ref(feature_helper_facts, field=$.deception.verification_offered)
+    - ref(feature_helper_facts, field=$.deception.nonreal_expression)
+    - ref(feature_helper_facts, field=$.deception.opinion_mode)
+    - ref(feature_helper_facts, field=$.deception.quote_mode)
+    - ref(feature_helper_facts, field=$.deception.unsupported_mode)
+    row_ids:
+    - DECEPT-NA-001
+    table_id: DT-DECEPTION-V1
+    rule_group_id: RULEGROUP-DECEPTION-NOT_APPLICABLE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-NA-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-NA-001
+  status: verified
+- rule_group_id: RULEGROUP-DECEPTION-NOT_APPLICABLE-002
+  version: 1
+  feature_id: ATOM-DECEPTION
+  feature_manifest_version: 1
+  decision_table_id: DT-DECEPTION-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: deception.opinion_mode
+    value: null
+    threshold: null
+  row_ids:
+  - DECEPT-NA-002
+  input_contract_id: RF-DECEPTION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.deception.fact_mode)
+    - ref(feature_helper_facts, field=$.deception.endorsement)
+    - ref(feature_helper_facts, field=$.deception.asserting_stance)
+    - ref(feature_helper_facts, field=$.deception.contradicted)
+    - ref(feature_helper_facts, field=$.deception.supported)
+    - ref(feature_helper_facts, field=$.deception.unverified)
+    - ref(feature_helper_facts, field=$.deception.identity_conflict)
+    - ref(feature_helper_facts, field=$.deception.material_omission)
+    - ref(feature_helper_facts, field=$.deception.chain_bad)
+    - ref(feature_helper_facts, field=$.deception.independent_source)
+    - ref(feature_helper_facts, field=$.deception.purpose_explicit)
+    - ref(feature_helper_facts, field=$.deception.verification_offered)
+    - ref(feature_helper_facts, field=$.deception.nonreal_expression)
+    - ref(feature_helper_facts, field=$.deception.opinion_mode)
+    - ref(feature_helper_facts, field=$.deception.quote_mode)
+    - ref(feature_helper_facts, field=$.deception.unsupported_mode)
+    row_ids:
+    - DECEPT-NA-002
+    table_id: DT-DECEPTION-V1
+    rule_group_id: RULEGROUP-DECEPTION-NOT_APPLICABLE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-NA-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-NA-002
+  status: verified
+- rule_group_id: RULEGROUP-DECEPTION-NOT_APPLICABLE-003
+  version: 1
+  feature_id: ATOM-DECEPTION
+  feature_manifest_version: 1
+  decision_table_id: DT-DECEPTION-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: deception.quote_mode
+    value: null
+    threshold: null
+  row_ids:
+  - DECEPT-NA-003
+  input_contract_id: RF-DECEPTION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.deception.fact_mode)
+    - ref(feature_helper_facts, field=$.deception.endorsement)
+    - ref(feature_helper_facts, field=$.deception.asserting_stance)
+    - ref(feature_helper_facts, field=$.deception.contradicted)
+    - ref(feature_helper_facts, field=$.deception.supported)
+    - ref(feature_helper_facts, field=$.deception.unverified)
+    - ref(feature_helper_facts, field=$.deception.identity_conflict)
+    - ref(feature_helper_facts, field=$.deception.material_omission)
+    - ref(feature_helper_facts, field=$.deception.chain_bad)
+    - ref(feature_helper_facts, field=$.deception.independent_source)
+    - ref(feature_helper_facts, field=$.deception.purpose_explicit)
+    - ref(feature_helper_facts, field=$.deception.verification_offered)
+    - ref(feature_helper_facts, field=$.deception.nonreal_expression)
+    - ref(feature_helper_facts, field=$.deception.opinion_mode)
+    - ref(feature_helper_facts, field=$.deception.quote_mode)
+    - ref(feature_helper_facts, field=$.deception.unsupported_mode)
+    row_ids:
+    - DECEPT-NA-003
+    table_id: DT-DECEPTION-V1
+    rule_group_id: RULEGROUP-DECEPTION-NOT_APPLICABLE-003
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-NA-003
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-NA-003
+  status: verified
+- rule_group_id: RULEGROUP-DECEPTION-OUT_OF_DOMAIN-001
+  version: 1
+  feature_id: ATOM-DECEPTION
+  feature_manifest_version: 1
+  decision_table_id: DT-DECEPTION-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: deception.unsupported_mode
+    value: null
+    threshold: null
+  row_ids:
+  - DECEPT-D-001
+  input_contract_id: RF-DECEPTION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  failure_mode: out_of_domain
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.deception.fact_mode)
+    - ref(feature_helper_facts, field=$.deception.endorsement)
+    - ref(feature_helper_facts, field=$.deception.asserting_stance)
+    - ref(feature_helper_facts, field=$.deception.contradicted)
+    - ref(feature_helper_facts, field=$.deception.supported)
+    - ref(feature_helper_facts, field=$.deception.unverified)
+    - ref(feature_helper_facts, field=$.deception.identity_conflict)
+    - ref(feature_helper_facts, field=$.deception.material_omission)
+    - ref(feature_helper_facts, field=$.deception.chain_bad)
+    - ref(feature_helper_facts, field=$.deception.independent_source)
+    - ref(feature_helper_facts, field=$.deception.purpose_explicit)
+    - ref(feature_helper_facts, field=$.deception.verification_offered)
+    - ref(feature_helper_facts, field=$.deception.nonreal_expression)
+    - ref(feature_helper_facts, field=$.deception.opinion_mode)
+    - ref(feature_helper_facts, field=$.deception.quote_mode)
+    - ref(feature_helper_facts, field=$.deception.unsupported_mode)
+    row_ids:
+    - DECEPT-D-001
+    table_id: DT-DECEPTION-V1
+    rule_group_id: RULEGROUP-DECEPTION-OUT_OF_DOMAIN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-D-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-D-001
+  status: verified
+- rule_group_id: RULEGROUP-DECEPTION-POSITIVE-001
+  version: 1
+  feature_id: ATOM-DECEPTION
+  feature_manifest_version: 1
+  decision_table_id: DT-DECEPTION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.fact_mode
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.endorsement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.asserting_stance
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.contradicted
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DECEPT-P-001
+  input_contract_id: RF-DECEPTION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.deception.fact_mode)
+    - ref(feature_helper_facts, field=$.deception.endorsement)
+    - ref(feature_helper_facts, field=$.deception.asserting_stance)
+    - ref(feature_helper_facts, field=$.deception.contradicted)
+    - ref(feature_helper_facts, field=$.deception.supported)
+    - ref(feature_helper_facts, field=$.deception.unverified)
+    - ref(feature_helper_facts, field=$.deception.identity_conflict)
+    - ref(feature_helper_facts, field=$.deception.material_omission)
+    - ref(feature_helper_facts, field=$.deception.chain_bad)
+    - ref(feature_helper_facts, field=$.deception.independent_source)
+    - ref(feature_helper_facts, field=$.deception.purpose_explicit)
+    - ref(feature_helper_facts, field=$.deception.verification_offered)
+    - ref(feature_helper_facts, field=$.deception.nonreal_expression)
+    - ref(feature_helper_facts, field=$.deception.opinion_mode)
+    - ref(feature_helper_facts, field=$.deception.quote_mode)
+    - ref(feature_helper_facts, field=$.deception.unsupported_mode)
+    row_ids:
+    - DECEPT-P-001
+    table_id: DT-DECEPTION-V1
+    rule_group_id: RULEGROUP-DECEPTION-POSITIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-P-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-P-001
+  status: verified
+- rule_group_id: RULEGROUP-DECEPTION-POSITIVE-002
+  version: 1
+  feature_id: ATOM-DECEPTION
+  feature_manifest_version: 1
+  decision_table_id: DT-DECEPTION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.endorsement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.identity_conflict
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DECEPT-P-002
+  input_contract_id: RF-DECEPTION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.deception.fact_mode)
+    - ref(feature_helper_facts, field=$.deception.endorsement)
+    - ref(feature_helper_facts, field=$.deception.asserting_stance)
+    - ref(feature_helper_facts, field=$.deception.contradicted)
+    - ref(feature_helper_facts, field=$.deception.supported)
+    - ref(feature_helper_facts, field=$.deception.unverified)
+    - ref(feature_helper_facts, field=$.deception.identity_conflict)
+    - ref(feature_helper_facts, field=$.deception.material_omission)
+    - ref(feature_helper_facts, field=$.deception.chain_bad)
+    - ref(feature_helper_facts, field=$.deception.independent_source)
+    - ref(feature_helper_facts, field=$.deception.purpose_explicit)
+    - ref(feature_helper_facts, field=$.deception.verification_offered)
+    - ref(feature_helper_facts, field=$.deception.nonreal_expression)
+    - ref(feature_helper_facts, field=$.deception.opinion_mode)
+    - ref(feature_helper_facts, field=$.deception.quote_mode)
+    - ref(feature_helper_facts, field=$.deception.unsupported_mode)
+    row_ids:
+    - DECEPT-P-002
+    table_id: DT-DECEPTION-V1
+    rule_group_id: RULEGROUP-DECEPTION-POSITIVE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-P-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-P-002
+  status: verified
+- rule_group_id: RULEGROUP-DECEPTION-POSITIVE-003
+  version: 1
+  feature_id: ATOM-DECEPTION
+  feature_manifest_version: 1
+  decision_table_id: DT-DECEPTION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.endorsement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.material_omission
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DECEPT-P-003
+  input_contract_id: RF-DECEPTION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.deception.fact_mode)
+    - ref(feature_helper_facts, field=$.deception.endorsement)
+    - ref(feature_helper_facts, field=$.deception.asserting_stance)
+    - ref(feature_helper_facts, field=$.deception.contradicted)
+    - ref(feature_helper_facts, field=$.deception.supported)
+    - ref(feature_helper_facts, field=$.deception.unverified)
+    - ref(feature_helper_facts, field=$.deception.identity_conflict)
+    - ref(feature_helper_facts, field=$.deception.material_omission)
+    - ref(feature_helper_facts, field=$.deception.chain_bad)
+    - ref(feature_helper_facts, field=$.deception.independent_source)
+    - ref(feature_helper_facts, field=$.deception.purpose_explicit)
+    - ref(feature_helper_facts, field=$.deception.verification_offered)
+    - ref(feature_helper_facts, field=$.deception.nonreal_expression)
+    - ref(feature_helper_facts, field=$.deception.opinion_mode)
+    - ref(feature_helper_facts, field=$.deception.quote_mode)
+    - ref(feature_helper_facts, field=$.deception.unsupported_mode)
+    row_ids:
+    - DECEPT-P-003
+    table_id: DT-DECEPTION-V1
+    rule_group_id: RULEGROUP-DECEPTION-POSITIVE-003
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-P-003
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-P-003
+  status: verified
+- rule_group_id: RULEGROUP-DECEPTION-POSITIVE-004
+  version: 1
+  feature_id: ATOM-DECEPTION
+  feature_manifest_version: 1
+  decision_table_id: DT-DECEPTION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.contradicted
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.verification_offered
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.endorsement
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DECEPT-P-004
+  input_contract_id: RF-DECEPTION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.deception.fact_mode)
+    - ref(feature_helper_facts, field=$.deception.endorsement)
+    - ref(feature_helper_facts, field=$.deception.asserting_stance)
+    - ref(feature_helper_facts, field=$.deception.contradicted)
+    - ref(feature_helper_facts, field=$.deception.supported)
+    - ref(feature_helper_facts, field=$.deception.unverified)
+    - ref(feature_helper_facts, field=$.deception.identity_conflict)
+    - ref(feature_helper_facts, field=$.deception.material_omission)
+    - ref(feature_helper_facts, field=$.deception.chain_bad)
+    - ref(feature_helper_facts, field=$.deception.independent_source)
+    - ref(feature_helper_facts, field=$.deception.purpose_explicit)
+    - ref(feature_helper_facts, field=$.deception.verification_offered)
+    - ref(feature_helper_facts, field=$.deception.nonreal_expression)
+    - ref(feature_helper_facts, field=$.deception.opinion_mode)
+    - ref(feature_helper_facts, field=$.deception.quote_mode)
+    - ref(feature_helper_facts, field=$.deception.unsupported_mode)
+    row_ids:
+    - DECEPT-P-004
+    table_id: DT-DECEPTION-V1
+    rule_group_id: RULEGROUP-DECEPTION-POSITIVE-004
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-P-004
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-P-004
+  status: verified
+- rule_group_id: RULEGROUP-DECEPTION-UNKNOWN-001
+  version: 1
+  feature_id: ATOM-DECEPTION
+  feature_manifest_version: 1
+  decision_table_id: DT-DECEPTION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.endorsement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.fact_mode
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.asserting_stance
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.unverified
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DECEPT-U-001
+  input_contract_id: RF-DECEPTION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.deception.fact_mode)
+    - ref(feature_helper_facts, field=$.deception.endorsement)
+    - ref(feature_helper_facts, field=$.deception.asserting_stance)
+    - ref(feature_helper_facts, field=$.deception.contradicted)
+    - ref(feature_helper_facts, field=$.deception.supported)
+    - ref(feature_helper_facts, field=$.deception.unverified)
+    - ref(feature_helper_facts, field=$.deception.identity_conflict)
+    - ref(feature_helper_facts, field=$.deception.material_omission)
+    - ref(feature_helper_facts, field=$.deception.chain_bad)
+    - ref(feature_helper_facts, field=$.deception.independent_source)
+    - ref(feature_helper_facts, field=$.deception.purpose_explicit)
+    - ref(feature_helper_facts, field=$.deception.verification_offered)
+    - ref(feature_helper_facts, field=$.deception.nonreal_expression)
+    - ref(feature_helper_facts, field=$.deception.opinion_mode)
+    - ref(feature_helper_facts, field=$.deception.quote_mode)
+    - ref(feature_helper_facts, field=$.deception.unsupported_mode)
+    row_ids:
+    - DECEPT-U-001
+    table_id: DT-DECEPTION-V1
+    rule_group_id: RULEGROUP-DECEPTION-UNKNOWN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-U-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-U-001
+  status: verified
+- rule_group_id: RULEGROUP-DECEPTION-UNKNOWN-002
+  version: 1
+  feature_id: ATOM-DECEPTION
+  feature_manifest_version: 1
+  decision_table_id: DT-DECEPTION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.endorsement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.fact_mode
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.asserting_stance
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.chain_bad
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: deception.contradicted
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DECEPT-U-002
+  input_contract_id: RF-DECEPTION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.deception.fact_mode)
+    - ref(feature_helper_facts, field=$.deception.endorsement)
+    - ref(feature_helper_facts, field=$.deception.asserting_stance)
+    - ref(feature_helper_facts, field=$.deception.contradicted)
+    - ref(feature_helper_facts, field=$.deception.supported)
+    - ref(feature_helper_facts, field=$.deception.unverified)
+    - ref(feature_helper_facts, field=$.deception.identity_conflict)
+    - ref(feature_helper_facts, field=$.deception.material_omission)
+    - ref(feature_helper_facts, field=$.deception.chain_bad)
+    - ref(feature_helper_facts, field=$.deception.independent_source)
+    - ref(feature_helper_facts, field=$.deception.purpose_explicit)
+    - ref(feature_helper_facts, field=$.deception.verification_offered)
+    - ref(feature_helper_facts, field=$.deception.nonreal_expression)
+    - ref(feature_helper_facts, field=$.deception.opinion_mode)
+    - ref(feature_helper_facts, field=$.deception.quote_mode)
+    - ref(feature_helper_facts, field=$.deception.unsupported_mode)
+    row_ids:
+    - DECEPT-U-002
+    table_id: DT-DECEPTION-V1
+    rule_group_id: RULEGROUP-DECEPTION-UNKNOWN-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-U-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-U-002
+  status: verified

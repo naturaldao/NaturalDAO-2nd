@@ -1,0 +1,562 @@
+schema_version: pol2-feature-manifest-v1
+feature_id: ATOM-ACCOUNTABILITY
+family_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+version: 1
+status: frozen
+owner: Codex
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null
+definition: 对可归责的治理决定能够识别责任主体，公开解释并接受质询，以补救和必要修订承担责任，且留下可查记录。
+not_judged:
+- 责任主体的个人道德动机或善意。
+- 口头道歉本身作为充分责任承担。
+- 最终的司法机关刑事责任认定。
+- 没有可归责主体或可归责决定的自然灾害。
+- 责任主体是否受公众欢迎。
+boundary_conditions:
+- 责任必须落到可识别的个人、组织或职位，系统本身不能替代责任主体。
+- 仅有口头道歉且没有补救进入 N。
+- 审查维持原决定时不必强行修订，但必须有公开理由和可查结果。
+- 补救包括赔偿、恢复、程序纠正或其他可验证措施。
+- 主体或责任链缺失进入 unknown，明确否认责任或只道歉不补救进入 N。
+- 虚构、假设或讽刺场景中的决定为 not_covered。
+theory_source_refs:
+- anchor_id: TH-ATOM-ACCOUNTABILITY-001
+  source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+  stable_anchor: 第6章; 第7章
+  status: verified
+theory_quote_refs:
+- quote_ref_id: TH-ATOM-ACCOUNTABILITY-001-Q1
+  source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+  anchor_id: TH-ATOM-ACCOUNTABILITY-001
+  quote_sha256: 212ff49d96abe92847e173c24ea85077d165279eb7bc87b2800da15df7ea4011
+  status: verified
+applicability_condition:
+  op: not
+  args:
+  - op: exists
+    args: []
+    fact: accountability.non_decision_context
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+positive_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: accountability.decision_event
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: accountability.responsible_actor
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: accountability.responsibility_acknowledged
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: accountability.explanation
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: accountability.challenge
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: accountability.remedy
+    value: null
+    threshold: null
+  - op: or
+    args:
+    - op: exists
+      args: []
+      fact: accountability.revision
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: accountability.review_affirmed
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: accountability.record
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+negative_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: accountability.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: accountability.responsible_actor
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: accountability.responsibility_denied
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: accountability.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: accountability.responsible_actor
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: accountability.apology_only
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+unknown_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: accountability.decision_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: accountability.responsible_actor
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: accountability.responsibility_denied
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: accountability.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: accountability.responsible_actor
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: absent
+        args: []
+        fact: accountability.responsibility_acknowledged
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: accountability.explanation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: accountability.challenge
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: accountability.remedy
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: accountability.record
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: accountability.responsibility_denied
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: accountability.apology_only
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+exception_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: accountability.decision_event
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: accountability.responsible_actor
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: accountability.responsibility_acknowledged
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: accountability.responsibility_denied
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+out_of_domain_condition:
+  op: exists
+  args: []
+  fact: accountability.simulated
+  value: null
+  threshold: null
+feature_valence: positive_support
+state_semantics:
+  present: 'ATOM-ACCOUNTABILITY present: 对可归责的治理决定能够识别责任主体，公开解释并接受质询，以补救和必要修订承担责任，且留下可查记录'
+  not_present: 'ATOM-ACCOUNTABILITY not_present: the explicit negative or exception path is supported.'
+  unknown: ATOM-ACCOUNTABILITY is applicable but required facts, evidence, or conflict resolution are incomplete.
+  not_applicable: ATOM-ACCOUNTABILITY applicability condition is false for this scope.
+  not_covered: ATOM-ACCOUNTABILITY scope is outside the declared coverage.
+legal_conclusion: none
+review_true_cases:
+- ACCOUNTABILITY-C-001
+- ACCOUNTABILITY-D-001
+evaluation_scope_kind: decision
+evaluation_scope_id_selector: event_id
+aggregate_to: case
+cross_segment_policy: same_scope
+required_discourse_relation_types: []
+context_only_allowed_for: []
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: all_present
+empty_set_policy: not_applicable
+required_fact_sets:
+- schema_version: pol2-feature-input-contract-v1
+  fact_set_id: RF-ACCOUNTABILITY-V1
+  feature_id: ATOM-ACCOUNTABILITY
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  facts:
+  - fact_id: F-ACCOUNTABILITY-001
+    selector: ref(feature_helper_facts, field=$.accountability.decision_event)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-ACCOUNTABILITY-002
+    selector: ref(feature_helper_facts, field=$.accountability.responsible_actor)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-ACCOUNTABILITY-003
+    selector: ref(feature_helper_facts, field=$.accountability.responsibility_acknowledged)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-ACCOUNTABILITY-004
+    selector: ref(feature_helper_facts, field=$.accountability.explanation)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-ACCOUNTABILITY-005
+    selector: ref(feature_helper_facts, field=$.accountability.challenge)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-ACCOUNTABILITY-006
+    selector: ref(feature_helper_facts, field=$.accountability.remedy)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-ACCOUNTABILITY-007
+    selector: ref(feature_helper_facts, field=$.accountability.revision)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-ACCOUNTABILITY-008
+    selector: ref(feature_helper_facts, field=$.accountability.review_affirmed)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-ACCOUNTABILITY-009
+    selector: ref(feature_helper_facts, field=$.accountability.record)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-ACCOUNTABILITY-010
+    selector: ref(feature_helper_facts, field=$.accountability.responsibility_denied)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-ACCOUNTABILITY-011
+    selector: ref(feature_helper_facts, field=$.accountability.apology_only)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-ACCOUNTABILITY-012
+    selector: ref(feature_helper_facts, field=$.accountability.simulated)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-ACCOUNTABILITY-013
+    selector: ref(feature_helper_facts, field=$.accountability.non_decision_context)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.governance.appeal_event_refs
+    selector: domain_view.governance.appeal_event_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.governance.decision_event_refs
+    selector: domain_view.governance.decision_event_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.governance.reason_record_refs
+    selector: domain_view.governance.reason_record_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+feature_dependencies: []
+decision_table_id: DT-ACCOUNTABILITY-V1
+row_ids:
+- ACCOUNTABILITY-NA-001
+- ACCOUNTABILITY-P-001
+- ACCOUNTABILITY-N-001
+- ACCOUNTABILITY-N-002
+- ACCOUNTABILITY-U-001
+- ACCOUNTABILITY-U-002
+- ACCOUNTABILITY-C-001
+- ACCOUNTABILITY-D-001
+rule_group_ids:
+- RULEGROUP-ACCOUNTABILITY-CONFLICT-001
+- RULEGROUP-ACCOUNTABILITY-NEGATIVE-001
+- RULEGROUP-ACCOUNTABILITY-NEGATIVE-002
+- RULEGROUP-ACCOUNTABILITY-NOT_APPLICABLE-001
+- RULEGROUP-ACCOUNTABILITY-OUT_OF_DOMAIN-001
+- RULEGROUP-ACCOUNTABILITY-POSITIVE-001
+- RULEGROUP-ACCOUNTABILITY-UNKNOWN-001
+- RULEGROUP-ACCOUNTABILITY-UNKNOWN-002
+fixture_ids:
+- fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-NA-001
+- fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-P-001
+- fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-N-001
+- fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-N-002
+- fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-U-001
+- fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-U-002
+- fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-C-001
+- fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-D-001
+principle_coverage_refs:
+- PC-ATOM-ACCOUNTABILITY-V1
+implementation_status: verified

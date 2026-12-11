@@ -1,0 +1,523 @@
+schema_version: pol2-rule-group-v1
+feature_id: ATOM-TRANSPARENCY
+rule_groups:
+- rule_group_id: RULEGROUP-TRANSPARENCY-CONFLICT-001
+  version: 1
+  feature_id: ATOM-TRANSPARENCY
+  feature_manifest_version: 1
+  decision_table_id: DT-TRANSPARENCY-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: transparency.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: transparency.accessible_record
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: transparency.record_withheld
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - TRANSPARENCY-C-001
+  input_contract_id: RF-TRANSPARENCY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-TRANSPARENCY-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.transparency.decision_event)
+    - ref(feature_helper_facts, field=$.transparency.reason_record)
+    - ref(feature_helper_facts, field=$.transparency.accessible_record)
+    - ref(feature_helper_facts, field=$.transparency.complete_record)
+    - ref(feature_helper_facts, field=$.transparency.traceable_input)
+    - ref(feature_helper_facts, field=$.transparency.replayable)
+    - ref(feature_helper_facts, field=$.transparency.timely)
+    - ref(feature_helper_facts, field=$.transparency.accurate)
+    - ref(feature_helper_facts, field=$.transparency.reason_omitted)
+    - ref(feature_helper_facts, field=$.transparency.record_withheld)
+    - ref(feature_helper_facts, field=$.transparency.inaccurate)
+    - ref(feature_helper_facts, field=$.transparency.simulated)
+    - ref(feature_helper_facts, field=$.transparency.non_decision_context)
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.reason_record_refs
+    row_ids:
+    - TRANSPARENCY-C-001
+    table_id: DT-TRANSPARENCY-V1
+    rule_group_id: RULEGROUP-TRANSPARENCY-CONFLICT-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-C-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-C-001
+  status: verified
+- rule_group_id: RULEGROUP-TRANSPARENCY-NEGATIVE-001
+  version: 1
+  feature_id: ATOM-TRANSPARENCY
+  feature_manifest_version: 1
+  decision_table_id: DT-TRANSPARENCY-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: transparency.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: transparency.reason_omitted
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - TRANSPARENCY-N-001
+  input_contract_id: RF-TRANSPARENCY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-TRANSPARENCY-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.transparency.decision_event)
+    - ref(feature_helper_facts, field=$.transparency.reason_record)
+    - ref(feature_helper_facts, field=$.transparency.accessible_record)
+    - ref(feature_helper_facts, field=$.transparency.complete_record)
+    - ref(feature_helper_facts, field=$.transparency.traceable_input)
+    - ref(feature_helper_facts, field=$.transparency.replayable)
+    - ref(feature_helper_facts, field=$.transparency.timely)
+    - ref(feature_helper_facts, field=$.transparency.accurate)
+    - ref(feature_helper_facts, field=$.transparency.reason_omitted)
+    - ref(feature_helper_facts, field=$.transparency.record_withheld)
+    - ref(feature_helper_facts, field=$.transparency.inaccurate)
+    - ref(feature_helper_facts, field=$.transparency.simulated)
+    - ref(feature_helper_facts, field=$.transparency.non_decision_context)
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.reason_record_refs
+    row_ids:
+    - TRANSPARENCY-N-001
+    table_id: DT-TRANSPARENCY-V1
+    rule_group_id: RULEGROUP-TRANSPARENCY-NEGATIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-N-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-N-001
+  status: verified
+- rule_group_id: RULEGROUP-TRANSPARENCY-NEGATIVE-002
+  version: 1
+  feature_id: ATOM-TRANSPARENCY
+  feature_manifest_version: 1
+  decision_table_id: DT-TRANSPARENCY-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: transparency.decision_event
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: exists
+        args: []
+        fact: transparency.record_withheld
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.inaccurate
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - TRANSPARENCY-N-002
+  input_contract_id: RF-TRANSPARENCY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-TRANSPARENCY-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.transparency.decision_event)
+    - ref(feature_helper_facts, field=$.transparency.reason_record)
+    - ref(feature_helper_facts, field=$.transparency.accessible_record)
+    - ref(feature_helper_facts, field=$.transparency.complete_record)
+    - ref(feature_helper_facts, field=$.transparency.traceable_input)
+    - ref(feature_helper_facts, field=$.transparency.replayable)
+    - ref(feature_helper_facts, field=$.transparency.timely)
+    - ref(feature_helper_facts, field=$.transparency.accurate)
+    - ref(feature_helper_facts, field=$.transparency.reason_omitted)
+    - ref(feature_helper_facts, field=$.transparency.record_withheld)
+    - ref(feature_helper_facts, field=$.transparency.inaccurate)
+    - ref(feature_helper_facts, field=$.transparency.simulated)
+    - ref(feature_helper_facts, field=$.transparency.non_decision_context)
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.reason_record_refs
+    row_ids:
+    - TRANSPARENCY-N-002
+    table_id: DT-TRANSPARENCY-V1
+    rule_group_id: RULEGROUP-TRANSPARENCY-NEGATIVE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-N-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-N-002
+  status: verified
+- rule_group_id: RULEGROUP-TRANSPARENCY-NOT_APPLICABLE-001
+  version: 1
+  feature_id: ATOM-TRANSPARENCY
+  feature_manifest_version: 1
+  decision_table_id: DT-TRANSPARENCY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: transparency.non_decision_context
+    value: null
+    threshold: null
+  row_ids:
+  - TRANSPARENCY-NA-001
+  input_contract_id: RF-TRANSPARENCY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-TRANSPARENCY-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.transparency.decision_event)
+    - ref(feature_helper_facts, field=$.transparency.reason_record)
+    - ref(feature_helper_facts, field=$.transparency.accessible_record)
+    - ref(feature_helper_facts, field=$.transparency.complete_record)
+    - ref(feature_helper_facts, field=$.transparency.traceable_input)
+    - ref(feature_helper_facts, field=$.transparency.replayable)
+    - ref(feature_helper_facts, field=$.transparency.timely)
+    - ref(feature_helper_facts, field=$.transparency.accurate)
+    - ref(feature_helper_facts, field=$.transparency.reason_omitted)
+    - ref(feature_helper_facts, field=$.transparency.record_withheld)
+    - ref(feature_helper_facts, field=$.transparency.inaccurate)
+    - ref(feature_helper_facts, field=$.transparency.simulated)
+    - ref(feature_helper_facts, field=$.transparency.non_decision_context)
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.reason_record_refs
+    row_ids:
+    - TRANSPARENCY-NA-001
+    table_id: DT-TRANSPARENCY-V1
+    rule_group_id: RULEGROUP-TRANSPARENCY-NOT_APPLICABLE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-NA-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-NA-001
+  status: verified
+- rule_group_id: RULEGROUP-TRANSPARENCY-OUT_OF_DOMAIN-001
+  version: 1
+  feature_id: ATOM-TRANSPARENCY
+  feature_manifest_version: 1
+  decision_table_id: DT-TRANSPARENCY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: transparency.simulated
+    value: null
+    threshold: null
+  row_ids:
+  - TRANSPARENCY-D-001
+  input_contract_id: RF-TRANSPARENCY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-TRANSPARENCY-001
+  failure_mode: out_of_domain
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.transparency.decision_event)
+    - ref(feature_helper_facts, field=$.transparency.reason_record)
+    - ref(feature_helper_facts, field=$.transparency.accessible_record)
+    - ref(feature_helper_facts, field=$.transparency.complete_record)
+    - ref(feature_helper_facts, field=$.transparency.traceable_input)
+    - ref(feature_helper_facts, field=$.transparency.replayable)
+    - ref(feature_helper_facts, field=$.transparency.timely)
+    - ref(feature_helper_facts, field=$.transparency.accurate)
+    - ref(feature_helper_facts, field=$.transparency.reason_omitted)
+    - ref(feature_helper_facts, field=$.transparency.record_withheld)
+    - ref(feature_helper_facts, field=$.transparency.inaccurate)
+    - ref(feature_helper_facts, field=$.transparency.simulated)
+    - ref(feature_helper_facts, field=$.transparency.non_decision_context)
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.reason_record_refs
+    row_ids:
+    - TRANSPARENCY-D-001
+    table_id: DT-TRANSPARENCY-V1
+    rule_group_id: RULEGROUP-TRANSPARENCY-OUT_OF_DOMAIN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-D-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-D-001
+  status: verified
+- rule_group_id: RULEGROUP-TRANSPARENCY-POSITIVE-001
+  version: 1
+  feature_id: ATOM-TRANSPARENCY
+  feature_manifest_version: 1
+  decision_table_id: DT-TRANSPARENCY-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: transparency.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: transparency.reason_record
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: transparency.accessible_record
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: transparency.complete_record
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: transparency.traceable_input
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: transparency.replayable
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: transparency.timely
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: transparency.accurate
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - TRANSPARENCY-P-001
+  input_contract_id: RF-TRANSPARENCY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-TRANSPARENCY-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.transparency.decision_event)
+    - ref(feature_helper_facts, field=$.transparency.reason_record)
+    - ref(feature_helper_facts, field=$.transparency.accessible_record)
+    - ref(feature_helper_facts, field=$.transparency.complete_record)
+    - ref(feature_helper_facts, field=$.transparency.traceable_input)
+    - ref(feature_helper_facts, field=$.transparency.replayable)
+    - ref(feature_helper_facts, field=$.transparency.timely)
+    - ref(feature_helper_facts, field=$.transparency.accurate)
+    - ref(feature_helper_facts, field=$.transparency.reason_omitted)
+    - ref(feature_helper_facts, field=$.transparency.record_withheld)
+    - ref(feature_helper_facts, field=$.transparency.inaccurate)
+    - ref(feature_helper_facts, field=$.transparency.simulated)
+    - ref(feature_helper_facts, field=$.transparency.non_decision_context)
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.reason_record_refs
+    row_ids:
+    - TRANSPARENCY-P-001
+    table_id: DT-TRANSPARENCY-V1
+    rule_group_id: RULEGROUP-TRANSPARENCY-POSITIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-P-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-P-001
+  status: verified
+- rule_group_id: RULEGROUP-TRANSPARENCY-UNKNOWN-001
+  version: 1
+  feature_id: ATOM-TRANSPARENCY
+  feature_manifest_version: 1
+  decision_table_id: DT-TRANSPARENCY-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: transparency.decision_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: transparency.reason_record
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: transparency.reason_omitted
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - TRANSPARENCY-U-001
+  input_contract_id: RF-TRANSPARENCY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-TRANSPARENCY-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.transparency.decision_event)
+    - ref(feature_helper_facts, field=$.transparency.reason_record)
+    - ref(feature_helper_facts, field=$.transparency.accessible_record)
+    - ref(feature_helper_facts, field=$.transparency.complete_record)
+    - ref(feature_helper_facts, field=$.transparency.traceable_input)
+    - ref(feature_helper_facts, field=$.transparency.replayable)
+    - ref(feature_helper_facts, field=$.transparency.timely)
+    - ref(feature_helper_facts, field=$.transparency.accurate)
+    - ref(feature_helper_facts, field=$.transparency.reason_omitted)
+    - ref(feature_helper_facts, field=$.transparency.record_withheld)
+    - ref(feature_helper_facts, field=$.transparency.inaccurate)
+    - ref(feature_helper_facts, field=$.transparency.simulated)
+    - ref(feature_helper_facts, field=$.transparency.non_decision_context)
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.reason_record_refs
+    row_ids:
+    - TRANSPARENCY-U-001
+    table_id: DT-TRANSPARENCY-V1
+    rule_group_id: RULEGROUP-TRANSPARENCY-UNKNOWN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-U-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-U-001
+  status: verified
+- rule_group_id: RULEGROUP-TRANSPARENCY-UNKNOWN-002
+  version: 1
+  feature_id: ATOM-TRANSPARENCY
+  feature_manifest_version: 1
+  decision_table_id: DT-TRANSPARENCY-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: transparency.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: transparency.reason_record
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: absent
+        args: []
+        fact: transparency.accessible_record
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: transparency.complete_record
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: transparency.traceable_input
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: transparency.replayable
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: transparency.timely
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: transparency.accurate
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: transparency.record_withheld
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: transparency.inaccurate
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: transparency.reason_omitted
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - TRANSPARENCY-U-002
+  input_contract_id: RF-TRANSPARENCY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-TRANSPARENCY-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.transparency.decision_event)
+    - ref(feature_helper_facts, field=$.transparency.reason_record)
+    - ref(feature_helper_facts, field=$.transparency.accessible_record)
+    - ref(feature_helper_facts, field=$.transparency.complete_record)
+    - ref(feature_helper_facts, field=$.transparency.traceable_input)
+    - ref(feature_helper_facts, field=$.transparency.replayable)
+    - ref(feature_helper_facts, field=$.transparency.timely)
+    - ref(feature_helper_facts, field=$.transparency.accurate)
+    - ref(feature_helper_facts, field=$.transparency.reason_omitted)
+    - ref(feature_helper_facts, field=$.transparency.record_withheld)
+    - ref(feature_helper_facts, field=$.transparency.inaccurate)
+    - ref(feature_helper_facts, field=$.transparency.simulated)
+    - ref(feature_helper_facts, field=$.transparency.non_decision_context)
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.reason_record_refs
+    row_ids:
+    - TRANSPARENCY-U-002
+    table_id: DT-TRANSPARENCY-V1
+    rule_group_id: RULEGROUP-TRANSPARENCY-UNKNOWN-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-U-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-U-002
+  status: verified

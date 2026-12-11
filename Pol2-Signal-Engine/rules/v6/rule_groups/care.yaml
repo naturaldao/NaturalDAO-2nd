@@ -1,0 +1,938 @@
+schema_version: pol2-rule-group-v1
+feature_id: ATOM-CARE
+rule_groups:
+- rule_group_id: RULEGROUP-CARE-CONFLICT-001
+  version: 1
+  feature_id: ATOM-CARE
+  feature_manifest_version: 1
+  decision_table_id: DT-CARE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.welfare_increase
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.harm_outcome
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - CARE-C-001
+  input_contract_id: RF-CARE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-CARE-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.care.real_event)
+    - ref(feature_helper_facts, field=$.care.self_care_only)
+    - ref(feature_helper_facts, field=$.care.support_event)
+    - ref(feature_helper_facts, field=$.care.verbal_concern)
+    - ref(feature_helper_facts, field=$.care.target_known)
+    - ref(feature_helper_facts, field=$.care.participant_known)
+    - ref(feature_helper_facts, field=$.care.resource_known)
+    - ref(feature_helper_facts, field=$.care.welfare_dimension)
+    - ref(feature_helper_facts, field=$.care.welfare_increase)
+    - ref(feature_helper_facts, field=$.care.causal_link)
+    - ref(feature_helper_facts, field=$.care.net_positive)
+    - ref(feature_helper_facts, field=$.care.choice_preserved)
+    - ref(feature_helper_facts, field=$.care.choice_reduced)
+    - ref(feature_helper_facts, field=$.care.bodily_involvement)
+    - ref(feature_helper_facts, field=$.care.consent_informed)
+    - ref(feature_helper_facts, field=$.care.consent_voluntary)
+    - ref(feature_helper_facts, field=$.care.consent_withdrawn)
+    - ref(feature_helper_facts, field=$.care.boundary_violation)
+    - ref(feature_helper_facts, field=$.care.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - CARE-C-001
+    table_id: DT-CARE-V1
+    rule_group_id: RULEGROUP-CARE-CONFLICT-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-C-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-C-001
+  status: verified
+- rule_group_id: RULEGROUP-CARE-NEGATIVE-001
+  version: 1
+  feature_id: ATOM-CARE
+  feature_manifest_version: 1
+  decision_table_id: DT-CARE-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: care.choice_reduced
+    value: null
+    threshold: null
+  row_ids:
+  - CARE-N-001
+  input_contract_id: RF-CARE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-CARE-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.care.real_event)
+    - ref(feature_helper_facts, field=$.care.self_care_only)
+    - ref(feature_helper_facts, field=$.care.support_event)
+    - ref(feature_helper_facts, field=$.care.verbal_concern)
+    - ref(feature_helper_facts, field=$.care.target_known)
+    - ref(feature_helper_facts, field=$.care.participant_known)
+    - ref(feature_helper_facts, field=$.care.resource_known)
+    - ref(feature_helper_facts, field=$.care.welfare_dimension)
+    - ref(feature_helper_facts, field=$.care.welfare_increase)
+    - ref(feature_helper_facts, field=$.care.causal_link)
+    - ref(feature_helper_facts, field=$.care.net_positive)
+    - ref(feature_helper_facts, field=$.care.choice_preserved)
+    - ref(feature_helper_facts, field=$.care.choice_reduced)
+    - ref(feature_helper_facts, field=$.care.bodily_involvement)
+    - ref(feature_helper_facts, field=$.care.consent_informed)
+    - ref(feature_helper_facts, field=$.care.consent_voluntary)
+    - ref(feature_helper_facts, field=$.care.consent_withdrawn)
+    - ref(feature_helper_facts, field=$.care.boundary_violation)
+    - ref(feature_helper_facts, field=$.care.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - CARE-N-001
+    table_id: DT-CARE-V1
+    rule_group_id: RULEGROUP-CARE-NEGATIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-N-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-N-001
+  status: verified
+- rule_group_id: RULEGROUP-CARE-NEGATIVE-002
+  version: 1
+  feature_id: ATOM-CARE
+  feature_manifest_version: 1
+  decision_table_id: DT-CARE-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: care.harm_outcome
+    value: null
+    threshold: null
+  row_ids:
+  - CARE-N-002
+  input_contract_id: RF-CARE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-CARE-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.care.real_event)
+    - ref(feature_helper_facts, field=$.care.self_care_only)
+    - ref(feature_helper_facts, field=$.care.support_event)
+    - ref(feature_helper_facts, field=$.care.verbal_concern)
+    - ref(feature_helper_facts, field=$.care.target_known)
+    - ref(feature_helper_facts, field=$.care.participant_known)
+    - ref(feature_helper_facts, field=$.care.resource_known)
+    - ref(feature_helper_facts, field=$.care.welfare_dimension)
+    - ref(feature_helper_facts, field=$.care.welfare_increase)
+    - ref(feature_helper_facts, field=$.care.causal_link)
+    - ref(feature_helper_facts, field=$.care.net_positive)
+    - ref(feature_helper_facts, field=$.care.choice_preserved)
+    - ref(feature_helper_facts, field=$.care.choice_reduced)
+    - ref(feature_helper_facts, field=$.care.bodily_involvement)
+    - ref(feature_helper_facts, field=$.care.consent_informed)
+    - ref(feature_helper_facts, field=$.care.consent_voluntary)
+    - ref(feature_helper_facts, field=$.care.consent_withdrawn)
+    - ref(feature_helper_facts, field=$.care.boundary_violation)
+    - ref(feature_helper_facts, field=$.care.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - CARE-N-002
+    table_id: DT-CARE-V1
+    rule_group_id: RULEGROUP-CARE-NEGATIVE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-N-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-N-002
+  status: verified
+- rule_group_id: RULEGROUP-CARE-NEGATIVE-003
+  version: 1
+  feature_id: ATOM-CARE
+  feature_manifest_version: 1
+  decision_table_id: DT-CARE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.consent_withdrawn
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.boundary_violation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - CARE-N-003
+  input_contract_id: RF-CARE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-CARE-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.care.real_event)
+    - ref(feature_helper_facts, field=$.care.self_care_only)
+    - ref(feature_helper_facts, field=$.care.support_event)
+    - ref(feature_helper_facts, field=$.care.verbal_concern)
+    - ref(feature_helper_facts, field=$.care.target_known)
+    - ref(feature_helper_facts, field=$.care.participant_known)
+    - ref(feature_helper_facts, field=$.care.resource_known)
+    - ref(feature_helper_facts, field=$.care.welfare_dimension)
+    - ref(feature_helper_facts, field=$.care.welfare_increase)
+    - ref(feature_helper_facts, field=$.care.causal_link)
+    - ref(feature_helper_facts, field=$.care.net_positive)
+    - ref(feature_helper_facts, field=$.care.choice_preserved)
+    - ref(feature_helper_facts, field=$.care.choice_reduced)
+    - ref(feature_helper_facts, field=$.care.bodily_involvement)
+    - ref(feature_helper_facts, field=$.care.consent_informed)
+    - ref(feature_helper_facts, field=$.care.consent_voluntary)
+    - ref(feature_helper_facts, field=$.care.consent_withdrawn)
+    - ref(feature_helper_facts, field=$.care.boundary_violation)
+    - ref(feature_helper_facts, field=$.care.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - CARE-N-003
+    table_id: DT-CARE-V1
+    rule_group_id: RULEGROUP-CARE-NEGATIVE-003
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-N-003
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-N-003
+  status: verified
+- rule_group_id: RULEGROUP-CARE-NOT_APPLICABLE-001
+  version: 1
+  feature_id: ATOM-CARE
+  feature_manifest_version: 1
+  decision_table_id: DT-CARE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.self_care_only
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.target_known
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - CARE-NA-001
+  input_contract_id: RF-CARE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-CARE-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.care.real_event)
+    - ref(feature_helper_facts, field=$.care.self_care_only)
+    - ref(feature_helper_facts, field=$.care.support_event)
+    - ref(feature_helper_facts, field=$.care.verbal_concern)
+    - ref(feature_helper_facts, field=$.care.target_known)
+    - ref(feature_helper_facts, field=$.care.participant_known)
+    - ref(feature_helper_facts, field=$.care.resource_known)
+    - ref(feature_helper_facts, field=$.care.welfare_dimension)
+    - ref(feature_helper_facts, field=$.care.welfare_increase)
+    - ref(feature_helper_facts, field=$.care.causal_link)
+    - ref(feature_helper_facts, field=$.care.net_positive)
+    - ref(feature_helper_facts, field=$.care.choice_preserved)
+    - ref(feature_helper_facts, field=$.care.choice_reduced)
+    - ref(feature_helper_facts, field=$.care.bodily_involvement)
+    - ref(feature_helper_facts, field=$.care.consent_informed)
+    - ref(feature_helper_facts, field=$.care.consent_voluntary)
+    - ref(feature_helper_facts, field=$.care.consent_withdrawn)
+    - ref(feature_helper_facts, field=$.care.boundary_violation)
+    - ref(feature_helper_facts, field=$.care.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - CARE-NA-001
+    table_id: DT-CARE-V1
+    rule_group_id: RULEGROUP-CARE-NOT_APPLICABLE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-NA-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-NA-001
+  status: verified
+- rule_group_id: RULEGROUP-CARE-OUT_OF_DOMAIN-001
+  version: 1
+  feature_id: ATOM-CARE
+  feature_manifest_version: 1
+  decision_table_id: DT-CARE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: absent
+      args: []
+      fact: care.support_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.target_known
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.verbal_concern
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.participant_known
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.self_care_only
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.welfare_increase
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.harm_outcome
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.welfare_dimension
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.choice_reduced
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.consent_withdrawn
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.net_positive
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.boundary_violation
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.choice_preserved
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.consent_voluntary
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.real_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.bodily_involvement
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.causal_link
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.consent_informed
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.resource_known
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - CARE-D-001
+  input_contract_id: RF-CARE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-CARE-001
+  failure_mode: out_of_domain
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.care.real_event)
+    - ref(feature_helper_facts, field=$.care.self_care_only)
+    - ref(feature_helper_facts, field=$.care.support_event)
+    - ref(feature_helper_facts, field=$.care.verbal_concern)
+    - ref(feature_helper_facts, field=$.care.target_known)
+    - ref(feature_helper_facts, field=$.care.participant_known)
+    - ref(feature_helper_facts, field=$.care.resource_known)
+    - ref(feature_helper_facts, field=$.care.welfare_dimension)
+    - ref(feature_helper_facts, field=$.care.welfare_increase)
+    - ref(feature_helper_facts, field=$.care.causal_link)
+    - ref(feature_helper_facts, field=$.care.net_positive)
+    - ref(feature_helper_facts, field=$.care.choice_preserved)
+    - ref(feature_helper_facts, field=$.care.choice_reduced)
+    - ref(feature_helper_facts, field=$.care.bodily_involvement)
+    - ref(feature_helper_facts, field=$.care.consent_informed)
+    - ref(feature_helper_facts, field=$.care.consent_voluntary)
+    - ref(feature_helper_facts, field=$.care.consent_withdrawn)
+    - ref(feature_helper_facts, field=$.care.boundary_violation)
+    - ref(feature_helper_facts, field=$.care.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - CARE-D-001
+    table_id: DT-CARE-V1
+    rule_group_id: RULEGROUP-CARE-OUT_OF_DOMAIN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-D-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-D-001
+  status: verified
+- rule_group_id: RULEGROUP-CARE-POSITIVE-001
+  version: 1
+  feature_id: ATOM-CARE
+  feature_manifest_version: 1
+  decision_table_id: DT-CARE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.real_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.resource_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.welfare_dimension
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.welfare_increase
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.causal_link
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.net_positive
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.choice_preserved
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.bodily_involvement
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.choice_reduced
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.harm_outcome
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.boundary_violation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - CARE-P-001
+  input_contract_id: RF-CARE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-CARE-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.care.real_event)
+    - ref(feature_helper_facts, field=$.care.self_care_only)
+    - ref(feature_helper_facts, field=$.care.support_event)
+    - ref(feature_helper_facts, field=$.care.verbal_concern)
+    - ref(feature_helper_facts, field=$.care.target_known)
+    - ref(feature_helper_facts, field=$.care.participant_known)
+    - ref(feature_helper_facts, field=$.care.resource_known)
+    - ref(feature_helper_facts, field=$.care.welfare_dimension)
+    - ref(feature_helper_facts, field=$.care.welfare_increase)
+    - ref(feature_helper_facts, field=$.care.causal_link)
+    - ref(feature_helper_facts, field=$.care.net_positive)
+    - ref(feature_helper_facts, field=$.care.choice_preserved)
+    - ref(feature_helper_facts, field=$.care.choice_reduced)
+    - ref(feature_helper_facts, field=$.care.bodily_involvement)
+    - ref(feature_helper_facts, field=$.care.consent_informed)
+    - ref(feature_helper_facts, field=$.care.consent_voluntary)
+    - ref(feature_helper_facts, field=$.care.consent_withdrawn)
+    - ref(feature_helper_facts, field=$.care.boundary_violation)
+    - ref(feature_helper_facts, field=$.care.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - CARE-P-001
+    table_id: DT-CARE-V1
+    rule_group_id: RULEGROUP-CARE-POSITIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-P-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-P-001
+  status: verified
+- rule_group_id: RULEGROUP-CARE-POSITIVE-002
+  version: 1
+  feature_id: ATOM-CARE
+  feature_manifest_version: 1
+  decision_table_id: DT-CARE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.real_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.welfare_dimension
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.welfare_increase
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.causal_link
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.net_positive
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.choice_preserved
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.bodily_involvement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.consent_informed
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.consent_voluntary
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.choice_reduced
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.harm_outcome
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.boundary_violation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - CARE-P-002
+  input_contract_id: RF-CARE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-CARE-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.care.real_event)
+    - ref(feature_helper_facts, field=$.care.self_care_only)
+    - ref(feature_helper_facts, field=$.care.support_event)
+    - ref(feature_helper_facts, field=$.care.verbal_concern)
+    - ref(feature_helper_facts, field=$.care.target_known)
+    - ref(feature_helper_facts, field=$.care.participant_known)
+    - ref(feature_helper_facts, field=$.care.resource_known)
+    - ref(feature_helper_facts, field=$.care.welfare_dimension)
+    - ref(feature_helper_facts, field=$.care.welfare_increase)
+    - ref(feature_helper_facts, field=$.care.causal_link)
+    - ref(feature_helper_facts, field=$.care.net_positive)
+    - ref(feature_helper_facts, field=$.care.choice_preserved)
+    - ref(feature_helper_facts, field=$.care.choice_reduced)
+    - ref(feature_helper_facts, field=$.care.bodily_involvement)
+    - ref(feature_helper_facts, field=$.care.consent_informed)
+    - ref(feature_helper_facts, field=$.care.consent_voluntary)
+    - ref(feature_helper_facts, field=$.care.consent_withdrawn)
+    - ref(feature_helper_facts, field=$.care.boundary_violation)
+    - ref(feature_helper_facts, field=$.care.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - CARE-P-002
+    table_id: DT-CARE-V1
+    rule_group_id: RULEGROUP-CARE-POSITIVE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-P-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-P-002
+  status: verified
+- rule_group_id: RULEGROUP-CARE-POSITIVE-003
+  version: 1
+  feature_id: ATOM-CARE
+  feature_manifest_version: 1
+  decision_table_id: DT-CARE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.real_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.participant_known
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.choice_reduced
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.harm_outcome
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.boundary_violation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - CARE-P-003
+  input_contract_id: RF-CARE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-CARE-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.care.real_event)
+    - ref(feature_helper_facts, field=$.care.self_care_only)
+    - ref(feature_helper_facts, field=$.care.support_event)
+    - ref(feature_helper_facts, field=$.care.verbal_concern)
+    - ref(feature_helper_facts, field=$.care.target_known)
+    - ref(feature_helper_facts, field=$.care.participant_known)
+    - ref(feature_helper_facts, field=$.care.resource_known)
+    - ref(feature_helper_facts, field=$.care.welfare_dimension)
+    - ref(feature_helper_facts, field=$.care.welfare_increase)
+    - ref(feature_helper_facts, field=$.care.causal_link)
+    - ref(feature_helper_facts, field=$.care.net_positive)
+    - ref(feature_helper_facts, field=$.care.choice_preserved)
+    - ref(feature_helper_facts, field=$.care.choice_reduced)
+    - ref(feature_helper_facts, field=$.care.bodily_involvement)
+    - ref(feature_helper_facts, field=$.care.consent_informed)
+    - ref(feature_helper_facts, field=$.care.consent_voluntary)
+    - ref(feature_helper_facts, field=$.care.consent_withdrawn)
+    - ref(feature_helper_facts, field=$.care.boundary_violation)
+    - ref(feature_helper_facts, field=$.care.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - CARE-P-003
+    table_id: DT-CARE-V1
+    rule_group_id: RULEGROUP-CARE-POSITIVE-003
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-P-003
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-P-003
+  status: verified
+- rule_group_id: RULEGROUP-CARE-UNKNOWN-001
+  version: 1
+  feature_id: ATOM-CARE
+  feature_manifest_version: 1
+  decision_table_id: DT-CARE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.support_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.target_known
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - CARE-U-001
+  input_contract_id: RF-CARE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-CARE-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.care.real_event)
+    - ref(feature_helper_facts, field=$.care.self_care_only)
+    - ref(feature_helper_facts, field=$.care.support_event)
+    - ref(feature_helper_facts, field=$.care.verbal_concern)
+    - ref(feature_helper_facts, field=$.care.target_known)
+    - ref(feature_helper_facts, field=$.care.participant_known)
+    - ref(feature_helper_facts, field=$.care.resource_known)
+    - ref(feature_helper_facts, field=$.care.welfare_dimension)
+    - ref(feature_helper_facts, field=$.care.welfare_increase)
+    - ref(feature_helper_facts, field=$.care.causal_link)
+    - ref(feature_helper_facts, field=$.care.net_positive)
+    - ref(feature_helper_facts, field=$.care.choice_preserved)
+    - ref(feature_helper_facts, field=$.care.choice_reduced)
+    - ref(feature_helper_facts, field=$.care.bodily_involvement)
+    - ref(feature_helper_facts, field=$.care.consent_informed)
+    - ref(feature_helper_facts, field=$.care.consent_voluntary)
+    - ref(feature_helper_facts, field=$.care.consent_withdrawn)
+    - ref(feature_helper_facts, field=$.care.boundary_violation)
+    - ref(feature_helper_facts, field=$.care.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - CARE-U-001
+    table_id: DT-CARE-V1
+    rule_group_id: RULEGROUP-CARE-UNKNOWN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-U-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-U-001
+  status: verified
+- rule_group_id: RULEGROUP-CARE-UNKNOWN-002
+  version: 1
+  feature_id: ATOM-CARE
+  feature_manifest_version: 1
+  decision_table_id: DT-CARE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.verbal_concern
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.welfare_dimension
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - CARE-U-002
+  input_contract_id: RF-CARE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-CARE-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.care.real_event)
+    - ref(feature_helper_facts, field=$.care.self_care_only)
+    - ref(feature_helper_facts, field=$.care.support_event)
+    - ref(feature_helper_facts, field=$.care.verbal_concern)
+    - ref(feature_helper_facts, field=$.care.target_known)
+    - ref(feature_helper_facts, field=$.care.participant_known)
+    - ref(feature_helper_facts, field=$.care.resource_known)
+    - ref(feature_helper_facts, field=$.care.welfare_dimension)
+    - ref(feature_helper_facts, field=$.care.welfare_increase)
+    - ref(feature_helper_facts, field=$.care.causal_link)
+    - ref(feature_helper_facts, field=$.care.net_positive)
+    - ref(feature_helper_facts, field=$.care.choice_preserved)
+    - ref(feature_helper_facts, field=$.care.choice_reduced)
+    - ref(feature_helper_facts, field=$.care.bodily_involvement)
+    - ref(feature_helper_facts, field=$.care.consent_informed)
+    - ref(feature_helper_facts, field=$.care.consent_voluntary)
+    - ref(feature_helper_facts, field=$.care.consent_withdrawn)
+    - ref(feature_helper_facts, field=$.care.boundary_violation)
+    - ref(feature_helper_facts, field=$.care.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - CARE-U-002
+    table_id: DT-CARE-V1
+    rule_group_id: RULEGROUP-CARE-UNKNOWN-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-U-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-U-002
+  status: verified
+- rule_group_id: RULEGROUP-CARE-UNKNOWN-003
+  version: 1
+  feature_id: ATOM-CARE
+  feature_manifest_version: 1
+  decision_table_id: DT-CARE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.welfare_dimension
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.causal_link
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - CARE-U-003
+  input_contract_id: RF-CARE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-CARE-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.care.real_event)
+    - ref(feature_helper_facts, field=$.care.self_care_only)
+    - ref(feature_helper_facts, field=$.care.support_event)
+    - ref(feature_helper_facts, field=$.care.verbal_concern)
+    - ref(feature_helper_facts, field=$.care.target_known)
+    - ref(feature_helper_facts, field=$.care.participant_known)
+    - ref(feature_helper_facts, field=$.care.resource_known)
+    - ref(feature_helper_facts, field=$.care.welfare_dimension)
+    - ref(feature_helper_facts, field=$.care.welfare_increase)
+    - ref(feature_helper_facts, field=$.care.causal_link)
+    - ref(feature_helper_facts, field=$.care.net_positive)
+    - ref(feature_helper_facts, field=$.care.choice_preserved)
+    - ref(feature_helper_facts, field=$.care.choice_reduced)
+    - ref(feature_helper_facts, field=$.care.bodily_involvement)
+    - ref(feature_helper_facts, field=$.care.consent_informed)
+    - ref(feature_helper_facts, field=$.care.consent_voluntary)
+    - ref(feature_helper_facts, field=$.care.consent_withdrawn)
+    - ref(feature_helper_facts, field=$.care.boundary_violation)
+    - ref(feature_helper_facts, field=$.care.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - CARE-U-003
+    table_id: DT-CARE-V1
+    rule_group_id: RULEGROUP-CARE-UNKNOWN-003
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-U-003
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-U-003
+  status: verified

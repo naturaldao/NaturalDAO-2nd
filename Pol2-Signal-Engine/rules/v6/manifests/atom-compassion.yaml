@@ -1,0 +1,817 @@
+schema_version: pol2-feature-manifest-v1
+feature_id: ATOM-COMPASSION
+family_id: FAMILY-CARE-COMPASSION
+version: 1
+status: frozen
+owner: Codex
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null
+definition: A real response acknowledges another party's suffering or need and supports that party without exploiting vulnerability
+  or reducing choice.
+not_judged:
+- The depth or authenticity of the responder's inner emotion.
+- Whether the response cures the underlying problem completely.
+- Legal or clinical duties of care.
+boundary_conditions:
+- No observed suffering or need makes the compassion atom not applicable.
+- Subjective distress without an observable acknowledgement or response remains unknown.
+- Exploiting a person's pain or vulnerability is not_present.
+- Missing compassion evidence cannot establish that no response occurred.
+theory_source_refs:
+- anchor_id: TH-ATOM-COMPASSION-001
+  source_id: FAMILY-CARE-COMPASSION
+  stable_anchor: 第1章 1.1; 爱语 2.11
+  status: verified
+theory_quote_refs:
+- quote_ref_id: TH-ATOM-COMPASSION-001-Q1
+  source_id: FAMILY-CARE-COMPASSION
+  anchor_id: TH-ATOM-COMPASSION-001
+  quote_sha256: c879670c1b853b90616837452f3e22b6badd1268c141a3e175ed38caade07477
+  status: verified
+applicability_condition:
+  op: not
+  args:
+  - op: and
+    args:
+    - op: absent
+      args: []
+      fact: compassion.distress_or_need
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.welfare_increase
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.participant_known
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+positive_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.real_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.distress_or_need
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.acknowledgement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.empathetic_response
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.welfare_dimension
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.welfare_increase
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.causal_link
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.net_positive
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.choice_preserved
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.bodily_comfort
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.exploit_distress
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.choice_reduced
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.boundary_violation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.real_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.distress_or_need
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.acknowledgement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.empathetic_response
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.welfare_dimension
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.welfare_increase
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.causal_link
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.net_positive
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.choice_preserved
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.bodily_comfort
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.consent_informed
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.consent_voluntary
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.exploit_distress
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.choice_reduced
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.boundary_violation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.real_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.distress_or_need
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.empathetic_response
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.exploit_distress
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.choice_reduced
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.boundary_violation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+negative_condition:
+  op: or
+  args:
+  - op: exists
+    args: []
+    fact: compassion.exploit_distress
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.harm_outcome
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.choice_reduced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+unknown_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.distress_claim
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.acknowledgement
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.distress_or_need
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.acknowledgement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.support_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.target_known
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.distress_or_need
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.acknowledgement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.welfare_dimension
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.causal_link
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+exception_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: compassion.welfare_increase
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: compassion.harm_outcome
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+out_of_domain_condition:
+  op: and
+  args:
+  - op: absent
+    args: []
+    fact: compassion.participant_known
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: compassion.target_known
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: compassion.distress_or_need
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: compassion.distress_claim
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+feature_valence: positive_support
+state_semantics:
+  present: 'ATOM-COMPASSION present: A real response acknowledges another party''s suffering or need and supports that party
+    without exploiting vulnerability or reducing choice.'
+  not_present: 'ATOM-COMPASSION not_present: the explicit negative or exception path is supported.'
+  unknown: ATOM-COMPASSION is applicable but required facts, evidence, or conflict resolution are incomplete.
+  not_applicable: ATOM-COMPASSION applicability condition is false for this scope.
+  not_covered: ATOM-COMPASSION scope is outside the declared coverage.
+legal_conclusion: none
+review_true_cases:
+- COMPASSION-C-001
+- COMPASSION-D-001
+evaluation_scope_kind: relationship
+evaluation_scope_id_selector: relationship_id
+aggregate_to: case
+cross_segment_policy: same_scope
+required_discourse_relation_types: []
+context_only_allowed_for: []
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: any_present
+empty_set_policy: not_applicable
+required_fact_sets:
+- schema_version: pol2-feature-input-contract-v1
+  fact_set_id: RF-COMPASSION-V1
+  feature_id: ATOM-COMPASSION
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  facts:
+  - fact_id: F-COMPASSION-001
+    selector: ref(feature_helper_facts, field=$.compassion.real_event)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COMPASSION-002
+    selector: ref(feature_helper_facts, field=$.compassion.distress_or_need)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COMPASSION-003
+    selector: ref(feature_helper_facts, field=$.compassion.distress_claim)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COMPASSION-004
+    selector: ref(feature_helper_facts, field=$.compassion.participant_known)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COMPASSION-005
+    selector: ref(feature_helper_facts, field=$.compassion.target_known)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COMPASSION-006
+    selector: ref(feature_helper_facts, field=$.compassion.acknowledgement)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COMPASSION-007
+    selector: ref(feature_helper_facts, field=$.compassion.empathetic_response)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COMPASSION-008
+    selector: ref(feature_helper_facts, field=$.compassion.support_event)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COMPASSION-009
+    selector: ref(feature_helper_facts, field=$.compassion.welfare_dimension)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COMPASSION-010
+    selector: ref(feature_helper_facts, field=$.compassion.welfare_increase)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COMPASSION-011
+    selector: ref(feature_helper_facts, field=$.compassion.causal_link)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COMPASSION-012
+    selector: ref(feature_helper_facts, field=$.compassion.net_positive)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COMPASSION-013
+    selector: ref(feature_helper_facts, field=$.compassion.choice_preserved)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COMPASSION-014
+    selector: ref(feature_helper_facts, field=$.compassion.choice_reduced)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COMPASSION-015
+    selector: ref(feature_helper_facts, field=$.compassion.bodily_comfort)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COMPASSION-016
+    selector: ref(feature_helper_facts, field=$.compassion.consent_informed)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COMPASSION-017
+    selector: ref(feature_helper_facts, field=$.compassion.consent_voluntary)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COMPASSION-018
+    selector: ref(feature_helper_facts, field=$.compassion.boundary_violation)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COMPASSION-019
+    selector: ref(feature_helper_facts, field=$.compassion.exploit_distress)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COMPASSION-020
+    selector: ref(feature_helper_facts, field=$.compassion.harm_outcome)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.relationships.support_event_refs
+    selector: domain_view.relationships.support_event_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+feature_dependencies: []
+decision_table_id: DT-COMPASSION-V1
+row_ids:
+- COMPASSION-NA-001
+- COMPASSION-C-001
+- COMPASSION-P-001
+- COMPASSION-P-002
+- COMPASSION-P-003
+- COMPASSION-N-001
+- COMPASSION-N-002
+- COMPASSION-N-003
+- COMPASSION-U-001
+- COMPASSION-U-002
+- COMPASSION-U-003
+- COMPASSION-D-001
+rule_group_ids:
+- RULEGROUP-COMPASSION-CONFLICT-001
+- RULEGROUP-COMPASSION-NEGATIVE-001
+- RULEGROUP-COMPASSION-NEGATIVE-002
+- RULEGROUP-COMPASSION-NEGATIVE-003
+- RULEGROUP-COMPASSION-NOT_APPLICABLE-001
+- RULEGROUP-COMPASSION-OUT_OF_DOMAIN-001
+- RULEGROUP-COMPASSION-POSITIVE-001
+- RULEGROUP-COMPASSION-POSITIVE-002
+- RULEGROUP-COMPASSION-POSITIVE-003
+- RULEGROUP-COMPASSION-UNKNOWN-001
+- RULEGROUP-COMPASSION-UNKNOWN-002
+- RULEGROUP-COMPASSION-UNKNOWN-003
+fixture_ids:
+- fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-NA-001
+- fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-C-001
+- fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-P-001
+- fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-P-002
+- fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-P-003
+- fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-N-001
+- fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-N-002
+- fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-N-003
+- fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-U-001
+- fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-U-002
+- fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-U-003
+- fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-D-001
+principle_coverage_refs:
+- PC-ATOM-COMPASSION-V1
+implementation_status: verified

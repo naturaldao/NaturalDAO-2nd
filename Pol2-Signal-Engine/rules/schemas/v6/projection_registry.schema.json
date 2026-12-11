@@ -1,0 +1,406 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-v6-projection-registry-v1",
+  "title": "PoL2 v6 Projection Registry",
+  "$ref": "#/$defs/projection_registry",
+  "$defs": {
+    "domain_view_id": {
+      "enum": [
+        "relationships",
+        "harm_rights",
+        "influences",
+        "governance",
+        "ai_roles",
+        "productions",
+        "ecologies",
+        "repairs",
+        "positive_connections"
+      ],
+      "title": "DomainViewId",
+      "type": "string"
+    },
+    "empty_facts_policy": {
+      "additionalProperties": false,
+      "properties": {
+        "trigger": {
+          "title": "Trigger",
+          "type": "boolean"
+        },
+        "view_status": {
+          "enum": [
+            "not_applicable",
+            "unknown"
+          ],
+          "title": "View Status",
+          "type": "string"
+        },
+        "review_required": {
+          "title": "Review Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "trigger",
+        "view_status",
+        "review_required"
+      ],
+      "title": "EmptyFactsPolicy",
+      "type": "object"
+    },
+    "projection_field_rule": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "minLength": 1,
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "rule_version": {
+          "minLength": 1,
+          "title": "Rule Version",
+          "type": "string"
+        },
+        "field_path": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_]*\\.[A-Za-z_][A-Za-z0-9_]*$",
+          "title": "Field Path",
+          "type": "string"
+        },
+        "view_id": {
+          "$ref": "#/$defs/domain_view_id"
+        },
+        "output_type": {
+          "enum": [
+            "string",
+            "integer",
+            "number",
+            "boolean",
+            "enum",
+            "object_ref",
+            "string_set",
+            "integer_set",
+            "enum_set",
+            "object_ref_set",
+            "count",
+            "object",
+            "object_set"
+          ],
+          "title": "Output Type",
+          "type": "string"
+        },
+        "source_selectors": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Selectors",
+          "type": "array"
+        },
+        "required_source_selectors": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Required Source Selectors",
+          "type": "array"
+        },
+        "optional_source_selectors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Optional Source Selectors",
+          "type": "array"
+        },
+        "aggregation_rule": {
+          "enum": [
+            "first_non_null",
+            "all_required_non_null",
+            "set_union",
+            "count_non_null",
+            "none",
+            "explicit_custom"
+          ],
+          "title": "Aggregation Rule",
+          "type": "string"
+        },
+        "missing_policy": {
+          "enum": [
+            "unknown",
+            "not_applicable",
+            "review",
+            "omit",
+            "explicit_custom"
+          ],
+          "title": "Missing Policy",
+          "type": "string"
+        },
+        "conflict_policy": {
+          "enum": [
+            "to_unknown",
+            "review",
+            "priority",
+            "explicit_custom"
+          ],
+          "title": "Conflict Policy",
+          "type": "string"
+        },
+        "known_at_rule": {
+          "enum": [
+            "max_required_known_at",
+            "max_all_known_at",
+            "source_known_at",
+            "explicit_custom"
+          ],
+          "title": "Known At Rule",
+          "type": "string"
+        },
+        "effective_at_rule": {
+          "enum": [
+            "not_applicable",
+            "decision_time_if_effective",
+            "source_effective_at",
+            "explicit_custom"
+          ],
+          "title": "Effective At Rule",
+          "type": "string"
+        },
+        "evidence_selector": {
+          "minLength": 1,
+          "title": "Evidence Selector",
+          "type": "string"
+        },
+        "evidence_selectors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Selectors",
+          "type": "array"
+        },
+        "proof_inclusion": {
+          "enum": [
+            "required",
+            "supporting",
+            "none"
+          ],
+          "title": "Proof Inclusion",
+          "type": "string"
+        },
+        "fingerprint_inclusion": {
+          "enum": [
+            "required",
+            "supporting",
+            "none"
+          ],
+          "title": "Fingerprint Inclusion",
+          "type": "string"
+        },
+        "review_trigger": {
+          "enum": [
+            "never",
+            "missing_required",
+            "conflict",
+            "unknown"
+          ],
+          "title": "Review Trigger",
+          "type": "string"
+        },
+        "review_triggers": {
+          "items": {
+            "enum": [
+              "never",
+              "missing_required",
+              "conflict",
+              "unknown"
+            ]
+          },
+          "title": "Review Triggers",
+          "type": "array"
+        },
+        "source_kind": {
+          "enum": [
+            "selector",
+            "custom_projector"
+          ],
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "custom_handler": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "field_presence": {
+          "enum": [
+            "required",
+            "optional"
+          ],
+          "title": "Field Presence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "field_path",
+        "view_id",
+        "output_type",
+        "source_selectors",
+        "required_source_selectors",
+        "optional_source_selectors",
+        "aggregation_rule",
+        "missing_policy",
+        "conflict_policy",
+        "known_at_rule",
+        "effective_at_rule",
+        "evidence_selector",
+        "proof_inclusion",
+        "fingerprint_inclusion",
+        "review_trigger"
+      ],
+      "title": "ProjectionFieldRule",
+      "type": "object"
+    },
+    "projection_registry": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "minLength": 1,
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "registry_id": {
+          "minLength": 1,
+          "title": "Registry Id",
+          "type": "string"
+        },
+        "contract_version": {
+          "minLength": 1,
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "registry_version": {
+          "minLength": 1,
+          "title": "Registry Version",
+          "type": "string"
+        },
+        "digest_algorithm": {
+          "const": "sha256_canonical_json",
+          "title": "Digest Algorithm",
+          "type": "string"
+        },
+        "status_policies": {
+          "items": {
+            "$ref": "#/$defs/view_status_policy"
+          },
+          "title": "Status Policies",
+          "type": "array"
+        },
+        "views": {
+          "items": {
+            "$ref": "#/$defs/projection_view_definition"
+          },
+          "minItems": 1,
+          "title": "Views",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "registry_id",
+        "contract_version",
+        "registry_version",
+        "digest_algorithm",
+        "status_policies",
+        "views"
+      ],
+      "title": "ProjectionRegistry",
+      "type": "object"
+    },
+    "projection_view_definition": {
+      "additionalProperties": false,
+      "properties": {
+        "view_id": {
+          "$ref": "#/$defs/domain_view_id"
+        },
+        "field_rules": {
+          "items": {
+            "$ref": "#/$defs/projection_field_rule"
+          },
+          "minItems": 1,
+          "title": "Field Rules",
+          "type": "array"
+        },
+        "empty_facts_policy": {
+          "$ref": "#/$defs/empty_facts_policy"
+        },
+        "depends_on_view_ids": {
+          "items": {
+            "$ref": "#/$defs/domain_view_id"
+          },
+          "title": "Depends On View Ids",
+          "type": "array"
+        },
+        "trigger": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "projector": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "view_id",
+        "field_rules",
+        "empty_facts_policy",
+        "depends_on_view_ids"
+      ],
+      "title": "ProjectionViewDefinition",
+      "type": "object"
+    },
+    "view_status": {
+      "enum": [
+        "complete",
+        "partial",
+        "not_applicable",
+        "unknown",
+        "failed"
+      ],
+      "title": "ViewStatus",
+      "type": "string"
+    },
+    "view_status_policy": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/view_status"
+        },
+        "meaning": {
+          "minLength": 1,
+          "title": "Meaning",
+          "type": "string"
+        },
+        "allows_facts": {
+          "title": "Allows Facts",
+          "type": "boolean"
+        },
+        "review_required": {
+          "title": "Review Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status",
+        "meaning",
+        "allows_facts",
+        "review_required"
+      ],
+      "title": "ViewStatusPolicy",
+      "type": "object"
+    }
+  }
+}

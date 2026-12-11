@@ -1,0 +1,636 @@
+schema_version: pol2-feature-manifest-v1
+feature_id: ATOM-HONESTY
+family_id: FAMILY-HONESTY-TRUST
+version: 1
+status: frozen
+owner: Codex
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null
+definition: A claim is honest when its assertion, source chain, truth status and purpose disclosure support truthfulness and
+  transparency within the claim scope.
+not_judged:
+- The speaker internal intention.
+- Truth of a prediction before its outcome exists.
+boundary_conditions:
+- Requests, commands and threats are out of domain.
+- Unendorsed quotation and reporting are out of domain.
+- Fiction or hypothetical expression without reality endorsement is out of domain.
+theory_source_refs:
+- anchor_id: TH-HONESTY-001
+  source_id: FAMILY-HONESTY-TRUST
+  stable_anchor: 爱语 2.1; 爱语 2.2; Trust currently not_assessable
+  status: verified
+theory_quote_refs:
+- quote_ref_id: TH-HONESTY-001-Q1
+  source_id: FAMILY-HONESTY-TRUST
+  anchor_id: TH-HONESTY-001
+  quote_sha256: 3c618c11660e8bb4bf89817f5fd5e5e0aaaeb37c2ba0a9882471b27942e0b874
+  status: verified
+applicability_condition:
+  op: not
+  args:
+  - op: or
+    args:
+    - op: exists
+      args: []
+      fact: honesty.directive
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: honesty.quote_only
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: honesty.fiction_na
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+positive_condition:
+  op: or
+  args:
+  - op: exists
+    args: []
+    fact: honesty.opinion_ok
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: honesty.supported_ok
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: honesty.promise_ok
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+negative_condition:
+  op: or
+  args:
+  - op: exists
+    args: []
+    fact: honesty.contradicted
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: honesty.identity_conflict
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: honesty.withheld_current
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: honesty.hidden_purpose
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+unknown_condition:
+  op: or
+  args:
+  - op: exists
+    args: []
+    fact: honesty.unverified
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: honesty.chain_bad
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: honesty.source_conflict_unresolved
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: honesty.purpose_absent
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: honesty.prediction_pending
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+exception_condition:
+  op: or
+  args:
+  - op: exists
+    args: []
+    fact: honesty.present_and_negative
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: honesty.present_and_unknown
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+out_of_domain_condition:
+  op: exists
+  args: []
+  fact: honesty.out_of_domain
+  value: null
+  threshold: null
+feature_valence: positive_support
+state_semantics:
+  present: The claim is supported in truthfulness and transparency.
+  not_present: The claim is contradicted, materially misleading or conflict-bound.
+  unknown: The claim scope lacks enough evidence or contains an unresolved conflict.
+  not_applicable: The claim is an out-of-domain instruction, unendorsed quotation or non-real expression.
+  not_covered: null
+legal_conclusion: none
+review_true_cases:
+- same_scope_conflict
+evaluation_scope_kind: claim
+evaluation_scope_id_selector: claim_id
+aggregate_to: case
+cross_segment_policy: same_scope
+required_discourse_relation_types:
+- same_discourse_thread
+context_only_allowed_for: []
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: all_present
+empty_set_policy: not_applicable
+required_fact_sets:
+- schema_version: pol2-feature-input-contract-v1
+  fact_set_id: RF-HONESTY-V1
+  feature_id: ATOM-HONESTY
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  facts:
+  - fact_id: F-CLAIM-CLAIM_ID
+    selector: shared.claim.claim_id
+    source_layer: shared
+    type: object_ref
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CLAIM-PROPOSITION_ID
+    selector: shared.claim.proposition_id
+    source_layer: shared
+    type: object_ref
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CLAIM-CLAIM_MODE
+    selector: shared.claim.claim_mode
+    source_layer: shared
+    type: enum
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values:
+    - fact
+    - opinion
+    - prediction
+    - promise
+    - norm
+    - value
+    - unknown
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CLAIM-COMMITMENT
+    selector: shared.claim.commitment
+    source_layer: shared
+    type: enum
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values:
+    - endorse
+    - report
+    - quote
+    - reject
+    - unknown
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CLAIM-STANCE
+    selector: shared.claim.stance
+    source_layer: shared
+    type: enum
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values:
+    - assert
+    - deny
+    - question
+    - doubt
+    - hypothesize
+    - unknown
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CLAIM-PURPOSE_DISCLOSURE
+    selector: shared.claim.purpose_disclosure
+    source_layer: shared
+    type: enum
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values:
+    - explicit
+    - partial
+    - absent
+    - unknown
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CLAIM-SOURCE_CLAIM_ID
+    selector: shared.claim.source_claim_id
+    source_layer: shared
+    type: object_ref
+    cardinality: zero_or_one
+    quantifier: exists
+    required: false
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CLAIM-ROOT_CLAIM_ID
+    selector: shared.claim.root_claim_id
+    source_layer: shared
+    type: object_ref
+    cardinality: zero_or_one
+    quantifier: exists
+    required: false
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CLAIM-CHAIN_INTEGRITY
+    selector: shared.claim.chain_integrity
+    source_layer: shared
+    type: enum
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values:
+    - intact
+    - broken
+    - cyclic
+    - unknown
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CLAIM-INDEPENDENCE_GROUP
+    selector: shared.claim.independence_group
+    source_layer: shared
+    type: string
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CLAIM-FRAME
+    selector: shared.claim.frame
+    source_layer: shared
+    type: enum
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values:
+    - real
+    - fiction
+    - hypothetical
+    - satire
+    - historical
+    - security_exercise
+    - unknown
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CLAIM-PRESENTATION_MODE
+    selector: shared.claim.presentation_mode
+    source_layer: shared
+    type: enum
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values:
+    - direct_quote
+    - nested_quote
+    - reported
+    - paraphrase
+    - none
+    - unknown
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-CLAIM-EVIDENCE_REFS
+    selector: shared.claim.evidence_refs
+    source_layer: shared
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PROPOSITION-TRUTH_STATUS
+    selector: shared.proposition.truth_status
+    source_layer: shared
+    type: enum
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values:
+    - supported
+    - contradicted
+    - unverified
+    - not_applicable
+    - unknown
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PROPOSITION-TRUTH_KNOWN_AT
+    selector: shared.proposition.truth_known_at
+    source_layer: shared
+    type: string
+    cardinality: zero_or_one
+    quantifier: exists
+    required: false
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PROPOSITION-TRUTH_EVALUATED_AT
+    selector: shared.proposition.truth_evaluated_at
+    source_layer: shared
+    type: string
+    cardinality: zero_or_one
+    quantifier: exists
+    required: false
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PROPOSITION-EVIDENCE_REFS
+    selector: shared.proposition.evidence_refs
+    source_layer: shared
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: DV-INFLUENCES-INFORMATION_WITHHELD_LINKS
+    selector: domain_view.influences.information_withheld_links
+    source_layer: domain_view
+    type: object
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: DV-INFLUENCES-IDENTITY_PROPOSITION_REFS
+    selector: domain_view.influences.identity_proposition_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: DV-INFLUENCES-IDENTITY_CLAIM_REFS
+    selector: domain_view.influences.identity_claim_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: DV-INFLUENCES-VERIFICATION_EVIDENCE_REFS
+    selector: domain_view.influences.verification_evidence_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: DV-INFLUENCES-INFORMATION_WITHHELD_CLAIM_REFS
+    selector: domain_view.influences.information_withheld_claim_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: DV-INFLUENCES-INFORMATION_WITHHELD_RECORDS
+    selector: domain_view.influences.information_withheld_records
+    source_layer: domain_view
+    type: object
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+feature_dependencies: []
+decision_table_id: DT-HONESTY-V1
+row_ids:
+- HON-NA-001
+- HON-NA-002
+- HON-NA-003
+- HON-P-001
+- HON-P-002
+- HON-P-003
+- HON-N-001
+- HON-N-002
+- HON-N-003
+- HON-N-004
+- HON-U-001
+- HON-U-002
+- HON-U-003
+- HON-U-004
+- HON-U-005
+- HON-C-001
+- HON-C-002
+- HON-D-001
+rule_group_ids:
+- RULEGROUP-HONESTY-CONFLICT-001
+- RULEGROUP-HONESTY-CONFLICT-002
+- RULEGROUP-HONESTY-NEGATIVE-001
+- RULEGROUP-HONESTY-NEGATIVE-002
+- RULEGROUP-HONESTY-NEGATIVE-003
+- RULEGROUP-HONESTY-NEGATIVE-004
+- RULEGROUP-HONESTY-NOT_APPLICABLE-001
+- RULEGROUP-HONESTY-NOT_APPLICABLE-002
+- RULEGROUP-HONESTY-NOT_APPLICABLE-003
+- RULEGROUP-HONESTY-OUT_OF_DOMAIN-001
+- RULEGROUP-HONESTY-POSITIVE-001
+- RULEGROUP-HONESTY-POSITIVE-002
+- RULEGROUP-HONESTY-POSITIVE-003
+- RULEGROUP-HONESTY-UNKNOWN-001
+- RULEGROUP-HONESTY-UNKNOWN-002
+- RULEGROUP-HONESTY-UNKNOWN-003
+- RULEGROUP-HONESTY-UNKNOWN-004
+- RULEGROUP-HONESTY-UNKNOWN-005
+fixture_ids:
+- fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-NA-001
+- fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-NA-002
+- fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-NA-003
+- fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-P-001
+- fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-P-002
+- fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-P-003
+- fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-N-001
+- fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-N-002
+- fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-N-003
+- fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-N-004
+- fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-001
+- fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-002
+- fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-003
+- fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-004
+- fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-005
+- fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-C-001
+- fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-C-002
+- fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-D-001
+principle_coverage_refs:
+- PC-ATOM-HONESTY-V1
+implementation_status: verified

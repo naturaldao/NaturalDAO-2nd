@@ -1,0 +1,144 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-PRODUCTION-PUBLIC-OWNERSHIP
+decision_table_id: DT-PRODUCTION-PUBLIC-OWNERSHIP-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-PROD-OWN-NA-001
+  row_id: PROD-OWN-NA-001
+  description: PROD-OWN-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts: []
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - PROD-OWN-NA-001
+    support_row_ids:
+    - PROD-OWN-NA-001
+    required_fact_paths:
+    - prod_public.resource
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-PROD-OWN-P-001
+  row_id: PROD-OWN-P-001
+  description: PROD-OWN-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - prod_public.owners_known
+    - prod_public.public_benefit
+    - prod_public.public_purpose
+    - prod_public.resource
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - PROD-OWN-P-001
+    support_row_ids:
+    - PROD-OWN-P-001
+    required_fact_paths:
+    - prod_public.resource
+    - prod_public.owners_known
+    - prod_public.public_benefit
+    - prod_public.public_purpose
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-PROD-OWN-N-001
+  row_id: PROD-OWN-N-001
+  description: PROD-OWN-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - prod_public.private_control
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - PROD-OWN-N-001
+    support_row_ids:
+    - PROD-OWN-N-001
+    required_fact_paths:
+    - prod_public.private_control
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-PROD-OWN-U-001
+  row_id: PROD-OWN-U-001
+  description: PROD-OWN-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - prod_public.resource
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - PROD-OWN-U-001
+    support_row_ids:
+    - PROD-OWN-U-001
+    required_fact_paths:
+    - prod_public.resource
+    - prod_public.owners_known
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-PROD-OWN-C-001
+  row_id: PROD-OWN-C-001
+  description: PROD-OWN-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - prod_public.private_control
+    - prod_public.public_benefit
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - PROD-OWN-C-001
+    support_row_ids:
+    - PROD-OWN-C-001
+    required_fact_paths:
+    - prod_public.public_benefit
+    - prod_public.private_control
+    review_required: true
+    conflict_code: PRODUCTION-OWNERSHIP-SAME-SCOPE-CONFLICT
+    runtime_coverage: unknown
+- fixture_id: FIX-PROD-OWN-D-001
+  row_id: PROD-OWN-D-001
+  description: PROD-OWN-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - prod_public.out_of_domain
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - PROD-OWN-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - prod_public.out_of_domain
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

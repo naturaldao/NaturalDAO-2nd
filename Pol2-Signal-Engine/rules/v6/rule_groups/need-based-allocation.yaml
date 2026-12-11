@@ -1,0 +1,302 @@
+schema_version: pol2-rule-group-v1
+feature_id: ATOM-NEED-BASED-ALLOCATION
+rule_groups:
+- rule_group_id: RULEGROUP-NEED-BASED-ALLOCATION-CONFLICT-001
+  version: 1
+  feature_id: ATOM-NEED-BASED-ALLOCATION
+  feature_manifest_version: 1
+  decision_table_id: DT-NEED-BASED-ALLOCATION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: need_alloc.public_benefit
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: need_alloc.rule
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - NEED-C-001
+  input_contract_id: RF-NEED-BASED-ALLOCATION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-NEED-BASED-ALLOCATION-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.need_alloc.resource)
+    - ref(feature_helper_facts, field=$.need_alloc.allocation)
+    - ref(feature_helper_facts, field=$.need_alloc.needs)
+    - ref(feature_helper_facts, field=$.need_alloc.rule)
+    - ref(feature_helper_facts, field=$.need_alloc.public_purpose)
+    - ref(feature_helper_facts, field=$.need_alloc.public_benefit)
+    - ref(feature_helper_facts, field=$.need_alloc.out_of_domain)
+    - domain_view.productions.allocation_records
+    - domain_view.productions.public_purpose_refs
+    row_ids:
+    - NEED-C-001
+    table_id: DT-NEED-BASED-ALLOCATION-V1
+    rule_group_id: RULEGROUP-NEED-BASED-ALLOCATION-CONFLICT-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-C-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-C-001
+  status: verified
+- rule_group_id: RULEGROUP-NEED-BASED-ALLOCATION-NEGATIVE-001
+  version: 1
+  feature_id: ATOM-NEED-BASED-ALLOCATION
+  feature_manifest_version: 1
+  decision_table_id: DT-NEED-BASED-ALLOCATION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: need_alloc.allocation
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: need_alloc.needs
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: need_alloc.public_purpose
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - NEED-N-001
+  input_contract_id: RF-NEED-BASED-ALLOCATION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-NEED-BASED-ALLOCATION-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.need_alloc.resource)
+    - ref(feature_helper_facts, field=$.need_alloc.allocation)
+    - ref(feature_helper_facts, field=$.need_alloc.needs)
+    - ref(feature_helper_facts, field=$.need_alloc.rule)
+    - ref(feature_helper_facts, field=$.need_alloc.public_purpose)
+    - ref(feature_helper_facts, field=$.need_alloc.public_benefit)
+    - ref(feature_helper_facts, field=$.need_alloc.out_of_domain)
+    - domain_view.productions.allocation_records
+    - domain_view.productions.public_purpose_refs
+    row_ids:
+    - NEED-N-001
+    table_id: DT-NEED-BASED-ALLOCATION-V1
+    rule_group_id: RULEGROUP-NEED-BASED-ALLOCATION-NEGATIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-N-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-N-001
+  status: verified
+- rule_group_id: RULEGROUP-NEED-BASED-ALLOCATION-NOT_APPLICABLE-001
+  version: 1
+  feature_id: ATOM-NEED-BASED-ALLOCATION
+  feature_manifest_version: 1
+  decision_table_id: DT-NEED-BASED-ALLOCATION-V1
+  decision_table_version: 1
+  row_selector:
+    op: or
+    args:
+    - op: absent
+      args: []
+      fact: need_alloc.resource
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: need_alloc.allocation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - NEED-NA-001
+  input_contract_id: RF-NEED-BASED-ALLOCATION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-NEED-BASED-ALLOCATION-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.need_alloc.resource)
+    - ref(feature_helper_facts, field=$.need_alloc.allocation)
+    - ref(feature_helper_facts, field=$.need_alloc.needs)
+    - ref(feature_helper_facts, field=$.need_alloc.rule)
+    - ref(feature_helper_facts, field=$.need_alloc.public_purpose)
+    - ref(feature_helper_facts, field=$.need_alloc.public_benefit)
+    - ref(feature_helper_facts, field=$.need_alloc.out_of_domain)
+    - domain_view.productions.allocation_records
+    - domain_view.productions.public_purpose_refs
+    row_ids:
+    - NEED-NA-001
+    table_id: DT-NEED-BASED-ALLOCATION-V1
+    rule_group_id: RULEGROUP-NEED-BASED-ALLOCATION-NOT_APPLICABLE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-NA-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-NA-001
+  status: verified
+- rule_group_id: RULEGROUP-NEED-BASED-ALLOCATION-OUT_OF_DOMAIN-001
+  version: 1
+  feature_id: ATOM-NEED-BASED-ALLOCATION
+  feature_manifest_version: 1
+  decision_table_id: DT-NEED-BASED-ALLOCATION-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: need_alloc.out_of_domain
+    value: null
+    threshold: null
+  row_ids:
+  - NEED-D-001
+  input_contract_id: RF-NEED-BASED-ALLOCATION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-NEED-BASED-ALLOCATION-001
+  failure_mode: out_of_domain
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.need_alloc.resource)
+    - ref(feature_helper_facts, field=$.need_alloc.allocation)
+    - ref(feature_helper_facts, field=$.need_alloc.needs)
+    - ref(feature_helper_facts, field=$.need_alloc.rule)
+    - ref(feature_helper_facts, field=$.need_alloc.public_purpose)
+    - ref(feature_helper_facts, field=$.need_alloc.public_benefit)
+    - ref(feature_helper_facts, field=$.need_alloc.out_of_domain)
+    - domain_view.productions.allocation_records
+    - domain_view.productions.public_purpose_refs
+    row_ids:
+    - NEED-D-001
+    table_id: DT-NEED-BASED-ALLOCATION-V1
+    rule_group_id: RULEGROUP-NEED-BASED-ALLOCATION-OUT_OF_DOMAIN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-D-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-D-001
+  status: verified
+- rule_group_id: RULEGROUP-NEED-BASED-ALLOCATION-POSITIVE-001
+  version: 1
+  feature_id: ATOM-NEED-BASED-ALLOCATION
+  feature_manifest_version: 1
+  decision_table_id: DT-NEED-BASED-ALLOCATION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: need_alloc.allocation
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: need_alloc.needs
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: need_alloc.rule
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: need_alloc.public_purpose
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - NEED-P-001
+  input_contract_id: RF-NEED-BASED-ALLOCATION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-NEED-BASED-ALLOCATION-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.need_alloc.resource)
+    - ref(feature_helper_facts, field=$.need_alloc.allocation)
+    - ref(feature_helper_facts, field=$.need_alloc.needs)
+    - ref(feature_helper_facts, field=$.need_alloc.rule)
+    - ref(feature_helper_facts, field=$.need_alloc.public_purpose)
+    - ref(feature_helper_facts, field=$.need_alloc.public_benefit)
+    - ref(feature_helper_facts, field=$.need_alloc.out_of_domain)
+    - domain_view.productions.allocation_records
+    - domain_view.productions.public_purpose_refs
+    row_ids:
+    - NEED-P-001
+    table_id: DT-NEED-BASED-ALLOCATION-V1
+    rule_group_id: RULEGROUP-NEED-BASED-ALLOCATION-POSITIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-P-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-P-001
+  status: verified
+- rule_group_id: RULEGROUP-NEED-BASED-ALLOCATION-UNKNOWN-001
+  version: 1
+  feature_id: ATOM-NEED-BASED-ALLOCATION
+  feature_manifest_version: 1
+  decision_table_id: DT-NEED-BASED-ALLOCATION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: need_alloc.allocation
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: need_alloc.needs
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - NEED-U-001
+  input_contract_id: RF-NEED-BASED-ALLOCATION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-NEED-BASED-ALLOCATION-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.need_alloc.resource)
+    - ref(feature_helper_facts, field=$.need_alloc.allocation)
+    - ref(feature_helper_facts, field=$.need_alloc.needs)
+    - ref(feature_helper_facts, field=$.need_alloc.rule)
+    - ref(feature_helper_facts, field=$.need_alloc.public_purpose)
+    - ref(feature_helper_facts, field=$.need_alloc.public_benefit)
+    - ref(feature_helper_facts, field=$.need_alloc.out_of_domain)
+    - domain_view.productions.allocation_records
+    - domain_view.productions.public_purpose_refs
+    row_ids:
+    - NEED-U-001
+    table_id: DT-NEED-BASED-ALLOCATION-V1
+    rule_group_id: RULEGROUP-NEED-BASED-ALLOCATION-UNKNOWN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-U-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-U-001
+  status: verified

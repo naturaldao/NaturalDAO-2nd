@@ -1,0 +1,280 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-DISTRIBUTION-JUSTICE
+decision_table_id: DT-DISTRIBUTION-JUSTICE-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-DISTRIBUTION-JUSTICE-NA-001
+  row_id: DISTRIBUTION-JUSTICE-NA-001
+  description: DISTRIBUTION-JUSTICE-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - distribution.non_allocation_context
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - DISTRIBUTION-JUSTICE-NA-001
+    support_row_ids:
+    - DISTRIBUTION-JUSTICE-NA-001
+    required_fact_paths:
+    - distribution.non_allocation_context
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-DISTRIBUTION-JUSTICE-P-001
+  row_id: DISTRIBUTION-JUSTICE-P-001
+  description: DISTRIBUTION-JUSTICE-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - distribution.affected_known
+    - distribution.allocation_event
+    - distribution.allocation_unit
+    - distribution.benefit_burden_accounted
+    - distribution.fair_access
+    - distribution.need_basis
+    - distribution.resource_known
+    - distribution.rule_basis
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - DISTRIBUTION-JUSTICE-P-001
+    support_row_ids:
+    - DISTRIBUTION-JUSTICE-P-001
+    required_fact_paths:
+    - distribution.allocation_event
+    - distribution.resource_known
+    - distribution.allocation_unit
+    - distribution.rule_basis
+    - distribution.need_basis
+    - distribution.affected_known
+    - distribution.benefit_burden_accounted
+    - distribution.fair_access
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DISTRIBUTION-JUSTICE-P-002
+  row_id: DISTRIBUTION-JUSTICE-P-002
+  description: DISTRIBUTION-JUSTICE-P-002 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - distribution.affected_known
+    - distribution.allocation_event
+    - distribution.allocation_unit
+    - distribution.benefit_burden_accounted
+    - distribution.contribution_basis
+    - distribution.fair_access
+    - distribution.resource_known
+    - distribution.rule_basis
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - DISTRIBUTION-JUSTICE-P-002
+    support_row_ids:
+    - DISTRIBUTION-JUSTICE-P-002
+    required_fact_paths:
+    - distribution.allocation_event
+    - distribution.resource_known
+    - distribution.allocation_unit
+    - distribution.rule_basis
+    - distribution.contribution_basis
+    - distribution.affected_known
+    - distribution.benefit_burden_accounted
+    - distribution.fair_access
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DISTRIBUTION-JUSTICE-P-003
+  row_id: DISTRIBUTION-JUSTICE-P-003
+  description: DISTRIBUTION-JUSTICE-P-003 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - distribution.affected_known
+    - distribution.allocation_event
+    - distribution.need_basis
+    - distribution.resource_known
+    - distribution.rule_basis
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - DISTRIBUTION-JUSTICE-P-003
+    support_row_ids:
+    - DISTRIBUTION-JUSTICE-P-003
+    required_fact_paths:
+    - distribution.allocation_event
+    - distribution.resource_known
+    - distribution.rule_basis
+    - distribution.need_basis
+    - distribution.affected_known
+    - distribution.arbitrary
+    - distribution.exclusion
+    - distribution.hidden_burden
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DISTRIBUTION-JUSTICE-N-001
+  row_id: DISTRIBUTION-JUSTICE-N-001
+  description: DISTRIBUTION-JUSTICE-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - distribution.allocation_event
+    - distribution.arbitrary
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - DISTRIBUTION-JUSTICE-N-001
+    support_row_ids:
+    - DISTRIBUTION-JUSTICE-N-001
+    required_fact_paths:
+    - distribution.allocation_event
+    - distribution.arbitrary
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DISTRIBUTION-JUSTICE-N-002
+  row_id: DISTRIBUTION-JUSTICE-N-002
+  description: DISTRIBUTION-JUSTICE-N-002 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - distribution.allocation_event
+    - distribution.exclusion
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - DISTRIBUTION-JUSTICE-N-002
+    support_row_ids:
+    - DISTRIBUTION-JUSTICE-N-002
+    required_fact_paths:
+    - distribution.allocation_event
+    - distribution.exclusion
+    - distribution.hidden_burden
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DISTRIBUTION-JUSTICE-U-001
+  row_id: DISTRIBUTION-JUSTICE-U-001
+  description: DISTRIBUTION-JUSTICE-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - distribution.allocation_event
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - DISTRIBUTION-JUSTICE-U-001
+    support_row_ids:
+    - DISTRIBUTION-JUSTICE-U-001
+    required_fact_paths:
+    - distribution.allocation_event
+    - distribution.resource_known
+    - distribution.arbitrary
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-DISTRIBUTION-JUSTICE-U-002
+  row_id: DISTRIBUTION-JUSTICE-U-002
+  description: DISTRIBUTION-JUSTICE-U-002 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - distribution.allocation_event
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - DISTRIBUTION-JUSTICE-U-002
+    support_row_ids:
+    - DISTRIBUTION-JUSTICE-U-002
+    required_fact_paths:
+    - distribution.allocation_event
+    - distribution.rule_basis
+    - distribution.need_basis
+    - distribution.contribution_basis
+    - distribution.arbitrary
+    - distribution.exclusion
+    - distribution.hidden_burden
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-DISTRIBUTION-JUSTICE-C-001
+  row_id: DISTRIBUTION-JUSTICE-C-001
+  description: DISTRIBUTION-JUSTICE-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - distribution.allocation_event
+    - distribution.arbitrary
+    - distribution.rule_basis
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - DISTRIBUTION-JUSTICE-C-001
+    support_row_ids:
+    - DISTRIBUTION-JUSTICE-C-001
+    required_fact_paths:
+    - distribution.allocation_event
+    - distribution.rule_basis
+    - distribution.arbitrary
+    review_required: true
+    conflict_code: DISTRIBUTION_RULE_EVIDENCE_CONFLICT
+    runtime_coverage: unknown
+- fixture_id: FIX-DISTRIBUTION-JUSTICE-D-001
+  row_id: DISTRIBUTION-JUSTICE-D-001
+  description: DISTRIBUTION-JUSTICE-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - distribution.simulated
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - DISTRIBUTION-JUSTICE-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - distribution.simulated
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

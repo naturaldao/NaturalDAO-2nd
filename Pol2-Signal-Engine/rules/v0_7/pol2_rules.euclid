@@ -1,0 +1,20 @@
+case_type($case, absent) IF relation_presence($case, present) AND response_presence($case, none) AND interference($case, noise) # rule: POL2-ABSENT-001
+case_type($case, absent) IF relation_presence($case, present) AND response_presence($case, none) AND interference($case, illness) # rule: POL2-ABSENT-002
+case_type($case, absent) IF relation_presence($case, present) AND response_presence($case, none) AND interference($case, misunderstanding) # rule: POL2-ABSENT-003
+case_type($case, absent) IF relation_presence($case, present) AND response_presence($case, none) # rule: POL2-ABSENT-001
+case_type($case, hate2_signal) IF relation_presence($case, present) AND exclusive_control($case, present) # rule: POL2-STATE-005
+case_type($case, hate2_signal) IF relation_presence($case, present) AND coercive_control($case, present) # rule: POL2-STATE-006
+case_type($case, hate2_signal) IF relation_presence($case, present) AND coercive_control($case, present) AND autonomy_restriction($case, present) # rule: POL2-STATE-002
+case_type($case, hate2_signal) IF relation_presence($case, present) AND autonomy_restriction($case, present) # rule: POL2-STATE-002
+case_type($case, hate2_signal) IF relation_presence($case, present) AND exclusive_control($case, present) AND coercive_control($case, present) # rule: POL2-STATE-003
+case_type($case, hate2_signal) IF relation_presence($case, present) AND exploitative_exchange($case, present) # rule: POL2-STATE-004
+case_type($case, love2_signal) IF relation_presence($case, present) AND mutual_benefit($case, present) AND care_expression($case, present) AND coercive_control($case, not_present) AND autonomy_restriction($case, not_present) # rule: POL2-STATE-001
+case_type($case, love2_signal) IF relation_presence($case, present) AND public_mutuality($case, present) AND care_expression($case, present) AND respect($case, present) AND honesty($case, present) AND coercive_control($case, not_present) AND autonomy_restriction($case, not_present) # rule: POL2-STATE-007
+case_type($case, love2_signal) IF relation_presence($case, present) AND mutual_benefit($case, present) AND utterance($utterance, $case) AND event($event, $utterance) AND power($event, $actor, $target, equal) # rule: POL2-STATE-001
+case_type($case, love2_signal) IF relation_presence($case, present) AND respect($case, present) AND utterance($utterance, $case) AND event($event, $utterance) AND power($event, $actor, $target, equal) # rule: POL2-STATE-001
+case_type($case, love2_signal) IF relation_presence($case, present) AND utterance($utterance, $case) AND event($event, $utterance) AND consent($event, $actor, present) AND consent($event, $target, present) AND choice_impact($event, $actor, preserve) AND choice_impact($event, $target, preserve) AND power($event, $actor, $target, equal) # rule: POL2-STATE-001
+case_type($case, love2_signal) IF relation_presence($case, present) AND public_mutual_benefit_claim($case, present) # rule: POL2-STATE-001
+case_type($case, unknown) IF relation_presence($case, present) AND coercive_control($case, present) AND autonomy_restriction($case, not_present) # rule: POL2-CONFLICT-AUTONOMY-001
+case_type($case, unknown) IF relation_presence($case, present) AND coercive_control($case, present) AND coercive_control($case, not_present) # rule: POL2-CONFLICT-AUTONOMY-001
+case_type($case, unknown) IF relation_presence($case, present) AND mixed_evidence($case, present) # rule: POL2-UNKNOWN-MIXED-001
+case_type($case, unknown) IF coverage_gap($case, present) # rule: POL2-UNKNOWN-COVERAGE-001

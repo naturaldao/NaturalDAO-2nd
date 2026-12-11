@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-v6-feature-semantics-bundle-v1",
+  "title": "PoL2 v6 Program Feature Semantics Bundle",
+  "$ref": "#/$defs/feature_semantics_bundle",
+  "$defs": {
+    "causal_binding_record": {
+      "additionalProperties": false,
+      "properties": {
+        "edge_id": {
+          "minLength": 1,
+          "title": "Edge Id",
+          "type": "string"
+        },
+        "from_ref": {
+          "$ref": "#/$defs/final_object_ref"
+        },
+        "to_ref": {
+          "$ref": "#/$defs/final_object_ref"
+        },
+        "causal_basis": {
+          "minLength": 1,
+          "title": "Causal Basis",
+          "type": "string"
+        },
+        "causal_strength": {
+          "minLength": 1,
+          "title": "Causal Strength",
+          "type": "string"
+        },
+        "known_at": {
+          "format": "date-time",
+          "title": "Known At",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "edge_id",
+        "from_ref",
+        "to_ref",
+        "causal_basis",
+        "causal_strength",
+        "known_at",
+        "evidence_refs"
+      ],
+      "title": "CausalBindingRecord",
+      "type": "object"
+    },
+    "claim_semantics_record": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "minLength": 1,
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "information_withheld_links": {
+          "items": {
+            "$ref": "#/$defs/information_withheld_link"
+          },
+          "title": "Information Withheld Links",
+          "type": "array"
+        },
+        "identity_proposition_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Identity Proposition Refs",
+          "type": "array"
+        },
+        "identity_claim_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Identity Claim Refs",
+          "type": "array"
+        },
+        "verification_evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Verification Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claim_id",
+        "information_withheld_links",
+        "identity_proposition_refs",
+        "identity_claim_refs",
+        "verification_evidence_refs"
+      ],
+      "title": "ClaimSemanticsRecord",
+      "type": "object"
+    },
+    "defense_context": {
+      "additionalProperties": false,
+      "properties": {
+        "defense_context_id": {
+          "minLength": 1,
+          "title": "Defense Context Id",
+          "type": "string"
+        },
+        "event_id": {
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "threat_event_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Threat Event Refs",
+          "type": "array"
+        },
+        "protective_intent_claim_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Protective Intent Claim Refs",
+          "type": "array"
+        },
+        "response_event_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Response Event Refs",
+          "type": "array"
+        },
+        "necessity_evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Necessity Evidence Refs",
+          "type": "array"
+        },
+        "proportionality_evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Proportionality Evidence Refs",
+          "type": "array"
+        },
+        "external_standard_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "External Standard Refs",
+          "type": "array"
+        },
+        "first_visible_at": {
+          "format": "date-time",
+          "title": "First Visible At",
+          "type": "string"
+        },
+        "closed_at": {
+          "format": "date-time",
+          "title": "Closed At",
+          "type": "string"
+        },
+        "known_at": {
+          "format": "date-time",
+          "title": "Known At",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "field_evidence": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Field Evidence",
+          "type": "object"
+        },
+        "provenance": {
+          "additionalProperties": true,
+          "title": "Provenance",
+          "type": "object"
+        }
+      },
+      "required": [
+        "defense_context_id",
+        "event_id",
+        "threat_event_refs",
+        "protective_intent_claim_refs",
+        "response_event_refs",
+        "necessity_evidence_refs",
+        "proportionality_evidence_refs",
+        "external_standard_refs",
+        "first_visible_at",
+        "closed_at",
+        "known_at",
+        "evidence_refs",
+        "provenance"
+      ],
+      "title": "DefenseContext",
+      "type": "object"
+    },
+    "feature_semantics_bundle": {
+      "additionalProperties": false,
+      "properties": {
+        "claims": {
+          "items": {
+            "$ref": "#/$defs/claim_semantics_record"
+          },
+          "title": "Claims",
+          "type": "array"
+        },
+        "outcomes": {
+          "items": {
+            "$ref": "#/$defs/outcome_semantics_record"
+          },
+          "title": "Outcomes",
+          "type": "array"
+        },
+        "defense_contexts": {
+          "items": {
+            "$ref": "#/$defs/defense_context"
+          },
+          "title": "Defense Contexts",
+          "type": "array"
+        },
+        "causal_edges": {
+          "items": {
+            "$ref": "#/$defs/causal_binding_record"
+          },
+          "title": "Causal Edges",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claims",
+        "outcomes",
+        "defense_contexts",
+        "causal_edges"
+      ],
+      "title": "FeatureSemanticsBundle",
+      "type": "object"
+    },
+    "final_object_ref": {
+      "additionalProperties": false,
+      "properties": {
+        "ref_kind": {
+          "$ref": "#/$defs/ref_kind"
+        },
+        "object_ref": {
+          "title": "Object Ref",
+          "type": "string"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Role"
+        }
+      },
+      "required": [
+        "ref_kind",
+        "object_ref"
+      ],
+      "title": "FinalObjectRef",
+      "type": "object"
+    },
+    "information_withheld_link": {
+      "additionalProperties": false,
+      "properties": {
+        "link_id": {
+          "minLength": 1,
+          "title": "Link Id",
+          "type": "string"
+        },
+        "claim_ref": {
+          "minLength": 1,
+          "title": "Claim Ref",
+          "type": "string"
+        },
+        "withheld_proposition_ref": {
+          "minLength": 1,
+          "title": "Withheld Proposition Ref",
+          "type": "string"
+        },
+        "known_at": {
+          "format": "date-time",
+          "title": "Known At",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "link_id",
+        "claim_ref",
+        "withheld_proposition_ref",
+        "known_at",
+        "evidence_refs"
+      ],
+      "title": "InformationWithheldLink",
+      "type": "object"
+    },
+    "outcome_semantics_record": {
+      "additionalProperties": false,
+      "properties": {
+        "outcome_id": {
+          "minLength": 1,
+          "title": "Outcome Id",
+          "type": "string"
+        },
+        "baseline_evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Baseline Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "outcome_id",
+        "baseline_evidence_refs"
+      ],
+      "title": "OutcomeSemanticsRecord",
+      "type": "object"
+    },
+    "ref_kind": {
+      "enum": [
+        "entity",
+        "resource",
+        "proposition",
+        "event",
+        "outcome",
+        "claim",
+        "consent",
+        "authorization",
+        "condition",
+        "edge",
+        "other"
+      ],
+      "title": "RefKind",
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,917 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-v6-derived-facts-v1",
+  "title": "PoL2 v6 Derived Facts",
+  "$defs": {
+    "closure": {
+      "enum": [
+        "closed",
+        "open",
+        "unknown"
+      ],
+      "title": "Closure",
+      "type": "string"
+    },
+    "condition_evaluation_basis": {
+      "enum": [
+        "action_time",
+        "decision_time",
+        "retrospective",
+        "unknown"
+      ],
+      "title": "ConditionEvaluationBasis",
+      "type": "string"
+    },
+    "consent_intersection_result": {
+      "enum": [
+        "allowed",
+        "partial",
+        "denied",
+        "unknown"
+      ],
+      "title": "ConsentIntersectionResult",
+      "type": "string"
+    },
+    "consent_quality_fact": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_id": {
+          "minLength": 1,
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "first_visible_at": {
+          "format": "date-time",
+          "title": "First Visible At",
+          "type": "string"
+        },
+        "closed_at": {
+          "format": "date-time",
+          "title": "Closed At",
+          "type": "string"
+        },
+        "known_at": {
+          "format": "date-time",
+          "title": "Known At",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "derivation_version": {
+          "minLength": 1,
+          "title": "Derivation Version",
+          "type": "string"
+        },
+        "fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Fingerprint",
+          "type": "string"
+        },
+        "consent_id": {
+          "minLength": 1,
+          "title": "Consent Id",
+          "type": "string"
+        },
+        "status_history": {
+          "items": {
+            "$ref": "#/$defs/consent_status_history"
+          },
+          "title": "Status History",
+          "type": "array"
+        },
+        "informed": {
+          "enum": [
+            "informed",
+            "partial",
+            "uninformed",
+            "unknown"
+          ],
+          "title": "Informed",
+          "type": "string"
+        },
+        "voluntary": {
+          "enum": [
+            "voluntary",
+            "coerced",
+            "unknown"
+          ],
+          "title": "Voluntary",
+          "type": "string"
+        },
+        "specificity": {
+          "enum": [
+            "specific",
+            "broad",
+            "unknown"
+          ],
+          "title": "Specificity",
+          "type": "string"
+        },
+        "applicable_member_refs": {
+          "$ref": "#/$defs/member_set"
+        }
+      },
+      "required": [
+        "fact_id",
+        "first_visible_at",
+        "closed_at",
+        "known_at",
+        "evidence_refs",
+        "derivation_version",
+        "fingerprint",
+        "consent_id",
+        "status_history",
+        "informed",
+        "voluntary",
+        "specificity",
+        "applicable_member_refs"
+      ],
+      "title": "ConsentQualityFact",
+      "type": "object"
+    },
+    "consent_status": {
+      "enum": [
+        "active",
+        "withdrawn",
+        "expired",
+        "not_yet_valid",
+        "superseded",
+        "unknown"
+      ],
+      "title": "ConsentStatus",
+      "type": "string"
+    },
+    "consent_status_history": {
+      "additionalProperties": false,
+      "properties": {
+        "member_ref": {
+          "$ref": "#/$defs/final_object_ref"
+        },
+        "status": {
+          "$ref": "#/$defs/consent_status"
+        },
+        "effective_at": {
+          "format": "date-time",
+          "title": "Effective At",
+          "type": "string"
+        },
+        "known_at": {
+          "format": "date-time",
+          "title": "Known At",
+          "type": "string"
+        },
+        "event_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Event Id"
+        },
+        "permission_scope_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Permission Scope Id"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "member_ref",
+        "status",
+        "effective_at",
+        "known_at",
+        "event_id",
+        "permission_scope_id",
+        "reason"
+      ],
+      "title": "ConsentStatusHistory",
+      "type": "object"
+    },
+    "final_object_ref": {
+      "additionalProperties": false,
+      "properties": {
+        "ref_kind": {
+          "$ref": "#/$defs/ref_kind"
+        },
+        "object_ref": {
+          "title": "Object Ref",
+          "type": "string"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Role"
+        }
+      },
+      "required": [
+        "ref_kind",
+        "object_ref"
+      ],
+      "title": "FinalObjectRef",
+      "type": "object"
+    },
+    "member_quantifier": {
+      "enum": [
+        "all",
+        "some",
+        "none",
+        "exact",
+        "unknown"
+      ],
+      "title": "MemberQuantifier",
+      "type": "string"
+    },
+    "member_ref": {
+      "additionalProperties": false,
+      "properties": {
+        "ref_kind": {
+          "$ref": "#/$defs/ref_kind"
+        },
+        "object_ref": {
+          "minLength": 1,
+          "title": "Object Ref",
+          "type": "string"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Role"
+        },
+        "qualifier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Qualifier"
+        }
+      },
+      "required": [
+        "ref_kind",
+        "object_ref"
+      ],
+      "title": "MemberRef",
+      "type": "object"
+    },
+    "member_set": {
+      "additionalProperties": false,
+      "properties": {
+        "known": {
+          "items": {
+            "$ref": "#/$defs/member_ref"
+          },
+          "title": "Known",
+          "type": "array"
+        },
+        "unknown_members": {
+          "items": {
+            "$ref": "#/$defs/unknown_member"
+          },
+          "title": "Unknown Members",
+          "type": "array"
+        },
+        "closure": {
+          "$ref": "#/$defs/closure"
+        },
+        "quantifier": {
+          "$ref": "#/$defs/member_quantifier"
+        }
+      },
+      "required": [
+        "closure",
+        "quantifier"
+      ],
+      "title": "MemberSet",
+      "type": "object"
+    },
+    "membership_fact": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_id": {
+          "minLength": 1,
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "first_visible_at": {
+          "format": "date-time",
+          "title": "First Visible At",
+          "type": "string"
+        },
+        "closed_at": {
+          "format": "date-time",
+          "title": "Closed At",
+          "type": "string"
+        },
+        "known_at": {
+          "format": "date-time",
+          "title": "Known At",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "derivation_version": {
+          "minLength": 1,
+          "title": "Derivation Version",
+          "type": "string"
+        },
+        "fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Fingerprint",
+          "type": "string"
+        },
+        "membership_id": {
+          "minLength": 1,
+          "title": "Membership Id",
+          "type": "string"
+        },
+        "current_status": {
+          "$ref": "#/$defs/membership_status"
+        },
+        "status_history": {
+          "items": {
+            "$ref": "#/$defs/membership_status_history"
+          },
+          "title": "Status History",
+          "type": "array"
+        }
+      },
+      "required": [
+        "fact_id",
+        "first_visible_at",
+        "closed_at",
+        "known_at",
+        "evidence_refs",
+        "derivation_version",
+        "fingerprint",
+        "membership_id",
+        "current_status",
+        "status_history"
+      ],
+      "title": "MembershipFact",
+      "type": "object"
+    },
+    "membership_status": {
+      "enum": [
+        "pending",
+        "active",
+        "suspended",
+        "exited",
+        "expelled",
+        "unknown"
+      ],
+      "title": "MembershipStatus",
+      "type": "string"
+    },
+    "membership_status_history": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/membership_status"
+        },
+        "effective_at": {
+          "format": "date-time",
+          "title": "Effective At",
+          "type": "string"
+        },
+        "known_at": {
+          "format": "date-time",
+          "title": "Known At",
+          "type": "string"
+        },
+        "event_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Event Ref"
+        }
+      },
+      "required": [
+        "status",
+        "effective_at",
+        "known_at",
+        "event_ref"
+      ],
+      "title": "MembershipStatusHistory",
+      "type": "object"
+    },
+    "ownership_fact": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_id": {
+          "minLength": 1,
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "first_visible_at": {
+          "format": "date-time",
+          "title": "First Visible At",
+          "type": "string"
+        },
+        "closed_at": {
+          "format": "date-time",
+          "title": "Closed At",
+          "type": "string"
+        },
+        "known_at": {
+          "format": "date-time",
+          "title": "Known At",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "derivation_version": {
+          "minLength": 1,
+          "title": "Derivation Version",
+          "type": "string"
+        },
+        "fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Fingerprint",
+          "type": "string"
+        },
+        "subject_ref": {
+          "$ref": "#/$defs/final_object_ref"
+        },
+        "resource_ref": {
+          "$ref": "#/$defs/final_object_ref"
+        },
+        "right_kind": {
+          "enum": [
+            "ownership",
+            "control",
+            "access",
+            "use",
+            "transfer",
+            "unknown"
+          ],
+          "title": "Right Kind",
+          "type": "string"
+        },
+        "member_set": {
+          "$ref": "#/$defs/member_set"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Valid To"
+        }
+      },
+      "required": [
+        "fact_id",
+        "first_visible_at",
+        "closed_at",
+        "known_at",
+        "evidence_refs",
+        "derivation_version",
+        "fingerprint",
+        "subject_ref",
+        "resource_ref",
+        "right_kind",
+        "member_set",
+        "valid_from",
+        "valid_to"
+      ],
+      "title": "OwnershipFact",
+      "type": "object"
+    },
+    "permission_scope_evaluation_fact": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_id": {
+          "minLength": 1,
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "first_visible_at": {
+          "format": "date-time",
+          "title": "First Visible At",
+          "type": "string"
+        },
+        "closed_at": {
+          "format": "date-time",
+          "title": "Closed At",
+          "type": "string"
+        },
+        "known_at": {
+          "format": "date-time",
+          "title": "Known At",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "derivation_version": {
+          "minLength": 1,
+          "title": "Derivation Version",
+          "type": "string"
+        },
+        "fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Fingerprint",
+          "type": "string"
+        },
+        "permission_scope_evaluation_id": {
+          "minLength": 1,
+          "title": "Permission Scope Evaluation Id",
+          "type": "string"
+        },
+        "event_id": {
+          "minLength": 1,
+          "title": "Event Id",
+          "type": "string"
+        },
+        "grant_id": {
+          "minLength": 1,
+          "title": "Grant Id",
+          "type": "string"
+        },
+        "per_member_results": {
+          "items": {
+            "$ref": "#/$defs/permission_scope_member_evaluation"
+          },
+          "title": "Per Member Results",
+          "type": "array"
+        },
+        "consent_intersection_result": {
+          "$ref": "#/$defs/consent_intersection_result"
+        },
+        "result": {
+          "$ref": "#/$defs/permission_scope_evaluation_result"
+        },
+        "failure_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Failure Reason"
+        },
+        "evaluation_basis": {
+          "$ref": "#/$defs/condition_evaluation_basis"
+        },
+        "decision_time": {
+          "format": "date-time",
+          "title": "Decision Time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fact_id",
+        "first_visible_at",
+        "closed_at",
+        "known_at",
+        "evidence_refs",
+        "derivation_version",
+        "fingerprint",
+        "permission_scope_evaluation_id",
+        "event_id",
+        "grant_id",
+        "per_member_results",
+        "consent_intersection_result",
+        "result",
+        "failure_reason",
+        "evaluation_basis",
+        "decision_time"
+      ],
+      "title": "PermissionScopeEvaluationFact",
+      "type": "object"
+    },
+    "permission_scope_evaluation_result": {
+      "enum": [
+        "authorized",
+        "unauthorized",
+        "unknown",
+        "not_applicable"
+      ],
+      "title": "PermissionScopeEvaluationResult",
+      "type": "string"
+    },
+    "permission_scope_member_evaluation": {
+      "additionalProperties": false,
+      "properties": {
+        "member_ref": {
+          "$ref": "#/$defs/final_object_ref"
+        },
+        "grantee_match": {
+          "$ref": "#/$defs/scope_match_status"
+        },
+        "consent_intersection_result": {
+          "$ref": "#/$defs/consent_intersection_result"
+        },
+        "result": {
+          "$ref": "#/$defs/permission_scope_evaluation_result"
+        }
+      },
+      "required": [
+        "member_ref",
+        "grantee_match",
+        "consent_intersection_result",
+        "result"
+      ],
+      "title": "PermissionScopeMemberEvaluation",
+      "type": "object"
+    },
+    "ref_kind": {
+      "enum": [
+        "entity",
+        "resource",
+        "proposition",
+        "event",
+        "outcome",
+        "claim",
+        "consent",
+        "authorization",
+        "condition",
+        "edge",
+        "other"
+      ],
+      "title": "RefKind",
+      "type": "string"
+    },
+    "scope_match_status": {
+      "enum": [
+        "match",
+        "partial",
+        "mismatch",
+        "unknown",
+        "not_applicable"
+      ],
+      "title": "ScopeMatchStatus",
+      "type": "string"
+    },
+    "unknown_member": {
+      "additionalProperties": false,
+      "properties": {
+        "unknown_member_id": {
+          "minLength": 1,
+          "title": "Unknown Member Id",
+          "type": "string"
+        },
+        "kind_hint": {
+          "enum": [
+            "entity",
+            "resource",
+            "proposition",
+            "event",
+            "claim",
+            "other",
+            "unknown"
+          ],
+          "title": "Kind Hint",
+          "type": "string"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Role"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "count": {
+          "$ref": "#/$defs/unknown_member_count"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "provisional_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provisional Ref"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "unknown_member_id",
+        "kind_hint"
+      ],
+      "title": "UnknownMember",
+      "type": "object"
+    },
+    "unknown_member_count": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "$ref": "#/$defs/unknown_member_count_mode"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "min": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "title": "UnknownMemberCount",
+      "type": "object"
+    },
+    "unknown_member_count_mode": {
+      "enum": [
+        "exact",
+        "at_least",
+        "at_most",
+        "range",
+        "unknown"
+      ],
+      "title": "UnknownMemberCountMode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "pol2-v6-derived-facts-v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "consent_quality_facts": {
+      "items": {
+        "$ref": "#/$defs/consent_quality_fact"
+      },
+      "title": "Consent Quality Facts",
+      "type": "array"
+    },
+    "permission_scope_evaluation_facts": {
+      "items": {
+        "$ref": "#/$defs/permission_scope_evaluation_fact"
+      },
+      "title": "Permission Scope Evaluation Facts",
+      "type": "array"
+    },
+    "ownership_facts": {
+      "items": {
+        "$ref": "#/$defs/ownership_fact"
+      },
+      "title": "Ownership Facts",
+      "type": "array"
+    },
+    "membership_facts": {
+      "items": {
+        "$ref": "#/$defs/membership_fact"
+      },
+      "title": "Membership Facts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "consent_quality_facts",
+    "permission_scope_evaluation_facts",
+    "ownership_facts",
+    "membership_facts"
+  ],
+  "type": "object"
+}

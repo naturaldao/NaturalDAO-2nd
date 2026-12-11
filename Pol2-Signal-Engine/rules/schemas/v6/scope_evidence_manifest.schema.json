@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-v6-scope-evidence-manifest-v1",
+  "$defs": {
+    "EvaluationScopeKind": {
+      "enum": [
+        "claim",
+        "event",
+        "relationship",
+        "decision",
+        "entity",
+        "production",
+        "ecology",
+        "case",
+        "document",
+        "document_set"
+      ],
+      "title": "EvaluationScopeKind",
+      "type": "string"
+    },
+    "FactNamespace": {
+      "enum": [
+        "shared",
+        "segmentation",
+        "derived",
+        "domain_view",
+        "feature_support",
+        "feature_outcome",
+        "proof",
+        "evidence"
+      ],
+      "title": "FactNamespace",
+      "type": "string"
+    },
+    "FactRef": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_namespace": {
+          "$ref": "#/$defs/FactNamespace"
+        },
+        "fact_id": {
+          "minLength": 1,
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "object_ref": {
+          "minLength": 1,
+          "title": "Object Ref",
+          "type": "string"
+        },
+        "schema_version": {
+          "minLength": 1,
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fact_namespace",
+        "fact_id",
+        "object_ref",
+        "schema_version"
+      ],
+      "title": "FactRef",
+      "type": "object"
+    },
+    "ManifestStatus": {
+      "enum": [
+        "complete",
+        "partial",
+        "unknown",
+        "failed",
+        "not_applicable",
+        "not_covered"
+      ],
+      "title": "ManifestStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "manifest_id": {
+      "minLength": 1,
+      "title": "Manifest Id",
+      "type": "string"
+    },
+    "eval_id": {
+      "minLength": 1,
+      "title": "Eval Id",
+      "type": "string"
+    },
+    "feature_id": {
+      "minLength": 1,
+      "title": "Feature Id",
+      "type": "string"
+    },
+    "evaluation_scope_kind": {
+      "$ref": "#/$defs/EvaluationScopeKind"
+    },
+    "evaluation_scope_id": {
+      "minLength": 1,
+      "title": "Evaluation Scope Id",
+      "type": "string"
+    },
+    "observation_snapshot_id": {
+      "minLength": 1,
+      "title": "Observation Snapshot Id",
+      "type": "string"
+    },
+    "segmentation_id": {
+      "minLength": 1,
+      "title": "Segmentation Id",
+      "type": "string"
+    },
+    "segment_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Segment Ids",
+      "type": "array"
+    },
+    "discourse_relation_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Discourse Relation Ids",
+      "type": "array"
+    },
+    "evidence_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "fact_graph_fingerprint": {
+      "minLength": 1,
+      "title": "Fact Graph Fingerprint",
+      "type": "string"
+    },
+    "manifest_fingerprint": {
+      "default": "",
+      "title": "Manifest Fingerprint",
+      "type": "string"
+    },
+    "primary_segment_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Primary Segment Ids",
+      "type": "array"
+    },
+    "support_segment_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Support Segment Ids",
+      "type": "array"
+    },
+    "context_only_segment_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Context Only Segment Ids",
+      "type": "array"
+    },
+    "fact_refs": {
+      "items": {
+        "$ref": "#/$defs/FactRef"
+      },
+      "title": "Fact Refs",
+      "type": "array"
+    },
+    "decision_time": {
+      "format": "date-time",
+      "title": "Decision Time",
+      "type": "string"
+    },
+    "evidence_cutoff": {
+      "format": "date-time",
+      "title": "Evidence Cutoff",
+      "type": "string"
+    },
+    "manifest_status": {
+      "$ref": "#/$defs/ManifestStatus",
+      "default": "complete"
+    },
+    "excluded_future_refs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Excluded Future Refs",
+      "type": "array"
+    },
+    "first_visible_at": {
+      "format": "date-time",
+      "title": "First Visible At",
+      "type": "string"
+    },
+    "closed_at": {
+      "format": "date-time",
+      "title": "Closed At",
+      "type": "string"
+    },
+    "known_at": {
+      "format": "date-time",
+      "title": "Known At",
+      "type": "string"
+    },
+    "version": {
+      "default": "pol2-v6-scope-evidence-manifest-v1",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "manifest_id",
+    "eval_id",
+    "feature_id",
+    "evaluation_scope_kind",
+    "evaluation_scope_id",
+    "observation_snapshot_id",
+    "segmentation_id",
+    "segment_ids",
+    "discourse_relation_ids",
+    "evidence_ids",
+    "fact_graph_fingerprint",
+    "decision_time",
+    "evidence_cutoff",
+    "first_visible_at",
+    "closed_at",
+    "known_at"
+  ],
+  "title": "ScopeEvidenceManifest",
+  "type": "object"
+}

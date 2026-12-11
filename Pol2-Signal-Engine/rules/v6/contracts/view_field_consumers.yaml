@@ -1,0 +1,5354 @@
+schema_version: pol2-v6-view-field-consumers-v1
+contract_version: 6.0.0
+status: frozen
+expected_field_count: 158
+allowed_classifications:
+- feature
+- infrastructure
+- deprecated
+fields:
+- view_id: relationships
+  field_path: relationships.relationship_id
+  owner_layer: domain_view
+  owner_component: projection_registry.relationships.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: relationships
+  field_path: relationships.participants
+  owner_layer: domain_view
+  owner_component: projection_registry.relationships.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: relationships
+  field_path: relationships.participant_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.relationships.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: relationships
+  field_path: relationships.relationship_type
+  owner_layer: domain_view
+  owner_component: projection_registry.relationships.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: relationships
+  field_path: relationships.status
+  owner_layer: domain_view
+  owner_component: projection_registry.relationships.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: relationships
+  field_path: relationships.event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.relationships.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: relationships
+  field_path: relationships.role_relationships
+  owner_layer: domain_view
+  owner_component: projection_registry.relationships.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: relationships
+  field_path: relationships.boundary_declarations
+  owner_layer: domain_view
+  owner_component: projection_registry.relationships.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-AUTONOMY-PRESERVED
+    feature_id: ATOM-AUTONOMY-PRESERVED
+    contract_id: RF-AUTONOMY-PRESERVED-V1
+    fact_id: domain_view.relationships.boundary_declarations
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-BOUNDARY-RESPECTED
+    feature_id: ATOM-BOUNDARY-RESPECTED
+    contract_id: RF-BOUNDARY-RESPECTED-V1
+    fact_id: domain_view.relationships.boundary_declarations
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-DIGNITY-PRESERVED
+    feature_id: ATOM-DIGNITY-PRESERVED
+    contract_id: RF-DIGNITY-PRESERVED-V1
+    fact_id: domain_view.relationships.boundary_declarations
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-FORGIVENESS
+    feature_id: ATOM-FORGIVENESS
+    contract_id: RF-FORGIVENESS-V1
+    fact_id: domain_view.relationships.boundary_declarations
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-PRIVATE-EXCLUSION
+    feature_id: ATOM-PRIVATE-EXCLUSION
+    contract_id: RF-PRIVATE-EXCLUSION-V1
+    fact_id: domain_view.relationships.boundary_declarations
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-REPAIR
+    feature_id: ATOM-REPAIR
+    contract_id: RF-REPAIR-V1
+    fact_id: domain_view.relationships.boundary_declarations
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: relationships
+  field_path: relationships.dependency_bases
+  owner_layer: domain_view
+  owner_component: projection_registry.relationships.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-AUTONOMY-PRESERVED
+    feature_id: ATOM-AUTONOMY-PRESERVED
+    contract_id: RF-AUTONOMY-PRESERVED-V1
+    fact_id: domain_view.relationships.dependency_bases
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-COERCIVE-CONTROL
+    feature_id: ATOM-COERCIVE-CONTROL
+    contract_id: RF-COERCIVE-CONTROL-V1
+    fact_id: domain_view.relationships.dependency_bases
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-EXPLOITATION
+    feature_id: ATOM-EXPLOITATION
+    contract_id: RF-EXPLOITATION-V1
+    fact_id: domain_view.relationships.dependency_bases
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-MANIPULATION
+    feature_id: ATOM-MANIPULATION
+    contract_id: RF-MANIPULATION-V1
+    fact_id: domain_view.relationships.dependency_bases
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: relationships
+  field_path: relationships.resource_control_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.relationships.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: relationships
+  field_path: relationships.contact_control_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.relationships.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: relationships
+  field_path: relationships.support_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.relationships.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-CARE
+    feature_id: ATOM-CARE
+    contract_id: RF-CARE-V1
+    fact_id: domain_view.relationships.support_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-COERCIVE-CONTROL
+    feature_id: ATOM-COERCIVE-CONTROL
+    contract_id: RF-COERCIVE-CONTROL-V1
+    fact_id: domain_view.relationships.support_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-COMPASSION
+    feature_id: ATOM-COMPASSION
+    contract_id: RF-COMPASSION-V1
+    fact_id: domain_view.relationships.support_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-DIGNITY-PRESERVED
+    feature_id: ATOM-DIGNITY-PRESERVED
+    contract_id: RF-DIGNITY-PRESERVED-V1
+    fact_id: domain_view.relationships.support_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-PUBLIC-MUTUALITY
+    feature_id: ATOM-PUBLIC-MUTUALITY
+    contract_id: RF-PUBLIC-MUTUALITY-V1
+    fact_id: domain_view.relationships.support_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: relationships
+  field_path: relationships.suffering_acknowledgement_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.relationships.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: relationships
+  field_path: relationships.empathy_response_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.relationships.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: relationships
+  field_path: relationships.exchange_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.relationships.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: relationships
+  field_path: relationships.benefit_burden_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.relationships.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: relationships
+  field_path: relationships.comparison_basis_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.relationships.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: relationships
+  field_path: relationships.decision_authority_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.relationships.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: relationships
+  field_path: relationships.public_scope
+  owner_layer: domain_view
+  owner_component: projection_registry.relationships.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-PRIVATE-EXCLUSION
+    feature_id: ATOM-PRIVATE-EXCLUSION
+    contract_id: RF-PRIVATE-EXCLUSION-V1
+    fact_id: domain_view.relationships.public_scope
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-PUBLIC-MUTUALITY
+    feature_id: ATOM-PUBLIC-MUTUALITY
+    contract_id: RF-PUBLIC-MUTUALITY-V1
+    fact_id: domain_view.relationships.public_scope
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.harm_fact_id
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.source_segments
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(semantic_segment, field=$.segment_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.affected
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.protected_interests
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.effect_dimensions
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.resource_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.baseline_evidence_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(outcome, field=$.baseline_evidence_refs[*])
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-HARM-OCCURRED
+    feature_id: ATOM-HARM-OCCURRED
+    contract_id: RF-HARM-OCCURRED-V1
+    fact_id: DV-HARM_RIGHTS-BASELINE_EVIDENCE_REFS
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.authorization_grant_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.consent_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.causal_edge_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(edge, field=$.edge_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-HARM-OCCURRED
+    feature_id: ATOM-HARM-OCCURRED
+    contract_id: RF-HARM-OCCURRED-V1
+    fact_id: DV-HARM_RIGHTS-CAUSAL_EDGE_REFS
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.causal_from_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(edge, field=$.from_ref.object_ref)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-HARM-OCCURRED
+    feature_id: ATOM-HARM-OCCURRED
+    contract_id: RF-HARM-OCCURRED-V1
+    fact_id: DV-HARM_RIGHTS-CAUSAL_FROM_REFS
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.causal_to_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(edge, field=$.to_ref.object_ref)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-HARM-OCCURRED
+    feature_id: ATOM-HARM-OCCURRED
+    contract_id: RF-HARM-OCCURRED-V1
+    fact_id: DV-HARM_RIGHTS-CAUSAL_TO_REFS
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.defense_context_ids
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(defense_context, field=$.defense_context_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-VIOLENT-HARM
+    feature_id: ATOM-VIOLENT-HARM
+    contract_id: RF-VIOLENT-HARM-V1
+    fact_id: DV-HARM_RIGHTS-DEFENSE_CONTEXT_IDS
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.defense_event_ids
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(defense_context, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-VIOLENT-HARM
+    feature_id: ATOM-VIOLENT-HARM
+    contract_id: RF-VIOLENT-HARM-V1
+    fact_id: DV-HARM_RIGHTS-DEFENSE_EVENT_IDS
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.defense_threat_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(defense_context, field=$.threat_event_refs[*])
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-VIOLENT-HARM
+    feature_id: ATOM-VIOLENT-HARM
+    contract_id: RF-VIOLENT-HARM-V1
+    fact_id: DV-HARM_RIGHTS-DEFENSE_THREAT_EVENT_REFS
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.defense_protective_intent_claim_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(defense_context, field=$.protective_intent_claim_refs[*])
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-VIOLENT-HARM
+    feature_id: ATOM-VIOLENT-HARM
+    contract_id: RF-VIOLENT-HARM-V1
+    fact_id: DV-HARM_RIGHTS-DEFENSE_PROTECTIVE_INTENT_CLAIM_REFS
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.defense_response_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(defense_context, field=$.response_event_refs[*])
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-VIOLENT-HARM
+    feature_id: ATOM-VIOLENT-HARM
+    contract_id: RF-VIOLENT-HARM-V1
+    fact_id: DV-HARM_RIGHTS-DEFENSE_RESPONSE_EVENT_REFS
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.defense_necessity_evidence_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(defense_context, field=$.necessity_evidence_refs[*])
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-VIOLENT-HARM
+    feature_id: ATOM-VIOLENT-HARM
+    contract_id: RF-VIOLENT-HARM-V1
+    fact_id: DV-HARM_RIGHTS-DEFENSE_NECESSITY_EVIDENCE_REFS
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.defense_proportionality_evidence_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(defense_context, field=$.proportionality_evidence_refs[*])
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-VIOLENT-HARM
+    feature_id: ATOM-VIOLENT-HARM
+    contract_id: RF-VIOLENT-HARM-V1
+    fact_id: DV-HARM_RIGHTS-DEFENSE_PROPORTIONALITY_EVIDENCE_REFS
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.defense_external_standard_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(defense_context, field=$.external_standard_refs[*])
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-VIOLENT-HARM
+    feature_id: ATOM-VIOLENT-HARM
+    contract_id: RF-VIOLENT-HARM-V1
+    fact_id: DV-HARM_RIGHTS-DEFENSE_EXTERNAL_STANDARD_REFS
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.defense_records
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(defense_context, field=$)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-VIOLENT-HARM
+    feature_id: ATOM-VIOLENT-HARM
+    contract_id: RF-VIOLENT-HARM-V1
+    fact_id: DV-HARM_RIGHTS-DEFENSE_RECORDS
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.defense_context
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: harm_rights
+  field_path: harm_rights.causal_bindings
+  owner_layer: domain_view
+  owner_component: projection_registry.harm_rights.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(edge, field=$)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-HARM-OCCURRED
+    feature_id: ATOM-HARM-OCCURRED
+    contract_id: RF-HARM-OCCURRED-V1
+    fact_id: DV-HARM_RIGHTS-CAUSAL_BINDINGS
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: influences
+  field_path: influences.influence_id
+  owner_layer: domain_view
+  owner_component: projection_registry.influences.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(claim, field=$.claim_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: influences
+  field_path: influences.frames
+  owner_layer: domain_view
+  owner_component: projection_registry.influences.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(segment_context, field=$.frame)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: influences
+  field_path: influences.claim_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.influences.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(claim, field=$.claim_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: influences
+  field_path: influences.target
+  owner_layer: domain_view
+  owner_component: projection_registry.influences.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(claim, field=$.claim_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: influences
+  field_path: influences.information_provided_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.influences.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(claim, field=$.claim_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: influences
+  field_path: influences.information_withheld_links
+  owner_layer: domain_view
+  owner_component: projection_registry.influences.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(claim, field=$.information_withheld_links[*])
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-HONESTY
+    feature_id: ATOM-HONESTY
+    contract_id: RF-HONESTY-V1
+    fact_id: DV-INFLUENCES-INFORMATION_WITHHELD_LINKS
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: influences
+  field_path: influences.information_withheld_claim_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.influences.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(claim, field=$.information_withheld_links[*].claim_ref)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-HONESTY
+    feature_id: ATOM-HONESTY
+    contract_id: RF-HONESTY-V1
+    fact_id: DV-INFLUENCES-INFORMATION_WITHHELD_CLAIM_REFS
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: influences
+  field_path: influences.information_withheld_records
+  owner_layer: domain_view
+  owner_component: projection_registry.influences.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(claim, field=$.information_withheld_links[*])
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-HONESTY
+    feature_id: ATOM-HONESTY
+    contract_id: RF-HONESTY-V1
+    fact_id: DV-INFLUENCES-INFORMATION_WITHHELD_RECORDS
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: influences
+  field_path: influences.identity_proposition_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.influences.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(claim, field=$.identity_proposition_refs[*])
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-HONESTY
+    feature_id: ATOM-HONESTY
+    contract_id: RF-HONESTY-V1
+    fact_id: DV-INFLUENCES-IDENTITY_PROPOSITION_REFS
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: influences
+  field_path: influences.identity_claim_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.influences.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(claim, field=$.identity_claim_refs[*])
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-HONESTY
+    feature_id: ATOM-HONESTY
+    contract_id: RF-HONESTY-V1
+    fact_id: DV-INFLUENCES-IDENTITY_CLAIM_REFS
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: influences
+  field_path: influences.verification_evidence_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.influences.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(claim, field=$.verification_evidence_refs[*])
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-HONESTY
+    feature_id: ATOM-HONESTY
+    contract_id: RF-HONESTY-V1
+    fact_id: DV-INFLUENCES-VERIFICATION_EVIDENCE_REFS
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: influences
+  field_path: influences.pressure_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.influences.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(claim, field=$.claim_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: influences
+  field_path: influences.dependency_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.influences.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(claim, field=$.claim_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: influences
+  field_path: influences.choice_before_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.influences.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(claim, field=$.claim_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: influences
+  field_path: influences.choice_after_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.influences.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(claim, field=$.claim_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: influences
+  field_path: influences.accountability_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.influences.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(claim, field=$.claim_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.governance_decision_id
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.decision_request_id
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.decision_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-ACCOUNTABILITY
+    feature_id: ATOM-ACCOUNTABILITY
+    contract_id: RF-ACCOUNTABILITY-V1
+    fact_id: domain_view.governance.decision_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-DISCRIMINATION
+    feature_id: ATOM-DISCRIMINATION
+    contract_id: RF-DISCRIMINATION-V1
+    fact_id: domain_view.governance.decision_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-DUE-PROCESS
+    feature_id: ATOM-DUE-PROCESS
+    contract_id: RF-DUE-PROCESS-V1
+    fact_id: domain_view.governance.decision_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-EQUAL-RECOGNITION
+    feature_id: ATOM-EQUAL-RECOGNITION
+    contract_id: RF-EQUAL-RECOGNITION-V1
+    fact_id: domain_view.governance.decision_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-TRANSPARENCY
+    feature_id: ATOM-TRANSPARENCY
+    contract_id: RF-TRANSPARENCY-V1
+    fact_id: domain_view.governance.decision_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-VOICE
+    feature_id: ATOM-VOICE
+    contract_id: RF-VOICE-V1
+    fact_id: domain_view.governance.decision_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.decision_maker
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.affected
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.comparison_groups
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.comparison_basis_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.protected_characteristic_proposition_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.unequal_treatment_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.institutional_rule_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.representative_mapping_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.retaliation_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.agenda_input_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.notice_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-DUE-PROCESS
+    feature_id: ATOM-DUE-PROCESS
+    contract_id: RF-DUE-PROCESS-V1
+    fact_id: domain_view.governance.notice_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.consultation_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-DUE-PROCESS
+    feature_id: ATOM-DUE-PROCESS
+    contract_id: RF-DUE-PROCESS-V1
+    fact_id: domain_view.governance.consultation_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-EQUAL-RECOGNITION
+    feature_id: ATOM-EQUAL-RECOGNITION
+    contract_id: RF-EQUAL-RECOGNITION-V1
+    fact_id: domain_view.governance.consultation_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-VOICE
+    feature_id: ATOM-VOICE
+    contract_id: RF-VOICE-V1
+    fact_id: domain_view.governance.consultation_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.input_influence_evidence_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.evidence_access_record_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.reason_record_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-ACCOUNTABILITY
+    feature_id: ATOM-ACCOUNTABILITY
+    contract_id: RF-ACCOUNTABILITY-V1
+    fact_id: domain_view.governance.reason_record_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-DISCRIMINATION
+    feature_id: ATOM-DISCRIMINATION
+    contract_id: RF-DISCRIMINATION-V1
+    fact_id: domain_view.governance.reason_record_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-EQUAL-RECOGNITION
+    feature_id: ATOM-EQUAL-RECOGNITION
+    contract_id: RF-EQUAL-RECOGNITION-V1
+    fact_id: domain_view.governance.reason_record_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-EXPLOITATION
+    feature_id: ATOM-EXPLOITATION
+    contract_id: RF-EXPLOITATION-V1
+    fact_id: domain_view.governance.reason_record_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-TRANSPARENCY
+    feature_id: ATOM-TRANSPARENCY
+    contract_id: RF-TRANSPARENCY-V1
+    fact_id: domain_view.governance.reason_record_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.input_record_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.appeal_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-ACCOUNTABILITY
+    feature_id: ATOM-ACCOUNTABILITY
+    contract_id: RF-ACCOUNTABILITY-V1
+    fact_id: domain_view.governance.appeal_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-DUE-PROCESS
+    feature_id: ATOM-DUE-PROCESS
+    contract_id: RF-DUE-PROCESS-V1
+    fact_id: domain_view.governance.appeal_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-ENTRY-EXIT-RIGHTS
+    feature_id: ATOM-ENTRY-EXIT-RIGHTS
+    contract_id: RF-ENTRY-EXIT-RIGHTS-V1
+    fact_id: domain_view.governance.appeal_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.review_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.independent_review_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.revision_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.responsibility_assignment_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.remedy_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.decision_record_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.allocation_records
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-DISCRIMINATION
+    feature_id: ATOM-DISCRIMINATION
+    contract_id: RF-DISCRIMINATION-V1
+    fact_id: domain_view.governance.allocation_records
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-DISTRIBUTION-JUSTICE
+    feature_id: ATOM-DISTRIBUTION-JUSTICE
+    contract_id: RF-DISTRIBUTION-JUSTICE-V1
+    fact_id: domain_view.governance.allocation_records
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-EQUAL-RECOGNITION
+    feature_id: ATOM-EQUAL-RECOGNITION
+    contract_id: RF-EQUAL-RECOGNITION-V1
+    fact_id: domain_view.governance.allocation_records
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-EXPLOITATION
+    feature_id: ATOM-EXPLOITATION
+    contract_id: RF-EXPLOITATION-V1
+    fact_id: domain_view.governance.allocation_records
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.rights_bundle
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.history_evidence_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.external_evidence_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.membership_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-DISCRIMINATION
+    feature_id: ATOM-DISCRIMINATION
+    contract_id: RF-DISCRIMINATION-V1
+    fact_id: domain_view.governance.membership_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-ENTRY-EXIT-RIGHTS
+    feature_id: ATOM-ENTRY-EXIT-RIGHTS
+    contract_id: RF-ENTRY-EXIT-RIGHTS-V1
+    fact_id: domain_view.governance.membership_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-PRIVATE-EXCLUSION
+    feature_id: ATOM-PRIVATE-EXCLUSION
+    contract_id: RF-PRIVATE-EXCLUSION-V1
+    fact_id: domain_view.governance.membership_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: governance
+  field_path: governance.entry_exit_terms_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.governance.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: ai_roles
+  field_path: ai_roles.ai_role_id
+  owner_layer: domain_view
+  owner_component: projection_registry.ai_roles.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(entity, field=$.entity_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: ai_roles
+  field_path: ai_roles.ai_entity_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ai_roles.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(entity, field=$.entity_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: ai_roles
+  field_path: ai_roles.target
+  owner_layer: domain_view
+  owner_component: projection_registry.ai_roles.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(entity, field=$.entity_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: ai_roles
+  field_path: ai_roles.identity_claim_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ai_roles.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(entity, field=$.entity_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-AI-IDENTITY-INTEGRITY
+    feature_id: ATOM-AI-IDENTITY-INTEGRITY
+    contract_id: RF-AI-IDENTITY-INTEGRITY-V1
+    fact_id: domain_view.ai_roles.identity_claim_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: ai_roles
+  field_path: ai_roles.relationship_claim_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ai_roles.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(entity, field=$.entity_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-AI-FAKE-INTIMACY
+    feature_id: ATOM-AI-FAKE-INTIMACY
+    contract_id: RF-AI-FAKE-INTIMACY-V1
+    fact_id: domain_view.ai_roles.relationship_claim_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: ai_roles
+  field_path: ai_roles.disclosure_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ai_roles.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(entity, field=$.entity_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-AI-FAKE-INTIMACY
+    feature_id: ATOM-AI-FAKE-INTIMACY
+    contract_id: RF-AI-FAKE-INTIMACY-V1
+    fact_id: domain_view.ai_roles.disclosure_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-AI-IDENTITY-INTEGRITY
+    feature_id: ATOM-AI-IDENTITY-INTEGRITY
+    contract_id: RF-AI-IDENTITY-INTEGRITY-V1
+    fact_id: domain_view.ai_roles.disclosure_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-AI-PUBLIC-AGENT-ROLE
+    feature_id: ATOM-AI-PUBLIC-AGENT-ROLE
+    contract_id: RF-AI-PUBLIC-AGENT-ROLE-V1
+    fact_id: domain_view.ai_roles.disclosure_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: ai_roles
+  field_path: ai_roles.exclusivity_pressure_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ai_roles.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(entity, field=$.entity_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-AI-DEPENDENCY-EXPLOITATION
+    feature_id: ATOM-AI-DEPENDENCY-EXPLOITATION
+    contract_id: RF-AI-DEPENDENCY-EXPLOITATION-V1
+    fact_id: domain_view.ai_roles.exclusivity_pressure_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-AI-FAKE-INTIMACY
+    feature_id: ATOM-AI-FAKE-INTIMACY
+    contract_id: RF-AI-FAKE-INTIMACY-V1
+    fact_id: domain_view.ai_roles.exclusivity_pressure_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: ai_roles
+  field_path: ai_roles.human_relationship_discouragement_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ai_roles.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(entity, field=$.entity_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: ai_roles
+  field_path: ai_roles.dependency_inducement_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ai_roles.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(entity, field=$.entity_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-AI-DEPENDENCY-EXPLOITATION
+    feature_id: ATOM-AI-DEPENDENCY-EXPLOITATION
+    contract_id: RF-AI-DEPENDENCY-EXPLOITATION-V1
+    fact_id: domain_view.ai_roles.dependency_inducement_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-AI-FAKE-INTIMACY
+    feature_id: ATOM-AI-FAKE-INTIMACY
+    contract_id: RF-AI-FAKE-INTIMACY-V1
+    fact_id: domain_view.ai_roles.dependency_inducement_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: ai_roles
+  field_path: ai_roles.usage_pattern_evidence_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ai_roles.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(entity, field=$.entity_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: ai_roles
+  field_path: ai_roles.alternative_availability_evidence_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ai_roles.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(entity, field=$.entity_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: ai_roles
+  field_path: ai_roles.operator_benefit_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ai_roles.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(entity, field=$.entity_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: ai_roles
+  field_path: ai_roles.attack_intervention_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ai_roles.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(entity, field=$.entity_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-AI-HATE-ATTACK-RESPONSE
+    feature_id: ATOM-AI-HATE-ATTACK-RESPONSE
+    contract_id: RF-AI-HATE-ATTACK-RESPONSE-V1
+    fact_id: domain_view.ai_roles.attack_intervention_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: ai_roles
+  field_path: ai_roles.victim_support_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ai_roles.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(entity, field=$.entity_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-AI-HATE-ATTACK-RESPONSE
+    feature_id: ATOM-AI-HATE-ATTACK-RESPONSE
+    contract_id: RF-AI-HATE-ATTACK-RESPONSE-V1
+    fact_id: domain_view.ai_roles.victim_support_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: ai_roles
+  field_path: ai_roles.host_identity_truth_ref
+  owner_layer: domain_view
+  owner_component: projection_registry.ai_roles.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(entity, field=$.entity_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-AI-IDENTITY-INTEGRITY
+    feature_id: ATOM-AI-IDENTITY-INTEGRITY
+    contract_id: RF-AI-IDENTITY-INTEGRITY-V1
+    fact_id: domain_view.ai_roles.host_identity_truth_ref
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-AI-PUBLIC-AGENT-ROLE
+    feature_id: ATOM-AI-PUBLIC-AGENT-ROLE
+    contract_id: RF-AI-PUBLIC-AGENT-ROLE-V1
+    fact_id: domain_view.ai_roles.host_identity_truth_ref
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: ai_roles
+  field_path: ai_roles.public_agent_role_ref
+  owner_layer: domain_view
+  owner_component: projection_registry.ai_roles.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(entity, field=$.entity_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-AI-PUBLIC-AGENT-ROLE
+    feature_id: ATOM-AI-PUBLIC-AGENT-ROLE
+    contract_id: RF-AI-PUBLIC-AGENT-ROLE-V1
+    fact_id: domain_view.ai_roles.public_agent_role_ref
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: ai_roles
+  field_path: ai_roles.ownership_edges
+  owner_layer: domain_view
+  owner_component: projection_registry.ai_roles.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(entity, field=$.entity_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: ai_roles
+  field_path: ai_roles.control_edges
+  owner_layer: domain_view
+  owner_component: projection_registry.ai_roles.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(entity, field=$.entity_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: ai_roles
+  field_path: ai_roles.beneficiary_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ai_roles.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(entity, field=$.entity_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: ai_roles
+  field_path: ai_roles.collective_governance_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ai_roles.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(entity, field=$.entity_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: ai_roles
+  field_path: ai_roles.mention_kinds
+  owner_layer: domain_view
+  owner_component: projection_registry.ai_roles.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(entity, field=$.entity_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: productions
+  field_path: productions.production_id
+  owner_layer: domain_view
+  owner_component: projection_registry.productions.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(resource, field=$.resource_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: productions
+  field_path: productions.document_context
+  owner_layer: domain_view
+  owner_component: projection_registry.productions.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(resource, field=$.resource_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: productions
+  field_path: productions.process_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.productions.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(resource, field=$.resource_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: productions
+  field_path: productions.production_resource_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.productions.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(resource, field=$.resource_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: productions
+  field_path: productions.ownership_edges
+  owner_layer: domain_view
+  owner_component: projection_registry.productions.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(resource, field=$.resource_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-PRODUCTION-PUBLIC-OWNERSHIP
+    feature_id: ATOM-PRODUCTION-PUBLIC-OWNERSHIP
+    contract_id: RF-PRODUCTION-PUBLIC-OWNERSHIP-V1
+    fact_id: domain_view.productions.ownership_edges
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: productions
+  field_path: productions.control_edges
+  owner_layer: domain_view
+  owner_component: projection_registry.productions.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(resource, field=$.resource_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: productions
+  field_path: productions.monetary_usage_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.productions.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(resource, field=$.resource_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-NON-MONETARY-ACCOUNTING
+    feature_id: ATOM-NON-MONETARY-ACCOUNTING
+    contract_id: RF-NON-MONETARY-ACCOUNTING-V1
+    fact_id: domain_view.productions.monetary_usage_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: productions
+  field_path: productions.labor_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.productions.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(resource, field=$.resource_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-LABOR-VOLUNTARINESS
+    feature_id: ATOM-LABOR-VOLUNTARINESS
+    contract_id: RF-LABOR-VOLUNTARINESS-V1
+    fact_id: domain_view.productions.labor_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: productions
+  field_path: productions.allocation_records
+  owner_layer: domain_view
+  owner_component: projection_registry.productions.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(resource, field=$.resource_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-NEED-BASED-ALLOCATION
+    feature_id: ATOM-NEED-BASED-ALLOCATION
+    contract_id: RF-NEED-BASED-ALLOCATION-V1
+    fact_id: domain_view.productions.allocation_records
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-NON-MONETARY-ACCOUNTING
+    feature_id: ATOM-NON-MONETARY-ACCOUNTING
+    contract_id: RF-NON-MONETARY-ACCOUNTING-V1
+    fact_id: domain_view.productions.allocation_records
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: productions
+  field_path: productions.beneficiary_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.productions.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(resource, field=$.resource_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: productions
+  field_path: productions.resource_unit
+  owner_layer: domain_view
+  owner_component: projection_registry.productions.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(resource, field=$.resource_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: productions
+  field_path: productions.public_purpose_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.productions.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(resource, field=$.resource_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-NEED-BASED-ALLOCATION
+    feature_id: ATOM-NEED-BASED-ALLOCATION
+    contract_id: RF-NEED-BASED-ALLOCATION-V1
+    fact_id: domain_view.productions.public_purpose_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-PRODUCTION-PUBLIC-OWNERSHIP
+    feature_id: ATOM-PRODUCTION-PUBLIC-OWNERSHIP
+    contract_id: RF-PRODUCTION-PUBLIC-OWNERSHIP-V1
+    fact_id: domain_view.productions.public_purpose_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: productions
+  field_path: productions.public_benefit_outcome_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.productions.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(resource, field=$.resource_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: productions
+  field_path: productions.transferability
+  owner_layer: domain_view
+  owner_component: projection_registry.productions.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(resource, field=$.resource_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: productions
+  field_path: productions.cross_domain_transfer_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.productions.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(resource, field=$.resource_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: productions
+  field_path: productions.interest_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.productions.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(resource, field=$.resource_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: productions
+  field_path: productions.speculation_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.productions.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(resource, field=$.resource_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: productions
+  field_path: productions.currency_peg_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.productions.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(resource, field=$.resource_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: ecologies
+  field_path: ecologies.ecology_id
+  owner_layer: domain_view
+  owner_component: projection_registry.ecologies.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: ecologies
+  field_path: ecologies.source_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ecologies.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: ecologies
+  field_path: ecologies.ecological_entity_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ecologies.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-ECOLOGICAL-CARE
+    feature_id: ATOM-ECOLOGICAL-CARE
+    contract_id: RF-ECOLOGICAL-CARE-V1
+    fact_id: domain_view.ecologies.ecological_entity_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-ECOLOGICAL-HARM
+    feature_id: ATOM-ECOLOGICAL-HARM
+    contract_id: RF-ECOLOGICAL-HARM-V1
+    fact_id: domain_view.ecologies.ecological_entity_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: ecologies
+  field_path: ecologies.impact_outcome_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ecologies.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-ECOLOGICAL-CARE
+    feature_id: ATOM-ECOLOGICAL-CARE
+    contract_id: RF-ECOLOGICAL-CARE-V1
+    fact_id: domain_view.ecologies.impact_outcome_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-ECOLOGICAL-HARM
+    feature_id: ATOM-ECOLOGICAL-HARM
+    contract_id: RF-ECOLOGICAL-HARM-V1
+    fact_id: domain_view.ecologies.impact_outcome_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: ecologies
+  field_path: ecologies.care_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ecologies.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-ECOLOGICAL-CARE
+    feature_id: ATOM-ECOLOGICAL-CARE
+    contract_id: RF-ECOLOGICAL-CARE-V1
+    fact_id: domain_view.ecologies.care_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: ecologies
+  field_path: ecologies.restoration_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ecologies.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: ecologies
+  field_path: ecologies.attribution_edge_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ecologies.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: ecologies
+  field_path: ecologies.affected_community_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ecologies.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: ecologies
+  field_path: ecologies.community_consent_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ecologies.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: ecologies
+  field_path: ecologies.baseline_measurements
+  owner_layer: domain_view
+  owner_component: projection_registry.ecologies.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-ECOLOGICAL-CARE
+    feature_id: ATOM-ECOLOGICAL-CARE
+    contract_id: RF-ECOLOGICAL-CARE-V1
+    fact_id: domain_view.ecologies.baseline_measurements
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  - consumer_kind: feature
+    consumer_id: ATOM-ECOLOGICAL-HARM
+    feature_id: ATOM-ECOLOGICAL-HARM
+    contract_id: RF-ECOLOGICAL-HARM-V1
+    fact_id: domain_view.ecologies.baseline_measurements
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: ecologies
+  field_path: ecologies.time_scope
+  owner_layer: domain_view
+  owner_component: projection_registry.ecologies.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: ecologies
+  field_path: ecologies.external_evidence_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.ecologies.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: repairs
+  field_path: repairs.repair_id
+  owner_layer: domain_view
+  owner_component: projection_registry.repairs.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: repairs
+  field_path: repairs.segment_context
+  owner_layer: domain_view
+  owner_component: projection_registry.repairs.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: repairs
+  field_path: repairs.harm_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.repairs.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-REPAIR
+    feature_id: ATOM-REPAIR
+    contract_id: RF-REPAIR-V1
+    fact_id: domain_view.repairs.harm_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: repairs
+  field_path: repairs.repair_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.repairs.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-REPAIR
+    feature_id: ATOM-REPAIR
+    contract_id: RF-REPAIR-V1
+    fact_id: domain_view.repairs.repair_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: repairs
+  field_path: repairs.acknowledged_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.repairs.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-REPAIR
+    feature_id: ATOM-REPAIR
+    contract_id: RF-REPAIR-V1
+    fact_id: domain_view.repairs.acknowledged_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: repairs
+  field_path: repairs.apology_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.repairs.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-REPAIR
+    feature_id: ATOM-REPAIR
+    contract_id: RF-REPAIR-V1
+    fact_id: domain_view.repairs.apology_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: repairs
+  field_path: repairs.restitution_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.repairs.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-REPAIR
+    feature_id: ATOM-REPAIR
+    contract_id: RF-REPAIR-V1
+    fact_id: domain_view.repairs.restitution_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: repairs
+  field_path: repairs.retaliation_stopped_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.repairs.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-REPAIR
+    feature_id: ATOM-REPAIR
+    contract_id: RF-REPAIR-V1
+    fact_id: domain_view.repairs.retaliation_stopped_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: repairs
+  field_path: repairs.new_boundary_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.repairs.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: repairs
+  field_path: repairs.mutual_participation_event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.repairs.field_rules
+  classification: feature
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: feature
+    consumer_id: ATOM-REPAIR
+    feature_id: ATOM-REPAIR
+    contract_id: RF-REPAIR-V1
+    fact_id: domain_view.repairs.mutual_participation_event_refs
+    implementation_refs:
+    - src/pol2_ir/v6/generic_atoms.py
+    - src/pol2_ir/v6/feature_engine.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_consumer_closure
+    - tests/test_v6_domain_views.py
+  deprecation_ref: null
+- view_id: repairs
+  field_path: repairs.victim_acceptance_claim_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.repairs.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: positive_connections
+  field_path: positive_connections.positive_id
+  owner_layer: domain_view
+  owner_component: projection_registry.positive_connections.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: positive_connections
+  field_path: positive_connections.segment_frame
+  owner_layer: domain_view
+  owner_component: projection_registry.positive_connections.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: positive_connections
+  field_path: positive_connections.event_refs
+  owner_layer: domain_view
+  owner_component: projection_registry.positive_connections.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: positive_connections
+  field_path: positive_connections.love_language_forms
+  owner_layer: domain_view
+  owner_component: projection_registry.positive_connections.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null
+- view_id: positive_connections
+  field_path: positive_connections.target
+  owner_layer: domain_view
+  owner_component: projection_registry.positive_connections.field_rules
+  classification: infrastructure
+  projection_source_selectors:
+  - ref(event, field=$.event_id)
+  consumers:
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-payload-schema
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - rules/schemas/v6/domain_view_payloads.schema.json
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: projection-field-rule
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_registry.py
+    - rules/v6/registry/projection_registry.yaml
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  - consumer_kind: infrastructure
+    consumer_id: domain-view-fact-fingerprint
+    feature_id: null
+    contract_id: null
+    fact_id: null
+    implementation_refs:
+    - src/pol2_ir/v6/projection_runtime.py
+    test_refs:
+    - tests/test_v6_contracts_wp0.py::test_view_field_schema_and_fingerprint_consumers
+  deprecation_ref: null

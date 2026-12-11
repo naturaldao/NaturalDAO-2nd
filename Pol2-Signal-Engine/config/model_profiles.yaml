@@ -1,0 +1,51 @@
+version: 1
+default_profile: deepseek
+
+profiles:
+  deepseek:
+    provider: deepseek
+    endpoint: https://api.deepseek.com/v1/chat/completions
+    request_model: deepseek-v4-flash
+    response_model: deepseek-flash
+    model_id: deepseek-flash
+    approved_response_models:
+      - deepseek-flash
+      - deepseek-v4-flash
+    api_key_env: DEEPSEEK_API_KEY
+    timeout_seconds: 90
+    disable_thinking: true
+
+  deepseek-v6:
+    provider: deepseek
+    endpoint: https://api.deepseek.com/v1/chat/completions
+    request_model: deepseek-flash
+    response_model: deepseek-flash
+    model_id: deepseek-flash
+    approved_response_models:
+      - deepseek-flash
+      - deepseek-v4-pro
+    api_key_env: DEEPSEEK_API_KEY
+    timeout_seconds: 90
+    disable_thinking: true
+
+  deepseek-opencodex:
+    provider: opencodex
+    endpoint: http://127.0.0.1:10100/v1/chat/completions
+    request_model: deepseek-flash
+    response_model: deepseek-flash
+    model_id: deepseek-flash
+    approved_response_models:
+      - deepseek-flash
+    api_key_env: OPENCODE_GO_API_KEY
+    timeout_seconds: 120
+
+  generic-openai-compatible:
+    provider: openai-compatible
+    endpoint: https://your-controlled-endpoint.example/v1/chat/completions
+    request_model: your-model
+    response_model: your-model
+    model_id: your-model
+    approved_response_models:
+      - your-model
+    api_key_env: POL2_MODEL_API_KEY
+    timeout_seconds: 90

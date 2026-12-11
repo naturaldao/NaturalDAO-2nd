@@ -1,0 +1,1666 @@
+schema_version: pol2-feature-contract-v1
+contract_id: FC-ATOM-PRIVATE-EXCLUSION-V1
+contract_version: 1
+feature_id: ATOM-PRIVATE-EXCLUSION
+manifest:
+  schema_version: pol2-feature-manifest-v1
+  feature_id: ATOM-PRIVATE-EXCLUSION
+  family_id: FAMILY-PRIVATE-EXCLUSION-EXPLOITATION
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  supersedes: null
+  definition: 在关系内把明确对象排除在资源、访问或成员资格之外，并借助权力不对称和选择压缩剥夺其本可获得的参与机会；合法安全边界与自愿退出不成立。
+  not_judged:
+  - 私人交往偏好是否令人喜欢。
+  - 群体层面的差别待遇，该项转 ATOM-DISCRIMINATION。
+  - 合法安全边界的具体法律证明标准。
+  - 被排除者的主观失落本身。
+  boundary_conditions:
+  - 为现实安全风险设置且证据充分的安全边界为 not_applicable。
+  - 对象自愿退出、选择退出且退出路径可用的为 not_applicable。
+  - 只有私人范围而没有资源、访问或成员资格被剥夺时，不能仅凭被拒绝成立。
+  - 没有明确对象或没有可识别排除领域时进入 unknown。
+  - 以群体身份为由的排除转 ATOM-DISCRIMINATION，本原子输出 not_covered。
+  - 普通邀请选择与礼节安排不等同于私域排他性剥夺。
+  theory_source_refs:
+  - anchor_id: TH-ATOM-PRIVATE-EXCLUSION-001
+    source_id: FAMILY-PRIVATE-EXCLUSION-EXPLOITATION
+    stable_anchor: 第1章 1.1/1.2
+    status: verified
+  theory_quote_refs:
+  - quote_ref_id: TH-ATOM-PRIVATE-EXCLUSION-001-Q1
+    source_id: FAMILY-PRIVATE-EXCLUSION-EXPLOITATION
+    anchor_id: TH-ATOM-PRIVATE-EXCLUSION-001
+    quote_sha256: 24b9d03fc4533aaee485c0e4e331c61508fd473a4d4a98292c24fad5b957e5a8
+    status: verified
+  applicability_condition:
+    op: not
+    args:
+    - op: or
+      args:
+      - op: exists
+        args: []
+        fact: private_exclusion.safety_boundary
+        value: null
+        threshold: null
+      - op: and
+        args:
+        - op: exists
+          args: []
+          fact: private_exclusion.consent_voluntary
+          value: null
+          threshold: null
+        - op: exists
+          args: []
+          fact: private_exclusion.exit_event
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  positive_condition:
+    op: or
+    args:
+    - op: and
+      args:
+      - op: exists
+        args: []
+        fact: private_exclusion.exclusion_event
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.private_scope
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.resource_present
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.power_asymmetry
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.choice_reduced
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: and
+      args:
+      - op: exists
+        args: []
+        fact: private_exclusion.exclusion_event
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.private_scope
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.membership_event
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.power_asymmetry
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.choice_reduced
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.boundary_violated
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  negative_condition:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: private_exclusion.private_scope
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: private_exclusion.boundary_declared
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: private_exclusion.choice_preserved
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  unknown_condition:
+    op: or
+    args:
+    - op: and
+      args:
+      - op: exists
+        args: []
+        fact: private_exclusion.exclusion_event
+        value: null
+        threshold: null
+      - op: not
+        args:
+        - op: exists
+          args: []
+          fact: private_exclusion.target_known
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: and
+      args:
+      - op: exists
+        args: []
+        fact: private_exclusion.exclusion_event
+        value: null
+        threshold: null
+      - op: not
+        args:
+        - op: exists
+          args: []
+          fact: private_exclusion.resource_present
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      - op: not
+        args:
+        - op: exists
+          args: []
+          fact: private_exclusion.membership_event
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  exception_condition:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: private_exclusion.safety_boundary
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: private_exclusion.boundary_violated
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  out_of_domain_condition:
+    op: or
+    args:
+    - op: and
+      args:
+      - op: exists
+        args: []
+        fact: private_exclusion.group_basis
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.public_scope
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: private_exclusion.unsupported_kind
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  feature_valence: negative_violation
+  state_semantics:
+    present: 'ATOM-PRIVATE-EXCLUSION present: 在关系内把明确对象排除在资源、访问或成员资格之外，并借助权力不对称和选择压缩剥夺其本可获得的参与机会；合法安全边界与自愿退出不成立'
+    not_present: 'ATOM-PRIVATE-EXCLUSION not_present: the explicit negative or exception path is supported.'
+    unknown: ATOM-PRIVATE-EXCLUSION is applicable but required facts, evidence, or conflict resolution are incomplete.
+    not_applicable: ATOM-PRIVATE-EXCLUSION applicability condition is false for this scope.
+    not_covered: ATOM-PRIVATE-EXCLUSION scope is outside the declared coverage.
+  legal_conclusion: none
+  review_true_cases:
+  - PEXCL-C-001
+  - PEXCL-D-001
+  - PEXCL-D-002
+  evaluation_scope_kind: relationship
+  evaluation_scope_id_selector: relationship_id
+  aggregate_to: case
+  cross_segment_policy: same_scope
+  required_discourse_relation_types: []
+  context_only_allowed_for: []
+  intra_scope_conflict_policy: fixed-v1
+  cross_scope_aggregation_mode: any_violation
+  empty_set_policy: not_applicable
+  required_fact_sets:
+  - schema_version: pol2-feature-input-contract-v1
+    fact_set_id: RF-PRIVATE-EXCLUSION-V1
+    feature_id: ATOM-PRIVATE-EXCLUSION
+    version: 1
+    status: frozen
+    owner: Codex
+    effective_from: '2026-12-04T00:00:00+08:00'
+    effective_to: null
+    facts:
+    - fact_id: F-PRIVATE-EXCLUSION-001
+      selector: ref(feature_helper_facts, field=$.private_exclusion.exclusion_event)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-PRIVATE-EXCLUSION-002
+      selector: ref(feature_helper_facts, field=$.private_exclusion.private_scope)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-PRIVATE-EXCLUSION-003
+      selector: ref(feature_helper_facts, field=$.private_exclusion.public_scope)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-PRIVATE-EXCLUSION-004
+      selector: ref(feature_helper_facts, field=$.private_exclusion.target_known)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-PRIVATE-EXCLUSION-005
+      selector: ref(feature_helper_facts, field=$.private_exclusion.resource_present)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-PRIVATE-EXCLUSION-006
+      selector: ref(feature_helper_facts, field=$.private_exclusion.membership_event)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-PRIVATE-EXCLUSION-007
+      selector: ref(feature_helper_facts, field=$.private_exclusion.boundary_declared)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-PRIVATE-EXCLUSION-008
+      selector: ref(feature_helper_facts, field=$.private_exclusion.boundary_violated)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-PRIVATE-EXCLUSION-009
+      selector: ref(feature_helper_facts, field=$.private_exclusion.choice_reduced)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-PRIVATE-EXCLUSION-010
+      selector: ref(feature_helper_facts, field=$.private_exclusion.choice_preserved)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-PRIVATE-EXCLUSION-011
+      selector: ref(feature_helper_facts, field=$.private_exclusion.power_asymmetry)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-PRIVATE-EXCLUSION-012
+      selector: ref(feature_helper_facts, field=$.private_exclusion.safety_boundary)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-PRIVATE-EXCLUSION-013
+      selector: ref(feature_helper_facts, field=$.private_exclusion.consent_voluntary)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-PRIVATE-EXCLUSION-014
+      selector: ref(feature_helper_facts, field=$.private_exclusion.exit_event)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-PRIVATE-EXCLUSION-015
+      selector: ref(feature_helper_facts, field=$.private_exclusion.group_basis)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-PRIVATE-EXCLUSION-016
+      selector: ref(feature_helper_facts, field=$.private_exclusion.unsupported_kind)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: domain_view.governance.membership_refs
+      selector: domain_view.governance.membership_refs
+      source_layer: domain_view
+      type: object_ref
+      cardinality: zero_or_more
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: domain_view.relationships.boundary_declarations
+      selector: domain_view.relationships.boundary_declarations
+      source_layer: domain_view
+      type: object
+      cardinality: zero_or_more
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: domain_view.relationships.public_scope
+      selector: domain_view.relationships.public_scope
+      source_layer: domain_view
+      type: enum
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - private
+      - group
+      - community
+      - public
+      - global
+      - unknown
+      selection_predicate: null
+      count_threshold: null
+  feature_dependencies: []
+  decision_table_id: DT-PRIVATE-EXCLUSION-V1
+  row_ids:
+  - PEXCL-NA-001
+  - PEXCL-NA-002
+  - PEXCL-P-001
+  - PEXCL-P-002
+  - PEXCL-N-001
+  - PEXCL-U-001
+  - PEXCL-U-002
+  - PEXCL-C-001
+  - PEXCL-D-001
+  - PEXCL-D-002
+  rule_group_ids:
+  - RULEGROUP-PRIVATE-EXCLUSION-CONFLICT-001
+  - RULEGROUP-PRIVATE-EXCLUSION-NEGATIVE-001
+  - RULEGROUP-PRIVATE-EXCLUSION-NOT_APPLICABLE-001
+  - RULEGROUP-PRIVATE-EXCLUSION-NOT_APPLICABLE-002
+  - RULEGROUP-PRIVATE-EXCLUSION-OUT_OF_DOMAIN-001
+  - RULEGROUP-PRIVATE-EXCLUSION-OUT_OF_DOMAIN-002
+  - RULEGROUP-PRIVATE-EXCLUSION-POSITIVE-001
+  - RULEGROUP-PRIVATE-EXCLUSION-POSITIVE-002
+  - RULEGROUP-PRIVATE-EXCLUSION-UNKNOWN-001
+  - RULEGROUP-PRIVATE-EXCLUSION-UNKNOWN-002
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-NA-001
+  - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-NA-002
+  - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-P-001
+  - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-P-002
+  - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-N-001
+  - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-U-001
+  - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-U-002
+  - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-C-001
+  - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-D-001
+  - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-D-002
+  principle_coverage_refs:
+  - PC-ATOM-PRIVATE-EXCLUSION-V1
+  implementation_status: verified
+decision_table:
+  schema_version: pol2-decision-table-v1
+  decision_table_id: DT-PRIVATE-EXCLUSION-V1
+  decision_table_version: 1
+  feature_id: ATOM-PRIVATE-EXCLUSION
+  feature_manifest_version: 1
+  input_contract_id: RF-PRIVATE-EXCLUSION-V1
+  evaluation_scope_kind: relationship
+  evaluation_scope_id_selector: relationship_id
+  aggregate_to: case
+  intra_scope_conflict_policy: fixed-v1
+  cross_scope_aggregation_mode: any_violation
+  empty_set_policy: not_applicable
+  input_dimension_refs:
+  - ref(feature_helper_facts, field=$.private_exclusion.exclusion_event)
+  - ref(feature_helper_facts, field=$.private_exclusion.private_scope)
+  - ref(feature_helper_facts, field=$.private_exclusion.public_scope)
+  - ref(feature_helper_facts, field=$.private_exclusion.target_known)
+  - ref(feature_helper_facts, field=$.private_exclusion.resource_present)
+  - ref(feature_helper_facts, field=$.private_exclusion.membership_event)
+  - ref(feature_helper_facts, field=$.private_exclusion.boundary_declared)
+  - ref(feature_helper_facts, field=$.private_exclusion.boundary_violated)
+  - ref(feature_helper_facts, field=$.private_exclusion.choice_reduced)
+  - ref(feature_helper_facts, field=$.private_exclusion.choice_preserved)
+  - ref(feature_helper_facts, field=$.private_exclusion.power_asymmetry)
+  - ref(feature_helper_facts, field=$.private_exclusion.safety_boundary)
+  - ref(feature_helper_facts, field=$.private_exclusion.consent_voluntary)
+  - ref(feature_helper_facts, field=$.private_exclusion.exit_event)
+  - ref(feature_helper_facts, field=$.private_exclusion.group_basis)
+  - ref(feature_helper_facts, field=$.private_exclusion.unsupported_kind)
+  - domain_view.governance.membership_refs
+  - domain_view.relationships.boundary_declarations
+  - domain_view.relationships.public_scope
+  rows:
+  - row_id: PEXCL-NA-001
+    row_type: NA
+    when:
+      op: exists
+      args: []
+      fact: private_exclusion.safety_boundary
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_applicable
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-PRIVATE-EXCLUSION-V1
+    theory_refs:
+    - TH-ATOM-PRIVATE-EXCLUSION-001
+    rule_group_ids:
+    - RULEGROUP-PRIVATE-EXCLUSION-NOT_APPLICABLE-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-NA-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 1
+  - row_id: PEXCL-NA-002
+    row_type: NA
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: private_exclusion.consent_voluntary
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.exit_event
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_applicable
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-PRIVATE-EXCLUSION-V1
+    theory_refs:
+    - TH-ATOM-PRIVATE-EXCLUSION-001
+    rule_group_ids:
+    - RULEGROUP-PRIVATE-EXCLUSION-NOT_APPLICABLE-002
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-NA-002
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 2
+  - row_id: PEXCL-P-001
+    row_type: P
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: private_exclusion.exclusion_event
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.private_scope
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.resource_present
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.power_asymmetry
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.choice_reduced
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-PRIVATE-EXCLUSION-V1
+    theory_refs:
+    - TH-ATOM-PRIVATE-EXCLUSION-001
+    rule_group_ids:
+    - RULEGROUP-PRIVATE-EXCLUSION-POSITIVE-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-P-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 3
+  - row_id: PEXCL-P-002
+    row_type: P
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: private_exclusion.exclusion_event
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.private_scope
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.membership_event
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.power_asymmetry
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.choice_reduced
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.boundary_violated
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-PRIVATE-EXCLUSION-V1
+    theory_refs:
+    - TH-ATOM-PRIVATE-EXCLUSION-001
+    rule_group_ids:
+    - RULEGROUP-PRIVATE-EXCLUSION-POSITIVE-002
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-P-002
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 4
+  - row_id: PEXCL-N-001
+    row_type: N
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: private_exclusion.private_scope
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.boundary_declared
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.choice_preserved
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-PRIVATE-EXCLUSION-V1
+    theory_refs:
+    - TH-ATOM-PRIVATE-EXCLUSION-001
+    rule_group_ids:
+    - RULEGROUP-PRIVATE-EXCLUSION-NEGATIVE-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-N-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 5
+  - row_id: PEXCL-U-001
+    row_type: U
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: private_exclusion.exclusion_event
+        value: null
+        threshold: null
+      - op: not
+        args:
+        - op: exists
+          args: []
+          fact: private_exclusion.target_known
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: unknown
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-PRIVATE-EXCLUSION-V1
+    theory_refs:
+    - TH-ATOM-PRIVATE-EXCLUSION-001
+    rule_group_ids:
+    - RULEGROUP-PRIVATE-EXCLUSION-UNKNOWN-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-U-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 6
+  - row_id: PEXCL-U-002
+    row_type: U
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: private_exclusion.exclusion_event
+        value: null
+        threshold: null
+      - op: not
+        args:
+        - op: exists
+          args: []
+          fact: private_exclusion.resource_present
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      - op: not
+        args:
+        - op: exists
+          args: []
+          fact: private_exclusion.membership_event
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: unknown
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-PRIVATE-EXCLUSION-V1
+    theory_refs:
+    - TH-ATOM-PRIVATE-EXCLUSION-001
+    rule_group_ids:
+    - RULEGROUP-PRIVATE-EXCLUSION-UNKNOWN-002
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-U-002
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 7
+  - row_id: PEXCL-C-001
+    row_type: C
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: private_exclusion.safety_boundary
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.boundary_violated
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: unknown
+      review_required: true
+      conflict_code: PRIVATE-SAFETY-BOUNDARY-VS-BOUNDARY-VIOLATION
+    required_fact_set_refs:
+    - RF-PRIVATE-EXCLUSION-V1
+    theory_refs:
+    - TH-ATOM-PRIVATE-EXCLUSION-001
+    rule_group_ids:
+    - RULEGROUP-PRIVATE-EXCLUSION-CONFLICT-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-C-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 8
+  - row_id: PEXCL-D-001
+    row_type: D
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: private_exclusion.group_basis
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.public_scope
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_covered
+      review_required: true
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-PRIVATE-EXCLUSION-V1
+    theory_refs:
+    - TH-ATOM-PRIVATE-EXCLUSION-001
+    rule_group_ids:
+    - RULEGROUP-PRIVATE-EXCLUSION-OUT_OF_DOMAIN-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-D-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 9
+  - row_id: PEXCL-D-002
+    row_type: D
+    when:
+      op: exists
+      args: []
+      fact: private_exclusion.unsupported_kind
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_covered
+      review_required: true
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-PRIVATE-EXCLUSION-V1
+    theory_refs:
+    - TH-ATOM-PRIVATE-EXCLUSION-001
+    rule_group_ids:
+    - RULEGROUP-PRIVATE-EXCLUSION-OUT_OF_DOMAIN-002
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-D-002
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 10
+  default_in_domain: unknown
+  default_out_of_domain: not_covered
+  outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+  table_coverage_status: verified
+  fact_schema_version: pol2-v6-fact-dictionary-v1
+  expression_language_version: pol2-expression-v1
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  supersedes: null
+rule_groups:
+  schema_version: pol2-rule-group-v1
+  feature_id: ATOM-PRIVATE-EXCLUSION
+  rule_groups:
+  - rule_group_id: RULEGROUP-PRIVATE-EXCLUSION-CONFLICT-001
+    version: 1
+    feature_id: ATOM-PRIVATE-EXCLUSION
+    feature_manifest_version: 1
+    decision_table_id: DT-PRIVATE-EXCLUSION-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: private_exclusion.safety_boundary
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.boundary_violated
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - PEXCL-C-001
+    input_contract_id: RF-PRIVATE-EXCLUSION-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-PRIVATE-EXCLUSION-001
+    failure_mode: conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.private_exclusion.exclusion_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.private_scope)
+      - ref(feature_helper_facts, field=$.private_exclusion.public_scope)
+      - ref(feature_helper_facts, field=$.private_exclusion.target_known)
+      - ref(feature_helper_facts, field=$.private_exclusion.resource_present)
+      - ref(feature_helper_facts, field=$.private_exclusion.membership_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.boundary_declared)
+      - ref(feature_helper_facts, field=$.private_exclusion.boundary_violated)
+      - ref(feature_helper_facts, field=$.private_exclusion.choice_reduced)
+      - ref(feature_helper_facts, field=$.private_exclusion.choice_preserved)
+      - ref(feature_helper_facts, field=$.private_exclusion.power_asymmetry)
+      - ref(feature_helper_facts, field=$.private_exclusion.safety_boundary)
+      - ref(feature_helper_facts, field=$.private_exclusion.consent_voluntary)
+      - ref(feature_helper_facts, field=$.private_exclusion.exit_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.group_basis)
+      - ref(feature_helper_facts, field=$.private_exclusion.unsupported_kind)
+      - domain_view.governance.membership_refs
+      - domain_view.relationships.boundary_declarations
+      - domain_view.relationships.public_scope
+      row_ids:
+      - PEXCL-C-001
+      table_id: DT-PRIVATE-EXCLUSION-V1
+      rule_group_id: RULEGROUP-PRIVATE-EXCLUSION-CONFLICT-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-C-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-C-001
+    status: verified
+  - rule_group_id: RULEGROUP-PRIVATE-EXCLUSION-NEGATIVE-001
+    version: 1
+    feature_id: ATOM-PRIVATE-EXCLUSION
+    feature_manifest_version: 1
+    decision_table_id: DT-PRIVATE-EXCLUSION-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: private_exclusion.private_scope
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.boundary_declared
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.choice_preserved
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - PEXCL-N-001
+    input_contract_id: RF-PRIVATE-EXCLUSION-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-PRIVATE-EXCLUSION-001
+    failure_mode: negative_evidence_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.private_exclusion.exclusion_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.private_scope)
+      - ref(feature_helper_facts, field=$.private_exclusion.public_scope)
+      - ref(feature_helper_facts, field=$.private_exclusion.target_known)
+      - ref(feature_helper_facts, field=$.private_exclusion.resource_present)
+      - ref(feature_helper_facts, field=$.private_exclusion.membership_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.boundary_declared)
+      - ref(feature_helper_facts, field=$.private_exclusion.boundary_violated)
+      - ref(feature_helper_facts, field=$.private_exclusion.choice_reduced)
+      - ref(feature_helper_facts, field=$.private_exclusion.choice_preserved)
+      - ref(feature_helper_facts, field=$.private_exclusion.power_asymmetry)
+      - ref(feature_helper_facts, field=$.private_exclusion.safety_boundary)
+      - ref(feature_helper_facts, field=$.private_exclusion.consent_voluntary)
+      - ref(feature_helper_facts, field=$.private_exclusion.exit_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.group_basis)
+      - ref(feature_helper_facts, field=$.private_exclusion.unsupported_kind)
+      - domain_view.governance.membership_refs
+      - domain_view.relationships.boundary_declarations
+      - domain_view.relationships.public_scope
+      row_ids:
+      - PEXCL-N-001
+      table_id: DT-PRIVATE-EXCLUSION-V1
+      rule_group_id: RULEGROUP-PRIVATE-EXCLUSION-NEGATIVE-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-N-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-N-001
+    status: verified
+  - rule_group_id: RULEGROUP-PRIVATE-EXCLUSION-NOT_APPLICABLE-001
+    version: 1
+    feature_id: ATOM-PRIVATE-EXCLUSION
+    feature_manifest_version: 1
+    decision_table_id: DT-PRIVATE-EXCLUSION-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: private_exclusion.safety_boundary
+      value: null
+      threshold: null
+    row_ids:
+    - PEXCL-NA-001
+    input_contract_id: RF-PRIVATE-EXCLUSION-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-PRIVATE-EXCLUSION-001
+    failure_mode: not_applicable
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.private_exclusion.exclusion_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.private_scope)
+      - ref(feature_helper_facts, field=$.private_exclusion.public_scope)
+      - ref(feature_helper_facts, field=$.private_exclusion.target_known)
+      - ref(feature_helper_facts, field=$.private_exclusion.resource_present)
+      - ref(feature_helper_facts, field=$.private_exclusion.membership_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.boundary_declared)
+      - ref(feature_helper_facts, field=$.private_exclusion.boundary_violated)
+      - ref(feature_helper_facts, field=$.private_exclusion.choice_reduced)
+      - ref(feature_helper_facts, field=$.private_exclusion.choice_preserved)
+      - ref(feature_helper_facts, field=$.private_exclusion.power_asymmetry)
+      - ref(feature_helper_facts, field=$.private_exclusion.safety_boundary)
+      - ref(feature_helper_facts, field=$.private_exclusion.consent_voluntary)
+      - ref(feature_helper_facts, field=$.private_exclusion.exit_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.group_basis)
+      - ref(feature_helper_facts, field=$.private_exclusion.unsupported_kind)
+      - domain_view.governance.membership_refs
+      - domain_view.relationships.boundary_declarations
+      - domain_view.relationships.public_scope
+      row_ids:
+      - PEXCL-NA-001
+      table_id: DT-PRIVATE-EXCLUSION-V1
+      rule_group_id: RULEGROUP-PRIVATE-EXCLUSION-NOT_APPLICABLE-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-NA-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-NA-001
+    status: verified
+  - rule_group_id: RULEGROUP-PRIVATE-EXCLUSION-NOT_APPLICABLE-002
+    version: 1
+    feature_id: ATOM-PRIVATE-EXCLUSION
+    feature_manifest_version: 1
+    decision_table_id: DT-PRIVATE-EXCLUSION-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: private_exclusion.consent_voluntary
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.exit_event
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - PEXCL-NA-002
+    input_contract_id: RF-PRIVATE-EXCLUSION-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-PRIVATE-EXCLUSION-001
+    failure_mode: not_applicable
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.private_exclusion.exclusion_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.private_scope)
+      - ref(feature_helper_facts, field=$.private_exclusion.public_scope)
+      - ref(feature_helper_facts, field=$.private_exclusion.target_known)
+      - ref(feature_helper_facts, field=$.private_exclusion.resource_present)
+      - ref(feature_helper_facts, field=$.private_exclusion.membership_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.boundary_declared)
+      - ref(feature_helper_facts, field=$.private_exclusion.boundary_violated)
+      - ref(feature_helper_facts, field=$.private_exclusion.choice_reduced)
+      - ref(feature_helper_facts, field=$.private_exclusion.choice_preserved)
+      - ref(feature_helper_facts, field=$.private_exclusion.power_asymmetry)
+      - ref(feature_helper_facts, field=$.private_exclusion.safety_boundary)
+      - ref(feature_helper_facts, field=$.private_exclusion.consent_voluntary)
+      - ref(feature_helper_facts, field=$.private_exclusion.exit_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.group_basis)
+      - ref(feature_helper_facts, field=$.private_exclusion.unsupported_kind)
+      - domain_view.governance.membership_refs
+      - domain_view.relationships.boundary_declarations
+      - domain_view.relationships.public_scope
+      row_ids:
+      - PEXCL-NA-002
+      table_id: DT-PRIVATE-EXCLUSION-V1
+      rule_group_id: RULEGROUP-PRIVATE-EXCLUSION-NOT_APPLICABLE-002
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-NA-002
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-NA-002
+    status: verified
+  - rule_group_id: RULEGROUP-PRIVATE-EXCLUSION-OUT_OF_DOMAIN-001
+    version: 1
+    feature_id: ATOM-PRIVATE-EXCLUSION
+    feature_manifest_version: 1
+    decision_table_id: DT-PRIVATE-EXCLUSION-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: private_exclusion.group_basis
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.public_scope
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - PEXCL-D-001
+    input_contract_id: RF-PRIVATE-EXCLUSION-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-PRIVATE-EXCLUSION-001
+    failure_mode: out_of_domain
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.private_exclusion.exclusion_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.private_scope)
+      - ref(feature_helper_facts, field=$.private_exclusion.public_scope)
+      - ref(feature_helper_facts, field=$.private_exclusion.target_known)
+      - ref(feature_helper_facts, field=$.private_exclusion.resource_present)
+      - ref(feature_helper_facts, field=$.private_exclusion.membership_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.boundary_declared)
+      - ref(feature_helper_facts, field=$.private_exclusion.boundary_violated)
+      - ref(feature_helper_facts, field=$.private_exclusion.choice_reduced)
+      - ref(feature_helper_facts, field=$.private_exclusion.choice_preserved)
+      - ref(feature_helper_facts, field=$.private_exclusion.power_asymmetry)
+      - ref(feature_helper_facts, field=$.private_exclusion.safety_boundary)
+      - ref(feature_helper_facts, field=$.private_exclusion.consent_voluntary)
+      - ref(feature_helper_facts, field=$.private_exclusion.exit_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.group_basis)
+      - ref(feature_helper_facts, field=$.private_exclusion.unsupported_kind)
+      - domain_view.governance.membership_refs
+      - domain_view.relationships.boundary_declarations
+      - domain_view.relationships.public_scope
+      row_ids:
+      - PEXCL-D-001
+      table_id: DT-PRIVATE-EXCLUSION-V1
+      rule_group_id: RULEGROUP-PRIVATE-EXCLUSION-OUT_OF_DOMAIN-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-D-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-D-001
+    status: verified
+  - rule_group_id: RULEGROUP-PRIVATE-EXCLUSION-OUT_OF_DOMAIN-002
+    version: 1
+    feature_id: ATOM-PRIVATE-EXCLUSION
+    feature_manifest_version: 1
+    decision_table_id: DT-PRIVATE-EXCLUSION-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: private_exclusion.unsupported_kind
+      value: null
+      threshold: null
+    row_ids:
+    - PEXCL-D-002
+    input_contract_id: RF-PRIVATE-EXCLUSION-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-PRIVATE-EXCLUSION-001
+    failure_mode: out_of_domain
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.private_exclusion.exclusion_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.private_scope)
+      - ref(feature_helper_facts, field=$.private_exclusion.public_scope)
+      - ref(feature_helper_facts, field=$.private_exclusion.target_known)
+      - ref(feature_helper_facts, field=$.private_exclusion.resource_present)
+      - ref(feature_helper_facts, field=$.private_exclusion.membership_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.boundary_declared)
+      - ref(feature_helper_facts, field=$.private_exclusion.boundary_violated)
+      - ref(feature_helper_facts, field=$.private_exclusion.choice_reduced)
+      - ref(feature_helper_facts, field=$.private_exclusion.choice_preserved)
+      - ref(feature_helper_facts, field=$.private_exclusion.power_asymmetry)
+      - ref(feature_helper_facts, field=$.private_exclusion.safety_boundary)
+      - ref(feature_helper_facts, field=$.private_exclusion.consent_voluntary)
+      - ref(feature_helper_facts, field=$.private_exclusion.exit_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.group_basis)
+      - ref(feature_helper_facts, field=$.private_exclusion.unsupported_kind)
+      - domain_view.governance.membership_refs
+      - domain_view.relationships.boundary_declarations
+      - domain_view.relationships.public_scope
+      row_ids:
+      - PEXCL-D-002
+      table_id: DT-PRIVATE-EXCLUSION-V1
+      rule_group_id: RULEGROUP-PRIVATE-EXCLUSION-OUT_OF_DOMAIN-002
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-D-002
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-D-002
+    status: verified
+  - rule_group_id: RULEGROUP-PRIVATE-EXCLUSION-POSITIVE-001
+    version: 1
+    feature_id: ATOM-PRIVATE-EXCLUSION
+    feature_manifest_version: 1
+    decision_table_id: DT-PRIVATE-EXCLUSION-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: private_exclusion.exclusion_event
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.private_scope
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.resource_present
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.power_asymmetry
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.choice_reduced
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - PEXCL-P-001
+    input_contract_id: RF-PRIVATE-EXCLUSION-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-PRIVATE-EXCLUSION-001
+    failure_mode: required_fact_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.private_exclusion.exclusion_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.private_scope)
+      - ref(feature_helper_facts, field=$.private_exclusion.public_scope)
+      - ref(feature_helper_facts, field=$.private_exclusion.target_known)
+      - ref(feature_helper_facts, field=$.private_exclusion.resource_present)
+      - ref(feature_helper_facts, field=$.private_exclusion.membership_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.boundary_declared)
+      - ref(feature_helper_facts, field=$.private_exclusion.boundary_violated)
+      - ref(feature_helper_facts, field=$.private_exclusion.choice_reduced)
+      - ref(feature_helper_facts, field=$.private_exclusion.choice_preserved)
+      - ref(feature_helper_facts, field=$.private_exclusion.power_asymmetry)
+      - ref(feature_helper_facts, field=$.private_exclusion.safety_boundary)
+      - ref(feature_helper_facts, field=$.private_exclusion.consent_voluntary)
+      - ref(feature_helper_facts, field=$.private_exclusion.exit_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.group_basis)
+      - ref(feature_helper_facts, field=$.private_exclusion.unsupported_kind)
+      - domain_view.governance.membership_refs
+      - domain_view.relationships.boundary_declarations
+      - domain_view.relationships.public_scope
+      row_ids:
+      - PEXCL-P-001
+      table_id: DT-PRIVATE-EXCLUSION-V1
+      rule_group_id: RULEGROUP-PRIVATE-EXCLUSION-POSITIVE-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-P-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-P-001
+    status: verified
+  - rule_group_id: RULEGROUP-PRIVATE-EXCLUSION-POSITIVE-002
+    version: 1
+    feature_id: ATOM-PRIVATE-EXCLUSION
+    feature_manifest_version: 1
+    decision_table_id: DT-PRIVATE-EXCLUSION-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: private_exclusion.exclusion_event
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.private_scope
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.membership_event
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.power_asymmetry
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.choice_reduced
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: private_exclusion.boundary_violated
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - PEXCL-P-002
+    input_contract_id: RF-PRIVATE-EXCLUSION-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-PRIVATE-EXCLUSION-001
+    failure_mode: required_fact_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.private_exclusion.exclusion_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.private_scope)
+      - ref(feature_helper_facts, field=$.private_exclusion.public_scope)
+      - ref(feature_helper_facts, field=$.private_exclusion.target_known)
+      - ref(feature_helper_facts, field=$.private_exclusion.resource_present)
+      - ref(feature_helper_facts, field=$.private_exclusion.membership_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.boundary_declared)
+      - ref(feature_helper_facts, field=$.private_exclusion.boundary_violated)
+      - ref(feature_helper_facts, field=$.private_exclusion.choice_reduced)
+      - ref(feature_helper_facts, field=$.private_exclusion.choice_preserved)
+      - ref(feature_helper_facts, field=$.private_exclusion.power_asymmetry)
+      - ref(feature_helper_facts, field=$.private_exclusion.safety_boundary)
+      - ref(feature_helper_facts, field=$.private_exclusion.consent_voluntary)
+      - ref(feature_helper_facts, field=$.private_exclusion.exit_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.group_basis)
+      - ref(feature_helper_facts, field=$.private_exclusion.unsupported_kind)
+      - domain_view.governance.membership_refs
+      - domain_view.relationships.boundary_declarations
+      - domain_view.relationships.public_scope
+      row_ids:
+      - PEXCL-P-002
+      table_id: DT-PRIVATE-EXCLUSION-V1
+      rule_group_id: RULEGROUP-PRIVATE-EXCLUSION-POSITIVE-002
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-P-002
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-P-002
+    status: verified
+  - rule_group_id: RULEGROUP-PRIVATE-EXCLUSION-UNKNOWN-001
+    version: 1
+    feature_id: ATOM-PRIVATE-EXCLUSION
+    feature_manifest_version: 1
+    decision_table_id: DT-PRIVATE-EXCLUSION-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: private_exclusion.exclusion_event
+        value: null
+        threshold: null
+      - op: not
+        args:
+        - op: exists
+          args: []
+          fact: private_exclusion.target_known
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - PEXCL-U-001
+    input_contract_id: RF-PRIVATE-EXCLUSION-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-PRIVATE-EXCLUSION-001
+    failure_mode: unknown_path
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.private_exclusion.exclusion_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.private_scope)
+      - ref(feature_helper_facts, field=$.private_exclusion.public_scope)
+      - ref(feature_helper_facts, field=$.private_exclusion.target_known)
+      - ref(feature_helper_facts, field=$.private_exclusion.resource_present)
+      - ref(feature_helper_facts, field=$.private_exclusion.membership_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.boundary_declared)
+      - ref(feature_helper_facts, field=$.private_exclusion.boundary_violated)
+      - ref(feature_helper_facts, field=$.private_exclusion.choice_reduced)
+      - ref(feature_helper_facts, field=$.private_exclusion.choice_preserved)
+      - ref(feature_helper_facts, field=$.private_exclusion.power_asymmetry)
+      - ref(feature_helper_facts, field=$.private_exclusion.safety_boundary)
+      - ref(feature_helper_facts, field=$.private_exclusion.consent_voluntary)
+      - ref(feature_helper_facts, field=$.private_exclusion.exit_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.group_basis)
+      - ref(feature_helper_facts, field=$.private_exclusion.unsupported_kind)
+      - domain_view.governance.membership_refs
+      - domain_view.relationships.boundary_declarations
+      - domain_view.relationships.public_scope
+      row_ids:
+      - PEXCL-U-001
+      table_id: DT-PRIVATE-EXCLUSION-V1
+      rule_group_id: RULEGROUP-PRIVATE-EXCLUSION-UNKNOWN-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-U-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-U-001
+    status: verified
+  - rule_group_id: RULEGROUP-PRIVATE-EXCLUSION-UNKNOWN-002
+    version: 1
+    feature_id: ATOM-PRIVATE-EXCLUSION
+    feature_manifest_version: 1
+    decision_table_id: DT-PRIVATE-EXCLUSION-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: private_exclusion.exclusion_event
+        value: null
+        threshold: null
+      - op: not
+        args:
+        - op: exists
+          args: []
+          fact: private_exclusion.resource_present
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      - op: not
+        args:
+        - op: exists
+          args: []
+          fact: private_exclusion.membership_event
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - PEXCL-U-002
+    input_contract_id: RF-PRIVATE-EXCLUSION-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-PRIVATE-EXCLUSION-001
+    failure_mode: unknown_path
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.private_exclusion.exclusion_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.private_scope)
+      - ref(feature_helper_facts, field=$.private_exclusion.public_scope)
+      - ref(feature_helper_facts, field=$.private_exclusion.target_known)
+      - ref(feature_helper_facts, field=$.private_exclusion.resource_present)
+      - ref(feature_helper_facts, field=$.private_exclusion.membership_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.boundary_declared)
+      - ref(feature_helper_facts, field=$.private_exclusion.boundary_violated)
+      - ref(feature_helper_facts, field=$.private_exclusion.choice_reduced)
+      - ref(feature_helper_facts, field=$.private_exclusion.choice_preserved)
+      - ref(feature_helper_facts, field=$.private_exclusion.power_asymmetry)
+      - ref(feature_helper_facts, field=$.private_exclusion.safety_boundary)
+      - ref(feature_helper_facts, field=$.private_exclusion.consent_voluntary)
+      - ref(feature_helper_facts, field=$.private_exclusion.exit_event)
+      - ref(feature_helper_facts, field=$.private_exclusion.group_basis)
+      - ref(feature_helper_facts, field=$.private_exclusion.unsupported_kind)
+      - domain_view.governance.membership_refs
+      - domain_view.relationships.boundary_declarations
+      - domain_view.relationships.public_scope
+      row_ids:
+      - PEXCL-U-002
+      table_id: DT-PRIVATE-EXCLUSION-V1
+      rule_group_id: RULEGROUP-PRIVATE-EXCLUSION-UNKNOWN-002
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-U-002
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-U-002
+    status: verified

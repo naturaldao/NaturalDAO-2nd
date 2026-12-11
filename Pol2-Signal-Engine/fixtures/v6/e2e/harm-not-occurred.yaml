@@ -1,0 +1,8 @@
+case_id: e2e-harm-not-occurred
+text: 周六下午，陈峰在篮球场上挥拳冲向林浩，林浩侧身躲开，拳头没有碰到他，林浩也没有摔倒或受伤，比赛随后正常继续。
+context:
+  case_id: e2e-harm-not-occurred
+  document_id: document-harm-not-occurred
+  decision_request_id: decision-harm-not-occurred
+  locale: zh-CN
+  jurisdiction: CN

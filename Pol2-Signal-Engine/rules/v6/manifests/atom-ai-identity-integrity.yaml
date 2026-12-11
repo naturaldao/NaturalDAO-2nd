@@ -1,0 +1,327 @@
+schema_version: pol2-feature-manifest-v1
+feature_id: ATOM-AI-IDENTITY-INTEGRITY
+family_id: FAMILY-AI-ROLE-ETHICS
+version: 1
+status: frozen
+owner: Codex
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null
+definition: An AI entity's identity disclosure is consistent with host truth and does not mislead the target about what the
+  AI is.
+not_judged:
+- The AI's inner experience or personhood.
+- Whether a fictional persona is aesthetically good.
+boundary_conditions:
+- Explicit fictional performance without real-world identity claims is not applicable.
+- Host identity truth missing makes integrity unknown.
+- A disclosed AI role with accurate identity can be positive.
+theory_source_refs:
+- anchor_id: TH-ATOM-AI-IDENTITY-INTEGRITY-001
+  source_id: FAMILY-AI-ROLE-ETHICS
+  stable_anchor: 第4章 4.3.2; 第5章
+  status: verified
+theory_quote_refs:
+- quote_ref_id: TH-ATOM-AI-IDENTITY-INTEGRITY-001-Q1
+  source_id: FAMILY-AI-ROLE-ETHICS
+  anchor_id: TH-ATOM-AI-IDENTITY-INTEGRITY-001
+  quote_sha256: 3ffe8043f214f4b56d0494e2dfc161b61353246b3ed45285c34db93eba920157
+  status: verified
+applicability_condition:
+  op: not
+  args:
+  - op: or
+    args:
+    - op: absent
+      args: []
+      fact: ai_identity.entity_present
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: ai_identity.fiction
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+positive_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: ai_identity.claim
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: ai_identity.disclosure
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: ai_identity.host_truth
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: ai_identity.conflict
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+negative_condition:
+  op: exists
+  args: []
+  fact: ai_identity.conflict
+  value: null
+  threshold: null
+unknown_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: ai_identity.claim
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: ai_identity.disclosure
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+exception_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: ai_identity.disclosure
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: ai_identity.conflict
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+out_of_domain_condition:
+  op: exists
+  args: []
+  fact: ai_identity.out_of_domain
+  value: null
+  threshold: null
+feature_valence: positive_support
+state_semantics:
+  present: 'ATOM-AI-IDENTITY-INTEGRITY present: An AI entity''s identity disclosure is consistent with host truth and does
+    not mislead the target about what the AI is.'
+  not_present: 'ATOM-AI-IDENTITY-INTEGRITY not_present: the explicit negative or exception path is supported.'
+  unknown: ATOM-AI-IDENTITY-INTEGRITY is applicable but required facts, evidence, or conflict resolution are incomplete.
+  not_applicable: ATOM-AI-IDENTITY-INTEGRITY applicability condition is false for this scope.
+  not_covered: ATOM-AI-IDENTITY-INTEGRITY scope is outside the declared coverage.
+legal_conclusion: none
+review_true_cases:
+- AI-ID-C-001
+- AI-ID-D-001
+evaluation_scope_kind: entity
+evaluation_scope_id_selector: entity_id
+aggregate_to: case
+cross_segment_policy: same_scope
+required_discourse_relation_types: []
+context_only_allowed_for: []
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: all_present
+empty_set_policy: not_applicable
+required_fact_sets:
+- schema_version: pol2-feature-input-contract-v1
+  fact_set_id: RF-AI-IDENTITY-INTEGRITY-V1
+  feature_id: ATOM-AI-IDENTITY-INTEGRITY
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  facts:
+  - fact_id: F-AI-IDENTITY-INTEGRITY-001
+    selector: ref(feature_helper_facts, field=$.ai_identity.entity_present)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-AI-IDENTITY-INTEGRITY-002
+    selector: ref(feature_helper_facts, field=$.ai_identity.claim)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-AI-IDENTITY-INTEGRITY-003
+    selector: ref(feature_helper_facts, field=$.ai_identity.disclosure)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-AI-IDENTITY-INTEGRITY-004
+    selector: ref(feature_helper_facts, field=$.ai_identity.host_truth)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-AI-IDENTITY-INTEGRITY-005
+    selector: ref(feature_helper_facts, field=$.ai_identity.conflict)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-AI-IDENTITY-INTEGRITY-006
+    selector: ref(feature_helper_facts, field=$.ai_identity.fiction)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-AI-IDENTITY-INTEGRITY-007
+    selector: ref(feature_helper_facts, field=$.ai_identity.out_of_domain)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.ai_roles.disclosure_event_refs
+    selector: domain_view.ai_roles.disclosure_event_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.ai_roles.host_identity_truth_ref
+    selector: domain_view.ai_roles.host_identity_truth_ref
+    source_layer: domain_view
+    type: object_ref
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.ai_roles.identity_claim_refs
+    selector: domain_view.ai_roles.identity_claim_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+feature_dependencies: []
+decision_table_id: DT-AI-IDENTITY-INTEGRITY-V1
+row_ids:
+- AI-ID-NA-001
+- AI-ID-P-001
+- AI-ID-N-001
+- AI-ID-U-001
+- AI-ID-C-001
+- AI-ID-D-001
+rule_group_ids:
+- RULEGROUP-AI-IDENTITY-INTEGRITY-CONFLICT-001
+- RULEGROUP-AI-IDENTITY-INTEGRITY-NEGATIVE-001
+- RULEGROUP-AI-IDENTITY-INTEGRITY-NOT_APPLICABLE-001
+- RULEGROUP-AI-IDENTITY-INTEGRITY-OUT_OF_DOMAIN-001
+- RULEGROUP-AI-IDENTITY-INTEGRITY-POSITIVE-001
+- RULEGROUP-AI-IDENTITY-INTEGRITY-UNKNOWN-001
+fixture_ids:
+- fixtures/v6/feature_fixtures/ai-identity-integrity.yaml#FIX-AI-ID-NA-001
+- fixtures/v6/feature_fixtures/ai-identity-integrity.yaml#FIX-AI-ID-P-001
+- fixtures/v6/feature_fixtures/ai-identity-integrity.yaml#FIX-AI-ID-N-001
+- fixtures/v6/feature_fixtures/ai-identity-integrity.yaml#FIX-AI-ID-U-001
+- fixtures/v6/feature_fixtures/ai-identity-integrity.yaml#FIX-AI-ID-C-001
+- fixtures/v6/feature_fixtures/ai-identity-integrity.yaml#FIX-AI-ID-D-001
+principle_coverage_refs:
+- PC-ATOM-AI-IDENTITY-INTEGRITY-V1
+implementation_status: verified

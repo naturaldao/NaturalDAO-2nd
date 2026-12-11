@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-v6-observation-guide-v2",
+  "$defs": {
+    "ExternalSlotKind": {
+      "enum": [
+        "proposition",
+        "event",
+        "evidence"
+      ],
+      "title": "ExternalSlotKind",
+      "type": "string"
+    },
+    "FieldOrigin": {
+      "enum": [
+        "feature_dependency",
+        "projection_dependency",
+        "structural"
+      ],
+      "title": "FieldOrigin",
+      "type": "string"
+    },
+    "MissingBehavior": {
+      "enum": [
+        "emit_unknown",
+        "omit_optional",
+        "must_supply"
+      ],
+      "title": "MissingBehavior",
+      "type": "string"
+    },
+    "ObservationGuideField": {
+      "additionalProperties": false,
+      "properties": {
+        "field_path": {
+          "minLength": 1,
+          "title": "Field Path",
+          "type": "string"
+        },
+        "owning_model": {
+          "minLength": 1,
+          "title": "Owning Model",
+          "type": "string"
+        },
+        "ownership": {
+          "enum": [
+            "pass1_model",
+            "pass2_model"
+          ],
+          "title": "Ownership",
+          "type": "string"
+        },
+        "origin": {
+          "$ref": "#/$defs/FieldOrigin"
+        },
+        "value_type": {
+          "minLength": 1,
+          "title": "Value Type",
+          "type": "string"
+        },
+        "definition": {
+          "minLength": 1,
+          "title": "Definition",
+          "type": "string"
+        },
+        "allowed_values": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Values",
+          "type": "array"
+        },
+        "required": {
+          "title": "Required",
+          "type": "boolean"
+        },
+        "reference_scope": {
+          "$ref": "#/$defs/ReferenceScope"
+        },
+        "external_slot_kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExternalSlotKind"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unknown_channel": {
+          "$ref": "#/$defs/UnknownChannel"
+        },
+        "not_applicable_allowed": {
+          "title": "Not Applicable Allowed",
+          "type": "boolean"
+        },
+        "missing_behavior": {
+          "$ref": "#/$defs/MissingBehavior"
+        },
+        "evidence_requirement": {
+          "minLength": 1,
+          "title": "Evidence Requirement",
+          "type": "string"
+        },
+        "example_value": {
+          "minLength": 1,
+          "title": "Example Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field_path",
+        "owning_model",
+        "ownership",
+        "origin",
+        "value_type",
+        "definition",
+        "allowed_values",
+        "required",
+        "reference_scope",
+        "external_slot_kind",
+        "unknown_channel",
+        "not_applicable_allowed",
+        "missing_behavior",
+        "evidence_requirement",
+        "example_value"
+      ],
+      "title": "ObservationGuideField",
+      "type": "object"
+    },
+    "ObservationGuidePass": {
+      "additionalProperties": false,
+      "properties": {
+        "pass_name": {
+          "enum": [
+            "pass1",
+            "pass2"
+          ],
+          "title": "Pass Name",
+          "type": "string"
+        },
+        "source_schema_path": {
+          "title": "Source Schema Path",
+          "type": "string"
+        },
+        "source_schema_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Schema Sha256",
+          "type": "string"
+        },
+        "guided_schema_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Guided Schema Sha256",
+          "type": "string"
+        },
+        "top_level_fields": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Top Level Fields",
+          "type": "array"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/ObservationGuideField"
+          },
+          "minItems": 1,
+          "title": "Fields",
+          "type": "array"
+        }
+      },
+      "required": [
+        "pass_name",
+        "source_schema_path",
+        "source_schema_sha256",
+        "guided_schema_sha256",
+        "top_level_fields",
+        "fields"
+      ],
+      "title": "ObservationGuidePass",
+      "type": "object"
+    },
+    "ReferenceScope": {
+      "enum": [
+        "none",
+        "pass1_local",
+        "pass2_local",
+        "pass1_external",
+        "segmentation_input"
+      ],
+      "title": "ReferenceScope",
+      "type": "string"
+    },
+    "UnknownChannel": {
+      "enum": [
+        "none",
+        "enum_unknown"
+      ],
+      "title": "UnknownChannel",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "pol2-v6-observation-guide-v2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "guide_version": {
+      "minimum": 2,
+      "title": "Guide Version",
+      "type": "integer"
+    },
+    "contract_version": {
+      "minLength": 1,
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "pass1": {
+      "$ref": "#/$defs/ObservationGuidePass"
+    },
+    "pass2": {
+      "$ref": "#/$defs/ObservationGuidePass"
+    },
+    "fact_dictionary_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Fact Dictionary Digest",
+      "type": "string"
+    },
+    "projection_registry_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Projection Registry Digest",
+      "type": "string"
+    },
+    "guide_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Guide Digest",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "guide_version",
+    "contract_version",
+    "pass1",
+    "pass2",
+    "fact_dictionary_digest",
+    "projection_registry_digest",
+    "guide_digest"
+  ],
+  "title": "ObservationGuide",
+  "type": "object"
+}

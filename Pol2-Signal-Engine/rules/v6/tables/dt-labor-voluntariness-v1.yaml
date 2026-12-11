@@ -1,0 +1,209 @@
+schema_version: pol2-decision-table-v1
+decision_table_id: DT-LABOR-VOLUNTARINESS-V1
+decision_table_version: 1
+feature_id: ATOM-LABOR-VOLUNTARINESS
+feature_manifest_version: 1
+input_contract_id: RF-LABOR-VOLUNTARINESS-V1
+evaluation_scope_kind: production
+evaluation_scope_id_selector: resource_id
+aggregate_to: case
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: all_present
+empty_set_policy: not_applicable
+input_dimension_refs:
+- ref(feature_helper_facts, field=$.labor.labor_event)
+- ref(feature_helper_facts, field=$.labor.forced)
+- ref(feature_helper_facts, field=$.labor.consent)
+- ref(feature_helper_facts, field=$.labor.voluntary)
+- ref(feature_helper_facts, field=$.labor.informed)
+- ref(feature_helper_facts, field=$.labor.exit)
+- ref(feature_helper_facts, field=$.labor.out_of_domain)
+- domain_view.productions.labor_event_refs
+rows:
+- row_id: LABOR-NA-001
+  row_type: NA
+  when:
+    op: absent
+    args: []
+    fact: labor.labor_event
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-LABOR-VOLUNTARINESS-V1
+  theory_refs:
+  - TH-ATOM-LABOR-VOLUNTARINESS-001
+  rule_group_ids:
+  - RULEGROUP-LABOR-VOLUNTARINESS-NOT_APPLICABLE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-NA-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 1
+- row_id: LABOR-P-001
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: labor.labor_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: labor.voluntary
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: labor.informed
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: labor.exit
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-LABOR-VOLUNTARINESS-V1
+  theory_refs:
+  - TH-ATOM-LABOR-VOLUNTARINESS-001
+  rule_group_ids:
+  - RULEGROUP-LABOR-VOLUNTARINESS-POSITIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-P-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 2
+- row_id: LABOR-N-001
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: labor.forced
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-LABOR-VOLUNTARINESS-V1
+  theory_refs:
+  - TH-ATOM-LABOR-VOLUNTARINESS-001
+  rule_group_ids:
+  - RULEGROUP-LABOR-VOLUNTARINESS-NEGATIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-N-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 3
+- row_id: LABOR-U-001
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: labor.labor_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: labor.consent
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-LABOR-VOLUNTARINESS-V1
+  theory_refs:
+  - TH-ATOM-LABOR-VOLUNTARINESS-001
+  rule_group_ids:
+  - RULEGROUP-LABOR-VOLUNTARINESS-UNKNOWN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-U-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 4
+- row_id: LABOR-C-001
+  row_type: C
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: labor.voluntary
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: labor.forced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: LABOR-VOLUNTARINESS-SAME-SCOPE-CONFLICT
+  required_fact_set_refs:
+  - RF-LABOR-VOLUNTARINESS-V1
+  theory_refs:
+  - TH-ATOM-LABOR-VOLUNTARINESS-001
+  rule_group_ids:
+  - RULEGROUP-LABOR-VOLUNTARINESS-CONFLICT-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-C-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 5
+- row_id: LABOR-D-001
+  row_type: D
+  when:
+    op: exists
+    args: []
+    fact: labor.out_of_domain
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_covered
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-LABOR-VOLUNTARINESS-V1
+  theory_refs:
+  - TH-ATOM-LABOR-VOLUNTARINESS-001
+  rule_group_ids:
+  - RULEGROUP-LABOR-VOLUNTARINESS-OUT_OF_DOMAIN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-D-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 6
+default_in_domain: unknown
+default_out_of_domain: not_covered
+outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+table_coverage_status: verified
+fact_schema_version: pol2-v6-fact-dictionary-v1
+expression_language_version: pol2-expression-v1
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null

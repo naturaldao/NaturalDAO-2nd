@@ -1,0 +1,140 @@
+schema_version: pol2-v6-theory-source-catalog-v1
+catalog_id: pol2-v6-theory-initial-20261203
+contract_version: 6.0.0
+status: initial
+source_document:
+  repository: https://github.com/naturaldao/NaturalDAO
+  relative_root: PoL
+  local_snapshot_root: data/theory/snapshots/github-333faa58/PoL
+  revision: main
+  revision_sha: 333faa58908813eff64062a8c49ef44499e649e8
+  snapshot_commit: 333faa58908813eff64062a8c49ef44499e649e8
+  source_hash: de38e9466a9cf8b7f2ef35978ae3515d56e67a7d56602c2ee401a4a3583a255b
+  quote_verification: verified
+  note: Exact source files and verbatim spans must be verified before any quote-dependent manifest can freeze.
+allowed_quote_statuses:
+- pending_quote_verification
+- verified
+anchors:
+- source_id: FAMILY-PUBLIC-MUTUALITY
+  chapter_path: PoL/
+  stable_anchor: 第1章 1.1/1.2; EAP 4.3.1; EAP 4.3.3
+  quote: 如果我们把互惠互利视为爱，把自私自利视为恨，那么在漫长的资源匮乏（无论是自然局限还是人为结果）且缺乏公正惩罚的年代，每个人为了自己的利益最大化，自然会在“鹰策略”（攻击/自私，恨）与“鸽策略”（退让/互惠，爱）之间相机抉择。为了自己的利益最大化，多数人会优先选择“恨”（鹰策略），而将“爱”（鸽策略）作为后备方案。这确实是个人、组织和国家最常用的博弈策略之一，而且每个主体还会视形势在鹰鸽之间反复横跳。当然，鹰鸽博弈并非唯一策略——例如在军备竞赛等情境中，也会出现“个人理性选择导致集体非理性”的囚徒困境，但后者通常还有条活路，而前者中的“鹰鹰相对”则可能导向共同毁灭。
+  quote_sha256: 64797bcfe76813746935eafcd71e9cb41a9abab417ad69d8f96932240093fe49
+  status: verified
+  source_file: 1. 爱2、恨2、爱2证明、恨2证明、富爱文明.md
+- source_id: FAMILY-CARE-COMPASSION
+  chapter_path: PoL/
+  stable_anchor: 第1章 1.1; 爱语 2.11
+  quote: '- **情感层面**：爱是一种正向愉悦体验，是不贬低、不伤害任何人的快乐的联结与共振。它是人类最硬核的情感需求。爱使我们对他人及世间万物产生深切关怀与投入，它不仅仅是好感的放大，而是让身心同时获得满足与意义。'
+  quote_sha256: c879670c1b853b90616837452f3e22b6badd1268c141a3e175ed38caade07477
+  status: verified
+  source_file: 1. 爱2、恨2、爱2证明、恨2证明、富爱文明.md
+- source_id: FAMILY-AUTONOMY-BOUNDARY
+  chapter_path: PoL/
+  stable_anchor: 爱语 2.10; EAP 4.3.3
+  quote: '- 鼓励尊重对方的自主选择和成长节奏，而非指导或控制'
+  quote_sha256: d5fd2aefb9581367d246cfb4393084b91c8f08accb5d974f2c960b9c309114c9
+  status: verified
+  source_file: 2. 爱语.md
+- source_id: FAMILY-RESPECT-DIGNITY
+  chapter_path: PoL/
+  stable_anchor: 第1章 1.3; 爱语 2.3; EAP 4.3.1
+  quote: '> 任何导致对自己或他人生命、尊严、自由、精神与人类生态造成伤害、压迫或剥夺的行为，无论其动机是否为直接蓄意，无论其外在表现为何种形式——从赤裸的肉体暴力，到制度性、结构性的隐性压迫，都是野蛮行为。野蛮行为源于对他人的仇恨，如憎恨（abhor）、恐惧、偏见、歧视、欺骗，对权力或物资等等的渴望，或者某些身心疾病，其核心后果是损害甚至切断人与人以及人与自然之间的爱与信任。'
+  quote_sha256: 7f8d6a3526fe5647bad1c94a57a65b21e89460f5134c0ef6b91388e0f98aab87
+  status: verified
+  source_file: 1. 爱2、恨2、爱2证明、恨2证明、富爱文明.md
+- source_id: FAMILY-HONESTY-TRUST
+  chapter_path: PoL/
+  stable_anchor: 爱语 2.1; 爱语 2.2; Trust currently not_assessable
+  quote: '> 文明，是人类以爱为核心伦理构建的社会治理共识与良好行为的统一体。在治理层面，文明体现为以爱为驱动的社会制度与公共协议（如伦理对齐协议EAP），确保公平、公正与普惠；在行为层面，文明体现为以爱语为表达的言行——诚实、尊重、共情、宽恕等一切促进人与人之间深度联结的行为方式。文明与野蛮的根本区别在于：野蛮源于恨，切断爱与信任；文明源于爱，建立与修复爱与信任。'
+  quote_sha256: 3c618c11660e8bb4bf89817f5fd5e5e0aaaeb37c2ba0a9882471b27942e0b874
+  status: verified
+  source_file: 1. 爱2、恨2、爱2证明、恨2证明、富爱文明.md
+- source_id: FAMILY-REPAIR-FORGIVENESS
+  chapter_path: PoL/
+  stable_anchor: 爱语 2.13
+  quote: 通过理解、停止报复并为关系保留修复可能，在平等基础上实现关系更新。不是简单的"原谅"或"忘记"，而是在相互尊重和成长导向的关系修复过程。
+  quote_sha256: 4aa1241f09e6651344f109a0845d5e253b6136bb039dea25269b7bd72552ede8
+  status: verified
+  source_file: 2. 爱语.md
+- source_id: FAMILY-COERCIVE-CONTROL
+  chapter_path: PoL/
+  stable_anchor: EAP 4.3.3; 平等联结
+  quote: '- **关联方平等（Relational Equality）**：在结构与权力维度上，确立各方的独立主体性与对等地位，从根源上免疫“支配、强迫与控制”（反支配）。'
+  quote_sha256: 4331cd2428e7498b857d481ae57748cfd9e4223f2b00edf37f5796c3e9b5c6d0
+  status: verified
+  source_file: 1. 爱2、恨2、爱2证明、恨2证明、富爱文明.md
+- source_id: FAMILY-PRIVATE-EXCLUSION-EXPLOITATION
+  chapter_path: PoL/
+  stable_anchor: 第1章 1.1/1.2
+  quote: '> 对统治型的治理机制而言，恨是极高效的分化统治工具。对被压迫者而言，恨是其主体性的痛苦表达，是对不公的反抗。这种低级社会治理机制既是生命在能量与情感间的泄压口，也是言行与关系间的迷雾，它使个体或群体陷入焦虑、恐惧、混乱甚至敌对，导致关系恶化、冲突升级，并加速社会的撕裂、失序与衰败。恨的核心属性是排他性私有和暴力崇拜，它是将人区别对待、构建出不平等乃至敌对关系的基石。恨对爱最大的破坏，在于它通过制度或文化或家庭等等无数种结构化的暴力，迫使爱从公共领域撤退，沦为一种私人领域的残存情感，从而为恨的肆虐乃至杀戮腾出空间。恨，是良好社会关系的根本性破坏力量。'
+  quote_sha256: 24b9d03fc4533aaee485c0e4e331c61508fd473a4d4a98292c24fad5b957e5a8
+  status: verified
+  source_file: 1. 爱2、恨2、爱2证明、恨2证明、富爱文明.md
+- source_id: FAMILY-VIOLENT-HARM
+  chapter_path: PoL/
+  stable_anchor: 第1章 1.3; 野蛮2
+  quote: '> 恨，是人类在个体或群体面对危险、冲突、资源匮乏或认知失衡时滋生的生存智慧、负面情感体验与暴力破坏性行为方式。它往往通过敌意、排斥、分离、报复、污染、扭曲乃至杀戮等等表现出来，不仅削弱个人的内在平衡与健康发展，还会破坏人际关系，阻碍社会整体的信任与协作。从根本上说，恨源于人类个体的生存（包括繁衍）所需以及由此产生的私有策略。'
+  quote_sha256: 57d1cbc38d01851fcdd3f024874df1455c2d827de79cacfa4cc3a257ed26482f
+  status: verified
+  source_file: 1. 爱2、恨2、爱2证明、恨2证明、富爱文明.md
+- source_id: FAMILY-DECEPTION-MANIPULATION
+  chapter_path: PoL/
+  stable_anchor: 第1章 1.2; EAP AI boundary
+  quote: '> 任何导致对自己或他人生命、尊严、自由、精神与人类生态造成伤害、压迫或剥夺的行为，无论其动机是否为直接蓄意，无论其外在表现为何种形式——从赤裸的肉体暴力，到制度性、结构性的隐性压迫，都是野蛮行为。野蛮行为源于对他人的仇恨，如憎恨（abhor）、恐惧、偏见、歧视、欺骗，对权力或物资等等的渴望，或者某些身心疾病，其核心后果是损害甚至切断人与人以及人与自然之间的爱与信任。'
+  quote_sha256: 7f8d6a3526fe5647bad1c94a57a65b21e89460f5134c0ef6b91388e0f98aab87
+  status: verified
+  source_file: 1. 爱2、恨2、爱2证明、恨2证明、富爱文明.md
+- source_id: FAMILY-UNAUTHORIZED-ACCESS
+  chapter_path: PoL/
+  stable_anchor: EAP 4.3.3; production publicization; public welfare
+  quote: 6. **资源访问**：信息、机会、支持等资源的平等访问，无特权通道。
+  quote_sha256: 5d47562a60d76db84ff9cc1fb62069dfe6bc8f56c810b009c877bb40608ba8fd
+  status: verified
+  source_file: 2. 爱语.md
+- source_id: FAMILY-STRUCTURAL-OPPRESSION-DISCRIMINATION
+  chapter_path: PoL/
+  stable_anchor: 第1章 1.3
+  quote: '> 任何导致对自己或他人生命、尊严、自由、精神与人类生态造成伤害、压迫或剥夺的行为，无论其动机是否为直接蓄意，无论其外在表现为何种形式——从赤裸的肉体暴力，到制度性、结构性的隐性压迫，都是野蛮行为。野蛮行为源于对他人的仇恨，如憎恨（abhor）、恐惧、偏见、歧视、欺骗，对权力或物资等等的渴望，或者某些身心疾病，其核心后果是损害甚至切断人与人以及人与自然之间的爱与信任。'
+  quote_sha256: 7f8d6a3526fe5647bad1c94a57a65b21e89460f5134c0ef6b91388e0f98aab87
+  status: verified
+  source_file: 1. 爱2、恨2、爱2证明、恨2证明、富爱文明.md
+- source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+  chapter_path: PoL/
+  stable_anchor: 第6章; 第7章
+  quote: 4. **决策参与**：所有影响公共生活的决策都开放给所有人参与。
+  quote_sha256: 212ff49d96abe92847e173c24ea85077d165279eb7bc87b2800da15df7ea4011
+  status: verified
+  source_file: 2. 爱语.md
+- source_id: FAMILY-AI-ROLE-ETHICS
+  chapter_path: PoL/
+  stable_anchor: 第4章 4.3.2; 第5章
+  quote: 如今，我们以人类所有的智慧构建了以大语言模型为核心的强大技术。大语言模型的应用方向，可以被引导为基于爱（服务人类整体福祉），也可以被导向忠于其私有主的恨（服务于少数人的掠夺性目的）。如果选择后者，那么最惨烈的结局不是囚徒困境式的“双输但存活”，而是鹰鹰相对的“共同毁灭”。当前以中美为主的大语言模型博弈，因未加以面向全球的公平治理，正在呈现滑向这一风险的苗头。
+  quote_sha256: 3ffe8043f214f4b56d0494e2dfc161b61353246b3ed45285c34db93eba920157
+  status: verified
+  source_file: 1. 爱2、恨2、爱2证明、恨2证明、富爱文明.md
+- source_id: FAMILY-ECOLOGICAL-HARM-CARE
+  chapter_path: PoL/
+  stable_anchor: 第1章 1.3; 爱语 2.15
+  quote: '> 任何导致对自己或他人生命、尊严、自由、精神与人类生态造成伤害、压迫或剥夺的行为，无论其动机是否为直接蓄意，无论其外在表现为何种形式——从赤裸的肉体暴力，到制度性、结构性的隐性压迫，都是野蛮行为。野蛮行为源于对他人的仇恨，如憎恨（abhor）、恐惧、偏见、歧视、欺骗，对权力或物资等等的渴望，或者某些身心疾病，其核心后果是损害甚至切断人与人以及人与自然之间的爱与信任。'
+  quote_sha256: 7f8d6a3526fe5647bad1c94a57a65b21e89460f5134c0ef6b91388e0f98aab87
+  status: verified
+  source_file: 1. 爱2、恨2、爱2证明、恨2证明、富爱文明.md
+- source_id: FAMILY-PRODUCTION-PUBLICIZATION
+  chapter_path: PoL/
+  stable_anchor: 第6章
+  quote: 更为惊人的是，马克思与恩格斯在此基础上共同创立了科学共产主义理论，揭示人类社会终将走向一个消灭阶级、消灭剥削的公共所有制时代的历史必然性。在这一理论中，按需分配不仅意味着消费资料依据个体的实际需求进行合理配置，更深刻体现于教育、医疗与公共服务等社会资源的全面公共供给。它以生产资料公有制和阶级剥削的彻底消灭为前提，实现社会关系的根本性重构，从而为人的自由全面发展奠定坚实的制度基石。
+  quote_sha256: e481de2a4f9860b751f3220cb5b3efbf8443105eb770f8ee3837a3f1a40eca44
+  status: verified
+  source_file: 0. 前言.md
+not_assessable:
+- source_id: POL2-TRUST
+  anchor_id: TH-POL2-TRUST-001
+  chapter_path: PoL/
+  stable_anchor: 爱语 2.2; Trust
+  quote: 信任是对公共性系统的默认接受状态，是对不确定性的坦然接纳。它不是"我相信你会怎样"的要求，也不是对他人行为的预测或控制，而是相信我们都在同一个开放的系统中，没有"辜负"的概念。信任是像呼吸一样自然的状态，不需要"证明"或"维护"。
+  quote_sha256: 8541324a7afceb176aa3b36c17b192f55ab4d0f41e1069756cea9c66832232de
+  status: verified
+  source_file: 2. 爱语.md
+  reason: Trust is a default acceptance of public systems and is not an atom classifier in the current design.

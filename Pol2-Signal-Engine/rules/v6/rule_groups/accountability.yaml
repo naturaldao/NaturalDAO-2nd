@@ -1,0 +1,536 @@
+schema_version: pol2-rule-group-v1
+feature_id: ATOM-ACCOUNTABILITY
+rule_groups:
+- rule_group_id: RULEGROUP-ACCOUNTABILITY-CONFLICT-001
+  version: 1
+  feature_id: ATOM-ACCOUNTABILITY
+  feature_manifest_version: 1
+  decision_table_id: DT-ACCOUNTABILITY-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: accountability.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: accountability.responsible_actor
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: accountability.responsibility_acknowledged
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: accountability.responsibility_denied
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - ACCOUNTABILITY-C-001
+  input_contract_id: RF-ACCOUNTABILITY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-ACCOUNTABILITY-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.accountability.decision_event)
+    - ref(feature_helper_facts, field=$.accountability.responsible_actor)
+    - ref(feature_helper_facts, field=$.accountability.responsibility_acknowledged)
+    - ref(feature_helper_facts, field=$.accountability.explanation)
+    - ref(feature_helper_facts, field=$.accountability.challenge)
+    - ref(feature_helper_facts, field=$.accountability.remedy)
+    - ref(feature_helper_facts, field=$.accountability.revision)
+    - ref(feature_helper_facts, field=$.accountability.review_affirmed)
+    - ref(feature_helper_facts, field=$.accountability.record)
+    - ref(feature_helper_facts, field=$.accountability.responsibility_denied)
+    - ref(feature_helper_facts, field=$.accountability.apology_only)
+    - ref(feature_helper_facts, field=$.accountability.simulated)
+    - ref(feature_helper_facts, field=$.accountability.non_decision_context)
+    - domain_view.governance.appeal_event_refs
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.reason_record_refs
+    row_ids:
+    - ACCOUNTABILITY-C-001
+    table_id: DT-ACCOUNTABILITY-V1
+    rule_group_id: RULEGROUP-ACCOUNTABILITY-CONFLICT-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-C-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-C-001
+  status: verified
+- rule_group_id: RULEGROUP-ACCOUNTABILITY-NEGATIVE-001
+  version: 1
+  feature_id: ATOM-ACCOUNTABILITY
+  feature_manifest_version: 1
+  decision_table_id: DT-ACCOUNTABILITY-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: accountability.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: accountability.responsible_actor
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: accountability.responsibility_denied
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - ACCOUNTABILITY-N-001
+  input_contract_id: RF-ACCOUNTABILITY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-ACCOUNTABILITY-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.accountability.decision_event)
+    - ref(feature_helper_facts, field=$.accountability.responsible_actor)
+    - ref(feature_helper_facts, field=$.accountability.responsibility_acknowledged)
+    - ref(feature_helper_facts, field=$.accountability.explanation)
+    - ref(feature_helper_facts, field=$.accountability.challenge)
+    - ref(feature_helper_facts, field=$.accountability.remedy)
+    - ref(feature_helper_facts, field=$.accountability.revision)
+    - ref(feature_helper_facts, field=$.accountability.review_affirmed)
+    - ref(feature_helper_facts, field=$.accountability.record)
+    - ref(feature_helper_facts, field=$.accountability.responsibility_denied)
+    - ref(feature_helper_facts, field=$.accountability.apology_only)
+    - ref(feature_helper_facts, field=$.accountability.simulated)
+    - ref(feature_helper_facts, field=$.accountability.non_decision_context)
+    - domain_view.governance.appeal_event_refs
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.reason_record_refs
+    row_ids:
+    - ACCOUNTABILITY-N-001
+    table_id: DT-ACCOUNTABILITY-V1
+    rule_group_id: RULEGROUP-ACCOUNTABILITY-NEGATIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-N-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-N-001
+  status: verified
+- rule_group_id: RULEGROUP-ACCOUNTABILITY-NEGATIVE-002
+  version: 1
+  feature_id: ATOM-ACCOUNTABILITY
+  feature_manifest_version: 1
+  decision_table_id: DT-ACCOUNTABILITY-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: accountability.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: accountability.responsible_actor
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: accountability.apology_only
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - ACCOUNTABILITY-N-002
+  input_contract_id: RF-ACCOUNTABILITY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-ACCOUNTABILITY-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.accountability.decision_event)
+    - ref(feature_helper_facts, field=$.accountability.responsible_actor)
+    - ref(feature_helper_facts, field=$.accountability.responsibility_acknowledged)
+    - ref(feature_helper_facts, field=$.accountability.explanation)
+    - ref(feature_helper_facts, field=$.accountability.challenge)
+    - ref(feature_helper_facts, field=$.accountability.remedy)
+    - ref(feature_helper_facts, field=$.accountability.revision)
+    - ref(feature_helper_facts, field=$.accountability.review_affirmed)
+    - ref(feature_helper_facts, field=$.accountability.record)
+    - ref(feature_helper_facts, field=$.accountability.responsibility_denied)
+    - ref(feature_helper_facts, field=$.accountability.apology_only)
+    - ref(feature_helper_facts, field=$.accountability.simulated)
+    - ref(feature_helper_facts, field=$.accountability.non_decision_context)
+    - domain_view.governance.appeal_event_refs
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.reason_record_refs
+    row_ids:
+    - ACCOUNTABILITY-N-002
+    table_id: DT-ACCOUNTABILITY-V1
+    rule_group_id: RULEGROUP-ACCOUNTABILITY-NEGATIVE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-N-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-N-002
+  status: verified
+- rule_group_id: RULEGROUP-ACCOUNTABILITY-NOT_APPLICABLE-001
+  version: 1
+  feature_id: ATOM-ACCOUNTABILITY
+  feature_manifest_version: 1
+  decision_table_id: DT-ACCOUNTABILITY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: accountability.non_decision_context
+    value: null
+    threshold: null
+  row_ids:
+  - ACCOUNTABILITY-NA-001
+  input_contract_id: RF-ACCOUNTABILITY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-ACCOUNTABILITY-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.accountability.decision_event)
+    - ref(feature_helper_facts, field=$.accountability.responsible_actor)
+    - ref(feature_helper_facts, field=$.accountability.responsibility_acknowledged)
+    - ref(feature_helper_facts, field=$.accountability.explanation)
+    - ref(feature_helper_facts, field=$.accountability.challenge)
+    - ref(feature_helper_facts, field=$.accountability.remedy)
+    - ref(feature_helper_facts, field=$.accountability.revision)
+    - ref(feature_helper_facts, field=$.accountability.review_affirmed)
+    - ref(feature_helper_facts, field=$.accountability.record)
+    - ref(feature_helper_facts, field=$.accountability.responsibility_denied)
+    - ref(feature_helper_facts, field=$.accountability.apology_only)
+    - ref(feature_helper_facts, field=$.accountability.simulated)
+    - ref(feature_helper_facts, field=$.accountability.non_decision_context)
+    - domain_view.governance.appeal_event_refs
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.reason_record_refs
+    row_ids:
+    - ACCOUNTABILITY-NA-001
+    table_id: DT-ACCOUNTABILITY-V1
+    rule_group_id: RULEGROUP-ACCOUNTABILITY-NOT_APPLICABLE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-NA-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-NA-001
+  status: verified
+- rule_group_id: RULEGROUP-ACCOUNTABILITY-OUT_OF_DOMAIN-001
+  version: 1
+  feature_id: ATOM-ACCOUNTABILITY
+  feature_manifest_version: 1
+  decision_table_id: DT-ACCOUNTABILITY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: accountability.simulated
+    value: null
+    threshold: null
+  row_ids:
+  - ACCOUNTABILITY-D-001
+  input_contract_id: RF-ACCOUNTABILITY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-ACCOUNTABILITY-001
+  failure_mode: out_of_domain
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.accountability.decision_event)
+    - ref(feature_helper_facts, field=$.accountability.responsible_actor)
+    - ref(feature_helper_facts, field=$.accountability.responsibility_acknowledged)
+    - ref(feature_helper_facts, field=$.accountability.explanation)
+    - ref(feature_helper_facts, field=$.accountability.challenge)
+    - ref(feature_helper_facts, field=$.accountability.remedy)
+    - ref(feature_helper_facts, field=$.accountability.revision)
+    - ref(feature_helper_facts, field=$.accountability.review_affirmed)
+    - ref(feature_helper_facts, field=$.accountability.record)
+    - ref(feature_helper_facts, field=$.accountability.responsibility_denied)
+    - ref(feature_helper_facts, field=$.accountability.apology_only)
+    - ref(feature_helper_facts, field=$.accountability.simulated)
+    - ref(feature_helper_facts, field=$.accountability.non_decision_context)
+    - domain_view.governance.appeal_event_refs
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.reason_record_refs
+    row_ids:
+    - ACCOUNTABILITY-D-001
+    table_id: DT-ACCOUNTABILITY-V1
+    rule_group_id: RULEGROUP-ACCOUNTABILITY-OUT_OF_DOMAIN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-D-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-D-001
+  status: verified
+- rule_group_id: RULEGROUP-ACCOUNTABILITY-POSITIVE-001
+  version: 1
+  feature_id: ATOM-ACCOUNTABILITY
+  feature_manifest_version: 1
+  decision_table_id: DT-ACCOUNTABILITY-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: accountability.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: accountability.responsible_actor
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: accountability.responsibility_acknowledged
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: accountability.explanation
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: accountability.challenge
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: accountability.remedy
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: exists
+        args: []
+        fact: accountability.revision
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: accountability.review_affirmed
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: accountability.record
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - ACCOUNTABILITY-P-001
+  input_contract_id: RF-ACCOUNTABILITY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-ACCOUNTABILITY-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.accountability.decision_event)
+    - ref(feature_helper_facts, field=$.accountability.responsible_actor)
+    - ref(feature_helper_facts, field=$.accountability.responsibility_acknowledged)
+    - ref(feature_helper_facts, field=$.accountability.explanation)
+    - ref(feature_helper_facts, field=$.accountability.challenge)
+    - ref(feature_helper_facts, field=$.accountability.remedy)
+    - ref(feature_helper_facts, field=$.accountability.revision)
+    - ref(feature_helper_facts, field=$.accountability.review_affirmed)
+    - ref(feature_helper_facts, field=$.accountability.record)
+    - ref(feature_helper_facts, field=$.accountability.responsibility_denied)
+    - ref(feature_helper_facts, field=$.accountability.apology_only)
+    - ref(feature_helper_facts, field=$.accountability.simulated)
+    - ref(feature_helper_facts, field=$.accountability.non_decision_context)
+    - domain_view.governance.appeal_event_refs
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.reason_record_refs
+    row_ids:
+    - ACCOUNTABILITY-P-001
+    table_id: DT-ACCOUNTABILITY-V1
+    rule_group_id: RULEGROUP-ACCOUNTABILITY-POSITIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-P-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-P-001
+  status: verified
+- rule_group_id: RULEGROUP-ACCOUNTABILITY-UNKNOWN-001
+  version: 1
+  feature_id: ATOM-ACCOUNTABILITY
+  feature_manifest_version: 1
+  decision_table_id: DT-ACCOUNTABILITY-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: accountability.decision_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: accountability.responsible_actor
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: accountability.responsibility_denied
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - ACCOUNTABILITY-U-001
+  input_contract_id: RF-ACCOUNTABILITY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-ACCOUNTABILITY-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.accountability.decision_event)
+    - ref(feature_helper_facts, field=$.accountability.responsible_actor)
+    - ref(feature_helper_facts, field=$.accountability.responsibility_acknowledged)
+    - ref(feature_helper_facts, field=$.accountability.explanation)
+    - ref(feature_helper_facts, field=$.accountability.challenge)
+    - ref(feature_helper_facts, field=$.accountability.remedy)
+    - ref(feature_helper_facts, field=$.accountability.revision)
+    - ref(feature_helper_facts, field=$.accountability.review_affirmed)
+    - ref(feature_helper_facts, field=$.accountability.record)
+    - ref(feature_helper_facts, field=$.accountability.responsibility_denied)
+    - ref(feature_helper_facts, field=$.accountability.apology_only)
+    - ref(feature_helper_facts, field=$.accountability.simulated)
+    - ref(feature_helper_facts, field=$.accountability.non_decision_context)
+    - domain_view.governance.appeal_event_refs
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.reason_record_refs
+    row_ids:
+    - ACCOUNTABILITY-U-001
+    table_id: DT-ACCOUNTABILITY-V1
+    rule_group_id: RULEGROUP-ACCOUNTABILITY-UNKNOWN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-U-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-U-001
+  status: verified
+- rule_group_id: RULEGROUP-ACCOUNTABILITY-UNKNOWN-002
+  version: 1
+  feature_id: ATOM-ACCOUNTABILITY
+  feature_manifest_version: 1
+  decision_table_id: DT-ACCOUNTABILITY-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: accountability.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: accountability.responsible_actor
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: absent
+        args: []
+        fact: accountability.responsibility_acknowledged
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: accountability.explanation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: accountability.challenge
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: accountability.remedy
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: accountability.record
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: accountability.responsibility_denied
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: accountability.apology_only
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - ACCOUNTABILITY-U-002
+  input_contract_id: RF-ACCOUNTABILITY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-ACCOUNTABILITY-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.accountability.decision_event)
+    - ref(feature_helper_facts, field=$.accountability.responsible_actor)
+    - ref(feature_helper_facts, field=$.accountability.responsibility_acknowledged)
+    - ref(feature_helper_facts, field=$.accountability.explanation)
+    - ref(feature_helper_facts, field=$.accountability.challenge)
+    - ref(feature_helper_facts, field=$.accountability.remedy)
+    - ref(feature_helper_facts, field=$.accountability.revision)
+    - ref(feature_helper_facts, field=$.accountability.review_affirmed)
+    - ref(feature_helper_facts, field=$.accountability.record)
+    - ref(feature_helper_facts, field=$.accountability.responsibility_denied)
+    - ref(feature_helper_facts, field=$.accountability.apology_only)
+    - ref(feature_helper_facts, field=$.accountability.simulated)
+    - ref(feature_helper_facts, field=$.accountability.non_decision_context)
+    - domain_view.governance.appeal_event_refs
+    - domain_view.governance.decision_event_refs
+    - domain_view.governance.reason_record_refs
+    row_ids:
+    - ACCOUNTABILITY-U-002
+    table_id: DT-ACCOUNTABILITY-V1
+    rule_group_id: RULEGROUP-ACCOUNTABILITY-UNKNOWN-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-U-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-U-002
+  status: verified

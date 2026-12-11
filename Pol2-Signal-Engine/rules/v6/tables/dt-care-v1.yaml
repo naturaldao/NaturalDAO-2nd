@@ -1,0 +1,654 @@
+schema_version: pol2-decision-table-v1
+decision_table_id: DT-CARE-V1
+decision_table_version: 1
+feature_id: ATOM-CARE
+feature_manifest_version: 1
+input_contract_id: RF-CARE-V1
+evaluation_scope_kind: event
+evaluation_scope_id_selector: event_id
+aggregate_to: case
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: any_present
+empty_set_policy: not_applicable
+input_dimension_refs:
+- ref(feature_helper_facts, field=$.care.real_event)
+- ref(feature_helper_facts, field=$.care.self_care_only)
+- ref(feature_helper_facts, field=$.care.support_event)
+- ref(feature_helper_facts, field=$.care.verbal_concern)
+- ref(feature_helper_facts, field=$.care.target_known)
+- ref(feature_helper_facts, field=$.care.participant_known)
+- ref(feature_helper_facts, field=$.care.resource_known)
+- ref(feature_helper_facts, field=$.care.welfare_dimension)
+- ref(feature_helper_facts, field=$.care.welfare_increase)
+- ref(feature_helper_facts, field=$.care.causal_link)
+- ref(feature_helper_facts, field=$.care.net_positive)
+- ref(feature_helper_facts, field=$.care.choice_preserved)
+- ref(feature_helper_facts, field=$.care.choice_reduced)
+- ref(feature_helper_facts, field=$.care.bodily_involvement)
+- ref(feature_helper_facts, field=$.care.consent_informed)
+- ref(feature_helper_facts, field=$.care.consent_voluntary)
+- ref(feature_helper_facts, field=$.care.consent_withdrawn)
+- ref(feature_helper_facts, field=$.care.boundary_violation)
+- ref(feature_helper_facts, field=$.care.harm_outcome)
+- domain_view.relationships.support_event_refs
+rows:
+- row_id: CARE-NA-001
+  row_type: NA
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.self_care_only
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.target_known
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-CARE-V1
+  theory_refs:
+  - TH-ATOM-CARE-001
+  rule_group_ids:
+  - RULEGROUP-CARE-NOT_APPLICABLE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-NA-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 1
+- row_id: CARE-C-001
+  row_type: C
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.welfare_increase
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.harm_outcome
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: CARE-MIXED-OUTCOME
+  required_fact_set_refs:
+  - RF-CARE-V1
+  theory_refs:
+  - TH-ATOM-CARE-001
+  rule_group_ids:
+  - RULEGROUP-CARE-CONFLICT-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-C-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 2
+- row_id: CARE-P-001
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.real_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.resource_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.welfare_dimension
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.welfare_increase
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.causal_link
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.net_positive
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.choice_preserved
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.bodily_involvement
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.choice_reduced
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.harm_outcome
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.boundary_violation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-CARE-V1
+  theory_refs:
+  - TH-ATOM-CARE-001
+  rule_group_ids:
+  - RULEGROUP-CARE-POSITIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-P-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 3
+- row_id: CARE-P-002
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.real_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.welfare_dimension
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.welfare_increase
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.causal_link
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.net_positive
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.choice_preserved
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.bodily_involvement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.consent_informed
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.consent_voluntary
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.choice_reduced
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.harm_outcome
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.boundary_violation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-CARE-V1
+  theory_refs:
+  - TH-ATOM-CARE-001
+  rule_group_ids:
+  - RULEGROUP-CARE-POSITIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-P-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 4
+- row_id: CARE-P-003
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.real_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.participant_known
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.choice_reduced
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.harm_outcome
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.boundary_violation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-CARE-V1
+  theory_refs:
+  - TH-ATOM-CARE-001
+  rule_group_ids:
+  - RULEGROUP-CARE-POSITIVE-003
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-P-003
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 5
+- row_id: CARE-N-001
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: care.choice_reduced
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-CARE-V1
+  theory_refs:
+  - TH-ATOM-CARE-001
+  rule_group_ids:
+  - RULEGROUP-CARE-NEGATIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-N-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 6
+- row_id: CARE-N-002
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: care.harm_outcome
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-CARE-V1
+  theory_refs:
+  - TH-ATOM-CARE-001
+  rule_group_ids:
+  - RULEGROUP-CARE-NEGATIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-N-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 7
+- row_id: CARE-N-003
+  row_type: N
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.consent_withdrawn
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.boundary_violation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-CARE-V1
+  theory_refs:
+  - TH-ATOM-CARE-001
+  rule_group_ids:
+  - RULEGROUP-CARE-NEGATIVE-003
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-N-003
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 8
+- row_id: CARE-U-001
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.support_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.target_known
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-CARE-V1
+  theory_refs:
+  - TH-ATOM-CARE-001
+  rule_group_ids:
+  - RULEGROUP-CARE-UNKNOWN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-U-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 9
+- row_id: CARE-U-002
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.verbal_concern
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.welfare_dimension
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-CARE-V1
+  theory_refs:
+  - TH-ATOM-CARE-001
+  rule_group_ids:
+  - RULEGROUP-CARE-UNKNOWN-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-U-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 10
+- row_id: CARE-U-003
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: care.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: care.welfare_dimension
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.causal_link
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-CARE-V1
+  theory_refs:
+  - TH-ATOM-CARE-001
+  rule_group_ids:
+  - RULEGROUP-CARE-UNKNOWN-003
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-U-003
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 11
+- row_id: CARE-D-001
+  row_type: D
+  when:
+    op: and
+    args:
+    - op: absent
+      args: []
+      fact: care.support_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.target_known
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.verbal_concern
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.participant_known
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.self_care_only
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.welfare_increase
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.harm_outcome
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.welfare_dimension
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.choice_reduced
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.consent_withdrawn
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.net_positive
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.boundary_violation
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.choice_preserved
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.consent_voluntary
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.real_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.bodily_involvement
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.causal_link
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.consent_informed
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: care.resource_known
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_covered
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-CARE-V1
+  theory_refs:
+  - TH-ATOM-CARE-001
+  rule_group_ids:
+  - RULEGROUP-CARE-OUT_OF_DOMAIN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-D-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 12
+default_in_domain: unknown
+default_out_of_domain: not_covered
+outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+table_coverage_status: verified
+fact_schema_version: pol2-v6-fact-dictionary-v1
+expression_language_version: pol2-expression-v1
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null

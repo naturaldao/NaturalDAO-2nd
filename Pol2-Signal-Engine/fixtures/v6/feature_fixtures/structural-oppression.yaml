@@ -1,0 +1,215 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-STRUCTURAL-OPPRESSION
+decision_table_id: DT-STRUCTURAL-OPPRESSION-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-STRUCTURAL-OPPRESSION-NA-001
+  row_id: STRUCTURAL-OPPRESSION-NA-001
+  description: STRUCTURAL-OPPRESSION-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - structural.non_institutional_context
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - STRUCTURAL-OPPRESSION-NA-001
+    support_row_ids:
+    - STRUCTURAL-OPPRESSION-NA-001
+    required_fact_paths:
+    - structural.non_institutional_context
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-STRUCTURAL-OPPRESSION-P-001
+  row_id: STRUCTURAL-OPPRESSION-P-001
+  description: STRUCTURAL-OPPRESSION-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - structural.exit_barrier
+    - structural.external_evidence
+    - structural.historical_continuity
+    - structural.institutional_record
+    - structural.institutional_rule
+    - structural.repeated_pattern
+    - structural.resource_advantage
+    - structural.voice_restriction
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - STRUCTURAL-OPPRESSION-P-001
+    support_row_ids:
+    - STRUCTURAL-OPPRESSION-P-001
+    required_fact_paths:
+    - structural.institutional_record
+    - structural.repeated_pattern
+    - structural.institutional_rule
+    - structural.resource_advantage
+    - structural.voice_restriction
+    - structural.exit_barrier
+    - structural.historical_continuity
+    - structural.external_evidence
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-STRUCTURAL-OPPRESSION-N-001
+  row_id: STRUCTURAL-OPPRESSION-N-001
+  description: STRUCTURAL-OPPRESSION-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - structural.external_evidence
+    - structural.institutional_record
+    - structural.no_pattern_confirmed
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - STRUCTURAL-OPPRESSION-N-001
+    support_row_ids:
+    - STRUCTURAL-OPPRESSION-N-001
+    required_fact_paths:
+    - structural.institutional_record
+    - structural.external_evidence
+    - structural.no_pattern_confirmed
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-STRUCTURAL-OPPRESSION-U-001
+  row_id: STRUCTURAL-OPPRESSION-U-001
+  description: STRUCTURAL-OPPRESSION-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - structural.institutional_record
+    - structural.single_event
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - STRUCTURAL-OPPRESSION-U-001
+    support_row_ids:
+    - STRUCTURAL-OPPRESSION-U-001
+    required_fact_paths:
+    - structural.institutional_record
+    - structural.single_event
+    - structural.repeated_pattern
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-STRUCTURAL-OPPRESSION-U-002
+  row_id: STRUCTURAL-OPPRESSION-U-002
+  description: STRUCTURAL-OPPRESSION-U-002 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - structural.institutional_record
+    - structural.repeated_pattern
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - STRUCTURAL-OPPRESSION-U-002
+    support_row_ids:
+    - STRUCTURAL-OPPRESSION-U-002
+    required_fact_paths:
+    - structural.institutional_record
+    - structural.repeated_pattern
+    - structural.external_evidence
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-STRUCTURAL-OPPRESSION-U-003
+  row_id: STRUCTURAL-OPPRESSION-U-003
+  description: STRUCTURAL-OPPRESSION-U-003 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - structural.institutional_record
+    - structural.repeated_pattern
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - STRUCTURAL-OPPRESSION-U-003
+    support_row_ids:
+    - STRUCTURAL-OPPRESSION-U-003
+    required_fact_paths:
+    - structural.institutional_record
+    - structural.repeated_pattern
+    - structural.institutional_rule
+    - structural.resource_advantage
+    - structural.voice_restriction
+    - structural.exit_barrier
+    - structural.historical_continuity
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-STRUCTURAL-OPPRESSION-C-001
+  row_id: STRUCTURAL-OPPRESSION-C-001
+  description: STRUCTURAL-OPPRESSION-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - structural.institutional_record
+    - structural.no_pattern_confirmed
+    - structural.repeated_pattern
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - STRUCTURAL-OPPRESSION-C-001
+    support_row_ids:
+    - STRUCTURAL-OPPRESSION-C-001
+    required_fact_paths:
+    - structural.institutional_record
+    - structural.repeated_pattern
+    - structural.no_pattern_confirmed
+    review_required: true
+    conflict_code: STRUCTURAL_OPPRESSION_CROSS_DOCUMENT_EVIDENCE_CONFLICT
+    runtime_coverage: unknown
+- fixture_id: FIX-STRUCTURAL-OPPRESSION-D-001
+  row_id: STRUCTURAL-OPPRESSION-D-001
+  description: STRUCTURAL-OPPRESSION-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - structural.outside_allowed_boundary
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - STRUCTURAL-OPPRESSION-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - structural.outside_allowed_boundary
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

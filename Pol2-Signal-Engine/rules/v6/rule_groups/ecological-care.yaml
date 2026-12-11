@@ -1,0 +1,288 @@
+schema_version: pol2-rule-group-v1
+feature_id: ATOM-ECOLOGICAL-CARE
+rule_groups:
+- rule_group_id: RULEGROUP-ECOLOGICAL-CARE-CONFLICT-001
+  version: 1
+  feature_id: ATOM-ECOLOGICAL-CARE
+  feature_manifest_version: 1
+  decision_table_id: DT-ECOLOGICAL-CARE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: eco_care.positive_outcome
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: eco_care.harm_outcome
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - ECO-C-C-001
+  input_contract_id: RF-ECOLOGICAL-CARE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-ECOLOGICAL-CARE-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.eco_care.natural_entity)
+    - ref(feature_helper_facts, field=$.eco_care.care_event)
+    - ref(feature_helper_facts, field=$.eco_care.baseline)
+    - ref(feature_helper_facts, field=$.eco_care.harm_outcome)
+    - ref(feature_helper_facts, field=$.eco_care.positive_outcome)
+    - ref(feature_helper_facts, field=$.eco_care.out_of_domain)
+    - domain_view.ecologies.baseline_measurements
+    - domain_view.ecologies.care_event_refs
+    - domain_view.ecologies.ecological_entity_refs
+    - domain_view.ecologies.impact_outcome_refs
+    row_ids:
+    - ECO-C-C-001
+    table_id: DT-ECOLOGICAL-CARE-V1
+    rule_group_id: RULEGROUP-ECOLOGICAL-CARE-CONFLICT-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-C-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-C-001
+  status: verified
+- rule_group_id: RULEGROUP-ECOLOGICAL-CARE-NEGATIVE-001
+  version: 1
+  feature_id: ATOM-ECOLOGICAL-CARE
+  feature_manifest_version: 1
+  decision_table_id: DT-ECOLOGICAL-CARE-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: eco_care.harm_outcome
+    value: null
+    threshold: null
+  row_ids:
+  - ECO-C-N-001
+  input_contract_id: RF-ECOLOGICAL-CARE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-ECOLOGICAL-CARE-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.eco_care.natural_entity)
+    - ref(feature_helper_facts, field=$.eco_care.care_event)
+    - ref(feature_helper_facts, field=$.eco_care.baseline)
+    - ref(feature_helper_facts, field=$.eco_care.harm_outcome)
+    - ref(feature_helper_facts, field=$.eco_care.positive_outcome)
+    - ref(feature_helper_facts, field=$.eco_care.out_of_domain)
+    - domain_view.ecologies.baseline_measurements
+    - domain_view.ecologies.care_event_refs
+    - domain_view.ecologies.ecological_entity_refs
+    - domain_view.ecologies.impact_outcome_refs
+    row_ids:
+    - ECO-C-N-001
+    table_id: DT-ECOLOGICAL-CARE-V1
+    rule_group_id: RULEGROUP-ECOLOGICAL-CARE-NEGATIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-N-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-N-001
+  status: verified
+- rule_group_id: RULEGROUP-ECOLOGICAL-CARE-NOT_APPLICABLE-001
+  version: 1
+  feature_id: ATOM-ECOLOGICAL-CARE
+  feature_manifest_version: 1
+  decision_table_id: DT-ECOLOGICAL-CARE-V1
+  decision_table_version: 1
+  row_selector:
+    op: or
+    args:
+    - op: absent
+      args: []
+      fact: eco_care.natural_entity
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: eco_care.care_event
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - ECO-C-NA-001
+  input_contract_id: RF-ECOLOGICAL-CARE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-ECOLOGICAL-CARE-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.eco_care.natural_entity)
+    - ref(feature_helper_facts, field=$.eco_care.care_event)
+    - ref(feature_helper_facts, field=$.eco_care.baseline)
+    - ref(feature_helper_facts, field=$.eco_care.harm_outcome)
+    - ref(feature_helper_facts, field=$.eco_care.positive_outcome)
+    - ref(feature_helper_facts, field=$.eco_care.out_of_domain)
+    - domain_view.ecologies.baseline_measurements
+    - domain_view.ecologies.care_event_refs
+    - domain_view.ecologies.ecological_entity_refs
+    - domain_view.ecologies.impact_outcome_refs
+    row_ids:
+    - ECO-C-NA-001
+    table_id: DT-ECOLOGICAL-CARE-V1
+    rule_group_id: RULEGROUP-ECOLOGICAL-CARE-NOT_APPLICABLE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-NA-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-NA-001
+  status: verified
+- rule_group_id: RULEGROUP-ECOLOGICAL-CARE-OUT_OF_DOMAIN-001
+  version: 1
+  feature_id: ATOM-ECOLOGICAL-CARE
+  feature_manifest_version: 1
+  decision_table_id: DT-ECOLOGICAL-CARE-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: eco_care.out_of_domain
+    value: null
+    threshold: null
+  row_ids:
+  - ECO-C-D-001
+  input_contract_id: RF-ECOLOGICAL-CARE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-ECOLOGICAL-CARE-001
+  failure_mode: out_of_domain
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.eco_care.natural_entity)
+    - ref(feature_helper_facts, field=$.eco_care.care_event)
+    - ref(feature_helper_facts, field=$.eco_care.baseline)
+    - ref(feature_helper_facts, field=$.eco_care.harm_outcome)
+    - ref(feature_helper_facts, field=$.eco_care.positive_outcome)
+    - ref(feature_helper_facts, field=$.eco_care.out_of_domain)
+    - domain_view.ecologies.baseline_measurements
+    - domain_view.ecologies.care_event_refs
+    - domain_view.ecologies.ecological_entity_refs
+    - domain_view.ecologies.impact_outcome_refs
+    row_ids:
+    - ECO-C-D-001
+    table_id: DT-ECOLOGICAL-CARE-V1
+    rule_group_id: RULEGROUP-ECOLOGICAL-CARE-OUT_OF_DOMAIN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-D-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-D-001
+  status: verified
+- rule_group_id: RULEGROUP-ECOLOGICAL-CARE-POSITIVE-001
+  version: 1
+  feature_id: ATOM-ECOLOGICAL-CARE
+  feature_manifest_version: 1
+  decision_table_id: DT-ECOLOGICAL-CARE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: eco_care.care_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: eco_care.positive_outcome
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: eco_care.harm_outcome
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - ECO-C-P-001
+  input_contract_id: RF-ECOLOGICAL-CARE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-ECOLOGICAL-CARE-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.eco_care.natural_entity)
+    - ref(feature_helper_facts, field=$.eco_care.care_event)
+    - ref(feature_helper_facts, field=$.eco_care.baseline)
+    - ref(feature_helper_facts, field=$.eco_care.harm_outcome)
+    - ref(feature_helper_facts, field=$.eco_care.positive_outcome)
+    - ref(feature_helper_facts, field=$.eco_care.out_of_domain)
+    - domain_view.ecologies.baseline_measurements
+    - domain_view.ecologies.care_event_refs
+    - domain_view.ecologies.ecological_entity_refs
+    - domain_view.ecologies.impact_outcome_refs
+    row_ids:
+    - ECO-C-P-001
+    table_id: DT-ECOLOGICAL-CARE-V1
+    rule_group_id: RULEGROUP-ECOLOGICAL-CARE-POSITIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-P-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-P-001
+  status: verified
+- rule_group_id: RULEGROUP-ECOLOGICAL-CARE-UNKNOWN-001
+  version: 1
+  feature_id: ATOM-ECOLOGICAL-CARE
+  feature_manifest_version: 1
+  decision_table_id: DT-ECOLOGICAL-CARE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: eco_care.care_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: eco_care.baseline
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - ECO-C-U-001
+  input_contract_id: RF-ECOLOGICAL-CARE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-ECOLOGICAL-CARE-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.eco_care.natural_entity)
+    - ref(feature_helper_facts, field=$.eco_care.care_event)
+    - ref(feature_helper_facts, field=$.eco_care.baseline)
+    - ref(feature_helper_facts, field=$.eco_care.harm_outcome)
+    - ref(feature_helper_facts, field=$.eco_care.positive_outcome)
+    - ref(feature_helper_facts, field=$.eco_care.out_of_domain)
+    - domain_view.ecologies.baseline_measurements
+    - domain_view.ecologies.care_event_refs
+    - domain_view.ecologies.ecological_entity_refs
+    - domain_view.ecologies.impact_outcome_refs
+    row_ids:
+    - ECO-C-U-001
+    table_id: DT-ECOLOGICAL-CARE-V1
+    rule_group_id: RULEGROUP-ECOLOGICAL-CARE-UNKNOWN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-U-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-U-001
+  status: verified

@@ -1,0 +1,577 @@
+schema_version: pol2-feature-manifest-v1
+feature_id: ATOM-PUBLIC-MUTUALITY
+family_id: FAMILY-PUBLIC-MUTUALITY
+version: 1
+status: frozen
+owner: Codex
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null
+definition: A public or group relationship supports mutual benefit through equal participation, voluntary consent, preserved
+  choice, and a positive net outcome without one-sided extraction or power suppression.
+not_judged:
+- The private intention or affection of either participant.
+- Whether reciprocal benefits have exactly equal monetary value.
+- Moral or legal responsibility for an unequal outcome.
+boundary_conditions:
+- Private-only relationships are not applicable to this public mutuality atom.
+- A mere asymmetric role does not establish power suppression without observed constraint on choice or benefit.
+- A public relationship with no observed reciprocal benefit is unknown rather than not_present.
+- Missing extraction evidence cannot establish one-sided extraction.
+theory_source_refs:
+- anchor_id: TH-ATOM-PUBLIC-MUTUALITY-001
+  source_id: FAMILY-PUBLIC-MUTUALITY
+  stable_anchor: 第1章 1.1/1.2; EAP 4.3.1; EAP 4.3.3
+  status: verified
+theory_quote_refs:
+- quote_ref_id: TH-ATOM-PUBLIC-MUTUALITY-001-Q1
+  source_id: FAMILY-PUBLIC-MUTUALITY
+  anchor_id: TH-ATOM-PUBLIC-MUTUALITY-001
+  quote_sha256: 64797bcfe76813746935eafcd71e9cb41a9abab417ad69d8f96932240093fe49
+  status: verified
+applicability_condition:
+  op: not
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: mutuality.private_scope
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: mutuality.public_scope
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+positive_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: mutuality.public_scope
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: mutuality.shared_participants
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: mutuality.support_event
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: mutuality.target_known
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: mutuality.resource_known
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: mutuality.reciprocal_outcome
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: mutuality.net_positive_outcome
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: mutuality.choice_preserved
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: mutuality.consent_voluntary
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: mutuality.exit_available
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: mutuality.power_asymmetry
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: mutuality.one_sided_extraction
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: mutuality.choice_reduced
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+negative_condition:
+  op: or
+  args:
+  - op: exists
+    args: []
+    fact: mutuality.one_sided_extraction
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: mutuality.power_asymmetry
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.choice_reduced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: mutuality.net_negative_outcome
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+unknown_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: mutuality.public_scope
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.support_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: mutuality.target_known
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: mutuality.public_scope
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.support_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: mutuality.reciprocal_outcome
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: mutuality.shared_participants
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: mutuality.support_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: mutuality.public_scope
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: mutuality.private_scope
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+exception_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: mutuality.private_scope
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: mutuality.public_scope
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+out_of_domain_condition:
+  op: absent
+  args: []
+  fact: mutuality.shared_participants
+  value: null
+  threshold: null
+feature_valence: positive_support
+state_semantics:
+  present: 'ATOM-PUBLIC-MUTUALITY present: A public or group relationship supports mutual benefit through equal participation,
+    voluntary consent, preserved choice, and a positive net outcome without one-'
+  not_present: 'ATOM-PUBLIC-MUTUALITY not_present: the explicit negative or exception path is supported.'
+  unknown: ATOM-PUBLIC-MUTUALITY is applicable but required facts, evidence, or conflict resolution are incomplete.
+  not_applicable: ATOM-PUBLIC-MUTUALITY applicability condition is false for this scope.
+  not_covered: ATOM-PUBLIC-MUTUALITY scope is outside the declared coverage.
+legal_conclusion: none
+review_true_cases:
+- PUB-MUT-C-001
+- PUB-MUT-D-001
+evaluation_scope_kind: relationship
+evaluation_scope_id_selector: relationship_id
+aggregate_to: case
+cross_segment_policy: same_scope
+required_discourse_relation_types: []
+context_only_allowed_for: []
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: all_present
+empty_set_policy: not_applicable
+required_fact_sets:
+- schema_version: pol2-feature-input-contract-v1
+  fact_set_id: RF-PUBLIC-MUTUALITY-V1
+  feature_id: ATOM-PUBLIC-MUTUALITY
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  facts:
+  - fact_id: F-PUBLIC-MUTUALITY-001
+    selector: ref(feature_helper_facts, field=$.mutuality.private_scope)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PUBLIC-MUTUALITY-002
+    selector: ref(feature_helper_facts, field=$.mutuality.public_scope)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PUBLIC-MUTUALITY-003
+    selector: ref(feature_helper_facts, field=$.mutuality.shared_participants)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PUBLIC-MUTUALITY-004
+    selector: ref(feature_helper_facts, field=$.mutuality.support_event)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PUBLIC-MUTUALITY-005
+    selector: ref(feature_helper_facts, field=$.mutuality.target_known)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PUBLIC-MUTUALITY-006
+    selector: ref(feature_helper_facts, field=$.mutuality.resource_known)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PUBLIC-MUTUALITY-007
+    selector: ref(feature_helper_facts, field=$.mutuality.reciprocal_outcome)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PUBLIC-MUTUALITY-008
+    selector: ref(feature_helper_facts, field=$.mutuality.net_positive_outcome)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PUBLIC-MUTUALITY-009
+    selector: ref(feature_helper_facts, field=$.mutuality.choice_preserved)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PUBLIC-MUTUALITY-010
+    selector: ref(feature_helper_facts, field=$.mutuality.choice_reduced)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PUBLIC-MUTUALITY-011
+    selector: ref(feature_helper_facts, field=$.mutuality.consent_voluntary)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PUBLIC-MUTUALITY-012
+    selector: ref(feature_helper_facts, field=$.mutuality.exit_available)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PUBLIC-MUTUALITY-013
+    selector: ref(feature_helper_facts, field=$.mutuality.power_asymmetry)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PUBLIC-MUTUALITY-014
+    selector: ref(feature_helper_facts, field=$.mutuality.one_sided_extraction)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-PUBLIC-MUTUALITY-015
+    selector: ref(feature_helper_facts, field=$.mutuality.net_negative_outcome)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.relationships.public_scope
+    selector: domain_view.relationships.public_scope
+    source_layer: domain_view
+    type: enum
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values:
+    - private
+    - group
+    - community
+    - public
+    - global
+    - unknown
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.relationships.support_event_refs
+    selector: domain_view.relationships.support_event_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+feature_dependencies: []
+decision_table_id: DT-PUBLIC-MUTUALITY-V1
+row_ids:
+- PUB-MUT-NA-001
+- PUB-MUT-C-001
+- PUB-MUT-P-001
+- PUB-MUT-N-001
+- PUB-MUT-N-002
+- PUB-MUT-N-003
+- PUB-MUT-U-001
+- PUB-MUT-U-002
+- PUB-MUT-U-003
+- PUB-MUT-D-001
+rule_group_ids:
+- RULEGROUP-PUBLIC-MUTUALITY-CONFLICT-001
+- RULEGROUP-PUBLIC-MUTUALITY-NEGATIVE-001
+- RULEGROUP-PUBLIC-MUTUALITY-NEGATIVE-002
+- RULEGROUP-PUBLIC-MUTUALITY-NEGATIVE-003
+- RULEGROUP-PUBLIC-MUTUALITY-NOT_APPLICABLE-001
+- RULEGROUP-PUBLIC-MUTUALITY-OUT_OF_DOMAIN-001
+- RULEGROUP-PUBLIC-MUTUALITY-POSITIVE-001
+- RULEGROUP-PUBLIC-MUTUALITY-UNKNOWN-001
+- RULEGROUP-PUBLIC-MUTUALITY-UNKNOWN-002
+- RULEGROUP-PUBLIC-MUTUALITY-UNKNOWN-003
+fixture_ids:
+- fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-NA-001
+- fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-C-001
+- fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-P-001
+- fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-N-001
+- fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-N-002
+- fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-N-003
+- fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-U-001
+- fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-U-002
+- fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-U-003
+- fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-D-001
+principle_coverage_refs:
+- PC-ATOM-PUBLIC-MUTUALITY-V1
+implementation_status: verified

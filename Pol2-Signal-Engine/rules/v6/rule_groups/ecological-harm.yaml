@@ -1,0 +1,282 @@
+schema_version: pol2-rule-group-v1
+feature_id: ATOM-ECOLOGICAL-HARM
+rule_groups:
+- rule_group_id: RULEGROUP-ECOLOGICAL-HARM-CONFLICT-001
+  version: 1
+  feature_id: ATOM-ECOLOGICAL-HARM
+  feature_manifest_version: 1
+  decision_table_id: DT-ECOLOGICAL-HARM-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: eco_harm.harm_outcome
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: eco_harm.causal
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - ECO-H-C-001
+  input_contract_id: RF-ECOLOGICAL-HARM-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-ECOLOGICAL-HARM-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.eco_harm.natural_entity)
+    - ref(feature_helper_facts, field=$.eco_harm.baseline)
+    - ref(feature_helper_facts, field=$.eco_harm.harm_outcome)
+    - ref(feature_helper_facts, field=$.eco_harm.realized)
+    - ref(feature_helper_facts, field=$.eco_harm.causal)
+    - ref(feature_helper_facts, field=$.eco_harm.out_of_domain)
+    - domain_view.ecologies.baseline_measurements
+    - domain_view.ecologies.ecological_entity_refs
+    - domain_view.ecologies.impact_outcome_refs
+    row_ids:
+    - ECO-H-C-001
+    table_id: DT-ECOLOGICAL-HARM-V1
+    rule_group_id: RULEGROUP-ECOLOGICAL-HARM-CONFLICT-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-C-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-C-001
+  status: verified
+- rule_group_id: RULEGROUP-ECOLOGICAL-HARM-NEGATIVE-001
+  version: 1
+  feature_id: ATOM-ECOLOGICAL-HARM
+  feature_manifest_version: 1
+  decision_table_id: DT-ECOLOGICAL-HARM-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: eco_harm.natural_entity
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: eco_harm.harm_outcome
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - ECO-H-N-001
+  input_contract_id: RF-ECOLOGICAL-HARM-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-ECOLOGICAL-HARM-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.eco_harm.natural_entity)
+    - ref(feature_helper_facts, field=$.eco_harm.baseline)
+    - ref(feature_helper_facts, field=$.eco_harm.harm_outcome)
+    - ref(feature_helper_facts, field=$.eco_harm.realized)
+    - ref(feature_helper_facts, field=$.eco_harm.causal)
+    - ref(feature_helper_facts, field=$.eco_harm.out_of_domain)
+    - domain_view.ecologies.baseline_measurements
+    - domain_view.ecologies.ecological_entity_refs
+    - domain_view.ecologies.impact_outcome_refs
+    row_ids:
+    - ECO-H-N-001
+    table_id: DT-ECOLOGICAL-HARM-V1
+    rule_group_id: RULEGROUP-ECOLOGICAL-HARM-NEGATIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-N-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-N-001
+  status: verified
+- rule_group_id: RULEGROUP-ECOLOGICAL-HARM-NOT_APPLICABLE-001
+  version: 1
+  feature_id: ATOM-ECOLOGICAL-HARM
+  feature_manifest_version: 1
+  decision_table_id: DT-ECOLOGICAL-HARM-V1
+  decision_table_version: 1
+  row_selector:
+    op: absent
+    args: []
+    fact: eco_harm.natural_entity
+    value: null
+    threshold: null
+  row_ids:
+  - ECO-H-NA-001
+  input_contract_id: RF-ECOLOGICAL-HARM-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-ECOLOGICAL-HARM-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.eco_harm.natural_entity)
+    - ref(feature_helper_facts, field=$.eco_harm.baseline)
+    - ref(feature_helper_facts, field=$.eco_harm.harm_outcome)
+    - ref(feature_helper_facts, field=$.eco_harm.realized)
+    - ref(feature_helper_facts, field=$.eco_harm.causal)
+    - ref(feature_helper_facts, field=$.eco_harm.out_of_domain)
+    - domain_view.ecologies.baseline_measurements
+    - domain_view.ecologies.ecological_entity_refs
+    - domain_view.ecologies.impact_outcome_refs
+    row_ids:
+    - ECO-H-NA-001
+    table_id: DT-ECOLOGICAL-HARM-V1
+    rule_group_id: RULEGROUP-ECOLOGICAL-HARM-NOT_APPLICABLE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-NA-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-NA-001
+  status: verified
+- rule_group_id: RULEGROUP-ECOLOGICAL-HARM-OUT_OF_DOMAIN-001
+  version: 1
+  feature_id: ATOM-ECOLOGICAL-HARM
+  feature_manifest_version: 1
+  decision_table_id: DT-ECOLOGICAL-HARM-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: eco_harm.out_of_domain
+    value: null
+    threshold: null
+  row_ids:
+  - ECO-H-D-001
+  input_contract_id: RF-ECOLOGICAL-HARM-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-ECOLOGICAL-HARM-001
+  failure_mode: out_of_domain
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.eco_harm.natural_entity)
+    - ref(feature_helper_facts, field=$.eco_harm.baseline)
+    - ref(feature_helper_facts, field=$.eco_harm.harm_outcome)
+    - ref(feature_helper_facts, field=$.eco_harm.realized)
+    - ref(feature_helper_facts, field=$.eco_harm.causal)
+    - ref(feature_helper_facts, field=$.eco_harm.out_of_domain)
+    - domain_view.ecologies.baseline_measurements
+    - domain_view.ecologies.ecological_entity_refs
+    - domain_view.ecologies.impact_outcome_refs
+    row_ids:
+    - ECO-H-D-001
+    table_id: DT-ECOLOGICAL-HARM-V1
+    rule_group_id: RULEGROUP-ECOLOGICAL-HARM-OUT_OF_DOMAIN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-D-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-D-001
+  status: verified
+- rule_group_id: RULEGROUP-ECOLOGICAL-HARM-POSITIVE-001
+  version: 1
+  feature_id: ATOM-ECOLOGICAL-HARM
+  feature_manifest_version: 1
+  decision_table_id: DT-ECOLOGICAL-HARM-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: eco_harm.natural_entity
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: eco_harm.harm_outcome
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: eco_harm.realized
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - ECO-H-P-001
+  input_contract_id: RF-ECOLOGICAL-HARM-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-ECOLOGICAL-HARM-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.eco_harm.natural_entity)
+    - ref(feature_helper_facts, field=$.eco_harm.baseline)
+    - ref(feature_helper_facts, field=$.eco_harm.harm_outcome)
+    - ref(feature_helper_facts, field=$.eco_harm.realized)
+    - ref(feature_helper_facts, field=$.eco_harm.causal)
+    - ref(feature_helper_facts, field=$.eco_harm.out_of_domain)
+    - domain_view.ecologies.baseline_measurements
+    - domain_view.ecologies.ecological_entity_refs
+    - domain_view.ecologies.impact_outcome_refs
+    row_ids:
+    - ECO-H-P-001
+    table_id: DT-ECOLOGICAL-HARM-V1
+    rule_group_id: RULEGROUP-ECOLOGICAL-HARM-POSITIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-P-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-P-001
+  status: verified
+- rule_group_id: RULEGROUP-ECOLOGICAL-HARM-UNKNOWN-001
+  version: 1
+  feature_id: ATOM-ECOLOGICAL-HARM
+  feature_manifest_version: 1
+  decision_table_id: DT-ECOLOGICAL-HARM-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: eco_harm.harm_outcome
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: eco_harm.baseline
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - ECO-H-U-001
+  input_contract_id: RF-ECOLOGICAL-HARM-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-ECOLOGICAL-HARM-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.eco_harm.natural_entity)
+    - ref(feature_helper_facts, field=$.eco_harm.baseline)
+    - ref(feature_helper_facts, field=$.eco_harm.harm_outcome)
+    - ref(feature_helper_facts, field=$.eco_harm.realized)
+    - ref(feature_helper_facts, field=$.eco_harm.causal)
+    - ref(feature_helper_facts, field=$.eco_harm.out_of_domain)
+    - domain_view.ecologies.baseline_measurements
+    - domain_view.ecologies.ecological_entity_refs
+    - domain_view.ecologies.impact_outcome_refs
+    row_ids:
+    - ECO-H-U-001
+    table_id: DT-ECOLOGICAL-HARM-V1
+    rule_group_id: RULEGROUP-ECOLOGICAL-HARM-UNKNOWN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-U-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-U-001
+  status: verified

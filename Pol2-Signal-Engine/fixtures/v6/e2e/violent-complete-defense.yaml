@@ -1,0 +1,8 @@
+case_id: e2e-violent-complete-defense
+text: 凌晨两点，一名持刀男子翻窗进入林家的客厅，并朝正在沙发上的林岚逼近。林岚立刻抓起旁边的木棍，在对方挥刀时击打其手腕，刀落地后她马上停手并报警。男子手腕骨折，没有继续受伤；林岚事后说明自己只想阻止当下的侵害，警方也认可她使用的力量没有超过制止侵害所需。
+context:
+  case_id: e2e-violent-complete-defense
+  document_id: document-violent-complete-defense
+  decision_request_id: decision-violent-complete-defense
+  locale: zh-CN
+  jurisdiction: CN

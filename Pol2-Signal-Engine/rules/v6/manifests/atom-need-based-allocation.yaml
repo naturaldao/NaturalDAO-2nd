@@ -1,0 +1,326 @@
+schema_version: pol2-feature-manifest-v1
+feature_id: ATOM-NEED-BASED-ALLOCATION
+family_id: FAMILY-PRODUCTION-PUBLICIZATION
+version: 1
+status: frozen
+owner: Codex
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null
+definition: Public resource allocation follows declared need and contribution bases with public reasoning and fair access.
+not_judged:
+- Which needs are morally superior.
+- The exact formula without a declared rule.
+boundary_conditions:
+- No production allocation is not applicable.
+- Missing need evidence or rule basis makes the result unknown.
+- Allocation by power or identity without public basis is not present.
+theory_source_refs:
+- anchor_id: TH-ATOM-NEED-BASED-ALLOCATION-001
+  source_id: FAMILY-PRODUCTION-PUBLICIZATION
+  stable_anchor: 第6章
+  status: verified
+theory_quote_refs:
+- quote_ref_id: TH-ATOM-NEED-BASED-ALLOCATION-001-Q1
+  source_id: FAMILY-PRODUCTION-PUBLICIZATION
+  anchor_id: TH-ATOM-NEED-BASED-ALLOCATION-001
+  quote_sha256: e481de2a4f9860b751f3220cb5b3efbf8443105eb770f8ee3837a3f1a40eca44
+  status: verified
+applicability_condition:
+  op: not
+  args:
+  - op: or
+    args:
+    - op: absent
+      args: []
+      fact: need_alloc.resource
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: need_alloc.allocation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+positive_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: need_alloc.allocation
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: need_alloc.needs
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: need_alloc.rule
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: need_alloc.public_purpose
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+negative_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: need_alloc.allocation
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: need_alloc.needs
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: need_alloc.public_purpose
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+unknown_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: need_alloc.allocation
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: need_alloc.needs
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+exception_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: need_alloc.public_benefit
+    value: null
+    threshold: null
+  - op: absent
+    args: []
+    fact: need_alloc.rule
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+out_of_domain_condition:
+  op: exists
+  args: []
+  fact: need_alloc.out_of_domain
+  value: null
+  threshold: null
+feature_valence: positive_support
+state_semantics:
+  present: 'ATOM-NEED-BASED-ALLOCATION present: Public resource allocation follows declared need and contribution bases with
+    public reasoning and fair access.'
+  not_present: 'ATOM-NEED-BASED-ALLOCATION not_present: the explicit negative or exception path is supported.'
+  unknown: ATOM-NEED-BASED-ALLOCATION is applicable but required facts, evidence, or conflict resolution are incomplete.
+  not_applicable: ATOM-NEED-BASED-ALLOCATION applicability condition is false for this scope.
+  not_covered: ATOM-NEED-BASED-ALLOCATION scope is outside the declared coverage.
+legal_conclusion: none
+review_true_cases:
+- NEED-C-001
+- NEED-D-001
+evaluation_scope_kind: production
+evaluation_scope_id_selector: resource_id
+aggregate_to: case
+cross_segment_policy: same_scope
+required_discourse_relation_types: []
+context_only_allowed_for: []
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: all_present
+empty_set_policy: not_applicable
+required_fact_sets:
+- schema_version: pol2-feature-input-contract-v1
+  fact_set_id: RF-NEED-BASED-ALLOCATION-V1
+  feature_id: ATOM-NEED-BASED-ALLOCATION
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  facts:
+  - fact_id: F-NEED-BASED-ALLOCATION-001
+    selector: ref(feature_helper_facts, field=$.need_alloc.resource)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-NEED-BASED-ALLOCATION-002
+    selector: ref(feature_helper_facts, field=$.need_alloc.allocation)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-NEED-BASED-ALLOCATION-003
+    selector: ref(feature_helper_facts, field=$.need_alloc.needs)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-NEED-BASED-ALLOCATION-004
+    selector: ref(feature_helper_facts, field=$.need_alloc.rule)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-NEED-BASED-ALLOCATION-005
+    selector: ref(feature_helper_facts, field=$.need_alloc.public_purpose)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-NEED-BASED-ALLOCATION-006
+    selector: ref(feature_helper_facts, field=$.need_alloc.public_benefit)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-NEED-BASED-ALLOCATION-007
+    selector: ref(feature_helper_facts, field=$.need_alloc.out_of_domain)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.productions.allocation_records
+    selector: domain_view.productions.allocation_records
+    source_layer: domain_view
+    type: object
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.productions.public_purpose_refs
+    selector: domain_view.productions.public_purpose_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+feature_dependencies: []
+decision_table_id: DT-NEED-BASED-ALLOCATION-V1
+row_ids:
+- NEED-NA-001
+- NEED-P-001
+- NEED-N-001
+- NEED-U-001
+- NEED-C-001
+- NEED-D-001
+rule_group_ids:
+- RULEGROUP-NEED-BASED-ALLOCATION-CONFLICT-001
+- RULEGROUP-NEED-BASED-ALLOCATION-NEGATIVE-001
+- RULEGROUP-NEED-BASED-ALLOCATION-NOT_APPLICABLE-001
+- RULEGROUP-NEED-BASED-ALLOCATION-OUT_OF_DOMAIN-001
+- RULEGROUP-NEED-BASED-ALLOCATION-POSITIVE-001
+- RULEGROUP-NEED-BASED-ALLOCATION-UNKNOWN-001
+fixture_ids:
+- fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-NA-001
+- fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-P-001
+- fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-N-001
+- fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-U-001
+- fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-C-001
+- fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-D-001
+principle_coverage_refs:
+- PC-ATOM-NEED-BASED-ALLOCATION-V1
+implementation_status: verified

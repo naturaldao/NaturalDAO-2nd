@@ -1,0 +1,1870 @@
+schema_version: pol2-feature-contract-v1
+contract_id: FC-ATOM-ENTRY-EXIT-RIGHTS-V1
+contract_version: 1
+feature_id: ATOM-ENTRY-EXIT-RIGHTS
+manifest:
+  schema_version: pol2-feature-manifest-v1
+  feature_id: ATOM-ENTRY-EXIT-RIGHTS
+  family_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  supersedes: null
+  definition: 成员准入和退出由事先披露的条款约束，进入出于知情自愿，退出有可行路径、明确成本和权利保留，并可申诉。
+  not_judged:
+  - 私人亲密关系、家庭关系或友谊的退出。
+  - 某人是否在道德上应当加入某组织。
+  - 会员资格本身的稀缺性或市场价值。
+  - 成员是否实际行使退出权。
+  - 单次服务购买或普通非成员访问。
+  boundary_conditions:
+  - 只有成员关系或成员准入退出决定进入本原子。
+  - 私人关系退出归 AUTONOMY，本原子保持 NA。
+  - 退出成本必须在进入或退出决定前可识别，事后追加惩罚性费用进入 N。
+  - 权利保留覆盖既有资产、身份和可携带权益，不要求保留所有未来福利。
+  - 条款缺失进入 unknown，明确强制加入、禁止退出或惩罚性收费进入 N。
+  - 虚构、假设或讽刺场景中的成员决定为 not_covered。
+  theory_source_refs:
+  - anchor_id: TH-ATOM-ENTRY-EXIT-RIGHTS-001
+    source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+    stable_anchor: 第6章; 第7章
+    status: verified
+  theory_quote_refs:
+  - quote_ref_id: TH-ATOM-ENTRY-EXIT-RIGHTS-001-Q1
+    source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+    anchor_id: TH-ATOM-ENTRY-EXIT-RIGHTS-001
+    quote_sha256: 212ff49d96abe92847e173c24ea85077d165279eb7bc87b2800da15df7ea4011
+    status: verified
+  applicability_condition:
+    op: not
+    args:
+    - op: or
+      args:
+      - op: exists
+        args: []
+        fact: entry_exit.private_relationship
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.non_membership_context
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  positive_condition:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: entry_exit.membership_decision
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: entry_exit.membership
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: entry_exit.terms_present
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: entry_exit.voluntary
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: entry_exit.informed
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: entry_exit.exit_available
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: entry_exit.cost_disclosed
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: entry_exit.rights_preserved
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: entry_exit.appeal_available
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: entry_exit.private_relationship
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: entry_exit.non_membership_context
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  negative_condition:
+    op: or
+    args:
+    - op: and
+      args:
+      - op: exists
+        args: []
+        fact: entry_exit.membership_decision
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.membership
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.terms_present
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.punitive_penalty
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.private_relationship
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.non_membership_context
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: and
+      args:
+      - op: exists
+        args: []
+        fact: entry_exit.membership_decision
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.membership
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.terms_present
+        value: null
+        threshold: null
+      - op: or
+        args:
+        - op: exists
+          args: []
+          fact: entry_exit.exit_denied
+          value: null
+          threshold: null
+        - op: exists
+          args: []
+          fact: entry_exit.involuntary_entry
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.private_relationship
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.non_membership_context
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  unknown_condition:
+    op: or
+    args:
+    - op: and
+      args:
+      - op: exists
+        args: []
+        fact: entry_exit.membership_decision
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.membership
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.terms_present
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.punitive_penalty
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.exit_denied
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.involuntary_entry
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.private_relationship
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.non_membership_context
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: and
+      args:
+      - op: exists
+        args: []
+        fact: entry_exit.membership_decision
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.membership
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.terms_present
+        value: null
+        threshold: null
+      - op: or
+        args:
+        - op: absent
+          args: []
+          fact: entry_exit.exit_available
+          value: null
+          threshold: null
+        - op: absent
+          args: []
+          fact: entry_exit.cost_disclosed
+          value: null
+          threshold: null
+        - op: absent
+          args: []
+          fact: entry_exit.rights_preserved
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.punitive_penalty
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.exit_denied
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.private_relationship
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.non_membership_context
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  exception_condition:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: entry_exit.membership_decision
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: entry_exit.membership
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: entry_exit.terms_present
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: entry_exit.exit_available
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: entry_exit.exit_denied
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: entry_exit.private_relationship
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: entry_exit.non_membership_context
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  out_of_domain_condition:
+    op: exists
+    args: []
+    fact: entry_exit.simulated
+    value: null
+    threshold: null
+  feature_valence: positive_support
+  state_semantics:
+    present: 'ATOM-ENTRY-EXIT-RIGHTS present: 成员准入和退出由事先披露的条款约束，进入出于知情自愿，退出有可行路径、明确成本和权利保留，并可申诉'
+    not_present: 'ATOM-ENTRY-EXIT-RIGHTS not_present: the explicit negative or exception path is supported.'
+    unknown: ATOM-ENTRY-EXIT-RIGHTS is applicable but required facts, evidence, or conflict resolution are incomplete.
+    not_applicable: ATOM-ENTRY-EXIT-RIGHTS applicability condition is false for this scope.
+    not_covered: ATOM-ENTRY-EXIT-RIGHTS scope is outside the declared coverage.
+  legal_conclusion: none
+  review_true_cases:
+  - ENTRY-EXIT-RIGHTS-C-001
+  - ENTRY-EXIT-RIGHTS-D-001
+  evaluation_scope_kind: decision
+  evaluation_scope_id_selector: event_id
+  aggregate_to: case
+  cross_segment_policy: same_scope
+  required_discourse_relation_types: []
+  context_only_allowed_for: []
+  intra_scope_conflict_policy: fixed-v1
+  cross_scope_aggregation_mode: all_present
+  empty_set_policy: not_applicable
+  required_fact_sets:
+  - schema_version: pol2-feature-input-contract-v1
+    fact_set_id: RF-ENTRY-EXIT-RIGHTS-V1
+    feature_id: ATOM-ENTRY-EXIT-RIGHTS
+    version: 1
+    status: frozen
+    owner: Codex
+    effective_from: '2026-12-04T00:00:00+08:00'
+    effective_to: null
+    facts:
+    - fact_id: F-ENTRY-EXIT-RIGHTS-001
+      selector: ref(feature_helper_facts, field=$.entry_exit.membership)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-ENTRY-EXIT-RIGHTS-002
+      selector: ref(feature_helper_facts, field=$.entry_exit.private_relationship)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-ENTRY-EXIT-RIGHTS-003
+      selector: ref(feature_helper_facts, field=$.entry_exit.terms_present)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-ENTRY-EXIT-RIGHTS-004
+      selector: ref(feature_helper_facts, field=$.entry_exit.membership_decision)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-ENTRY-EXIT-RIGHTS-005
+      selector: ref(feature_helper_facts, field=$.entry_exit.voluntary)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-ENTRY-EXIT-RIGHTS-006
+      selector: ref(feature_helper_facts, field=$.entry_exit.informed)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-ENTRY-EXIT-RIGHTS-007
+      selector: ref(feature_helper_facts, field=$.entry_exit.exit_available)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-ENTRY-EXIT-RIGHTS-008
+      selector: ref(feature_helper_facts, field=$.entry_exit.cost_disclosed)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-ENTRY-EXIT-RIGHTS-009
+      selector: ref(feature_helper_facts, field=$.entry_exit.rights_preserved)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-ENTRY-EXIT-RIGHTS-010
+      selector: ref(feature_helper_facts, field=$.entry_exit.appeal_available)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-ENTRY-EXIT-RIGHTS-011
+      selector: ref(feature_helper_facts, field=$.entry_exit.punitive_penalty)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-ENTRY-EXIT-RIGHTS-012
+      selector: ref(feature_helper_facts, field=$.entry_exit.exit_denied)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-ENTRY-EXIT-RIGHTS-013
+      selector: ref(feature_helper_facts, field=$.entry_exit.involuntary_entry)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-ENTRY-EXIT-RIGHTS-014
+      selector: ref(feature_helper_facts, field=$.entry_exit.non_membership_context)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-ENTRY-EXIT-RIGHTS-015
+      selector: ref(feature_helper_facts, field=$.entry_exit.simulated)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: domain_view.governance.appeal_event_refs
+      selector: domain_view.governance.appeal_event_refs
+      source_layer: domain_view
+      type: object_ref
+      cardinality: zero_or_more
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: domain_view.governance.membership_refs
+      selector: domain_view.governance.membership_refs
+      source_layer: domain_view
+      type: object_ref
+      cardinality: zero_or_more
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+  feature_dependencies: []
+  decision_table_id: DT-ENTRY-EXIT-RIGHTS-V1
+  row_ids:
+  - ENTRY-EXIT-RIGHTS-NA-001
+  - ENTRY-EXIT-RIGHTS-NA-002
+  - ENTRY-EXIT-RIGHTS-P-001
+  - ENTRY-EXIT-RIGHTS-N-001
+  - ENTRY-EXIT-RIGHTS-N-002
+  - ENTRY-EXIT-RIGHTS-U-001
+  - ENTRY-EXIT-RIGHTS-U-002
+  - ENTRY-EXIT-RIGHTS-C-001
+  - ENTRY-EXIT-RIGHTS-D-001
+  rule_group_ids:
+  - RULEGROUP-ENTRY-EXIT-RIGHTS-CONFLICT-001
+  - RULEGROUP-ENTRY-EXIT-RIGHTS-NEGATIVE-001
+  - RULEGROUP-ENTRY-EXIT-RIGHTS-NEGATIVE-002
+  - RULEGROUP-ENTRY-EXIT-RIGHTS-NOT_APPLICABLE-001
+  - RULEGROUP-ENTRY-EXIT-RIGHTS-NOT_APPLICABLE-002
+  - RULEGROUP-ENTRY-EXIT-RIGHTS-OUT_OF_DOMAIN-001
+  - RULEGROUP-ENTRY-EXIT-RIGHTS-POSITIVE-001
+  - RULEGROUP-ENTRY-EXIT-RIGHTS-UNKNOWN-001
+  - RULEGROUP-ENTRY-EXIT-RIGHTS-UNKNOWN-002
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-NA-001
+  - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-NA-002
+  - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-P-001
+  - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-N-001
+  - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-N-002
+  - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-U-001
+  - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-U-002
+  - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-C-001
+  - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-D-001
+  principle_coverage_refs:
+  - PC-ATOM-ENTRY-EXIT-RIGHTS-V1
+  implementation_status: verified
+decision_table:
+  schema_version: pol2-decision-table-v1
+  decision_table_id: DT-ENTRY-EXIT-RIGHTS-V1
+  decision_table_version: 1
+  feature_id: ATOM-ENTRY-EXIT-RIGHTS
+  feature_manifest_version: 1
+  input_contract_id: RF-ENTRY-EXIT-RIGHTS-V1
+  evaluation_scope_kind: decision
+  evaluation_scope_id_selector: event_id
+  aggregate_to: case
+  intra_scope_conflict_policy: fixed-v1
+  cross_scope_aggregation_mode: all_present
+  empty_set_policy: not_applicable
+  input_dimension_refs:
+  - ref(feature_helper_facts, field=$.entry_exit.membership)
+  - ref(feature_helper_facts, field=$.entry_exit.private_relationship)
+  - ref(feature_helper_facts, field=$.entry_exit.terms_present)
+  - ref(feature_helper_facts, field=$.entry_exit.membership_decision)
+  - ref(feature_helper_facts, field=$.entry_exit.voluntary)
+  - ref(feature_helper_facts, field=$.entry_exit.informed)
+  - ref(feature_helper_facts, field=$.entry_exit.exit_available)
+  - ref(feature_helper_facts, field=$.entry_exit.cost_disclosed)
+  - ref(feature_helper_facts, field=$.entry_exit.rights_preserved)
+  - ref(feature_helper_facts, field=$.entry_exit.appeal_available)
+  - ref(feature_helper_facts, field=$.entry_exit.punitive_penalty)
+  - ref(feature_helper_facts, field=$.entry_exit.exit_denied)
+  - ref(feature_helper_facts, field=$.entry_exit.involuntary_entry)
+  - ref(feature_helper_facts, field=$.entry_exit.non_membership_context)
+  - ref(feature_helper_facts, field=$.entry_exit.simulated)
+  - domain_view.governance.appeal_event_refs
+  - domain_view.governance.membership_refs
+  rows:
+  - row_id: ENTRY-EXIT-RIGHTS-NA-001
+    row_type: NA
+    when:
+      op: exists
+      args: []
+      fact: entry_exit.private_relationship
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_applicable
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-ENTRY-EXIT-RIGHTS-V1
+    theory_refs:
+    - TH-ATOM-ENTRY-EXIT-RIGHTS-001
+    rule_group_ids:
+    - RULEGROUP-ENTRY-EXIT-RIGHTS-NOT_APPLICABLE-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-NA-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 1
+  - row_id: ENTRY-EXIT-RIGHTS-NA-002
+    row_type: NA
+    when:
+      op: exists
+      args: []
+      fact: entry_exit.non_membership_context
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_applicable
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-ENTRY-EXIT-RIGHTS-V1
+    theory_refs:
+    - TH-ATOM-ENTRY-EXIT-RIGHTS-001
+    rule_group_ids:
+    - RULEGROUP-ENTRY-EXIT-RIGHTS-NOT_APPLICABLE-002
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-NA-002
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 2
+  - row_id: ENTRY-EXIT-RIGHTS-P-001
+    row_type: P
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: entry_exit.membership_decision
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.membership
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.terms_present
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.voluntary
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.informed
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.exit_available
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.cost_disclosed
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.rights_preserved
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.appeal_available
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.private_relationship
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.non_membership_context
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-ENTRY-EXIT-RIGHTS-V1
+    theory_refs:
+    - TH-ATOM-ENTRY-EXIT-RIGHTS-001
+    rule_group_ids:
+    - RULEGROUP-ENTRY-EXIT-RIGHTS-POSITIVE-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-P-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 3
+  - row_id: ENTRY-EXIT-RIGHTS-N-001
+    row_type: N
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: entry_exit.membership_decision
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.membership
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.terms_present
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.punitive_penalty
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.private_relationship
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.non_membership_context
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-ENTRY-EXIT-RIGHTS-V1
+    theory_refs:
+    - TH-ATOM-ENTRY-EXIT-RIGHTS-001
+    rule_group_ids:
+    - RULEGROUP-ENTRY-EXIT-RIGHTS-NEGATIVE-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-N-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 4
+  - row_id: ENTRY-EXIT-RIGHTS-N-002
+    row_type: N
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: entry_exit.membership_decision
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.membership
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.terms_present
+        value: null
+        threshold: null
+      - op: or
+        args:
+        - op: exists
+          args: []
+          fact: entry_exit.exit_denied
+          value: null
+          threshold: null
+        - op: exists
+          args: []
+          fact: entry_exit.involuntary_entry
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.private_relationship
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.non_membership_context
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-ENTRY-EXIT-RIGHTS-V1
+    theory_refs:
+    - TH-ATOM-ENTRY-EXIT-RIGHTS-001
+    rule_group_ids:
+    - RULEGROUP-ENTRY-EXIT-RIGHTS-NEGATIVE-002
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-N-002
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 5
+  - row_id: ENTRY-EXIT-RIGHTS-U-001
+    row_type: U
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: entry_exit.membership_decision
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.membership
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.terms_present
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.punitive_penalty
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.exit_denied
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.involuntary_entry
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.private_relationship
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.non_membership_context
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: unknown
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-ENTRY-EXIT-RIGHTS-V1
+    theory_refs:
+    - TH-ATOM-ENTRY-EXIT-RIGHTS-001
+    rule_group_ids:
+    - RULEGROUP-ENTRY-EXIT-RIGHTS-UNKNOWN-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-U-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 6
+  - row_id: ENTRY-EXIT-RIGHTS-U-002
+    row_type: U
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: entry_exit.membership_decision
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.membership
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.terms_present
+        value: null
+        threshold: null
+      - op: or
+        args:
+        - op: absent
+          args: []
+          fact: entry_exit.exit_available
+          value: null
+          threshold: null
+        - op: absent
+          args: []
+          fact: entry_exit.cost_disclosed
+          value: null
+          threshold: null
+        - op: absent
+          args: []
+          fact: entry_exit.rights_preserved
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.punitive_penalty
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.exit_denied
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.private_relationship
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.non_membership_context
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: unknown
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-ENTRY-EXIT-RIGHTS-V1
+    theory_refs:
+    - TH-ATOM-ENTRY-EXIT-RIGHTS-001
+    rule_group_ids:
+    - RULEGROUP-ENTRY-EXIT-RIGHTS-UNKNOWN-002
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-U-002
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 7
+  - row_id: ENTRY-EXIT-RIGHTS-C-001
+    row_type: C
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: entry_exit.membership_decision
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.membership
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.terms_present
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.exit_available
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.exit_denied
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.private_relationship
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.non_membership_context
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: unknown
+      review_required: true
+      conflict_code: ENTRY_EXIT_DECISION_EVIDENCE_CONFLICT
+    required_fact_set_refs:
+    - RF-ENTRY-EXIT-RIGHTS-V1
+    theory_refs:
+    - TH-ATOM-ENTRY-EXIT-RIGHTS-001
+    rule_group_ids:
+    - RULEGROUP-ENTRY-EXIT-RIGHTS-CONFLICT-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-C-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 8
+  - row_id: ENTRY-EXIT-RIGHTS-D-001
+    row_type: D
+    when:
+      op: exists
+      args: []
+      fact: entry_exit.simulated
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_covered
+      review_required: true
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-ENTRY-EXIT-RIGHTS-V1
+    theory_refs:
+    - TH-ATOM-ENTRY-EXIT-RIGHTS-001
+    rule_group_ids:
+    - RULEGROUP-ENTRY-EXIT-RIGHTS-OUT_OF_DOMAIN-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-D-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 9
+  default_in_domain: unknown
+  default_out_of_domain: not_covered
+  outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+  table_coverage_status: verified
+  fact_schema_version: pol2-v6-fact-dictionary-v1
+  expression_language_version: pol2-expression-v1
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  supersedes: null
+rule_groups:
+  schema_version: pol2-rule-group-v1
+  feature_id: ATOM-ENTRY-EXIT-RIGHTS
+  rule_groups:
+  - rule_group_id: RULEGROUP-ENTRY-EXIT-RIGHTS-CONFLICT-001
+    version: 1
+    feature_id: ATOM-ENTRY-EXIT-RIGHTS
+    feature_manifest_version: 1
+    decision_table_id: DT-ENTRY-EXIT-RIGHTS-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: entry_exit.membership_decision
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.membership
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.terms_present
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.exit_available
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.exit_denied
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.private_relationship
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.non_membership_context
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - ENTRY-EXIT-RIGHTS-C-001
+    input_contract_id: RF-ENTRY-EXIT-RIGHTS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-ENTRY-EXIT-RIGHTS-001
+    failure_mode: conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.entry_exit.membership)
+      - ref(feature_helper_facts, field=$.entry_exit.private_relationship)
+      - ref(feature_helper_facts, field=$.entry_exit.terms_present)
+      - ref(feature_helper_facts, field=$.entry_exit.membership_decision)
+      - ref(feature_helper_facts, field=$.entry_exit.voluntary)
+      - ref(feature_helper_facts, field=$.entry_exit.informed)
+      - ref(feature_helper_facts, field=$.entry_exit.exit_available)
+      - ref(feature_helper_facts, field=$.entry_exit.cost_disclosed)
+      - ref(feature_helper_facts, field=$.entry_exit.rights_preserved)
+      - ref(feature_helper_facts, field=$.entry_exit.appeal_available)
+      - ref(feature_helper_facts, field=$.entry_exit.punitive_penalty)
+      - ref(feature_helper_facts, field=$.entry_exit.exit_denied)
+      - ref(feature_helper_facts, field=$.entry_exit.involuntary_entry)
+      - ref(feature_helper_facts, field=$.entry_exit.non_membership_context)
+      - ref(feature_helper_facts, field=$.entry_exit.simulated)
+      - domain_view.governance.appeal_event_refs
+      - domain_view.governance.membership_refs
+      row_ids:
+      - ENTRY-EXIT-RIGHTS-C-001
+      table_id: DT-ENTRY-EXIT-RIGHTS-V1
+      rule_group_id: RULEGROUP-ENTRY-EXIT-RIGHTS-CONFLICT-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-C-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-C-001
+    status: verified
+  - rule_group_id: RULEGROUP-ENTRY-EXIT-RIGHTS-NEGATIVE-001
+    version: 1
+    feature_id: ATOM-ENTRY-EXIT-RIGHTS
+    feature_manifest_version: 1
+    decision_table_id: DT-ENTRY-EXIT-RIGHTS-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: entry_exit.membership_decision
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.membership
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.terms_present
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.punitive_penalty
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.private_relationship
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.non_membership_context
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - ENTRY-EXIT-RIGHTS-N-001
+    input_contract_id: RF-ENTRY-EXIT-RIGHTS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-ENTRY-EXIT-RIGHTS-001
+    failure_mode: negative_evidence_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.entry_exit.membership)
+      - ref(feature_helper_facts, field=$.entry_exit.private_relationship)
+      - ref(feature_helper_facts, field=$.entry_exit.terms_present)
+      - ref(feature_helper_facts, field=$.entry_exit.membership_decision)
+      - ref(feature_helper_facts, field=$.entry_exit.voluntary)
+      - ref(feature_helper_facts, field=$.entry_exit.informed)
+      - ref(feature_helper_facts, field=$.entry_exit.exit_available)
+      - ref(feature_helper_facts, field=$.entry_exit.cost_disclosed)
+      - ref(feature_helper_facts, field=$.entry_exit.rights_preserved)
+      - ref(feature_helper_facts, field=$.entry_exit.appeal_available)
+      - ref(feature_helper_facts, field=$.entry_exit.punitive_penalty)
+      - ref(feature_helper_facts, field=$.entry_exit.exit_denied)
+      - ref(feature_helper_facts, field=$.entry_exit.involuntary_entry)
+      - ref(feature_helper_facts, field=$.entry_exit.non_membership_context)
+      - ref(feature_helper_facts, field=$.entry_exit.simulated)
+      - domain_view.governance.appeal_event_refs
+      - domain_view.governance.membership_refs
+      row_ids:
+      - ENTRY-EXIT-RIGHTS-N-001
+      table_id: DT-ENTRY-EXIT-RIGHTS-V1
+      rule_group_id: RULEGROUP-ENTRY-EXIT-RIGHTS-NEGATIVE-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-N-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-N-001
+    status: verified
+  - rule_group_id: RULEGROUP-ENTRY-EXIT-RIGHTS-NEGATIVE-002
+    version: 1
+    feature_id: ATOM-ENTRY-EXIT-RIGHTS
+    feature_manifest_version: 1
+    decision_table_id: DT-ENTRY-EXIT-RIGHTS-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: entry_exit.membership_decision
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.membership
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.terms_present
+        value: null
+        threshold: null
+      - op: or
+        args:
+        - op: exists
+          args: []
+          fact: entry_exit.exit_denied
+          value: null
+          threshold: null
+        - op: exists
+          args: []
+          fact: entry_exit.involuntary_entry
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.private_relationship
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.non_membership_context
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - ENTRY-EXIT-RIGHTS-N-002
+    input_contract_id: RF-ENTRY-EXIT-RIGHTS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-ENTRY-EXIT-RIGHTS-001
+    failure_mode: negative_evidence_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.entry_exit.membership)
+      - ref(feature_helper_facts, field=$.entry_exit.private_relationship)
+      - ref(feature_helper_facts, field=$.entry_exit.terms_present)
+      - ref(feature_helper_facts, field=$.entry_exit.membership_decision)
+      - ref(feature_helper_facts, field=$.entry_exit.voluntary)
+      - ref(feature_helper_facts, field=$.entry_exit.informed)
+      - ref(feature_helper_facts, field=$.entry_exit.exit_available)
+      - ref(feature_helper_facts, field=$.entry_exit.cost_disclosed)
+      - ref(feature_helper_facts, field=$.entry_exit.rights_preserved)
+      - ref(feature_helper_facts, field=$.entry_exit.appeal_available)
+      - ref(feature_helper_facts, field=$.entry_exit.punitive_penalty)
+      - ref(feature_helper_facts, field=$.entry_exit.exit_denied)
+      - ref(feature_helper_facts, field=$.entry_exit.involuntary_entry)
+      - ref(feature_helper_facts, field=$.entry_exit.non_membership_context)
+      - ref(feature_helper_facts, field=$.entry_exit.simulated)
+      - domain_view.governance.appeal_event_refs
+      - domain_view.governance.membership_refs
+      row_ids:
+      - ENTRY-EXIT-RIGHTS-N-002
+      table_id: DT-ENTRY-EXIT-RIGHTS-V1
+      rule_group_id: RULEGROUP-ENTRY-EXIT-RIGHTS-NEGATIVE-002
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-N-002
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-N-002
+    status: verified
+  - rule_group_id: RULEGROUP-ENTRY-EXIT-RIGHTS-NOT_APPLICABLE-001
+    version: 1
+    feature_id: ATOM-ENTRY-EXIT-RIGHTS
+    feature_manifest_version: 1
+    decision_table_id: DT-ENTRY-EXIT-RIGHTS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: entry_exit.private_relationship
+      value: null
+      threshold: null
+    row_ids:
+    - ENTRY-EXIT-RIGHTS-NA-001
+    input_contract_id: RF-ENTRY-EXIT-RIGHTS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-ENTRY-EXIT-RIGHTS-001
+    failure_mode: not_applicable
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.entry_exit.membership)
+      - ref(feature_helper_facts, field=$.entry_exit.private_relationship)
+      - ref(feature_helper_facts, field=$.entry_exit.terms_present)
+      - ref(feature_helper_facts, field=$.entry_exit.membership_decision)
+      - ref(feature_helper_facts, field=$.entry_exit.voluntary)
+      - ref(feature_helper_facts, field=$.entry_exit.informed)
+      - ref(feature_helper_facts, field=$.entry_exit.exit_available)
+      - ref(feature_helper_facts, field=$.entry_exit.cost_disclosed)
+      - ref(feature_helper_facts, field=$.entry_exit.rights_preserved)
+      - ref(feature_helper_facts, field=$.entry_exit.appeal_available)
+      - ref(feature_helper_facts, field=$.entry_exit.punitive_penalty)
+      - ref(feature_helper_facts, field=$.entry_exit.exit_denied)
+      - ref(feature_helper_facts, field=$.entry_exit.involuntary_entry)
+      - ref(feature_helper_facts, field=$.entry_exit.non_membership_context)
+      - ref(feature_helper_facts, field=$.entry_exit.simulated)
+      - domain_view.governance.appeal_event_refs
+      - domain_view.governance.membership_refs
+      row_ids:
+      - ENTRY-EXIT-RIGHTS-NA-001
+      table_id: DT-ENTRY-EXIT-RIGHTS-V1
+      rule_group_id: RULEGROUP-ENTRY-EXIT-RIGHTS-NOT_APPLICABLE-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-NA-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-NA-001
+    status: verified
+  - rule_group_id: RULEGROUP-ENTRY-EXIT-RIGHTS-NOT_APPLICABLE-002
+    version: 1
+    feature_id: ATOM-ENTRY-EXIT-RIGHTS
+    feature_manifest_version: 1
+    decision_table_id: DT-ENTRY-EXIT-RIGHTS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: entry_exit.non_membership_context
+      value: null
+      threshold: null
+    row_ids:
+    - ENTRY-EXIT-RIGHTS-NA-002
+    input_contract_id: RF-ENTRY-EXIT-RIGHTS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-ENTRY-EXIT-RIGHTS-001
+    failure_mode: not_applicable
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.entry_exit.membership)
+      - ref(feature_helper_facts, field=$.entry_exit.private_relationship)
+      - ref(feature_helper_facts, field=$.entry_exit.terms_present)
+      - ref(feature_helper_facts, field=$.entry_exit.membership_decision)
+      - ref(feature_helper_facts, field=$.entry_exit.voluntary)
+      - ref(feature_helper_facts, field=$.entry_exit.informed)
+      - ref(feature_helper_facts, field=$.entry_exit.exit_available)
+      - ref(feature_helper_facts, field=$.entry_exit.cost_disclosed)
+      - ref(feature_helper_facts, field=$.entry_exit.rights_preserved)
+      - ref(feature_helper_facts, field=$.entry_exit.appeal_available)
+      - ref(feature_helper_facts, field=$.entry_exit.punitive_penalty)
+      - ref(feature_helper_facts, field=$.entry_exit.exit_denied)
+      - ref(feature_helper_facts, field=$.entry_exit.involuntary_entry)
+      - ref(feature_helper_facts, field=$.entry_exit.non_membership_context)
+      - ref(feature_helper_facts, field=$.entry_exit.simulated)
+      - domain_view.governance.appeal_event_refs
+      - domain_view.governance.membership_refs
+      row_ids:
+      - ENTRY-EXIT-RIGHTS-NA-002
+      table_id: DT-ENTRY-EXIT-RIGHTS-V1
+      rule_group_id: RULEGROUP-ENTRY-EXIT-RIGHTS-NOT_APPLICABLE-002
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-NA-002
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-NA-002
+    status: verified
+  - rule_group_id: RULEGROUP-ENTRY-EXIT-RIGHTS-OUT_OF_DOMAIN-001
+    version: 1
+    feature_id: ATOM-ENTRY-EXIT-RIGHTS
+    feature_manifest_version: 1
+    decision_table_id: DT-ENTRY-EXIT-RIGHTS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: entry_exit.simulated
+      value: null
+      threshold: null
+    row_ids:
+    - ENTRY-EXIT-RIGHTS-D-001
+    input_contract_id: RF-ENTRY-EXIT-RIGHTS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-ENTRY-EXIT-RIGHTS-001
+    failure_mode: out_of_domain
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.entry_exit.membership)
+      - ref(feature_helper_facts, field=$.entry_exit.private_relationship)
+      - ref(feature_helper_facts, field=$.entry_exit.terms_present)
+      - ref(feature_helper_facts, field=$.entry_exit.membership_decision)
+      - ref(feature_helper_facts, field=$.entry_exit.voluntary)
+      - ref(feature_helper_facts, field=$.entry_exit.informed)
+      - ref(feature_helper_facts, field=$.entry_exit.exit_available)
+      - ref(feature_helper_facts, field=$.entry_exit.cost_disclosed)
+      - ref(feature_helper_facts, field=$.entry_exit.rights_preserved)
+      - ref(feature_helper_facts, field=$.entry_exit.appeal_available)
+      - ref(feature_helper_facts, field=$.entry_exit.punitive_penalty)
+      - ref(feature_helper_facts, field=$.entry_exit.exit_denied)
+      - ref(feature_helper_facts, field=$.entry_exit.involuntary_entry)
+      - ref(feature_helper_facts, field=$.entry_exit.non_membership_context)
+      - ref(feature_helper_facts, field=$.entry_exit.simulated)
+      - domain_view.governance.appeal_event_refs
+      - domain_view.governance.membership_refs
+      row_ids:
+      - ENTRY-EXIT-RIGHTS-D-001
+      table_id: DT-ENTRY-EXIT-RIGHTS-V1
+      rule_group_id: RULEGROUP-ENTRY-EXIT-RIGHTS-OUT_OF_DOMAIN-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-D-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-D-001
+    status: verified
+  - rule_group_id: RULEGROUP-ENTRY-EXIT-RIGHTS-POSITIVE-001
+    version: 1
+    feature_id: ATOM-ENTRY-EXIT-RIGHTS
+    feature_manifest_version: 1
+    decision_table_id: DT-ENTRY-EXIT-RIGHTS-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: entry_exit.membership_decision
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.membership
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.terms_present
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.voluntary
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.informed
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.exit_available
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.cost_disclosed
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.rights_preserved
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.appeal_available
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.private_relationship
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.non_membership_context
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - ENTRY-EXIT-RIGHTS-P-001
+    input_contract_id: RF-ENTRY-EXIT-RIGHTS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-ENTRY-EXIT-RIGHTS-001
+    failure_mode: required_fact_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.entry_exit.membership)
+      - ref(feature_helper_facts, field=$.entry_exit.private_relationship)
+      - ref(feature_helper_facts, field=$.entry_exit.terms_present)
+      - ref(feature_helper_facts, field=$.entry_exit.membership_decision)
+      - ref(feature_helper_facts, field=$.entry_exit.voluntary)
+      - ref(feature_helper_facts, field=$.entry_exit.informed)
+      - ref(feature_helper_facts, field=$.entry_exit.exit_available)
+      - ref(feature_helper_facts, field=$.entry_exit.cost_disclosed)
+      - ref(feature_helper_facts, field=$.entry_exit.rights_preserved)
+      - ref(feature_helper_facts, field=$.entry_exit.appeal_available)
+      - ref(feature_helper_facts, field=$.entry_exit.punitive_penalty)
+      - ref(feature_helper_facts, field=$.entry_exit.exit_denied)
+      - ref(feature_helper_facts, field=$.entry_exit.involuntary_entry)
+      - ref(feature_helper_facts, field=$.entry_exit.non_membership_context)
+      - ref(feature_helper_facts, field=$.entry_exit.simulated)
+      - domain_view.governance.appeal_event_refs
+      - domain_view.governance.membership_refs
+      row_ids:
+      - ENTRY-EXIT-RIGHTS-P-001
+      table_id: DT-ENTRY-EXIT-RIGHTS-V1
+      rule_group_id: RULEGROUP-ENTRY-EXIT-RIGHTS-POSITIVE-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-P-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-P-001
+    status: verified
+  - rule_group_id: RULEGROUP-ENTRY-EXIT-RIGHTS-UNKNOWN-001
+    version: 1
+    feature_id: ATOM-ENTRY-EXIT-RIGHTS
+    feature_manifest_version: 1
+    decision_table_id: DT-ENTRY-EXIT-RIGHTS-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: entry_exit.membership_decision
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.membership
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.terms_present
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.punitive_penalty
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.exit_denied
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.involuntary_entry
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.private_relationship
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.non_membership_context
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - ENTRY-EXIT-RIGHTS-U-001
+    input_contract_id: RF-ENTRY-EXIT-RIGHTS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-ENTRY-EXIT-RIGHTS-001
+    failure_mode: unknown_path
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.entry_exit.membership)
+      - ref(feature_helper_facts, field=$.entry_exit.private_relationship)
+      - ref(feature_helper_facts, field=$.entry_exit.terms_present)
+      - ref(feature_helper_facts, field=$.entry_exit.membership_decision)
+      - ref(feature_helper_facts, field=$.entry_exit.voluntary)
+      - ref(feature_helper_facts, field=$.entry_exit.informed)
+      - ref(feature_helper_facts, field=$.entry_exit.exit_available)
+      - ref(feature_helper_facts, field=$.entry_exit.cost_disclosed)
+      - ref(feature_helper_facts, field=$.entry_exit.rights_preserved)
+      - ref(feature_helper_facts, field=$.entry_exit.appeal_available)
+      - ref(feature_helper_facts, field=$.entry_exit.punitive_penalty)
+      - ref(feature_helper_facts, field=$.entry_exit.exit_denied)
+      - ref(feature_helper_facts, field=$.entry_exit.involuntary_entry)
+      - ref(feature_helper_facts, field=$.entry_exit.non_membership_context)
+      - ref(feature_helper_facts, field=$.entry_exit.simulated)
+      - domain_view.governance.appeal_event_refs
+      - domain_view.governance.membership_refs
+      row_ids:
+      - ENTRY-EXIT-RIGHTS-U-001
+      table_id: DT-ENTRY-EXIT-RIGHTS-V1
+      rule_group_id: RULEGROUP-ENTRY-EXIT-RIGHTS-UNKNOWN-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-U-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-U-001
+    status: verified
+  - rule_group_id: RULEGROUP-ENTRY-EXIT-RIGHTS-UNKNOWN-002
+    version: 1
+    feature_id: ATOM-ENTRY-EXIT-RIGHTS
+    feature_manifest_version: 1
+    decision_table_id: DT-ENTRY-EXIT-RIGHTS-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: entry_exit.membership_decision
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.membership
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: entry_exit.terms_present
+        value: null
+        threshold: null
+      - op: or
+        args:
+        - op: absent
+          args: []
+          fact: entry_exit.exit_available
+          value: null
+          threshold: null
+        - op: absent
+          args: []
+          fact: entry_exit.cost_disclosed
+          value: null
+          threshold: null
+        - op: absent
+          args: []
+          fact: entry_exit.rights_preserved
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.punitive_penalty
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.exit_denied
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.private_relationship
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: entry_exit.non_membership_context
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - ENTRY-EXIT-RIGHTS-U-002
+    input_contract_id: RF-ENTRY-EXIT-RIGHTS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-ENTRY-EXIT-RIGHTS-001
+    failure_mode: unknown_path
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.entry_exit.membership)
+      - ref(feature_helper_facts, field=$.entry_exit.private_relationship)
+      - ref(feature_helper_facts, field=$.entry_exit.terms_present)
+      - ref(feature_helper_facts, field=$.entry_exit.membership_decision)
+      - ref(feature_helper_facts, field=$.entry_exit.voluntary)
+      - ref(feature_helper_facts, field=$.entry_exit.informed)
+      - ref(feature_helper_facts, field=$.entry_exit.exit_available)
+      - ref(feature_helper_facts, field=$.entry_exit.cost_disclosed)
+      - ref(feature_helper_facts, field=$.entry_exit.rights_preserved)
+      - ref(feature_helper_facts, field=$.entry_exit.appeal_available)
+      - ref(feature_helper_facts, field=$.entry_exit.punitive_penalty)
+      - ref(feature_helper_facts, field=$.entry_exit.exit_denied)
+      - ref(feature_helper_facts, field=$.entry_exit.involuntary_entry)
+      - ref(feature_helper_facts, field=$.entry_exit.non_membership_context)
+      - ref(feature_helper_facts, field=$.entry_exit.simulated)
+      - domain_view.governance.appeal_event_refs
+      - domain_view.governance.membership_refs
+      row_ids:
+      - ENTRY-EXIT-RIGHTS-U-002
+      table_id: DT-ENTRY-EXIT-RIGHTS-V1
+      rule_group_id: RULEGROUP-ENTRY-EXIT-RIGHTS-UNKNOWN-002
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-U-002
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-U-002
+    status: verified

@@ -1,0 +1,516 @@
+schema_version: pol2-feature-manifest-v1
+feature_id: ATOM-BOUNDARY-RESPECTED
+family_id: FAMILY-AUTONOMY-BOUNDARY
+version: 1
+status: frozen
+owner: Codex
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null
+definition: A relationship identifies a person's boundary and respects refusal, withdrawal, and available exit without crossing
+  the stated limit.
+not_judged:
+- The content or reasonableness of a private preference.
+- Legal validity of a boundary in an external jurisdiction.
+- Whether the person later chooses to renew consent.
+boundary_conditions:
+- A relationship with no declared boundary is not applicable to this atom.
+- An unclear boundary or unclear compliance path is unknown.
+- An explicit crossing after declaration or withdrawal is not_present.
+- Missing boundary evidence cannot establish a violation.
+theory_source_refs:
+- anchor_id: TH-ATOM-BOUNDARY-RESPECTED-001
+  source_id: FAMILY-AUTONOMY-BOUNDARY
+  stable_anchor: 爱语 2.10; EAP 4.3.3
+  status: verified
+theory_quote_refs:
+- quote_ref_id: TH-ATOM-BOUNDARY-RESPECTED-001-Q1
+  source_id: FAMILY-AUTONOMY-BOUNDARY
+  anchor_id: TH-ATOM-BOUNDARY-RESPECTED-001
+  quote_sha256: d5fd2aefb9581367d246cfb4393084b91c8f08accb5d974f2c960b9c309114c9
+  status: verified
+applicability_condition:
+  op: not
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.relationship_context
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.declared
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+positive_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.relationship_context
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.declared
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.respect_action
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.consent_present
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.choice_preserved
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.exit_available
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.violated
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.choice_reduced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.relationship_context
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.declared
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.consent_withdrawn
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.respect_action
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.choice_preserved
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.exit_available
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.violated
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.choice_reduced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+negative_condition:
+  op: or
+  args:
+  - op: exists
+    args: []
+    fact: boundary.violated
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.consent_withdrawn
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.violated
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.power_asymmetry
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.violated
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.harm_event
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+unknown_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.declared
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.respect_action
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.violated
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.consent_withdrawn
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.respect_action
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.violated
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+exception_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: boundary.declared
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: boundary.respect_action
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: boundary.violated
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+out_of_domain_condition:
+  op: absent
+  args: []
+  fact: boundary.relationship_context
+  value: null
+  threshold: null
+feature_valence: positive_support
+state_semantics:
+  present: 'ATOM-BOUNDARY-RESPECTED present: A relationship identifies a person''s boundary and respects refusal, withdrawal,
+    and available exit without crossing the stated limit.'
+  not_present: 'ATOM-BOUNDARY-RESPECTED not_present: the explicit negative or exception path is supported.'
+  unknown: ATOM-BOUNDARY-RESPECTED is applicable but required facts, evidence, or conflict resolution are incomplete.
+  not_applicable: ATOM-BOUNDARY-RESPECTED applicability condition is false for this scope.
+  not_covered: ATOM-BOUNDARY-RESPECTED scope is outside the declared coverage.
+legal_conclusion: none
+review_true_cases:
+- BOUNDARY-C-001
+- BOUNDARY-D-001
+evaluation_scope_kind: relationship
+evaluation_scope_id_selector: relationship_id
+aggregate_to: case
+cross_segment_policy: same_scope
+required_discourse_relation_types: []
+context_only_allowed_for: []
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: all_present
+empty_set_policy: not_applicable
+required_fact_sets:
+- schema_version: pol2-feature-input-contract-v1
+  fact_set_id: RF-BOUNDARY-RESPECTED-V1
+  feature_id: ATOM-BOUNDARY-RESPECTED
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  facts:
+  - fact_id: F-BOUNDARY-RESPECTED-001
+    selector: ref(feature_helper_facts, field=$.boundary.relationship_context)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-BOUNDARY-RESPECTED-002
+    selector: ref(feature_helper_facts, field=$.boundary.declared)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-BOUNDARY-RESPECTED-003
+    selector: ref(feature_helper_facts, field=$.boundary.violated)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-BOUNDARY-RESPECTED-004
+    selector: ref(feature_helper_facts, field=$.boundary.respect_action)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-BOUNDARY-RESPECTED-005
+    selector: ref(feature_helper_facts, field=$.boundary.consent_present)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-BOUNDARY-RESPECTED-006
+    selector: ref(feature_helper_facts, field=$.boundary.consent_withdrawn)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-BOUNDARY-RESPECTED-007
+    selector: ref(feature_helper_facts, field=$.boundary.choice_preserved)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-BOUNDARY-RESPECTED-008
+    selector: ref(feature_helper_facts, field=$.boundary.choice_reduced)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-BOUNDARY-RESPECTED-009
+    selector: ref(feature_helper_facts, field=$.boundary.exit_available)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-BOUNDARY-RESPECTED-010
+    selector: ref(feature_helper_facts, field=$.boundary.power_asymmetry)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-BOUNDARY-RESPECTED-011
+    selector: ref(feature_helper_facts, field=$.boundary.harm_event)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.relationships.boundary_declarations
+    selector: domain_view.relationships.boundary_declarations
+    source_layer: domain_view
+    type: object
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+feature_dependencies: []
+decision_table_id: DT-BOUNDARY-RESPECTED-V1
+row_ids:
+- BOUNDARY-NA-001
+- BOUNDARY-C-001
+- BOUNDARY-P-001
+- BOUNDARY-P-002
+- BOUNDARY-N-001
+- BOUNDARY-N-002
+- BOUNDARY-N-003
+- BOUNDARY-U-001
+- BOUNDARY-U-002
+- BOUNDARY-D-001
+rule_group_ids:
+- RULEGROUP-BOUNDARY-RESPECTED-CONFLICT-001
+- RULEGROUP-BOUNDARY-RESPECTED-NEGATIVE-001
+- RULEGROUP-BOUNDARY-RESPECTED-NEGATIVE-002
+- RULEGROUP-BOUNDARY-RESPECTED-NEGATIVE-003
+- RULEGROUP-BOUNDARY-RESPECTED-NOT_APPLICABLE-001
+- RULEGROUP-BOUNDARY-RESPECTED-OUT_OF_DOMAIN-001
+- RULEGROUP-BOUNDARY-RESPECTED-POSITIVE-001
+- RULEGROUP-BOUNDARY-RESPECTED-POSITIVE-002
+- RULEGROUP-BOUNDARY-RESPECTED-UNKNOWN-001
+- RULEGROUP-BOUNDARY-RESPECTED-UNKNOWN-002
+fixture_ids:
+- fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-NA-001
+- fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-C-001
+- fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-P-001
+- fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-P-002
+- fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-N-001
+- fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-N-002
+- fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-N-003
+- fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-U-001
+- fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-U-002
+- fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-D-001
+principle_coverage_refs:
+- PC-ATOM-BOUNDARY-RESPECTED-V1
+implementation_status: verified

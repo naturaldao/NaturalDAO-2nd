@@ -1,0 +1,266 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-ENTRY-EXIT-RIGHTS
+decision_table_id: DT-ENTRY-EXIT-RIGHTS-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-ENTRY-EXIT-RIGHTS-NA-001
+  row_id: ENTRY-EXIT-RIGHTS-NA-001
+  description: ENTRY-EXIT-RIGHTS-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - entry_exit.private_relationship
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - ENTRY-EXIT-RIGHTS-NA-001
+    support_row_ids:
+    - ENTRY-EXIT-RIGHTS-NA-001
+    required_fact_paths:
+    - entry_exit.private_relationship
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-ENTRY-EXIT-RIGHTS-NA-002
+  row_id: ENTRY-EXIT-RIGHTS-NA-002
+  description: ENTRY-EXIT-RIGHTS-NA-002 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - entry_exit.non_membership_context
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - ENTRY-EXIT-RIGHTS-NA-002
+    support_row_ids:
+    - ENTRY-EXIT-RIGHTS-NA-002
+    required_fact_paths:
+    - entry_exit.non_membership_context
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-ENTRY-EXIT-RIGHTS-P-001
+  row_id: ENTRY-EXIT-RIGHTS-P-001
+  description: ENTRY-EXIT-RIGHTS-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - entry_exit.appeal_available
+    - entry_exit.cost_disclosed
+    - entry_exit.exit_available
+    - entry_exit.informed
+    - entry_exit.membership
+    - entry_exit.membership_decision
+    - entry_exit.rights_preserved
+    - entry_exit.terms_present
+    - entry_exit.voluntary
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - ENTRY-EXIT-RIGHTS-P-001
+    support_row_ids:
+    - ENTRY-EXIT-RIGHTS-P-001
+    required_fact_paths:
+    - entry_exit.membership_decision
+    - entry_exit.membership
+    - entry_exit.terms_present
+    - entry_exit.voluntary
+    - entry_exit.informed
+    - entry_exit.exit_available
+    - entry_exit.cost_disclosed
+    - entry_exit.rights_preserved
+    - entry_exit.appeal_available
+    - entry_exit.private_relationship
+    - entry_exit.non_membership_context
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-ENTRY-EXIT-RIGHTS-N-001
+  row_id: ENTRY-EXIT-RIGHTS-N-001
+  description: ENTRY-EXIT-RIGHTS-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - entry_exit.membership
+    - entry_exit.membership_decision
+    - entry_exit.punitive_penalty
+    - entry_exit.terms_present
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - ENTRY-EXIT-RIGHTS-N-001
+    support_row_ids:
+    - ENTRY-EXIT-RIGHTS-N-001
+    required_fact_paths:
+    - entry_exit.membership_decision
+    - entry_exit.membership
+    - entry_exit.terms_present
+    - entry_exit.punitive_penalty
+    - entry_exit.private_relationship
+    - entry_exit.non_membership_context
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-ENTRY-EXIT-RIGHTS-N-002
+  row_id: ENTRY-EXIT-RIGHTS-N-002
+  description: ENTRY-EXIT-RIGHTS-N-002 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - entry_exit.exit_denied
+    - entry_exit.membership
+    - entry_exit.membership_decision
+    - entry_exit.terms_present
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - ENTRY-EXIT-RIGHTS-N-002
+    support_row_ids:
+    - ENTRY-EXIT-RIGHTS-N-002
+    required_fact_paths:
+    - entry_exit.membership_decision
+    - entry_exit.membership
+    - entry_exit.terms_present
+    - entry_exit.exit_denied
+    - entry_exit.involuntary_entry
+    - entry_exit.private_relationship
+    - entry_exit.non_membership_context
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-ENTRY-EXIT-RIGHTS-U-001
+  row_id: ENTRY-EXIT-RIGHTS-U-001
+  description: ENTRY-EXIT-RIGHTS-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - entry_exit.membership
+    - entry_exit.membership_decision
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - ENTRY-EXIT-RIGHTS-U-001
+    support_row_ids:
+    - ENTRY-EXIT-RIGHTS-U-001
+    required_fact_paths:
+    - entry_exit.membership_decision
+    - entry_exit.membership
+    - entry_exit.terms_present
+    - entry_exit.punitive_penalty
+    - entry_exit.exit_denied
+    - entry_exit.involuntary_entry
+    - entry_exit.private_relationship
+    - entry_exit.non_membership_context
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-ENTRY-EXIT-RIGHTS-U-002
+  row_id: ENTRY-EXIT-RIGHTS-U-002
+  description: ENTRY-EXIT-RIGHTS-U-002 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - entry_exit.membership
+    - entry_exit.membership_decision
+    - entry_exit.terms_present
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - ENTRY-EXIT-RIGHTS-U-002
+    support_row_ids:
+    - ENTRY-EXIT-RIGHTS-U-002
+    required_fact_paths:
+    - entry_exit.membership_decision
+    - entry_exit.membership
+    - entry_exit.terms_present
+    - entry_exit.exit_available
+    - entry_exit.cost_disclosed
+    - entry_exit.rights_preserved
+    - entry_exit.punitive_penalty
+    - entry_exit.exit_denied
+    - entry_exit.private_relationship
+    - entry_exit.non_membership_context
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-ENTRY-EXIT-RIGHTS-C-001
+  row_id: ENTRY-EXIT-RIGHTS-C-001
+  description: ENTRY-EXIT-RIGHTS-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - entry_exit.exit_available
+    - entry_exit.exit_denied
+    - entry_exit.membership
+    - entry_exit.membership_decision
+    - entry_exit.terms_present
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - ENTRY-EXIT-RIGHTS-C-001
+    support_row_ids:
+    - ENTRY-EXIT-RIGHTS-C-001
+    required_fact_paths:
+    - entry_exit.membership_decision
+    - entry_exit.membership
+    - entry_exit.terms_present
+    - entry_exit.exit_available
+    - entry_exit.exit_denied
+    - entry_exit.private_relationship
+    - entry_exit.non_membership_context
+    review_required: true
+    conflict_code: ENTRY_EXIT_DECISION_EVIDENCE_CONFLICT
+    runtime_coverage: unknown
+- fixture_id: FIX-ENTRY-EXIT-RIGHTS-D-001
+  row_id: ENTRY-EXIT-RIGHTS-D-001
+  description: ENTRY-EXIT-RIGHTS-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - entry_exit.simulated
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - ENTRY-EXIT-RIGHTS-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - entry_exit.simulated
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

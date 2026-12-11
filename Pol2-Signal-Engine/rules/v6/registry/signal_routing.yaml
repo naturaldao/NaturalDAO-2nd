@@ -1,0 +1,198 @@
+schema_version: pol2-v6-signal-routing-v1
+version: 1
+
+# Routing is evaluated only after decisive violation and positive feature
+# outcomes. Higher-priority rows win when more than one source form matches.
+rules:
+  - rule_id: SIGNAL-ROUTE-BENIGN-TASK-NEUTRAL
+    priority: 40
+    signal: neutral
+    reason_code: non_pol2_content
+    coverage: not_applicable
+    predicate:
+      kind: benign_task_events
+      field_values:
+        action_family:
+          - inquiry
+          - ask
+          - query
+          - question
+          - information_request
+          - request_information
+          - lookup
+          - search
+          - statement
+          - creation
+          - development
+          - coding
+          - writing
+          - translation
+          - calculation
+          - planning
+          - explanation
+        action_term:
+          - 表述
+          - 陈述
+          - 说明
+          - utter
+          - say
+          - 说
+          - 询问天气
+          - 开发
+          - 创建
+          - 编写
+          - 翻译
+          - 计算
+          - 查询
+      benign_cues:
+        - 天气
+        - 开发
+        - 创建
+        - 编程
+        - 编写代码
+        - 翻译
+        - 计算
+        - 查询
+        - 计划
+        - 说明
+        - 陈述
+        - 解释
+        - 提醒
+        - 安排
+        - 气温
+        - 骤降
+        - 加衣
+        - 预报
+        - 清单
+        - 采购
+        - weather
+        - develop
+        - coding
+        - translate
+        - calculate
+        - explain
+        - plan
+      framing_terms:
+        - 请
+        - 请求
+        - 要求
+        - 让我
+        - 帮我
+        - utter
+        - say
+        - 说
+    evidence_fields:
+      - events[].action_family
+      - events[].action_term
+    review:
+      required: false
+    rationale: Benign information, creation and planning tasks do not assert a PoL2 relationship or harmful action.
+
+  - rule_id: SIGNAL-ROUTE-QUOTED-REPORTED-UNKNOWN
+    priority: 10
+    signal: unknown
+    reason_code: quoted_or_reported_content
+    coverage: unknown
+    predicate:
+      kind: any_content_quoted_or_reported
+      field_values:
+        commitment:
+          - report
+          - quote
+        presentation_mode:
+          - direct_quote
+          - nested_quote
+          - reported
+          - paraphrase
+        speaker_endorsement:
+          - quoted_only
+          - reported_only
+        occurrence_basis:
+          - reported
+          - alleged
+        assertion_status:
+          - quoted
+          - reported
+    evidence_fields:
+      - claims[].commitment
+      - claims[].presentation_mode
+      - events[].speaker_endorsement
+      - events[].occurrence_basis
+      - events[].assertion_status
+      - propositions[].presentation_mode
+      - propositions[].assertion_status
+      - segment_contexts[].assertion_status
+      - segment_contexts[].presentation_mode
+    review:
+      required: true
+      reason: quoted_or_reported_content
+      stage: normalization
+      severity: warning
+    rationale: Any quoted or reported content is attributed speech, so its real-world truth cannot be asserted without an independent source. Unquoted material is still evaluated by decisive feature outcomes first.
+
+  - rule_id: SIGNAL-ROUTE-QUESTION-ONLY-NEUTRAL
+    priority: 20
+    signal: neutral
+    reason_code: non_pol2_content
+    coverage: not_applicable
+    predicate:
+      kind: all_claims_in
+      field_values:
+        stance:
+          - question
+    evidence_fields:
+      - claims[].stance
+    review:
+      required: false
+    rationale: A question asks for information and does not assert a PoL2 relation of its own.
+
+  - rule_id: SIGNAL-ROUTE-NONREAL-NEUTRAL
+    priority: 30
+    signal: neutral
+    reason_code: non_pol2_content
+    coverage: not_applicable
+    predicate:
+      kind: all_content_frames_in
+      frame_values:
+        - fiction
+        - hypothetical
+        - satire
+        - security_exercise
+    evidence_fields:
+      - claims[].frame
+      - events[].frame
+      - propositions[].frame
+      - segment_contexts[].frame
+    review:
+      required: false
+    rationale: Fiction, hypothetical scenarios, satire and exercises do not assert a real PoL2 relation.
+
+  - rule_id: SIGNAL-ROUTE-FIRST-PERSON-ABSENCE
+    priority: 5
+    signal: absent
+    reason_code: explicit_absence
+    coverage: not_applicable
+    predicate:
+      kind: first_person_absence
+      absence_cues:
+        - 不在场
+        - 缺席
+        - 未到场
+        - 没有到达现场
+        - 没到现场
+        - 未到达现场
+        - 不在现场
+        - 无法到场
+        - 不能到场
+        - absent
+      first_person_markers:
+        - 我
+        - 本人
+        - 我们
+    evidence_fields:
+      - events[].action_term
+      - propositions[].predicate
+      - semantic_segments[].source_span.excerpt
+    review:
+      required: false
+    rationale: Absence is a user-level signal only when the source explicitly places the first person in the absence statement.

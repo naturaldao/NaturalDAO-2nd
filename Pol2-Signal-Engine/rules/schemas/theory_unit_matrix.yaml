@@ -1,0 +1,10 @@
+type: csv
+primary_key: source_id
+fields:
+  source_id: {required: true}
+  source_span: {required: true}
+  normative_type: {required: true, enum: [definition, condition, consequence, exception, example]}
+  relation_dimensions: {required: true, type: json_array}
+  candidate_feature_ids: {required: true, type: json_array}
+  disposition: {required: true, enum: [candidate, merged, not_feature_with_reason, hold]}
+  reason: {required: true}

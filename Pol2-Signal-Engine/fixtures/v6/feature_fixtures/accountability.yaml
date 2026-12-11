@@ -1,0 +1,220 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-ACCOUNTABILITY
+decision_table_id: DT-ACCOUNTABILITY-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-ACCOUNTABILITY-NA-001
+  row_id: ACCOUNTABILITY-NA-001
+  description: ACCOUNTABILITY-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - accountability.non_decision_context
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - ACCOUNTABILITY-NA-001
+    support_row_ids:
+    - ACCOUNTABILITY-NA-001
+    required_fact_paths:
+    - accountability.non_decision_context
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-ACCOUNTABILITY-P-001
+  row_id: ACCOUNTABILITY-P-001
+  description: ACCOUNTABILITY-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - accountability.challenge
+    - accountability.decision_event
+    - accountability.explanation
+    - accountability.record
+    - accountability.remedy
+    - accountability.responsibility_acknowledged
+    - accountability.responsible_actor
+    - accountability.revision
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - ACCOUNTABILITY-P-001
+    support_row_ids:
+    - ACCOUNTABILITY-P-001
+    required_fact_paths:
+    - accountability.decision_event
+    - accountability.responsible_actor
+    - accountability.responsibility_acknowledged
+    - accountability.explanation
+    - accountability.challenge
+    - accountability.remedy
+    - accountability.revision
+    - accountability.review_affirmed
+    - accountability.record
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-ACCOUNTABILITY-N-001
+  row_id: ACCOUNTABILITY-N-001
+  description: ACCOUNTABILITY-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - accountability.decision_event
+    - accountability.responsibility_denied
+    - accountability.responsible_actor
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - ACCOUNTABILITY-N-001
+    support_row_ids:
+    - ACCOUNTABILITY-N-001
+    required_fact_paths:
+    - accountability.decision_event
+    - accountability.responsible_actor
+    - accountability.responsibility_denied
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-ACCOUNTABILITY-N-002
+  row_id: ACCOUNTABILITY-N-002
+  description: ACCOUNTABILITY-N-002 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - accountability.apology_only
+    - accountability.decision_event
+    - accountability.responsible_actor
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - ACCOUNTABILITY-N-002
+    support_row_ids:
+    - ACCOUNTABILITY-N-002
+    required_fact_paths:
+    - accountability.decision_event
+    - accountability.responsible_actor
+    - accountability.apology_only
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-ACCOUNTABILITY-U-001
+  row_id: ACCOUNTABILITY-U-001
+  description: ACCOUNTABILITY-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - accountability.decision_event
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - ACCOUNTABILITY-U-001
+    support_row_ids:
+    - ACCOUNTABILITY-U-001
+    required_fact_paths:
+    - accountability.decision_event
+    - accountability.responsible_actor
+    - accountability.responsibility_denied
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-ACCOUNTABILITY-U-002
+  row_id: ACCOUNTABILITY-U-002
+  description: ACCOUNTABILITY-U-002 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - accountability.decision_event
+    - accountability.responsible_actor
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - ACCOUNTABILITY-U-002
+    support_row_ids:
+    - ACCOUNTABILITY-U-002
+    required_fact_paths:
+    - accountability.decision_event
+    - accountability.responsible_actor
+    - accountability.responsibility_acknowledged
+    - accountability.explanation
+    - accountability.challenge
+    - accountability.remedy
+    - accountability.record
+    - accountability.responsibility_denied
+    - accountability.apology_only
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-ACCOUNTABILITY-C-001
+  row_id: ACCOUNTABILITY-C-001
+  description: ACCOUNTABILITY-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - accountability.decision_event
+    - accountability.responsibility_acknowledged
+    - accountability.responsibility_denied
+    - accountability.responsible_actor
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - ACCOUNTABILITY-C-001
+    support_row_ids:
+    - ACCOUNTABILITY-C-001
+    required_fact_paths:
+    - accountability.decision_event
+    - accountability.responsible_actor
+    - accountability.responsibility_acknowledged
+    - accountability.responsibility_denied
+    review_required: true
+    conflict_code: ACCOUNTABILITY_RESPONSIBILITY_EVIDENCE_CONFLICT
+    runtime_coverage: unknown
+- fixture_id: FIX-ACCOUNTABILITY-D-001
+  row_id: ACCOUNTABILITY-D-001
+  description: ACCOUNTABILITY-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - accountability.simulated
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - ACCOUNTABILITY-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - accountability.simulated
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-candidate-manifest-v1",
+  "$comment": "Pydantic enforces that blockers are the deterministic readiness failures derived from missing, git state, SWI-Prolog, and API-key presence. Contract hashes bind the independent contract files named by path.",
+  "title": "PoL2 candidate manifest",
+  "x-pol2-derived": {
+    "blockers": "sorted unique readiness failures derived from missing, git, SWI-Prolog, and API-key presence",
+    "build.sbom": "required artifact reference to reports/sbom.cdx.json; its lock hash must match build.lockfile",
+    "hashes.runtime_registry": "SHA-256 of rules/rule_registry.yaml loaded by the runtime",
+    "contracts.model_input": "independent contract file bound by path/version/sha256",
+    "contracts.decision_input": "independent contract file bound by path/version/sha256"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "candidate_id",
+    "generated_at",
+    "git",
+    "build",
+    "runtime",
+    "versions",
+    "model",
+    "hashes",
+    "artifacts",
+    "contracts",
+    "theory_scope",
+    "data",
+    "external_approval",
+    "target",
+    "gate_thresholds",
+    "missing",
+    "blockers"
+  ],
+  "properties": {
+    "schema_version": {"const": "pol2-candidate-manifest-v1"},
+    "candidate_id": {"type": "string", "minLength": 1},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "git": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit", "dirty"],
+      "properties": {
+        "commit": {"type": ["string", "null"], "minLength": 1},
+        "dirty": {"type": ["boolean", "null"]}
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["wheel", "lockfile", "sbom"],
+      "properties": {
+        "wheel": {"$ref": "#/$defs/nullable_artifact_ref"},
+        "lockfile": {"$ref": "#/$defs/nullable_artifact_ref"},
+        "sbom": {"$ref": "#/$defs/nullable_artifact_ref"}
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["python", "swi_prolog", "euclid_mcp"],
+      "properties": {
+        "python": {"type": ["string", "null"]},
+        "swi_prolog": {"type": ["string", "null"]},
+        "euclid_mcp": {"type": ["string", "null"]}
+      }
+    },
+    "versions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["prompt_version", "extractor_version", "model_input_contract", "decision_input_contract"],
+      "properties": {
+        "prompt_version": {"type": "string", "minLength": 1},
+        "extractor_version": {"type": "string", "minLength": 1},
+        "model_input_contract": {"type": "string", "minLength": 1},
+        "decision_input_contract": {"type": "string", "minLength": 1}
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "provider", "endpoint", "requested_model", "response_model", "model_id", "timeout_seconds", "api_key_env", "api_key_present"],
+      "properties": {
+        "profile": {"type": ["string", "null"]},
+        "provider": {"type": ["string", "null"]},
+        "endpoint": {"type": ["string", "null"]},
+        "requested_model": {"type": ["string", "null"]},
+        "response_model": {"type": ["string", "null"]},
+        "model_id": {"type": ["string", "null"]},
+        "timeout_seconds": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "api_key_env": {"type": ["string", "null"]},
+        "api_key_present": {"type": ["boolean", "null"]}
+      }
+    },
+    "hashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prompt",
+        "extractor",
+        "schema",
+        "rules",
+        "theory",
+        "policy",
+        "coverage_resolver",
+        "gate_thresholds",
+        "evaluator",
+        "metrics",
+        "gate_runner",
+        "runtime_registry",
+        "confidence_policy"
+      ],
+      "properties": {
+        "prompt": {"$ref": "#/$defs/nullable_sha256"},
+        "extractor": {"$ref": "#/$defs/nullable_sha256"},
+        "schema": {"$ref": "#/$defs/nullable_sha256"},
+        "rules": {"$ref": "#/$defs/nullable_sha256"},
+        "theory": {"$ref": "#/$defs/nullable_sha256"},
+        "policy": {"$ref": "#/$defs/nullable_sha256"},
+        "coverage_resolver": {"$ref": "#/$defs/nullable_sha256"},
+        "gate_thresholds": {"$ref": "#/$defs/nullable_sha256"},
+        "evaluator": {"$ref": "#/$defs/nullable_sha256"},
+        "metrics": {"$ref": "#/$defs/nullable_sha256"},
+        "gate_runner": {"$ref": "#/$defs/nullable_sha256"},
+        "runtime_registry": {"$ref": "#/$defs/nullable_sha256"},
+        "confidence_policy": {"$ref": "#/$defs/nullable_sha256"}
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["documents", "rules", "prompts", "schemas", "source_files"],
+      "properties": {
+        "documents": {"$ref": "#/$defs/hash_map"},
+        "rules": {"$ref": "#/$defs/hash_map"},
+        "prompts": {"$ref": "#/$defs/hash_map"},
+        "schemas": {"$ref": "#/$defs/hash_map"},
+        "source_files": {"$ref": "#/$defs/hash_map"}
+      }
+    },
+    "contracts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_input", "decision_input"],
+      "properties": {
+        "model_input": {"$ref": "#/$defs/contract_ref"},
+        "decision_input": {"$ref": "#/$defs/contract_ref"}
+      }
+    },
+    "theory_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["theory_scope_id", "scope_decision_sha256", "hard_boundary_pack_sha256", "strategy_profile_sha256"],
+      "properties": {
+        "theory_scope_id": {"type": ["string", "null"]},
+        "scope_decision_sha256": {"$ref": "#/$defs/nullable_sha256"},
+        "hard_boundary_pack_sha256": {"$ref": "#/$defs/nullable_sha256"},
+        "strategy_profile_sha256": {"$ref": "#/$defs/nullable_sha256"}
+      }
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dataset_manifest_sha256", "gold_sha256", "holdout_registry_id", "external_registry_id", "consumed"],
+      "properties": {
+        "dataset_manifest_sha256": {"$ref": "#/$defs/nullable_sha256"},
+        "gold_sha256": {"$ref": "#/$defs/nullable_sha256"},
+        "holdout_registry_id": {"type": ["string", "null"]},
+        "external_registry_id": {"type": ["string", "null"]},
+        "consumed": {"type": ["boolean", "null"]}
+      }
+    },
+    "external_approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["approval_id", "exception_id"],
+      "properties": {
+        "approval_id": {"type": ["string", "null"]},
+        "exception_id": {"type": ["string", "null"]}
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hardware_fingerprint", "build_environment", "frozen_at"],
+      "properties": {
+        "hardware_fingerprint": {"type": ["string", "null"]},
+        "build_environment": {"type": ["string", "null"]},
+        "frozen_at": {"type": ["string", "null"], "format": "date-time"}
+      }
+    },
+    "gate_thresholds": {
+      "type": "object",
+      "additionalProperties": {"type": ["number", "string", "boolean", "null"]}
+    },
+    "missing": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "blockers": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "nullable_sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "nullable_artifact_ref": {"anyOf": [{"$ref": "#/$defs/artifact_ref"}, {"type": "null"}]},
+    "hash_map": {
+      "type": "object",
+      "additionalProperties": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]}
+    },
+    "contract_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "version", "sha256"],
+      "properties": {
+        "path": {"type": ["string", "null"]},
+        "version": {"type": ["string", "null"]},
+        "sha256": {"$ref": "#/$defs/nullable_sha256"}
+      }
+    }
+  }
+}

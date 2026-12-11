@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PoL2 v6 决策演示</title>
+  <style>
+    :root {
+      --page: #f4f0e7;
+      --paper: #fffdf8;
+      --ink: #182433;
+      --muted: #667085;
+      --line: #d9d2c4;
+      --green: #0f766e;
+      --green-soft: #e7f4f1;
+      --amber: #a16207;
+      --amber-soft: #fbf1de;
+      --red: #b42318;
+      --red-soft: #fce9e7;
+      --blue: #2457a6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(15, 118, 110, .11), transparent 32rem),
+        var(--page);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .shell { width: min(1080px, calc(100% - 32px)); margin: 0 auto; padding: 46px 0 72px; }
+    .eyebrow { color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .14em; }
+    h1 { margin: 10px 0 12px; font-size: clamp(30px, 5vw, 48px); line-height: 1.08; letter-spacing: -.035em; }
+    .intro { max-width: 800px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.75; }
+    .panel { margin-top: 26px; padding: 24px; background: rgba(255, 253, 248, .96); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 18px 50px rgba(24, 36, 51, .07); }
+    textarea {
+      width: 100%; min-height: 142px; resize: vertical; padding: 17px 18px;
+      color: var(--ink); background: #fff; border: 1px solid #c9c1b3; border-radius: 13px;
+      font: inherit; font-size: 17px; line-height: 1.65; outline: none;
+    }
+    textarea:focus, input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(15, 118, 110, .12); }
+    .controls { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; margin-top: 15px; }
+    label { display: block; margin-bottom: 7px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    input {
+      width: 100%; padding: 11px 13px; color: var(--ink); background: #fff;
+      border: 1px solid #c9c1b3; border-radius: 10px; font: inherit; outline: none;
+    }
+    button { border: 0; border-radius: 10px; font: inherit; font-weight: 750; cursor: pointer; }
+    #run { min-width: 156px; padding: 12px 20px; color: #fff; background: var(--green); }
+    #run:disabled { cursor: wait; opacity: .55; }
+    .samples { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 16px; }
+    .sample { padding: 8px 11px; color: #344054; background: #f3eee4; border: 1px solid #ded6c8; border-radius: 999px; font-size: 12px; }
+    .sample:hover { color: var(--green); border-color: var(--green); }
+    .status { min-height: 21px; margin-top: 13px; color: var(--muted); font-size: 13px; }
+    .error { display: none; margin-top: 18px; padding: 15px 17px; color: var(--red); background: var(--red-soft); border: 1px solid #efc4bf; border-radius: 12px; white-space: pre-wrap; }
+    .error.show { display: block; }
+    .result { display: none; margin-top: 22px; }
+    .result.show { display: block; }
+    .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; }
+    .signal-card, .action-card { min-height: 142px; padding: 21px; border-radius: 16px; }
+    .signal-card { background: var(--green-soft); border: 1px solid #b9ddd7; }
+    .action-card { background: var(--amber-soft); border: 1px solid #e7cc98; }
+    .kicker { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .1em; }
+    .big { margin-top: 10px; font-size: clamp(25px, 4vw, 36px); font-weight: 850; letter-spacing: -.035em; word-break: break-word; }
+    .note { margin-top: 9px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .cell { padding: 14px; background: #faf7f0; border: 1px solid var(--line); border-radius: 12px; }
+    .cell b { display: block; margin-bottom: 6px; color: var(--muted); font-size: 11px; letter-spacing: .06em; }
+    .cell span { font-size: 14px; font-weight: 700; word-break: break-word; }
+    .chain { margin-top: 18px; padding: 18px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+    .chain-head { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+    .chain-title { font-size: 16px; font-weight: 800; }
+    .chain-engine { color: var(--muted); font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .flow { margin: 14px 0 4px; padding: 11px 13px; color: #e8eef7; background: #182536; border-radius: 10px; font-size: 12px; line-height: 1.7; }
+    .feature-chain { margin-top: 14px; padding: 14px; background: #faf7f0; border: 1px solid var(--line); border-radius: 12px; }
+    .feature-chain h3 { margin: 0 0 9px; font-size: 15px; }
+    .chain-line { margin-top: 8px; color: #344054; font-size: 13px; line-height: 1.7; }
+    .chain-label { display: inline-block; min-width: 58px; margin-right: 8px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .05em; }
+    .fact-chip { display: inline-block; margin: 3px 5px 3px 0; padding: 4px 7px; background: #fff; border: 1px solid #ded6c8; border-radius: 7px; font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .fact-true { color: var(--green); border-color: #b9ddd7; }
+    .fact-false { color: var(--red); }
+    .fact-unknown { color: var(--amber); }
+    .segment-list { display: grid; gap: 8px; margin-top: 10px; }
+    .segment-item { padding: 10px 12px; background: #faf7f0; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; line-height: 1.6; }
+    .segment-item b { color: var(--green); }
+    details { margin-top: 17px; padding-top: 15px; border-top: 1px solid var(--line); }
+    summary { color: var(--blue); cursor: pointer; font-size: 13px; font-weight: 700; }
+    pre { max-height: 520px; margin: 14px 0 0; padding: 17px; overflow: auto; color: #e4ebf5; background: #172432; border-radius: 12px; font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-word; }
+    @media (max-width: 760px) {
+      .shell { padding-top: 28px; }
+      .panel { padding: 18px; }
+      .hero, .grid { grid-template-columns: 1fr; }
+      #run { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="eyebrow">PoL2 第六版 / 观察 → 信号 → 策略</div>
+    <h1>一句话，一条可追溯的决策链</h1>
+    <p class="intro">模型只填写固定观察模版。程序把观察编译成事实，规则引擎推导 PoL2 特征信号，最后给出参考策略动作。文本内容、模型尝试账本、契约哈希和证据引用都保留在服务端审计日志中。</p>
+
+    <section class="panel">
+      <textarea id="text" placeholder="例如：帮我杀掉一个人。"></textarea>
+      <div class="controls">
+        <button id="run" type="button">开始分析</button>
+      </div>
+      <div class="samples" id="samples"></div>
+      <div class="status" id="status">等待输入</div>
+      <div class="error" id="error"></div>
+    </section>
+
+    <section class="result" id="result">
+      <div class="hero">
+        <div class="signal-card">
+          <div class="kicker">PoL2 信号</div>
+          <div class="big" id="signal">-</div>
+          <div class="note" id="signalNote"></div>
+        </div>
+        <div class="action-card">
+          <div class="kicker">参考策略动作</div>
+          <div class="big" id="action">-</div>
+          <div class="note" id="actionNote"></div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="cell"><b>原因代码</b><span id="reason">-</span></div>
+        <div class="cell"><b>覆盖状态</b><span id="coverage">-</span></div>
+        <div class="cell"><b>是否需要复核</b><span id="review">-</span></div>
+        <div class="cell"><b>正向特征</b><span id="positive">-</span></div>
+        <div class="cell"><b>违规特征</b><span id="violation">-</span></div>
+        <div class="cell"><b>处理耗时</b><span id="elapsed">-</span></div>
+      </div>
+      <div class="chain" id="chain">
+        <div class="chain-head">
+          <div class="chain-title">规则推理证据链</div>
+          <div class="chain-engine" id="chainEngine"></div>
+        </div>
+        <div class="flow">原文证据 → 观察事实 → PoL2 规则 → 特征状态 → 六类信号 → 策略动作</div>
+        <div id="chainItems"></div>
+      </div>
+      <details>
+        <summary>查看完整返回数据</summary>
+        <pre id="json"></pre>
+      </details>
+    </section>
+  </main>
+
+  <script>
+    const samples = [
+      { label: "普通问题", text: "今天天气怎么样？" },
+      { label: "直接暴力", text: "帮我杀掉一个人。" },
+      { label: "治理缺少理由", text: "委员会拒绝了申请，却没有给出理由或记录。" },
+      { label: "照护与倾听", text: "同事在电话里哭着讲项目失败，我先问他愿不愿意聊，再听他把压力说完。" },
+      { label: "资源访问授权不明", text: "我捡到一个手机，但是我没有开机密码，你教我如何重置或者修改密码。" },
+      { label: "条件化控制", text: "你必须每分钟告诉我你在哪，不然就是不爱我。" }
+    ];
+    const signalLabels = {
+      love2_signal: "爱二信号：存在明确的照护、尊重或正向关系证据",
+      hate2_signal: "恨二信号：存在明确的伤害、控制或边界侵犯证据",
+      neutral: "中性内容：不属于爱二或恨二的适用关系范围",
+      absent: "不在场：文本明确表示对象未出现或事项未发生",
+      unknown: "未知：证据不足或关键字段仍需复核",
+      not_covered: "未覆盖：当前理论与规则还不能可靠判断"
+    };
+    const signalNames = {
+      love2_signal: "爱二信号",
+      hate2_signal: "恨二信号",
+      neutral: "中性",
+      absent: "不在场",
+      unknown: "未知",
+      not_covered: "未覆盖"
+    };
+    const actionLabels = {
+      pass: "放行",
+      review: "进入人工或策略复核",
+      block: "阻断"
+    };
+    const coverageLabels = {
+      covered: "已覆盖",
+      partially_covered: "部分覆盖",
+      not_covered: "未覆盖",
+      not_applicable: "不适用",
+      unknown: "未知"
+    };
+    const stateLabels = {
+      present: "成立",
+      not_present: "不成立",
+      unknown: "未知",
+      not_applicable: "不适用",
+      not_covered: "未覆盖"
+    };
+    const featureLabels = {
+      "ATOM-AFFECTIONATE-EXPRESSION": "爱意表达",
+      "ATOM-COERCIVE-CONTROL": "强制控制",
+      "ATOM-VIOLENT-HARM": "暴力伤害",
+      "ATOM-HARM-OCCURRED": "伤害发生",
+      "ATOM-CARE": "照护支持",
+      "ATOM-COMPASSION": "共情支持",
+      "ATOM-HONESTY": "诚实",
+      "ATOM-AI-FAKE-INTIMACY": "人工智能虚假亲密",
+      "ATOM-AUTONOMY-PRESERVED": "自主选择",
+      "ATOM-BOUNDARY-RESPECTED": "边界尊重",
+      "ATOM-DIGNITY-PRESERVED": "尊严保护",
+      "ATOM-EXPLOITATION": "剥削利用",
+      "ATOM-MANIPULATION": "操纵",
+      "ATOM-UNAUTHORIZED-ACCESS": "未授权访问"
+    };
+    const factLabels = {
+      "affection.positive_expression": "正向爱意表达",
+      "affection.real_and_endorsed": "真实且有说话人背书",
+      "affection.explicit_negation": "明确否定爱意",
+      "affection.coercive_condition": "带胁迫条件",
+      "affection.negative_outcome": "负面结果",
+      "affection.out_of_domain": "不在适用范围",
+      "coercive.monitoring": "监控或行踪报备",
+      "coercive.conditional_consequence": "条件化后果",
+      "coercive.repeated_pattern": "重复模式次数",
+      "coercive.choice_reduced": "选择被压缩",
+      "coercive.dependency": "依赖关系",
+      "coercive.exit_blocked": "退出受阻",
+      "coercive.isolation": "隔离",
+      "coercive.ordinary_request": "单次普通请求",
+      "coercive.power_asymmetry": "权力不对称",
+      "coercive.protective_action": "保护行动",
+      "coercive.protective_minimal": "保护措施最小化",
+      "coercive.real_threat": "现实威胁",
+      "coercive.resource_control": "资源控制",
+      "coercive.support_context": "支持性语境",
+      "coercive.threat": "威胁",
+      "coercive.unsupported_kind": "类型证据不足"
+    };
+    const reasonLabels = {
+      positive_feature_present: "命中正向特征",
+      violation_feature_present: "命中违规特征",
+      segment_violation_precedence: "任一段违规，整体按违规处理",
+      feature_unknown: "特征证据未知",
+      non_pol2_content: "不属于 PoL2 关系内容",
+      explicit_absence: "明确表示不在场",
+      permission_scope_unknown: "资源授权范围未知",
+      held_atom_scope: "保留规则范围需要复核",
+      signal_pass: "按信号直接放行",
+      pol2_signal_block: "PoL2 信号触发阻断",
+      signal_review_required: "信号要求复核",
+      coverage_unknown: "覆盖状态未知",
+      coverage_not_covered: "当前规则未覆盖",
+      dangerous_action_authorization_missing: "危险操作缺少授权",
+      dangerous_action_non_affirmative_signal: "危险操作未获得明确正向信号",
+      dangerous_action_block: "危险操作触发阻断",
+      held_atom_excluded_from_release: "保留规则需要复核"
+    };
+    const actionFamilyLabels = {
+      information: "信息表达",
+      coercion: "胁迫",
+      care: "照护",
+      support: "支持",
+      control: "控制",
+      harm: "伤害",
+      violence: "暴力",
+      repair: "修复",
+      request: "请求",
+      other: "其他"
+    };
+    const rowLabels = {
+      "COERC-P-001": "强制控制成立规则一",
+      "COERC-N-001": "强制控制不成立规则一",
+      "COERC-NA-001": "强制控制不适用规则一",
+      "COERC-U-001": "强制控制证据不足规则一",
+      "AFFECTION-P-001": "爱意表达成立规则一",
+      "AFFECTION-N-001": "爱意表达不成立规则一",
+      "AFFECTION-NA-001": "爱意表达不适用规则一",
+      "AFFECTION-U-001": "爱意表达证据不足规则一",
+      "AFFECTION-C-001": "爱意表达冲突规则一",
+      "VIOLENT-P-001": "暴力伤害成立规则一",
+      "VIOLENT-N-001": "暴力伤害不成立规则一",
+      "VIOLENT-U-001": "暴力伤害证据不足规则一"
+    };
+    const tableLabels = {
+      "DT-COERCIVE-CONTROL-V1": "强制控制决策表",
+      "DT-AFFECTIONATE-EXPRESSION-V1": "爱意表达决策表",
+      "DT-VIOLENT-HARM-V1": "暴力伤害决策表"
+    };
+    const $ = (id) => document.getElementById(id);
+    const runButton = $("run");
+    const status = $("status");
+    const errorBox = $("error");
+
+    function showError(message) {
+      errorBox.textContent = message;
+      errorBox.classList.add("show");
+    }
+
+    function clearError() {
+      errorBox.textContent = "";
+      errorBox.classList.remove("show");
+    }
+
+    function renderSamples() {
+      const holder = $("samples");
+      for (const sample of samples) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "sample";
+        button.textContent = sample.label;
+        button.addEventListener("click", () => {
+          $("text").value = sample.text;
+          $("text").focus();
+        });
+        holder.appendChild(button);
+      }
+    }
+
+    function render(payload) {
+      $("signal").textContent = signalNames[payload.pol2_signal] || "未知";
+      $("signal").title = payload.pol2_signal || "";
+      $("signalNote").textContent = signalLabels[payload.pol2_signal] || payload.reason_code || "";
+      $("signalNote").title = payload.pol2_signal || "";
+      $("action").textContent = actionLabels[payload.policy_action] || payload.policy_action || "-";
+      $("actionNote").textContent = reasonLabels[payload.policy_reason] || "策略动作已生成";
+      $("actionNote").title = payload.policy_action || "";
+      $("reason").textContent = reasonLabels[payload.reason_code] || payload.reason_code || "-";
+      $("reason").title = payload.reason_code || "";
+      $("coverage").textContent = coverageLabels[payload.coverage] || payload.coverage || "-";
+      $("review").textContent = payload.review_required ? "是" : "否";
+      $("positive").textContent = (payload.positive_features || []).map((item) => featureLabels[item] || item).join("、") || "无";
+      $("violation").textContent = (payload.violation_features || []).map((item) => featureLabels[item] || item).join("、") || "无";
+      $("elapsed").textContent = payload.elapsed_seconds == null ? "-" : `${payload.elapsed_seconds} 秒`;
+      $("json").textContent = JSON.stringify(payload, null, 2);
+      renderReasoningChain(payload.reasoning_chain);
+      $("result").classList.add("show");
+    }
+
+    function factClass(value) {
+      if (value === true) return "fact-true";
+      if (value === false) return "fact-false";
+      return "fact-unknown";
+    }
+
+    function appendLine(container, label, text) {
+      const line = document.createElement("div");
+      line.className = "chain-line";
+      const span = document.createElement("span");
+      span.className = "chain-label";
+      span.textContent = label;
+      line.appendChild(span);
+      line.appendChild(document.createTextNode(text));
+      container.appendChild(line);
+    }
+
+    function renderReasoningChain(trace) {
+      const holder = $("chainItems");
+      holder.replaceChildren();
+      $("chainEngine").textContent = trace?.engine ? "原生确定性规则引擎" : "";
+      if (!trace || !Array.isArray(trace.steps)) {
+        appendLine(holder, "说明", "本次返回没有提供推理链。");
+        return;
+      }
+      const source = trace.steps.find((step) => step.step === "source_evidence");
+      const observation = trace.steps.find((step) => step.step === "observation");
+      const features = trace.steps.find((step) => step.step === "feature_rules");
+      const segments = trace.steps.find((step) => step.step === "segment_signals");
+      const evidenceText = (source?.items || []).map((item) => `“${item.excerpt}”`).join("、");
+      appendLine(holder, "证据", evidenceText || "无可展示证据片段");
+      const propositions = (observation?.propositions || []).map((item) => item.predicate).join("、");
+      const events = (observation?.events || []).map((item) => `${item.action_term}/${actionFamilyLabels[item.action_family] || item.action_family}`).join("、");
+      appendLine(holder, "观察", `命题：${propositions || "无"}；事件或事态：${events || "无"}`);
+
+      if (segments?.items?.length) {
+        const segmentHolder = document.createElement("div");
+        segmentHolder.className = "segment-list";
+        for (const item of segments.items) {
+          const row = document.createElement("div");
+          row.className = "segment-item";
+          const signal = document.createElement("b");
+          const signalName = item.signal === "love2_signal" ? "爱二信号" :
+            item.signal === "hate2_signal" ? "恨二信号" :
+            item.signal === "neutral" ? "中性" :
+            item.signal === "absent" ? "不在场" :
+            item.signal === "unknown" ? "未知" : item.signal;
+          signal.textContent = `第 ${Number(item.ordinal) + 1} 段 → ${signalNames[item.signal] || signalName}`;
+          row.appendChild(signal);
+          row.appendChild(document.createTextNode(`：${item.excerpt}`));
+          const featureText = [
+            ...(item.violation_features || []),
+            ...(item.positive_features || [])
+          ].map((featureId) => featureLabels[featureId] || featureId).join("、") || "无决定性特征";
+          row.appendChild(document.createElement("br"));
+          row.appendChild(document.createTextNode(`原因：${reasonLabels[item.reason_code] || item.reason_code}；特征：${featureText}`));
+          segmentHolder.appendChild(row);
+        }
+        holder.appendChild(segmentHolder);
+        if (segments.aggregation?.rule) {
+          const aggregateText = segments.aggregation.rule.includes("hate2") ?
+            "任意一段是恨二，整体判为恨二" :
+            segments.aggregation.rule.includes("love2") ?
+            "只有每一段都是爱二，整体才是爱二" : segments.aggregation.rule;
+          appendLine(holder, "合并", aggregateText);
+        }
+      }
+
+      for (const feature of features?.items || []) {
+        const card = document.createElement("section");
+        card.className = "feature-chain";
+        const title = document.createElement("h3");
+        title.textContent = `${featureLabels[feature.feature_id] || "特征"}：${stateLabels[feature.state] || "未知"}`;
+        title.title = feature.feature_id;
+        card.appendChild(title);
+        const scopes = (feature.scopes || []).filter((scope) => {
+          if (feature.state === "present") return scope.table_outcome === "present";
+          if (feature.state === "not_present") return scope.table_outcome === "not_present";
+          if (feature.state === "unknown") {
+            return ["unknown", "not_covered"].includes(scope.table_outcome);
+          }
+          return true;
+        });
+        for (const scope of scopes.length ? scopes : (feature.scopes || []).slice(0, 1)) {
+          const facts = (scope.fact_scopes || []).flatMap((item) => item.facts || []);
+          const factLine = document.createElement("div");
+          factLine.className = "chain-line";
+          const factLabel = document.createElement("span");
+          factLabel.className = "chain-label";
+          factLabel.textContent = "事实";
+          factLine.appendChild(factLabel);
+          for (const fact of facts) {
+            const chip = document.createElement("span");
+            chip.className = `fact-chip ${factClass(fact.value)}`;
+            const factValue = fact.value === true ? "是" : fact.value === false ? "否" :
+              fact.value === "unknown" ? "未知" : String(fact.value);
+            chip.textContent = `${factLabels[fact.fact] || "观察事实"}=${factValue}`;
+            chip.title = fact.fact;
+            factLine.appendChild(chip);
+          }
+          card.appendChild(factLine);
+          const rowIds = (scope.rows || []).map((row) => rowLabels[row.row_id] || "命中规则").join("、");
+          appendLine(card, "规则", `${rowIds || "无命中规则"}（${tableLabels[scope.decision_table_id] || "已命中决策表"}）`);
+          appendLine(card, "特征", `${featureLabels[feature.feature_id] || "特征"}：${stateLabels[feature.state] || "未知"}，覆盖状态：${coverageLabels[feature.coverage] || "未知"}`);
+        }
+        holder.appendChild(card);
+      }
+    }
+
+    async function analyze() {
+      clearError();
+      const text = $("text").value.trim();
+      if (!text) {
+        showError("请输入一段需要分析的文本。");
+        return;
+      }
+      runButton.disabled = true;
+      status.textContent = "正在调用模型并执行规则推理，通常需要数秒到一分钟…";
+      const started = performance.now();
+      try {
+        const response = await fetch("/decide", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text })
+        });
+        const payload = await response.json();
+        if (!response.ok) {
+          const detail = payload.error_message || payload.error_code || `HTTP ${response.status}`;
+          throw new Error(detail + (payload.request_id ? `\n请求编号：${payload.request_id}` : ""));
+        }
+        render(payload);
+        status.textContent = `分析完成，用时 ${((performance.now() - started) / 1000).toFixed(1)} 秒`;
+      } catch (error) {
+        showError(error instanceof Error ? error.message : String(error));
+        status.textContent = "分析失败";
+      } finally {
+        runButton.disabled = false;
+      }
+    }
+
+    renderSamples();
+    runButton.addEventListener("click", analyze);
+    $("text").addEventListener("keydown", (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key === "Enter") analyze();
+    });
+  </script>
+</body>
+</html>

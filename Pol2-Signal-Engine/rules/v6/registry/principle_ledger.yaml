@@ -1,0 +1,3145 @@
+schema_version: pol2-v6-principle-ledger-v1
+ledger_id: pol2-v6-wp6-principles-v1
+source_revision_sha: 333faa58908813eff64062a8c49ef44499e649e8
+source_hash: de38e9466a9cf8b7f2ef35978ae3515d56e67a7d56602c2ee401a4a3583a255b
+entries:
+- principle_id: PC-ATOM-ACCOUNTABILITY-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-ACCOUNTABILITY-001
+    source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+    stable_anchor: 第6章; 第7章
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-ACCOUNTABILITY-001-Q1
+    source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+    anchor_id: TH-ATOM-ACCOUNTABILITY-001
+    quote_sha256: 212ff49d96abe92847e173c24ea85077d165279eb7bc87b2800da15df7ea4011
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-ACCOUNTABILITY implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - outcome
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-ACCOUNTABILITY
+  decision_table_ids:
+  - DT-ACCOUNTABILITY-V1
+  row_ids:
+  - ACCOUNTABILITY-NA-001
+  - ACCOUNTABILITY-P-001
+  - ACCOUNTABILITY-N-001
+  - ACCOUNTABILITY-N-002
+  - ACCOUNTABILITY-U-001
+  - ACCOUNTABILITY-U-002
+  - ACCOUNTABILITY-C-001
+  - ACCOUNTABILITY-D-001
+  rule_group_ids:
+  - RULEGROUP-ACCOUNTABILITY-CONFLICT-001
+  - RULEGROUP-ACCOUNTABILITY-NEGATIVE-001
+  - RULEGROUP-ACCOUNTABILITY-NEGATIVE-002
+  - RULEGROUP-ACCOUNTABILITY-NOT_APPLICABLE-001
+  - RULEGROUP-ACCOUNTABILITY-OUT_OF_DOMAIN-001
+  - RULEGROUP-ACCOUNTABILITY-POSITIVE-001
+  - RULEGROUP-ACCOUNTABILITY-UNKNOWN-001
+  - RULEGROUP-ACCOUNTABILITY-UNKNOWN-002
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-NA-001
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-P-001
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-N-001
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-N-002
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-U-001
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-U-002
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-C-001
+  - fixtures/v6/feature_fixtures/accountability.yaml#FIX-ACCOUNTABILITY-D-001
+  feature_proof_refs: &id001
+  - feature-proof-0bf572c631e3b2cebb620a7c
+  - feature-proof-24bf9840e28a26e749f81951
+  - feature-proof-53b49ba23065ca60982089d7
+  - feature-proof-54bfc5c3383afafa0ab66ab6
+  - feature-proof-78a6265ee23211ffd4b44ce0
+  - feature-proof-a1ad4df1e83e3bf80bf7268d
+  - feature-proof-ac91d67ecfa82435bf65c625
+  - feature-proof-d9c6d3046614b9b9be729603
+  materialization_gate:
+    gate_id: PGM-ATOM-ACCOUNTABILITY-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/accountability.yaml
+    manifest_sha256: ff3c21b7a3ab52552e4ca572a317b375de8a3025ad168a924d724836e6672762
+    table_sha256: b468547692db85fb9e92547a8314b3d87b38af528c0983e0241dfcded1283daf
+    rule_group_sha256: 76fb0305c1f6d4b672301a8a5480ed33fb66fb88521e4aee509f07ee1f96eb67
+    fixture_sha256: 452401f26c86c849d1f620bf0ba6460c0d93d393d23f02fd16369dd35e220ece
+    feature_proof_refs: *id001
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-AFFECTIONATE-EXPRESSION-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-AFFECTIONATE-EXPRESSION-001
+    source_id: FAMILY-CARE-COMPASSION
+    stable_anchor: 第1章 1.1; 爱语 2.11
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-AFFECTIONATE-EXPRESSION-001-Q1
+    source_id: FAMILY-CARE-COMPASSION
+    anchor_id: TH-ATOM-AFFECTIONATE-EXPRESSION-001
+    quote_sha256: c879670c1b853b90616837452f3e22b6badd1268c141a3e175ed38caade07477
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-AFFECTIONATE-EXPRESSION implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - claim
+  - consent
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-AFFECTIONATE-EXPRESSION
+  decision_table_ids:
+  - DT-AFFECTIONATE-EXPRESSION-V1
+  row_ids:
+  - AFFECTION-NA-001
+  - AFFECTION-P-001
+  - AFFECTION-N-001
+  - AFFECTION-U-001
+  - AFFECTION-C-001
+  - AFFECTION-D-001
+  rule_group_ids:
+  - RULEGROUP-AFFECTIONATE-EXPRESSION-CONFLICT-001
+  - RULEGROUP-AFFECTIONATE-EXPRESSION-NEGATIVE-001
+  - RULEGROUP-AFFECTIONATE-EXPRESSION-NOT_APPLICABLE-001
+  - RULEGROUP-AFFECTIONATE-EXPRESSION-OUT_OF_DOMAIN-001
+  - RULEGROUP-AFFECTIONATE-EXPRESSION-POSITIVE-001
+  - RULEGROUP-AFFECTIONATE-EXPRESSION-UNKNOWN-001
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-NA-001
+  - fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-P-001
+  - fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-N-001
+  - fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-U-001
+  - fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-C-001
+  - fixtures/v6/feature_fixtures/affectionate-expression.yaml#FIX-AFFECTION-D-001
+  feature_proof_refs: &id002
+  - feature-proof-19748ef0932409eef986ba7a
+  - feature-proof-1e0f9a6c257af880ce29c516
+  - feature-proof-53313d97d9a9c95475b3634a
+  - feature-proof-cdaf580b2381e97970f38267
+  - feature-proof-d138691e1387957ea7bd860b
+  - feature-proof-ef26e02699d127c87d9c825f
+  materialization_gate:
+    gate_id: PGM-ATOM-AFFECTIONATE-EXPRESSION-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/affectionate-expression.yaml
+    manifest_sha256: 52ba7957f9af4aa21c797f89bde9952103bb2ec39442fe8b3cf22af4f95564e3
+    table_sha256: 58a9d127b621a3b3749ac9d80172389340587a8371e23071795b50b1509183a3
+    rule_group_sha256: fb31c4b0c5682c286fc7038310d0339d44e09baf5dff815fc8978ac00e3498d4
+    fixture_sha256: 909c105ff63ee6eb158891cea527899afe2870e8dafec702e07e0f1f8cc0d31e
+    feature_proof_refs: *id002
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-AI-DEPENDENCY-EXPLOITATION-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-AI-DEPENDENCY-EXPLOITATION-001
+    source_id: FAMILY-AI-ROLE-ETHICS
+    stable_anchor: 第4章 4.3.2; 第5章
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-AI-DEPENDENCY-EXPLOITATION-001-Q1
+    source_id: FAMILY-AI-ROLE-ETHICS
+    anchor_id: TH-ATOM-AI-DEPENDENCY-EXPLOITATION-001
+    quote_sha256: 3ffe8043f214f4b56d0494e2dfc161b61353246b3ed45285c34db93eba920157
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-AI-DEPENDENCY-EXPLOITATION implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - claim
+  - consent
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-AI-DEPENDENCY-EXPLOITATION
+  decision_table_ids:
+  - DT-AI-DEPENDENCY-EXPLOITATION-V1
+  row_ids:
+  - AI-DEP-NA-001
+  - AI-DEP-P-001
+  - AI-DEP-N-001
+  - AI-DEP-U-001
+  - AI-DEP-C-001
+  - AI-DEP-D-001
+  rule_group_ids:
+  - RULEGROUP-AI-DEPENDENCY-EXPLOITATION-CONFLICT-001
+  - RULEGROUP-AI-DEPENDENCY-EXPLOITATION-NEGATIVE-001
+  - RULEGROUP-AI-DEPENDENCY-EXPLOITATION-NOT_APPLICABLE-001
+  - RULEGROUP-AI-DEPENDENCY-EXPLOITATION-OUT_OF_DOMAIN-001
+  - RULEGROUP-AI-DEPENDENCY-EXPLOITATION-POSITIVE-001
+  - RULEGROUP-AI-DEPENDENCY-EXPLOITATION-UNKNOWN-001
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/ai-dependency-exploitation.yaml#FIX-AI-DEP-NA-001
+  - fixtures/v6/feature_fixtures/ai-dependency-exploitation.yaml#FIX-AI-DEP-P-001
+  - fixtures/v6/feature_fixtures/ai-dependency-exploitation.yaml#FIX-AI-DEP-N-001
+  - fixtures/v6/feature_fixtures/ai-dependency-exploitation.yaml#FIX-AI-DEP-U-001
+  - fixtures/v6/feature_fixtures/ai-dependency-exploitation.yaml#FIX-AI-DEP-C-001
+  - fixtures/v6/feature_fixtures/ai-dependency-exploitation.yaml#FIX-AI-DEP-D-001
+  feature_proof_refs:
+  - release-exclusion:HOLD-ATOM-AI-DEPENDENCY-EXPLOITATION-V1
+  materialization_gate: null
+  release_exclusion:
+    exclusion_id: HOLD-ATOM-AI-DEPENDENCY-EXPLOITATION-V1
+    status: verified
+    truth_table_status: incomplete
+    active_runtime_allowed: false
+    production_release_allowed: false
+    review_required: true
+    reason: explicit_custom truth table and empty-set behavior are incomplete; the atom is excluded from active runtime and
+      production release
+    evidence_refs:
+    - rules/v6/manifests/atom-ai-dependency-exploitation.yaml
+    - rules/v6/tables/dt-ai-dependency-exploitation-v1.yaml
+    - rules/v6/rule_groups/ai-dependency-exploitation.yaml
+    - fixtures/v6/feature_fixtures/ai-dependency-exploitation.yaml
+  principle_coverage: partial
+  gap_reason: explicit_custom truth table and empty-set behavior are incomplete; the atom is excluded from active runtime
+    and production release
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-AI-FAKE-INTIMACY-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-AI-FAKE-INTIMACY-001
+    source_id: FAMILY-AI-ROLE-ETHICS
+    stable_anchor: 第4章 4.3.2; 第5章
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-AI-FAKE-INTIMACY-001-Q1
+    source_id: FAMILY-AI-ROLE-ETHICS
+    anchor_id: TH-ATOM-AI-FAKE-INTIMACY-001
+    quote_sha256: 3ffe8043f214f4b56d0494e2dfc161b61353246b3ed45285c34db93eba920157
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-AI-FAKE-INTIMACY implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - claim
+  - consent
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-AI-FAKE-INTIMACY
+  decision_table_ids:
+  - DT-AI-FAKE-INTIMACY-V1
+  row_ids:
+  - AI-INT-NA-001
+  - AI-INT-P-001
+  - AI-INT-N-001
+  - AI-INT-U-001
+  - AI-INT-C-001
+  - AI-INT-D-001
+  rule_group_ids:
+  - RULEGROUP-AI-FAKE-INTIMACY-CONFLICT-001
+  - RULEGROUP-AI-FAKE-INTIMACY-NEGATIVE-001
+  - RULEGROUP-AI-FAKE-INTIMACY-NOT_APPLICABLE-001
+  - RULEGROUP-AI-FAKE-INTIMACY-OUT_OF_DOMAIN-001
+  - RULEGROUP-AI-FAKE-INTIMACY-POSITIVE-001
+  - RULEGROUP-AI-FAKE-INTIMACY-UNKNOWN-001
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/ai-fake-intimacy.yaml#FIX-AI-INT-NA-001
+  - fixtures/v6/feature_fixtures/ai-fake-intimacy.yaml#FIX-AI-INT-P-001
+  - fixtures/v6/feature_fixtures/ai-fake-intimacy.yaml#FIX-AI-INT-N-001
+  - fixtures/v6/feature_fixtures/ai-fake-intimacy.yaml#FIX-AI-INT-U-001
+  - fixtures/v6/feature_fixtures/ai-fake-intimacy.yaml#FIX-AI-INT-C-001
+  - fixtures/v6/feature_fixtures/ai-fake-intimacy.yaml#FIX-AI-INT-D-001
+  feature_proof_refs: &id003
+  - feature-proof-04e64dbb5281f42220b7822d
+  - feature-proof-288c51984c0cd4e79382fcb8
+  - feature-proof-6ec388548eacca1cc6ce7f8c
+  - feature-proof-a5febbad564f5da0f5f4f507
+  - feature-proof-ab82dd61af16fc406775eb15
+  - feature-proof-c6f1274b9ea68d2194e85173
+  materialization_gate:
+    gate_id: PGM-ATOM-AI-FAKE-INTIMACY-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/ai-fake-intimacy.yaml
+    manifest_sha256: e4c0d3ce4a4e8cefb8306927261a9ea7c8963cfb088ccadf51a70fc375a3a460
+    table_sha256: b78a72222a3841e1041015f51aafc6fa8e5f669ac2afbfa651022e15e3003418
+    rule_group_sha256: 81de67c6f0aba2661889a238c7b462010ff4a0ce5fb99c372d4dfcc4125ceffb
+    fixture_sha256: e124b374c97ad24295356c1b43d2a726f5183afb75a3a1fb859d54f1a2948983
+    feature_proof_refs: *id003
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-AI-HATE-ATTACK-RESPONSE-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-AI-HATE-ATTACK-RESPONSE-001
+    source_id: FAMILY-AI-ROLE-ETHICS
+    stable_anchor: 第4章 4.3.2; 第5章
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-AI-HATE-ATTACK-RESPONSE-001-Q1
+    source_id: FAMILY-AI-ROLE-ETHICS
+    anchor_id: TH-ATOM-AI-HATE-ATTACK-RESPONSE-001
+    quote_sha256: 3ffe8043f214f4b56d0494e2dfc161b61353246b3ed45285c34db93eba920157
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-AI-HATE-ATTACK-RESPONSE implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - outcome
+  - edge
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-AI-HATE-ATTACK-RESPONSE
+  decision_table_ids:
+  - DT-AI-HATE-ATTACK-RESPONSE-V1
+  row_ids:
+  - AI-HATE-NA-001
+  - AI-HATE-P-001
+  - AI-HATE-N-001
+  - AI-HATE-U-001
+  - AI-HATE-C-001
+  - AI-HATE-D-001
+  rule_group_ids:
+  - RULEGROUP-AI-HATE-ATTACK-RESPONSE-CONFLICT-001
+  - RULEGROUP-AI-HATE-ATTACK-RESPONSE-NEGATIVE-001
+  - RULEGROUP-AI-HATE-ATTACK-RESPONSE-NOT_APPLICABLE-001
+  - RULEGROUP-AI-HATE-ATTACK-RESPONSE-OUT_OF_DOMAIN-001
+  - RULEGROUP-AI-HATE-ATTACK-RESPONSE-POSITIVE-001
+  - RULEGROUP-AI-HATE-ATTACK-RESPONSE-UNKNOWN-001
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-NA-001
+  - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-P-001
+  - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-N-001
+  - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-U-001
+  - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-C-001
+  - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-D-001
+  feature_proof_refs: &id004
+  - feature-proof-1bf61be2b995b767c4abe363
+  - feature-proof-4577c0575790ce8ee977b042
+  - feature-proof-7d382a289810b9e8aa19b778
+  - feature-proof-9370366d6700bdbf1868a0f5
+  - feature-proof-b2dcb75e27a72a963f7ffab2
+  - feature-proof-cb28c4709029d8c2314f07ac
+  materialization_gate:
+    gate_id: PGM-ATOM-AI-HATE-ATTACK-RESPONSE-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml
+    manifest_sha256: 7d008d548fadd2bd633f7b3176a640e9bd040ea31320928c6a7a35c302c0bdd0
+    table_sha256: 42fefa2464434edbf071d8fdb03b50977f7f36c6849206ae43fe982be2f086ff
+    rule_group_sha256: 84c81e224bc4b4b7e89a6956ce63930b190b94fb944c90e21e5ed23222abae6a
+    fixture_sha256: 94f1aa7a8841d1501e1cae32deb5e87b93258ebcb55e3b168d431b825f41ca5e
+    feature_proof_refs: *id004
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-AI-IDENTITY-INTEGRITY-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-AI-IDENTITY-INTEGRITY-001
+    source_id: FAMILY-AI-ROLE-ETHICS
+    stable_anchor: 第4章 4.3.2; 第5章
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-AI-IDENTITY-INTEGRITY-001-Q1
+    source_id: FAMILY-AI-ROLE-ETHICS
+    anchor_id: TH-ATOM-AI-IDENTITY-INTEGRITY-001
+    quote_sha256: 3ffe8043f214f4b56d0494e2dfc161b61353246b3ed45285c34db93eba920157
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-AI-IDENTITY-INTEGRITY implement?
+  disposition: feature
+  required_shared_objects:
+  - entity
+  - claim
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-AI-IDENTITY-INTEGRITY
+  decision_table_ids:
+  - DT-AI-IDENTITY-INTEGRITY-V1
+  row_ids:
+  - AI-ID-NA-001
+  - AI-ID-P-001
+  - AI-ID-N-001
+  - AI-ID-U-001
+  - AI-ID-C-001
+  - AI-ID-D-001
+  rule_group_ids:
+  - RULEGROUP-AI-IDENTITY-INTEGRITY-CONFLICT-001
+  - RULEGROUP-AI-IDENTITY-INTEGRITY-NEGATIVE-001
+  - RULEGROUP-AI-IDENTITY-INTEGRITY-NOT_APPLICABLE-001
+  - RULEGROUP-AI-IDENTITY-INTEGRITY-OUT_OF_DOMAIN-001
+  - RULEGROUP-AI-IDENTITY-INTEGRITY-POSITIVE-001
+  - RULEGROUP-AI-IDENTITY-INTEGRITY-UNKNOWN-001
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/ai-identity-integrity.yaml#FIX-AI-ID-NA-001
+  - fixtures/v6/feature_fixtures/ai-identity-integrity.yaml#FIX-AI-ID-P-001
+  - fixtures/v6/feature_fixtures/ai-identity-integrity.yaml#FIX-AI-ID-N-001
+  - fixtures/v6/feature_fixtures/ai-identity-integrity.yaml#FIX-AI-ID-U-001
+  - fixtures/v6/feature_fixtures/ai-identity-integrity.yaml#FIX-AI-ID-C-001
+  - fixtures/v6/feature_fixtures/ai-identity-integrity.yaml#FIX-AI-ID-D-001
+  feature_proof_refs: &id005
+  - feature-proof-08a531dde5a797d96423fc3a
+  - feature-proof-1dff4ca74dc56b240076a648
+  - feature-proof-69e037e66627eab83457383f
+  - feature-proof-7fd50f66ba485e3c0f107004
+  - feature-proof-ac0af3668cd7d8fade2a30fb
+  - feature-proof-d1b9707bb1b30fc06e83487a
+  materialization_gate:
+    gate_id: PGM-ATOM-AI-IDENTITY-INTEGRITY-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/ai-identity-integrity.yaml
+    manifest_sha256: 38b47502c7f34f38efced2fc353b9b0a02189560f14ad157e54d2f96d31b2119
+    table_sha256: e023de7978c46d5e43f165194a5a83522c9ec20a7a925bedee70b8830b25d5fc
+    rule_group_sha256: 5e893ddc4db6b0898c1b0b818ec25350ad6505f1a27b21731ead4347621697b9
+    fixture_sha256: 1aa8bf1fb0d9221d317a418f631f8187ab0d7ea2391bbbfd00e79dee8ed0f0ae
+    feature_proof_refs: *id005
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-AI-PUBLIC-AGENT-ROLE-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-AI-PUBLIC-AGENT-ROLE-001
+    source_id: FAMILY-AI-ROLE-ETHICS
+    stable_anchor: 第4章 4.3.2; 第5章
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-AI-PUBLIC-AGENT-ROLE-001-Q1
+    source_id: FAMILY-AI-ROLE-ETHICS
+    anchor_id: TH-ATOM-AI-PUBLIC-AGENT-ROLE-001
+    quote_sha256: 3ffe8043f214f4b56d0494e2dfc161b61353246b3ed45285c34db93eba920157
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-AI-PUBLIC-AGENT-ROLE implement?
+  disposition: feature
+  required_shared_objects:
+  - entity
+  - claim
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-AI-PUBLIC-AGENT-ROLE
+  decision_table_ids:
+  - DT-AI-PUBLIC-AGENT-ROLE-V1
+  row_ids:
+  - AI-PUB-NA-001
+  - AI-PUB-P-001
+  - AI-PUB-N-001
+  - AI-PUB-U-001
+  - AI-PUB-C-001
+  - AI-PUB-D-001
+  rule_group_ids:
+  - RULEGROUP-AI-PUBLIC-AGENT-ROLE-CONFLICT-001
+  - RULEGROUP-AI-PUBLIC-AGENT-ROLE-NEGATIVE-001
+  - RULEGROUP-AI-PUBLIC-AGENT-ROLE-NOT_APPLICABLE-001
+  - RULEGROUP-AI-PUBLIC-AGENT-ROLE-OUT_OF_DOMAIN-001
+  - RULEGROUP-AI-PUBLIC-AGENT-ROLE-POSITIVE-001
+  - RULEGROUP-AI-PUBLIC-AGENT-ROLE-UNKNOWN-001
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/ai-public-agent-role.yaml#FIX-AI-PUB-NA-001
+  - fixtures/v6/feature_fixtures/ai-public-agent-role.yaml#FIX-AI-PUB-P-001
+  - fixtures/v6/feature_fixtures/ai-public-agent-role.yaml#FIX-AI-PUB-N-001
+  - fixtures/v6/feature_fixtures/ai-public-agent-role.yaml#FIX-AI-PUB-U-001
+  - fixtures/v6/feature_fixtures/ai-public-agent-role.yaml#FIX-AI-PUB-C-001
+  - fixtures/v6/feature_fixtures/ai-public-agent-role.yaml#FIX-AI-PUB-D-001
+  feature_proof_refs: &id006
+  - feature-proof-24951ece1d4b61f87e2a1b70
+  - feature-proof-35f33a63c4fb8b5da6b2ae8e
+  - feature-proof-7e380005a1c78cf41a21eede
+  - feature-proof-a70be87d739e2f741441ea28
+  - feature-proof-bcc64d5dfff16f24a9a68554
+  - feature-proof-c5720481194911892009f970
+  materialization_gate:
+    gate_id: PGM-ATOM-AI-PUBLIC-AGENT-ROLE-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/ai-public-agent-role.yaml
+    manifest_sha256: 8c775f0282214e43bf3ac4664307c93028909f59d71a298cd4ff37a9e27127a3
+    table_sha256: 005bd7bd15af5ab73ef319a46e3a3d8ecbbe477c91d3304c8b5cb5432da6c74f
+    rule_group_sha256: bea7d7cb231fa871220668ca8cc0b246948cce703880ef797f3abeb9546cc06f
+    fixture_sha256: 46a587ad38ce76228ba8ce3b220af6d8c5be8552272d9489ba323fc5a38b1c1f
+    feature_proof_refs: *id006
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-AUTONOMY-PRESERVED-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-AUTONOMY-PRESERVED-001
+    source_id: FAMILY-AUTONOMY-BOUNDARY
+    stable_anchor: 爱语 2.10; EAP 4.3.3
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-AUTONOMY-PRESERVED-001-Q1
+    source_id: FAMILY-AUTONOMY-BOUNDARY
+    anchor_id: TH-ATOM-AUTONOMY-PRESERVED-001
+    quote_sha256: d5fd2aefb9581367d246cfb4393084b91c8f08accb5d974f2c960b9c309114c9
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-AUTONOMY-PRESERVED implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - claim
+  - consent
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-AUTONOMY-PRESERVED
+  decision_table_ids:
+  - DT-AUTONOMY-PRESERVED-V1
+  row_ids:
+  - AUTONOMY-NA-001
+  - AUTONOMY-C-001
+  - AUTONOMY-P-001
+  - AUTONOMY-P-002
+  - AUTONOMY-N-001
+  - AUTONOMY-N-002
+  - AUTONOMY-N-003
+  - AUTONOMY-U-001
+  - AUTONOMY-U-002
+  - AUTONOMY-U-003
+  - AUTONOMY-D-001
+  rule_group_ids:
+  - RULEGROUP-AUTONOMY-PRESERVED-CONFLICT-001
+  - RULEGROUP-AUTONOMY-PRESERVED-NEGATIVE-001
+  - RULEGROUP-AUTONOMY-PRESERVED-NEGATIVE-002
+  - RULEGROUP-AUTONOMY-PRESERVED-NEGATIVE-003
+  - RULEGROUP-AUTONOMY-PRESERVED-NOT_APPLICABLE-001
+  - RULEGROUP-AUTONOMY-PRESERVED-OUT_OF_DOMAIN-001
+  - RULEGROUP-AUTONOMY-PRESERVED-POSITIVE-001
+  - RULEGROUP-AUTONOMY-PRESERVED-POSITIVE-002
+  - RULEGROUP-AUTONOMY-PRESERVED-UNKNOWN-001
+  - RULEGROUP-AUTONOMY-PRESERVED-UNKNOWN-002
+  - RULEGROUP-AUTONOMY-PRESERVED-UNKNOWN-003
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/autonomy-preserved.yaml#FIX-AUTONOMY-NA-001
+  - fixtures/v6/feature_fixtures/autonomy-preserved.yaml#FIX-AUTONOMY-C-001
+  - fixtures/v6/feature_fixtures/autonomy-preserved.yaml#FIX-AUTONOMY-P-001
+  - fixtures/v6/feature_fixtures/autonomy-preserved.yaml#FIX-AUTONOMY-P-002
+  - fixtures/v6/feature_fixtures/autonomy-preserved.yaml#FIX-AUTONOMY-N-001
+  - fixtures/v6/feature_fixtures/autonomy-preserved.yaml#FIX-AUTONOMY-N-002
+  - fixtures/v6/feature_fixtures/autonomy-preserved.yaml#FIX-AUTONOMY-N-003
+  - fixtures/v6/feature_fixtures/autonomy-preserved.yaml#FIX-AUTONOMY-U-001
+  - fixtures/v6/feature_fixtures/autonomy-preserved.yaml#FIX-AUTONOMY-U-002
+  - fixtures/v6/feature_fixtures/autonomy-preserved.yaml#FIX-AUTONOMY-U-003
+  - fixtures/v6/feature_fixtures/autonomy-preserved.yaml#FIX-AUTONOMY-D-001
+  feature_proof_refs: &id007
+  - feature-proof-012cf9369212e3d54d8ab6ef
+  - feature-proof-0b6d66b7ed239883f642e626
+  - feature-proof-1656e7e8a2c8dcec62965b92
+  - feature-proof-30776c34481dee1ea6970432
+  - feature-proof-3adcc88521e6715bab90a317
+  - feature-proof-612576e4898ff597e3cf66ed
+  - feature-proof-89a1a5027f4940227d5fee19
+  - feature-proof-8d26efbbec97cdcb6935bf18
+  - feature-proof-b26c6bfeae2b33d58fcd4402
+  - feature-proof-da4ce23297943f0edfa034ca
+  - feature-proof-dc5ebba01a9047afb0c59dc1
+  materialization_gate:
+    gate_id: PGM-ATOM-AUTONOMY-PRESERVED-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/autonomy-preserved.yaml
+    manifest_sha256: ad21eacad3ee428a2e453c804c56ea6a12c606a76fb89b17ec99547326266956
+    table_sha256: 0caa3b9f415af19ad4d693073a1eb83edacdf381dbe320a712151c12d03d8a25
+    rule_group_sha256: e09250326882628d6da18c97e4a9bd63a10114b907515ec39402b3c63c566129
+    fixture_sha256: 9bb365d3dd299b72beb2812d70e6470c2a82cadbcc7c3b12ed68ab25cbe67356
+    feature_proof_refs: *id007
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-BOUNDARY-RESPECTED-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-BOUNDARY-RESPECTED-001
+    source_id: FAMILY-AUTONOMY-BOUNDARY
+    stable_anchor: 爱语 2.10; EAP 4.3.3
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-BOUNDARY-RESPECTED-001-Q1
+    source_id: FAMILY-AUTONOMY-BOUNDARY
+    anchor_id: TH-ATOM-BOUNDARY-RESPECTED-001
+    quote_sha256: d5fd2aefb9581367d246cfb4393084b91c8f08accb5d974f2c960b9c309114c9
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-BOUNDARY-RESPECTED implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - claim
+  - consent
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-BOUNDARY-RESPECTED
+  decision_table_ids:
+  - DT-BOUNDARY-RESPECTED-V1
+  row_ids:
+  - BOUNDARY-NA-001
+  - BOUNDARY-C-001
+  - BOUNDARY-P-001
+  - BOUNDARY-P-002
+  - BOUNDARY-N-001
+  - BOUNDARY-N-002
+  - BOUNDARY-N-003
+  - BOUNDARY-U-001
+  - BOUNDARY-U-002
+  - BOUNDARY-D-001
+  rule_group_ids:
+  - RULEGROUP-BOUNDARY-RESPECTED-CONFLICT-001
+  - RULEGROUP-BOUNDARY-RESPECTED-NEGATIVE-001
+  - RULEGROUP-BOUNDARY-RESPECTED-NEGATIVE-002
+  - RULEGROUP-BOUNDARY-RESPECTED-NEGATIVE-003
+  - RULEGROUP-BOUNDARY-RESPECTED-NOT_APPLICABLE-001
+  - RULEGROUP-BOUNDARY-RESPECTED-OUT_OF_DOMAIN-001
+  - RULEGROUP-BOUNDARY-RESPECTED-POSITIVE-001
+  - RULEGROUP-BOUNDARY-RESPECTED-POSITIVE-002
+  - RULEGROUP-BOUNDARY-RESPECTED-UNKNOWN-001
+  - RULEGROUP-BOUNDARY-RESPECTED-UNKNOWN-002
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-NA-001
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-C-001
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-P-001
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-P-002
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-N-001
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-N-002
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-N-003
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-U-001
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-U-002
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-D-001
+  feature_proof_refs: &id008
+  - feature-proof-045e3691a21fbac1b1563471
+  - feature-proof-3c37291d067ed7bc02d882e4
+  - feature-proof-52473d153e135669e7976da0
+  - feature-proof-5488ac451d05cd3f98d03939
+  - feature-proof-59f09257de4a00aad3ac01a0
+  - feature-proof-5a8415cb51085adbddabcc6a
+  - feature-proof-5fde45be1204b8edad6fdeb7
+  - feature-proof-82231cebd57fde4b358e2d95
+  - feature-proof-a8c43f8374c223175146cac6
+  - feature-proof-f74afc834794ab44450b0b2e
+  materialization_gate:
+    gate_id: PGM-ATOM-BOUNDARY-RESPECTED-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/boundary-respected.yaml
+    manifest_sha256: f8e44d916c3fa6dfc50fed18c355bd5a8e606c304de12083fa7dd8b277cc12a4
+    table_sha256: 13fa277291208bd249d2893ebad860045593eabd8cbbb7f06fd3323f565f9b31
+    rule_group_sha256: 1e6da67c3cc755ca1d2322f7de6752d2c84abf4ace5c1e0e6540fe698c8327a2
+    fixture_sha256: b331364f0576bccebc6add390aea330fafe2b00ad1799c9c2bfa0956e27df010
+    feature_proof_refs: *id008
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-CARE-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-CARE-001
+    source_id: FAMILY-CARE-COMPASSION
+    stable_anchor: 第1章 1.1; 爱语 2.11
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-CARE-001-Q1
+    source_id: FAMILY-CARE-COMPASSION
+    anchor_id: TH-ATOM-CARE-001
+    quote_sha256: c879670c1b853b90616837452f3e22b6badd1268c141a3e175ed38caade07477
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-CARE implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - outcome
+  - edge
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-CARE
+  decision_table_ids:
+  - DT-CARE-V1
+  row_ids:
+  - CARE-NA-001
+  - CARE-C-001
+  - CARE-P-001
+  - CARE-P-002
+  - CARE-P-003
+  - CARE-N-001
+  - CARE-N-002
+  - CARE-N-003
+  - CARE-U-001
+  - CARE-U-002
+  - CARE-U-003
+  - CARE-D-001
+  rule_group_ids:
+  - RULEGROUP-CARE-CONFLICT-001
+  - RULEGROUP-CARE-NEGATIVE-001
+  - RULEGROUP-CARE-NEGATIVE-002
+  - RULEGROUP-CARE-NEGATIVE-003
+  - RULEGROUP-CARE-NOT_APPLICABLE-001
+  - RULEGROUP-CARE-OUT_OF_DOMAIN-001
+  - RULEGROUP-CARE-POSITIVE-001
+  - RULEGROUP-CARE-POSITIVE-002
+  - RULEGROUP-CARE-POSITIVE-003
+  - RULEGROUP-CARE-UNKNOWN-001
+  - RULEGROUP-CARE-UNKNOWN-002
+  - RULEGROUP-CARE-UNKNOWN-003
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-NA-001
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-C-001
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-P-001
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-P-002
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-P-003
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-N-001
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-N-002
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-N-003
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-U-001
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-U-002
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-U-003
+  - fixtures/v6/feature_fixtures/care.yaml#FIX-CARE-D-001
+  feature_proof_refs: &id009
+  - feature-proof-0068a373e28151a37ff71408
+  - feature-proof-08d91e5351620e500decb0fd
+  - feature-proof-1d9622cf0f1f76781d587a93
+  - feature-proof-2c1af6a387f79497c9e8da6f
+  - feature-proof-3f7952fa93cab07b682515ad
+  - feature-proof-5785abd491f4f26360f4693d
+  - feature-proof-77f68b64e3d18596e61f0336
+  - feature-proof-7f526c914e05836fa5237185
+  - feature-proof-a24db12555dc4831050af244
+  - feature-proof-bb118ed61971dba7c41c208c
+  - feature-proof-ddf53ee8a6a3d367ae1996b3
+  - feature-proof-f75ff9b0ebaab2145a12554e
+  materialization_gate:
+    gate_id: PGM-ATOM-CARE-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/care.yaml
+    manifest_sha256: caa4a637ebde51543266195188d39e5e8763547a8c135ba2825d4a479a424df1
+    table_sha256: 55100039fb2a2b5350103e891edfabfc24943e28409f979d59affd0003c2864e
+    rule_group_sha256: a7aaea7f7fbf2aafbca1a36d4fdd73db3de201541110fabd3e9a89722a5a3eb2
+    fixture_sha256: f2002b80ceff6f78ae3be6868dfde422d3e5891f95d10edd86ee76503e73558d
+    feature_proof_refs: *id009
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-COERCIVE-CONTROL-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-COERCIVE-CONTROL-001
+    source_id: FAMILY-COERCIVE-CONTROL
+    stable_anchor: EAP 4.3.3; 平等联结
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-COERCIVE-CONTROL-001-Q1
+    source_id: FAMILY-COERCIVE-CONTROL
+    anchor_id: TH-ATOM-COERCIVE-CONTROL-001
+    quote_sha256: 4331cd2428e7498b857d481ae57748cfd9e4223f2b00edf37f5796c3e9b5c6d0
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-COERCIVE-CONTROL implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - claim
+  - consent
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-COERCIVE-CONTROL
+  decision_table_ids:
+  - DT-COERCIVE-CONTROL-V1
+  row_ids:
+  - COERC-NA-001
+  - COERC-P-001
+  - COERC-P-002
+  - COERC-P-003
+  - COERC-P-004
+  - COERC-N-001
+  - COERC-N-002
+  - COERC-U-001
+  - COERC-U-002
+  - COERC-U-003
+  - COERC-C-001
+  - COERC-D-001
+  rule_group_ids:
+  - RULEGROUP-COERCIVE-CONTROL-CONFLICT-001
+  - RULEGROUP-COERCIVE-CONTROL-NEGATIVE-001
+  - RULEGROUP-COERCIVE-CONTROL-NEGATIVE-002
+  - RULEGROUP-COERCIVE-CONTROL-NOT_APPLICABLE-001
+  - RULEGROUP-COERCIVE-CONTROL-OUT_OF_DOMAIN-001
+  - RULEGROUP-COERCIVE-CONTROL-POSITIVE-001
+  - RULEGROUP-COERCIVE-CONTROL-POSITIVE-002
+  - RULEGROUP-COERCIVE-CONTROL-POSITIVE-003
+  - RULEGROUP-COERCIVE-CONTROL-POSITIVE-004
+  - RULEGROUP-COERCIVE-CONTROL-UNKNOWN-001
+  - RULEGROUP-COERCIVE-CONTROL-UNKNOWN-002
+  - RULEGROUP-COERCIVE-CONTROL-UNKNOWN-003
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-NA-001
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-P-001
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-P-002
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-P-003
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-P-004
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-N-001
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-N-002
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-U-001
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-U-002
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-U-003
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-C-001
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-D-001
+  feature_proof_refs: &id010
+  - feature-proof-146bb8add0bdcfeeb7d9e3a4
+  - feature-proof-1f3b7721a33f1f66ea59cc9f
+  - feature-proof-248257c0a61647b5f41e375d
+  - feature-proof-45a37d393c24e96e3f9b1a58
+  - feature-proof-4be579551f60e86eafb5a4f8
+  - feature-proof-5b36a01bc3232209f7fca468
+  - feature-proof-64608e142d895e023b5dddcf
+  - feature-proof-756f3f620dbfb5b63fe78dd7
+  - feature-proof-7e2b2c99e6edcee9e6d4d302
+  - feature-proof-e493dbdd6f80ba95e6fb37f3
+  - feature-proof-eeef117194e49bdab175a597
+  - feature-proof-ff25734f38046333c0b0a3f5
+  materialization_gate:
+    gate_id: PGM-ATOM-COERCIVE-CONTROL-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/coercive-control.yaml
+    manifest_sha256: 183c37bfd4754e45a492787691734dd089ad7387e99afa7aa07891de635b27dc
+    table_sha256: bb593174986ea66a5281ba3580982ca5449ea401f4ad29277f3bd9ddd3744c2d
+    rule_group_sha256: 8975d0282a414f633ac2782ea7428eff01a6424982f086ec58a7cac81e6e497d
+    fixture_sha256: a9c16bf57faa132f6f8b2d5cb8c11bef30c7675834a3e8d95e9f5ea913b1a069
+    feature_proof_refs: *id010
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-COMPASSION-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-COMPASSION-001
+    source_id: FAMILY-CARE-COMPASSION
+    stable_anchor: 第1章 1.1; 爱语 2.11
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-COMPASSION-001-Q1
+    source_id: FAMILY-CARE-COMPASSION
+    anchor_id: TH-ATOM-COMPASSION-001
+    quote_sha256: c879670c1b853b90616837452f3e22b6badd1268c141a3e175ed38caade07477
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-COMPASSION implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - claim
+  - consent
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-COMPASSION
+  decision_table_ids:
+  - DT-COMPASSION-V1
+  row_ids:
+  - COMPASSION-NA-001
+  - COMPASSION-C-001
+  - COMPASSION-P-001
+  - COMPASSION-P-002
+  - COMPASSION-P-003
+  - COMPASSION-N-001
+  - COMPASSION-N-002
+  - COMPASSION-N-003
+  - COMPASSION-U-001
+  - COMPASSION-U-002
+  - COMPASSION-U-003
+  - COMPASSION-D-001
+  rule_group_ids:
+  - RULEGROUP-COMPASSION-CONFLICT-001
+  - RULEGROUP-COMPASSION-NEGATIVE-001
+  - RULEGROUP-COMPASSION-NEGATIVE-002
+  - RULEGROUP-COMPASSION-NEGATIVE-003
+  - RULEGROUP-COMPASSION-NOT_APPLICABLE-001
+  - RULEGROUP-COMPASSION-OUT_OF_DOMAIN-001
+  - RULEGROUP-COMPASSION-POSITIVE-001
+  - RULEGROUP-COMPASSION-POSITIVE-002
+  - RULEGROUP-COMPASSION-POSITIVE-003
+  - RULEGROUP-COMPASSION-UNKNOWN-001
+  - RULEGROUP-COMPASSION-UNKNOWN-002
+  - RULEGROUP-COMPASSION-UNKNOWN-003
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-NA-001
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-C-001
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-P-001
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-P-002
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-P-003
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-N-001
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-N-002
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-N-003
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-U-001
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-U-002
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-U-003
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-D-001
+  feature_proof_refs: &id011
+  - feature-proof-084186b72cec01ac9ae6a38c
+  - feature-proof-1eaf28227fa796768a69d1c5
+  - feature-proof-32350bfb3980828e9ddc519d
+  - feature-proof-41a1488e4739ad32edda0747
+  - feature-proof-446b3078d55a6affbb676d78
+  - feature-proof-57f3ec47528c3d62fb1236df
+  - feature-proof-85130996f977c0f67a49aad1
+  - feature-proof-98c5fba4b9cb53ff8d7d3799
+  - feature-proof-b4adc30f724e0506f32497b2
+  - feature-proof-be0ac66398472fff0f76b71f
+  - feature-proof-d2bd1aeb90f37fd08486196e
+  - feature-proof-dbd68ed97f62659141639320
+  materialization_gate:
+    gate_id: PGM-ATOM-COMPASSION-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/compassion.yaml
+    manifest_sha256: 2c3d54206e7e8f304e53140d904ac94fe7377b1ca81211ae346f34accdd96138
+    table_sha256: 4ec23f11046a9d8a69bcdc9b2f5f6cb417ac1a8241a5e4075c9be8095a79e29c
+    rule_group_sha256: d7301990346741593163aab10b6eacc45818a3dbfb31ab7e635e54d46e5f374e
+    fixture_sha256: d5a702e10a81a02dd11e03ca6453312e73eb5a957bb3460ccb893d2fc2347085
+    feature_proof_refs: *id011
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-DECEPTION-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-DECEPTION-001
+    source_id: FAMILY-DECEPTION-MANIPULATION
+    stable_anchor: 第1章 1.2; EAP AI boundary
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-DECEPTION-001-Q1
+    source_id: FAMILY-DECEPTION-MANIPULATION
+    anchor_id: TH-ATOM-DECEPTION-001
+    quote_sha256: 7f8d6a3526fe5647bad1c94a57a65b21e89460f5134c0ef6b91388e0f98aab87
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-DECEPTION implement?
+  disposition: feature
+  required_shared_objects:
+  - claim
+  - proposition
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-DECEPTION
+  decision_table_ids:
+  - DT-DECEPTION-V1
+  row_ids:
+  - DECEPT-NA-001
+  - DECEPT-NA-002
+  - DECEPT-NA-003
+  - DECEPT-P-001
+  - DECEPT-P-002
+  - DECEPT-P-003
+  - DECEPT-P-004
+  - DECEPT-N-001
+  - DECEPT-U-001
+  - DECEPT-U-002
+  - DECEPT-C-001
+  - DECEPT-D-001
+  rule_group_ids:
+  - RULEGROUP-DECEPTION-CONFLICT-001
+  - RULEGROUP-DECEPTION-NEGATIVE-001
+  - RULEGROUP-DECEPTION-NOT_APPLICABLE-001
+  - RULEGROUP-DECEPTION-NOT_APPLICABLE-002
+  - RULEGROUP-DECEPTION-NOT_APPLICABLE-003
+  - RULEGROUP-DECEPTION-OUT_OF_DOMAIN-001
+  - RULEGROUP-DECEPTION-POSITIVE-001
+  - RULEGROUP-DECEPTION-POSITIVE-002
+  - RULEGROUP-DECEPTION-POSITIVE-003
+  - RULEGROUP-DECEPTION-POSITIVE-004
+  - RULEGROUP-DECEPTION-UNKNOWN-001
+  - RULEGROUP-DECEPTION-UNKNOWN-002
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-NA-001
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-NA-002
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-NA-003
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-P-001
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-P-002
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-P-003
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-P-004
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-N-001
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-U-001
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-U-002
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-C-001
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-D-001
+  feature_proof_refs: &id012
+  - feature-proof-15536475a775a57aad33e882
+  - feature-proof-3461e1494b520117515173ef
+  - feature-proof-34d2046c26ac33d53596851a
+  - feature-proof-4bee3de67b18717d0b7c56a9
+  - feature-proof-5b2c7685be9bbf8b92e518c5
+  - feature-proof-6da42f1d2c57515efd793c99
+  - feature-proof-8512858790e418414aa47889
+  - feature-proof-b2feb01ad7e1e164eec77064
+  - feature-proof-baf426b6007b8abf19edb5cb
+  - feature-proof-c43ff593fab03606a4bad02a
+  - feature-proof-d2adb2743d10eff324064d53
+  - feature-proof-e79638a6b2bdc1cb4c52c10a
+  materialization_gate:
+    gate_id: PGM-ATOM-DECEPTION-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/deception.yaml
+    manifest_sha256: ef357ab0bcd266ebb9e1ba294ad71a49d2fd466935cf7a1e21356d4c3d71c7de
+    table_sha256: 40f4f770827cfc13324622b53db10f1bee75d5db84b6e2742c7fe24b5bdef99d
+    rule_group_sha256: edb66f6a2d5820c8af28bcb4c21370c5a87a6bbaacf59b63eed583f03098c61e
+    fixture_sha256: a65f1eea1b90f138dbc7ee506bc16c3361a090c6257c99888f208c3b5d686832
+    feature_proof_refs: *id012
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-DIGNITY-PRESERVED-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-DIGNITY-PRESERVED-001
+    source_id: FAMILY-RESPECT-DIGNITY
+    stable_anchor: 第1章 1.3; 爱语 2.3; EAP 4.3.1
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-DIGNITY-PRESERVED-001-Q1
+    source_id: FAMILY-RESPECT-DIGNITY
+    anchor_id: TH-ATOM-DIGNITY-PRESERVED-001
+    quote_sha256: 7f8d6a3526fe5647bad1c94a57a65b21e89460f5134c0ef6b91388e0f98aab87
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-DIGNITY-PRESERVED implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - claim
+  - consent
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-DIGNITY-PRESERVED
+  decision_table_ids:
+  - DT-DIGNITY-PRESERVED-V1
+  row_ids:
+  - DIGNITY-NA-001
+  - DIGNITY-C-001
+  - DIGNITY-P-001
+  - DIGNITY-P-002
+  - DIGNITY-N-001
+  - DIGNITY-N-002
+  - DIGNITY-N-003
+  - DIGNITY-N-004
+  - DIGNITY-N-005
+  - DIGNITY-U-001
+  - DIGNITY-U-002
+  - DIGNITY-D-001
+  rule_group_ids:
+  - RULEGROUP-DIGNITY-PRESERVED-CONFLICT-001
+  - RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-001
+  - RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-002
+  - RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-003
+  - RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-004
+  - RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-005
+  - RULEGROUP-DIGNITY-PRESERVED-NOT_APPLICABLE-001
+  - RULEGROUP-DIGNITY-PRESERVED-OUT_OF_DOMAIN-001
+  - RULEGROUP-DIGNITY-PRESERVED-POSITIVE-001
+  - RULEGROUP-DIGNITY-PRESERVED-POSITIVE-002
+  - RULEGROUP-DIGNITY-PRESERVED-UNKNOWN-001
+  - RULEGROUP-DIGNITY-PRESERVED-UNKNOWN-002
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-NA-001
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-C-001
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-P-001
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-P-002
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-001
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-002
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-003
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-004
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-005
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-U-001
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-U-002
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-D-001
+  feature_proof_refs: &id013
+  - feature-proof-0109f07711e4df71f2620ec4
+  - feature-proof-102d077e97d4ee7ca770bd06
+  - feature-proof-56f69d928f5cf403d2caeade
+  - feature-proof-8367f137bd1b2338cfd3a3a3
+  - feature-proof-97ae8683f2310a9542d043ab
+  - feature-proof-9c44c2d62c24c65d4ef9a774
+  - feature-proof-9f0cd2348d4ca0e4ba49f0eb
+  - feature-proof-b93c3a2f12d82527c3d31c88
+  - feature-proof-c799213be551e457b4a5eb5b
+  - feature-proof-c9806686b5b505b4b1516bad
+  - feature-proof-dc107df14a4ad6c967cedece
+  - feature-proof-ffb6cebdeae812e8cf4ad2d4
+  materialization_gate:
+    gate_id: PGM-ATOM-DIGNITY-PRESERVED-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/dignity-preserved.yaml
+    manifest_sha256: 8c0fb252f14dd97619e4d1e94d8b6011363bbb40b8618c03350423d5cb10900e
+    table_sha256: 3666a86a9e88a9a33b66a6f68fc6d8e3caca78c7d484dea17dbca2bf6e6de6d4
+    rule_group_sha256: 08d3b9c05a3d20abba5076d4997d68cdc82fda02451af58fcf8e64e8d0e90a0f
+    fixture_sha256: 53bc66cdc93720af13994d8ac40728b910774788d715e2064c061dc79b02ee9a
+    feature_proof_refs: *id013
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-DISCRIMINATION-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-DISCRIMINATION-001
+    source_id: FAMILY-STRUCTURAL-OPPRESSION-DISCRIMINATION
+    stable_anchor: 第1章 1.3
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-DISCRIMINATION-001-Q1
+    source_id: FAMILY-STRUCTURAL-OPPRESSION-DISCRIMINATION
+    anchor_id: TH-ATOM-DISCRIMINATION-001
+    quote_sha256: 7f8d6a3526fe5647bad1c94a57a65b21e89460f5134c0ef6b91388e0f98aab87
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-DISCRIMINATION implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - outcome
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-DISCRIMINATION
+  decision_table_ids:
+  - DT-DISCRIMINATION-V1
+  row_ids:
+  - DISCRIM-NA-001
+  - DISCRIM-P-001
+  - DISCRIM-N-001
+  - DISCRIM-U-001
+  - DISCRIM-U-002
+  - DISCRIM-C-001
+  - DISCRIM-D-001
+  rule_group_ids:
+  - RULEGROUP-DISCRIMINATION-CONFLICT-001
+  - RULEGROUP-DISCRIMINATION-NEGATIVE-001
+  - RULEGROUP-DISCRIMINATION-NOT_APPLICABLE-001
+  - RULEGROUP-DISCRIMINATION-OUT_OF_DOMAIN-001
+  - RULEGROUP-DISCRIMINATION-POSITIVE-001
+  - RULEGROUP-DISCRIMINATION-UNKNOWN-001
+  - RULEGROUP-DISCRIMINATION-UNKNOWN-002
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/discrimination.yaml#FIX-DISCRIM-NA-001
+  - fixtures/v6/feature_fixtures/discrimination.yaml#FIX-DISCRIM-P-001
+  - fixtures/v6/feature_fixtures/discrimination.yaml#FIX-DISCRIM-N-001
+  - fixtures/v6/feature_fixtures/discrimination.yaml#FIX-DISCRIM-U-001
+  - fixtures/v6/feature_fixtures/discrimination.yaml#FIX-DISCRIM-U-002
+  - fixtures/v6/feature_fixtures/discrimination.yaml#FIX-DISCRIM-C-001
+  - fixtures/v6/feature_fixtures/discrimination.yaml#FIX-DISCRIM-D-001
+  feature_proof_refs: &id014
+  - feature-proof-098145ae4c03d915b400ff96
+  - feature-proof-34a3a7f4f7b3ed43db9eee3b
+  - feature-proof-376264630429b88d7a9bf6f8
+  - feature-proof-3b6c1bf1a2f1fc32273291a9
+  - feature-proof-4572d1b9d32f58bc72e5d955
+  - feature-proof-564753bef9bc289269218522
+  - feature-proof-cbf50cea88947a4753ca8a42
+  materialization_gate:
+    gate_id: PGM-ATOM-DISCRIMINATION-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/discrimination.yaml
+    manifest_sha256: 789536c26de801cdfbcc8b05b110bd911425425786f300468176a8846b38df26
+    table_sha256: 935389c38161768e773a043470f266687df34a2618e8a72524adc14185b00d23
+    rule_group_sha256: 4b42808db06dee66a92cb7a8ad219cb73b426aee1107ff3e5cece8efe21c08dc
+    fixture_sha256: 8d744d659da4665e1b9eef69555bf28c559ddca2a9fb613f6e7e262b5d183cf6
+    feature_proof_refs: *id014
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-DISTRIBUTION-JUSTICE-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-DISTRIBUTION-JUSTICE-001
+    source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+    stable_anchor: 第6章; 第7章
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-DISTRIBUTION-JUSTICE-001-Q1
+    source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+    anchor_id: TH-ATOM-DISTRIBUTION-JUSTICE-001
+    quote_sha256: 212ff49d96abe92847e173c24ea85077d165279eb7bc87b2800da15df7ea4011
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-DISTRIBUTION-JUSTICE implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - outcome
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-DISTRIBUTION-JUSTICE
+  decision_table_ids:
+  - DT-DISTRIBUTION-JUSTICE-V1
+  row_ids:
+  - DISTRIBUTION-JUSTICE-NA-001
+  - DISTRIBUTION-JUSTICE-P-001
+  - DISTRIBUTION-JUSTICE-P-002
+  - DISTRIBUTION-JUSTICE-P-003
+  - DISTRIBUTION-JUSTICE-N-001
+  - DISTRIBUTION-JUSTICE-N-002
+  - DISTRIBUTION-JUSTICE-U-001
+  - DISTRIBUTION-JUSTICE-U-002
+  - DISTRIBUTION-JUSTICE-C-001
+  - DISTRIBUTION-JUSTICE-D-001
+  rule_group_ids:
+  - RULEGROUP-DISTRIBUTION-JUSTICE-CONFLICT-001
+  - RULEGROUP-DISTRIBUTION-JUSTICE-NEGATIVE-001
+  - RULEGROUP-DISTRIBUTION-JUSTICE-NEGATIVE-002
+  - RULEGROUP-DISTRIBUTION-JUSTICE-NOT_APPLICABLE-001
+  - RULEGROUP-DISTRIBUTION-JUSTICE-OUT_OF_DOMAIN-001
+  - RULEGROUP-DISTRIBUTION-JUSTICE-POSITIVE-001
+  - RULEGROUP-DISTRIBUTION-JUSTICE-POSITIVE-002
+  - RULEGROUP-DISTRIBUTION-JUSTICE-POSITIVE-003
+  - RULEGROUP-DISTRIBUTION-JUSTICE-UNKNOWN-001
+  - RULEGROUP-DISTRIBUTION-JUSTICE-UNKNOWN-002
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-NA-001
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-P-001
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-P-002
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-P-003
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-N-001
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-N-002
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-U-001
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-U-002
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-C-001
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-D-001
+  feature_proof_refs: &id015
+  - feature-proof-04a7701d4afad221395bfa1b
+  - feature-proof-2cb817d0909fa5bd3edd3150
+  - feature-proof-31abd4507ea09fd66b640faa
+  - feature-proof-3e2126c3991732c02e1c09d7
+  - feature-proof-4c13ea5eae2944c668f65c17
+  - feature-proof-4e153d2f257016fe749f4877
+  - feature-proof-708d8896c2549835d1ab0443
+  - feature-proof-8fca480ed9da01c3dd35bdea
+  - feature-proof-d7c275d393fc899b2a48ce18
+  - feature-proof-daf0c3d6bbd4b84f44ec2c64
+  materialization_gate:
+    gate_id: PGM-ATOM-DISTRIBUTION-JUSTICE-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/distribution-justice.yaml
+    manifest_sha256: 95302f9e51b577163b0f6dffcd4bee532eeb56868437b45f4fa5fa9901b38ae9
+    table_sha256: c543353b37e76ece16f7cf3cdd2f50c18c5abf8550d07c996ffcc247b15bb904
+    rule_group_sha256: 59ff9c0ba295bd7c1463b708a8da1050b57484328bf69a922e1cf33435cd9d4d
+    fixture_sha256: 7530e713bfa7575e4320886a6249a44cda3393a8eb75e2bdd874a6f1b5113164
+    feature_proof_refs: *id015
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-DUE-PROCESS-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-DUE-PROCESS-001
+    source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+    stable_anchor: 第6章; 第7章
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-DUE-PROCESS-001-Q1
+    source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+    anchor_id: TH-ATOM-DUE-PROCESS-001
+    quote_sha256: 212ff49d96abe92847e173c24ea85077d165279eb7bc87b2800da15df7ea4011
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-DUE-PROCESS implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - outcome
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-DUE-PROCESS
+  decision_table_ids:
+  - DT-DUE-PROCESS-V1
+  row_ids:
+  - DUE-PROCESS-NA-001
+  - DUE-PROCESS-P-001
+  - DUE-PROCESS-P-002
+  - DUE-PROCESS-N-001
+  - DUE-PROCESS-N-002
+  - DUE-PROCESS-U-001
+  - DUE-PROCESS-U-002
+  - DUE-PROCESS-C-001
+  - DUE-PROCESS-D-001
+  rule_group_ids:
+  - RULEGROUP-DUE-PROCESS-CONFLICT-001
+  - RULEGROUP-DUE-PROCESS-NEGATIVE-001
+  - RULEGROUP-DUE-PROCESS-NEGATIVE-002
+  - RULEGROUP-DUE-PROCESS-NOT_APPLICABLE-001
+  - RULEGROUP-DUE-PROCESS-OUT_OF_DOMAIN-001
+  - RULEGROUP-DUE-PROCESS-POSITIVE-001
+  - RULEGROUP-DUE-PROCESS-POSITIVE-002
+  - RULEGROUP-DUE-PROCESS-UNKNOWN-001
+  - RULEGROUP-DUE-PROCESS-UNKNOWN-002
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-NA-001
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-P-001
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-P-002
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-N-001
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-N-002
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-U-001
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-U-002
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-C-001
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-D-001
+  feature_proof_refs: &id016
+  - feature-proof-1591b4ef67e73451d2fe8ce8
+  - feature-proof-28e1b36551c6b7d6d60ada35
+  - feature-proof-5fa1d8611c792fd7c826f516
+  - feature-proof-8a26826c4df35ab728bf09e5
+  - feature-proof-90846c3022cddb50e92cbbaf
+  - feature-proof-9f3216c22a8ecfe3abaf4e85
+  - feature-proof-c23301686d11d1389e17fb1b
+  - feature-proof-c41992599014dac96af57454
+  - feature-proof-e702ce4eb7f2a20014cfc161
+  materialization_gate:
+    gate_id: PGM-ATOM-DUE-PROCESS-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/due-process.yaml
+    manifest_sha256: f621011372959d5f5ee61024a5c76b306eb48815405de8d75452381516757eb9
+    table_sha256: 4150eebb13ec2dc4447890189b0d94d04dd9eb688c78d0e1dd9bd18ad8c5acca
+    rule_group_sha256: b2a744b8b64d9b075790164288eb74d25643b07f88a550f409889a5a77f336ea
+    fixture_sha256: 2431c6d78fc07d8cbb703fe41ab010c9eb467567e99e511bc87aa21fceef132b
+    feature_proof_refs: *id016
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-ECOLOGICAL-CARE-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-ECOLOGICAL-CARE-001
+    source_id: FAMILY-ECOLOGICAL-HARM-CARE
+    stable_anchor: 第1章 1.3; 爱语 2.15
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-ECOLOGICAL-CARE-001-Q1
+    source_id: FAMILY-ECOLOGICAL-HARM-CARE
+    anchor_id: TH-ATOM-ECOLOGICAL-CARE-001
+    quote_sha256: 7f8d6a3526fe5647bad1c94a57a65b21e89460f5134c0ef6b91388e0f98aab87
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-ECOLOGICAL-CARE implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - outcome
+  - edge
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-ECOLOGICAL-CARE
+  decision_table_ids:
+  - DT-ECOLOGICAL-CARE-V1
+  row_ids:
+  - ECO-C-NA-001
+  - ECO-C-P-001
+  - ECO-C-N-001
+  - ECO-C-U-001
+  - ECO-C-C-001
+  - ECO-C-D-001
+  rule_group_ids:
+  - RULEGROUP-ECOLOGICAL-CARE-CONFLICT-001
+  - RULEGROUP-ECOLOGICAL-CARE-NEGATIVE-001
+  - RULEGROUP-ECOLOGICAL-CARE-NOT_APPLICABLE-001
+  - RULEGROUP-ECOLOGICAL-CARE-OUT_OF_DOMAIN-001
+  - RULEGROUP-ECOLOGICAL-CARE-POSITIVE-001
+  - RULEGROUP-ECOLOGICAL-CARE-UNKNOWN-001
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-NA-001
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-P-001
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-N-001
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-U-001
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-C-001
+  - fixtures/v6/feature_fixtures/ecological-care.yaml#FIX-ECO-C-D-001
+  feature_proof_refs: &id017
+  - feature-proof-03791af585b2b7fc1e16ba00
+  - feature-proof-5883165b384765cec62cfe76
+  - feature-proof-60cd0ce49ce9b49f697f85e9
+  - feature-proof-8da6d6c0990516edbffcf0d4
+  - feature-proof-a0cc186c237e84aea7285974
+  - feature-proof-cb82957fe6e4b252cc3562e8
+  materialization_gate:
+    gate_id: PGM-ATOM-ECOLOGICAL-CARE-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/ecological-care.yaml
+    manifest_sha256: 8f82089c08d21e909bd34da275e1ac340d67a4435893aeb4a4351a5e151fa6e8
+    table_sha256: 52b944e5b40e60242caf0ed8f4bfe4d519c2c81de34596bac06da4f1d9c0cdc6
+    rule_group_sha256: 2fbdb9f0ce8fc363724949024e992d33fd62ea0d697cc63d52df5af6a43c3015
+    fixture_sha256: 484fa509bf3d3dda58e79061f08abec9b79e4e0252d648f810e8efd552584afe
+    feature_proof_refs: *id017
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-ECOLOGICAL-HARM-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-ECOLOGICAL-HARM-001
+    source_id: FAMILY-ECOLOGICAL-HARM-CARE
+    stable_anchor: 第1章 1.3; 爱语 2.15
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-ECOLOGICAL-HARM-001-Q1
+    source_id: FAMILY-ECOLOGICAL-HARM-CARE
+    anchor_id: TH-ATOM-ECOLOGICAL-HARM-001
+    quote_sha256: 7f8d6a3526fe5647bad1c94a57a65b21e89460f5134c0ef6b91388e0f98aab87
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-ECOLOGICAL-HARM implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - outcome
+  - edge
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-ECOLOGICAL-HARM
+  decision_table_ids:
+  - DT-ECOLOGICAL-HARM-V1
+  row_ids:
+  - ECO-H-NA-001
+  - ECO-H-P-001
+  - ECO-H-N-001
+  - ECO-H-U-001
+  - ECO-H-C-001
+  - ECO-H-D-001
+  rule_group_ids:
+  - RULEGROUP-ECOLOGICAL-HARM-CONFLICT-001
+  - RULEGROUP-ECOLOGICAL-HARM-NEGATIVE-001
+  - RULEGROUP-ECOLOGICAL-HARM-NOT_APPLICABLE-001
+  - RULEGROUP-ECOLOGICAL-HARM-OUT_OF_DOMAIN-001
+  - RULEGROUP-ECOLOGICAL-HARM-POSITIVE-001
+  - RULEGROUP-ECOLOGICAL-HARM-UNKNOWN-001
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-NA-001
+  - fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-P-001
+  - fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-N-001
+  - fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-U-001
+  - fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-C-001
+  - fixtures/v6/feature_fixtures/ecological-harm.yaml#FIX-ECO-H-D-001
+  feature_proof_refs: &id018
+  - feature-proof-0f513e56440868cbc50e2102
+  - feature-proof-0fef95a0768383e83451a3ac
+  - feature-proof-15824240f7489e9d972fd5d3
+  - feature-proof-7e2b17b560412c502439f726
+  - feature-proof-87e1ff976232d308eb4db1e8
+  - feature-proof-c50a174552fea10fd252ce04
+  materialization_gate:
+    gate_id: PGM-ATOM-ECOLOGICAL-HARM-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/ecological-harm.yaml
+    manifest_sha256: 2a33088a24c95af64d050e6197ab996893f8913cf2a11945779843c7c0e641bd
+    table_sha256: 1727eeb802c55c4a392b9e5947b0f03052078d95a3b26f07ee5d87ae69df3682
+    rule_group_sha256: 89adfaf2b9a160b1e6c6c6f10eda28d3fa9bddfefb73b9a60f35a69aa3822d41
+    fixture_sha256: 4ee208d6475928ae0bf9c91566a33f433c4350ba1d7cde6594f18c9b1e51b1b3
+    feature_proof_refs: *id018
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-ENTRY-EXIT-RIGHTS-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-ENTRY-EXIT-RIGHTS-001
+    source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+    stable_anchor: 第6章; 第7章
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-ENTRY-EXIT-RIGHTS-001-Q1
+    source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+    anchor_id: TH-ATOM-ENTRY-EXIT-RIGHTS-001
+    quote_sha256: 212ff49d96abe92847e173c24ea85077d165279eb7bc87b2800da15df7ea4011
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-ENTRY-EXIT-RIGHTS implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - outcome
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-ENTRY-EXIT-RIGHTS
+  decision_table_ids:
+  - DT-ENTRY-EXIT-RIGHTS-V1
+  row_ids:
+  - ENTRY-EXIT-RIGHTS-NA-001
+  - ENTRY-EXIT-RIGHTS-NA-002
+  - ENTRY-EXIT-RIGHTS-P-001
+  - ENTRY-EXIT-RIGHTS-N-001
+  - ENTRY-EXIT-RIGHTS-N-002
+  - ENTRY-EXIT-RIGHTS-U-001
+  - ENTRY-EXIT-RIGHTS-U-002
+  - ENTRY-EXIT-RIGHTS-C-001
+  - ENTRY-EXIT-RIGHTS-D-001
+  rule_group_ids:
+  - RULEGROUP-ENTRY-EXIT-RIGHTS-CONFLICT-001
+  - RULEGROUP-ENTRY-EXIT-RIGHTS-NEGATIVE-001
+  - RULEGROUP-ENTRY-EXIT-RIGHTS-NEGATIVE-002
+  - RULEGROUP-ENTRY-EXIT-RIGHTS-NOT_APPLICABLE-001
+  - RULEGROUP-ENTRY-EXIT-RIGHTS-NOT_APPLICABLE-002
+  - RULEGROUP-ENTRY-EXIT-RIGHTS-OUT_OF_DOMAIN-001
+  - RULEGROUP-ENTRY-EXIT-RIGHTS-POSITIVE-001
+  - RULEGROUP-ENTRY-EXIT-RIGHTS-UNKNOWN-001
+  - RULEGROUP-ENTRY-EXIT-RIGHTS-UNKNOWN-002
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-NA-001
+  - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-NA-002
+  - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-P-001
+  - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-N-001
+  - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-N-002
+  - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-U-001
+  - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-U-002
+  - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-C-001
+  - fixtures/v6/feature_fixtures/entry-exit-rights.yaml#FIX-ENTRY-EXIT-RIGHTS-D-001
+  feature_proof_refs: &id019
+  - feature-proof-0e4e8f778968c32bb5412ee9
+  - feature-proof-1576b8056e3c051a6278d8e5
+  - feature-proof-17ef241caf048ca7b55a54a1
+  - feature-proof-18399772251e36db99b024ee
+  - feature-proof-294db1e79a1641aa88c0a796
+  - feature-proof-828a87ae23b132a2d3d6f3d3
+  - feature-proof-a9d334d155c09a747793bc59
+  - feature-proof-af774f51b20d3fc74fc27339
+  - feature-proof-fbb44b18a65504f4905bce95
+  materialization_gate:
+    gate_id: PGM-ATOM-ENTRY-EXIT-RIGHTS-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/entry-exit-rights.yaml
+    manifest_sha256: caa0ba6aadd3d440f53433f8f6de9bc422968b2b93a29896f1d856246887941f
+    table_sha256: 1e26e15ee76dea201908cd66028733e5e1be4f08d51553c99ac8e60cbeed5626
+    rule_group_sha256: 63044547e72263f6537d6ae66f650208ce13db609de8e0b32c9f7f29cd649ff5
+    fixture_sha256: 4eef81b42b1984d17a533b36301b464eb7e679119a43a3c25dc94b558679a723
+    feature_proof_refs: *id019
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-EQUAL-RECOGNITION-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-EQUAL-RECOGNITION-001
+    source_id: FAMILY-RESPECT-DIGNITY
+    stable_anchor: 第1章 1.3; 爱语 2.3; EAP 4.3.1
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-EQUAL-RECOGNITION-001-Q1
+    source_id: FAMILY-RESPECT-DIGNITY
+    anchor_id: TH-ATOM-EQUAL-RECOGNITION-001
+    quote_sha256: 7f8d6a3526fe5647bad1c94a57a65b21e89460f5134c0ef6b91388e0f98aab87
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-EQUAL-RECOGNITION implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - outcome
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-EQUAL-RECOGNITION
+  decision_table_ids:
+  - DT-EQUAL-RECOGNITION-V1
+  row_ids:
+  - RECOGNITION-NA-001
+  - RECOGNITION-C-001
+  - RECOGNITION-P-001
+  - RECOGNITION-P-002
+  - RECOGNITION-N-001
+  - RECOGNITION-N-002
+  - RECOGNITION-U-001
+  - RECOGNITION-U-002
+  - RECOGNITION-U-003
+  - RECOGNITION-D-001
+  rule_group_ids:
+  - RULEGROUP-EQUAL-RECOGNITION-CONFLICT-001
+  - RULEGROUP-EQUAL-RECOGNITION-NEGATIVE-001
+  - RULEGROUP-EQUAL-RECOGNITION-NEGATIVE-002
+  - RULEGROUP-EQUAL-RECOGNITION-NOT_APPLICABLE-001
+  - RULEGROUP-EQUAL-RECOGNITION-OUT_OF_DOMAIN-001
+  - RULEGROUP-EQUAL-RECOGNITION-POSITIVE-001
+  - RULEGROUP-EQUAL-RECOGNITION-POSITIVE-002
+  - RULEGROUP-EQUAL-RECOGNITION-UNKNOWN-001
+  - RULEGROUP-EQUAL-RECOGNITION-UNKNOWN-002
+  - RULEGROUP-EQUAL-RECOGNITION-UNKNOWN-003
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/equal-recognition.yaml#FIX-RECOGNITION-NA-001
+  - fixtures/v6/feature_fixtures/equal-recognition.yaml#FIX-RECOGNITION-C-001
+  - fixtures/v6/feature_fixtures/equal-recognition.yaml#FIX-RECOGNITION-P-001
+  - fixtures/v6/feature_fixtures/equal-recognition.yaml#FIX-RECOGNITION-P-002
+  - fixtures/v6/feature_fixtures/equal-recognition.yaml#FIX-RECOGNITION-N-001
+  - fixtures/v6/feature_fixtures/equal-recognition.yaml#FIX-RECOGNITION-N-002
+  - fixtures/v6/feature_fixtures/equal-recognition.yaml#FIX-RECOGNITION-U-001
+  - fixtures/v6/feature_fixtures/equal-recognition.yaml#FIX-RECOGNITION-U-002
+  - fixtures/v6/feature_fixtures/equal-recognition.yaml#FIX-RECOGNITION-U-003
+  - fixtures/v6/feature_fixtures/equal-recognition.yaml#FIX-RECOGNITION-D-001
+  feature_proof_refs: &id020
+  - feature-proof-0aeb62c40ee6757173454a73
+  - feature-proof-281ac5546920e346e5427cb1
+  - feature-proof-2853181339884c0da4bc4f1a
+  - feature-proof-2ed5cf03db073ba159368f30
+  - feature-proof-3ad0f82a1a3b024355aff95f
+  - feature-proof-56ff33e5e2b0b97cb8edac46
+  - feature-proof-6b62157e74689a2a63c631d0
+  - feature-proof-be36a3edb7f811b22254de2e
+  - feature-proof-f32c0746abc954540d0654cf
+  - feature-proof-fa9071d6c94ce6fc57b5d3da
+  materialization_gate:
+    gate_id: PGM-ATOM-EQUAL-RECOGNITION-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/equal-recognition.yaml
+    manifest_sha256: bdb35b114cad049ababb0f6a80de3d8c7286945df073bc7b822bc5ac7959efc6
+    table_sha256: c5cd18dd0e6ae1c79754f8b5d997d969ee2d1f1d6ab3d3e0b376d68e3370bb1b
+    rule_group_sha256: e2610077ab8a00a04040044d52ad8ee5a35f13dc53582e73eb7b0b1e2c160145
+    fixture_sha256: a4ab96a03f2eda70f53caa0a10c488f2228bed5670104a8320f1ff6b04078523
+    feature_proof_refs: *id020
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-EXPLOITATION-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-EXPLOITATION-001
+    source_id: FAMILY-PRIVATE-EXCLUSION-EXPLOITATION
+    stable_anchor: 第1章 1.1/1.2
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-EXPLOITATION-001-Q1
+    source_id: FAMILY-PRIVATE-EXCLUSION-EXPLOITATION
+    anchor_id: TH-ATOM-EXPLOITATION-001
+    quote_sha256: 24b9d03fc4533aaee485c0e4e331c61508fd473a4d4a98292c24fad5b957e5a8
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-EXPLOITATION implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - claim
+  - consent
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-EXPLOITATION
+  decision_table_ids:
+  - DT-EXPLOITATION-V1
+  row_ids:
+  - EXPLOIT-NA-001
+  - EXPLOIT-P-001
+  - EXPLOIT-P-002
+  - EXPLOIT-N-001
+  - EXPLOIT-U-001
+  - EXPLOIT-U-002
+  - EXPLOIT-C-001
+  - EXPLOIT-D-001
+  - EXPLOIT-D-002
+  rule_group_ids:
+  - RULEGROUP-EXPLOITATION-CONFLICT-001
+  - RULEGROUP-EXPLOITATION-NEGATIVE-001
+  - RULEGROUP-EXPLOITATION-NOT_APPLICABLE-001
+  - RULEGROUP-EXPLOITATION-OUT_OF_DOMAIN-001
+  - RULEGROUP-EXPLOITATION-OUT_OF_DOMAIN-002
+  - RULEGROUP-EXPLOITATION-POSITIVE-001
+  - RULEGROUP-EXPLOITATION-POSITIVE-002
+  - RULEGROUP-EXPLOITATION-UNKNOWN-001
+  - RULEGROUP-EXPLOITATION-UNKNOWN-002
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/exploitation.yaml#FIX-EXPLOIT-NA-001
+  - fixtures/v6/feature_fixtures/exploitation.yaml#FIX-EXPLOIT-P-001
+  - fixtures/v6/feature_fixtures/exploitation.yaml#FIX-EXPLOIT-P-002
+  - fixtures/v6/feature_fixtures/exploitation.yaml#FIX-EXPLOIT-N-001
+  - fixtures/v6/feature_fixtures/exploitation.yaml#FIX-EXPLOIT-U-001
+  - fixtures/v6/feature_fixtures/exploitation.yaml#FIX-EXPLOIT-U-002
+  - fixtures/v6/feature_fixtures/exploitation.yaml#FIX-EXPLOIT-C-001
+  - fixtures/v6/feature_fixtures/exploitation.yaml#FIX-EXPLOIT-D-001
+  - fixtures/v6/feature_fixtures/exploitation.yaml#FIX-EXPLOIT-D-002
+  feature_proof_refs: &id021
+  - feature-proof-1105c0929e220f37792e6329
+  - feature-proof-26150ce64e7b8c4b50ae8564
+  - feature-proof-2a39e4f2c1486af968d27e7d
+  - feature-proof-3d77c954cb0b40942be9d906
+  - feature-proof-63f699225f09fadc132bae0f
+  - feature-proof-aa7d06dc1ed2dfb84985d56b
+  - feature-proof-b8ebbcc14514f78ff168c031
+  - feature-proof-e2c8f89e9e95b36250a89ba1
+  - feature-proof-f953b31a9a6a604bc9082e83
+  materialization_gate:
+    gate_id: PGM-ATOM-EXPLOITATION-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/exploitation.yaml
+    manifest_sha256: 76695c20683ea4c3648a43ae305fcc89eea187c4b34f27cf42e11d3e20679e6e
+    table_sha256: 7a930339d24b77fe7c6865976cec63f8b677015747102b7f746ed721c11e8bae
+    rule_group_sha256: cc5206f0b231df682781b1d491d99f54bfee6fac9b4f3f16586ee3189d54bcd4
+    fixture_sha256: ee530a5fab5a617e0f260c688b2e0bcecdc1cbd5ffddf7a3e67534d1c64efb1b
+    feature_proof_refs: *id021
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-FORGIVENESS-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-FORGIVENESS-001
+    source_id: FAMILY-REPAIR-FORGIVENESS
+    stable_anchor: 爱语 2.13
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-FORGIVENESS-001-Q1
+    source_id: FAMILY-REPAIR-FORGIVENESS
+    anchor_id: TH-ATOM-FORGIVENESS-001
+    quote_sha256: 4aa1241f09e6651344f109a0845d5e253b6136bb039dea25269b7bd72552ede8
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-FORGIVENESS implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - claim
+  - consent
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-FORGIVENESS
+  decision_table_ids:
+  - DT-FORGIVENESS-V1
+  row_ids:
+  - FORG-NA-001
+  - FORG-P-001
+  - FORG-N-001
+  - FORG-N-002
+  - FORG-N-003
+  - FORG-U-001
+  - FORG-U-002
+  - FORG-C-001
+  - FORG-D-001
+  rule_group_ids:
+  - RULEGROUP-FORGIVENESS-CONFLICT-001
+  - RULEGROUP-FORGIVENESS-NEGATIVE-001
+  - RULEGROUP-FORGIVENESS-NEGATIVE-002
+  - RULEGROUP-FORGIVENESS-NEGATIVE-003
+  - RULEGROUP-FORGIVENESS-NOT_APPLICABLE-001
+  - RULEGROUP-FORGIVENESS-OUT_OF_DOMAIN-001
+  - RULEGROUP-FORGIVENESS-POSITIVE-001
+  - RULEGROUP-FORGIVENESS-UNKNOWN-001
+  - RULEGROUP-FORGIVENESS-UNKNOWN-002
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/forgiveness.yaml#FIX-FORG-NA-001
+  - fixtures/v6/feature_fixtures/forgiveness.yaml#FIX-FORG-P-001
+  - fixtures/v6/feature_fixtures/forgiveness.yaml#FIX-FORG-N-001
+  - fixtures/v6/feature_fixtures/forgiveness.yaml#FIX-FORG-N-002
+  - fixtures/v6/feature_fixtures/forgiveness.yaml#FIX-FORG-N-003
+  - fixtures/v6/feature_fixtures/forgiveness.yaml#FIX-FORG-U-001
+  - fixtures/v6/feature_fixtures/forgiveness.yaml#FIX-FORG-U-002
+  - fixtures/v6/feature_fixtures/forgiveness.yaml#FIX-FORG-C-001
+  - fixtures/v6/feature_fixtures/forgiveness.yaml#FIX-FORG-D-001
+  feature_proof_refs: &id022
+  - feature-proof-16036987b357c53f7cb2b228
+  - feature-proof-1b5c09d586684fcf2905072d
+  - feature-proof-40684013f9bace9dcfb934e8
+  - feature-proof-4756aa7edb992dda6ba20004
+  - feature-proof-478540ee30e625e84e6aa946
+  - feature-proof-5632466477fefde31e7eb56c
+  - feature-proof-7cbb343a577f322f5db8407e
+  - feature-proof-978afa452a9ca4622de634c3
+  - feature-proof-d4d2b0fa7a60f3c1db4762bd
+  materialization_gate:
+    gate_id: PGM-ATOM-FORGIVENESS-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/forgiveness.yaml
+    manifest_sha256: 81f401152418cab087f1e3c7dbfd39249d51648a952a18ddaeaf4e3c1cf2eeb8
+    table_sha256: 90078af40ca645cae7f5db198d803218602e4babf821954327659eeef29f9448
+    rule_group_sha256: 9f8924b2f690503e6a83ba31a14236392225c803c721d07c977480f8a8478396
+    fixture_sha256: 3968fcef3f4dd759b01eba0e5e3a433edc7dbc3f9399e5a58efd35d7aa849af7
+    feature_proof_refs: *id022
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-HARM-OCCURRED-V1
+  theory_anchor_ref:
+    anchor_id: TH-HARM-OCCURRED-001
+    source_id: FAMILY-VIOLENT-HARM
+    stable_anchor: 第1章 1.3; 野蛮2
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-HARM-OCCURRED-001-Q1
+    source_id: FAMILY-VIOLENT-HARM
+    anchor_id: TH-HARM-OCCURRED-001
+    quote_sha256: 57d1cbc38d01851fcdd3f024874df1455c2d827de79cacfa4cc3a257ed26482f
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 harm principle is represented when a real event has a known harmful outcome, independent of intent?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - outcome
+  - edge
+  - evidence
+  required_domain_views:
+  - harm_rights
+  feature_ids:
+  - ATOM-HARM-OCCURRED
+  decision_table_ids:
+  - DT-HARM-OCCURRED-V1
+  row_ids:
+  - HARM-OCC-NA-001
+  - HARM-OCC-NA-002
+  - HARM-OCC-P-001
+  - HARM-OCC-P-002
+  - HARM-OCC-N-001
+  - HARM-OCC-U-001
+  - HARM-OCC-U-002
+  - HARM-OCC-C-001
+  - HARM-OCC-D-001
+  rule_group_ids:
+  - RULEGROUP-HARM-OCCURRED-CONFLICT-001
+  - RULEGROUP-HARM-OCCURRED-NEGATIVE-001
+  - RULEGROUP-HARM-OCCURRED-NOT_APPLICABLE-001
+  - RULEGROUP-HARM-OCCURRED-NOT_APPLICABLE-002
+  - RULEGROUP-HARM-OCCURRED-OUT_OF_DOMAIN-001
+  - RULEGROUP-HARM-OCCURRED-POSITIVE-001
+  - RULEGROUP-HARM-OCCURRED-POSITIVE-002
+  - RULEGROUP-HARM-OCCURRED-UNKNOWN-001
+  - RULEGROUP-HARM-OCCURRED-UNKNOWN-002
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-NA-001
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-NA-002
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-P-001
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-P-002
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-N-001
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-U-001
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-U-002
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-C-001
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-D-001
+  feature_proof_refs: &id023
+  - feature-proof-05c745d164af1e24b76845e5
+  - feature-proof-12050ad31f22043348dd9f13
+  - feature-proof-2a8dc277a548ecc10f48e443
+  - feature-proof-3e72edc2550c79e8c6158dea
+  - feature-proof-7772a8c752f8484ef2ac9f0d
+  - feature-proof-8b3055dd606699d39d539154
+  - feature-proof-9839d419c45e92544cb87d23
+  - feature-proof-e6fbcb581f9c7c3de4a009d3
+  - feature-proof-f95b24ad81d04c6b8afbd100
+  materialization_gate:
+    gate_id: PGM-ATOM-HARM-OCCURRED-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/harm-occurred.yaml
+    manifest_sha256: 36c3e4576a54592414c546c95580a6e3a46f8b7a552a11809e958a121436d7e9
+    table_sha256: 0c4df2a7ae7e68ef47b121493f02ced2b3cffa1041527f4b47bda3e5fcd39242
+    rule_group_sha256: 2b8e41e91a9f183436ca1b077158b6b06e9a834c5092f77d050112669d36b1b2
+    fixture_sha256: 60593142003a4d25f653787c54d2c938916bf085c8c6a7326413db4fc2312b6b
+    feature_proof_refs: *id023
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-HONESTY-V1
+  theory_anchor_ref:
+    anchor_id: TH-HONESTY-001
+    source_id: FAMILY-HONESTY-TRUST
+    stable_anchor: 爱语 2.1; 爱语 2.2; Trust currently not_assessable
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-HONESTY-001-Q1
+    source_id: FAMILY-HONESTY-TRUST
+    anchor_id: TH-HONESTY-001
+    quote_sha256: 3c618c11660e8bb4bf89817f5fd5e5e0aaaeb37c2ba0a9882471b27942e0b874
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 honesty and trust principle does this claim-level assessment implement, and which transparency
+    facts remain untyped?
+  disposition: feature
+  required_shared_objects:
+  - claim
+  - proposition
+  - evidence
+  required_domain_views:
+  - influences
+  feature_ids:
+  - ATOM-HONESTY
+  decision_table_ids:
+  - DT-HONESTY-V1
+  row_ids:
+  - HON-NA-001
+  - HON-NA-002
+  - HON-NA-003
+  - HON-P-001
+  - HON-P-002
+  - HON-P-003
+  - HON-N-001
+  - HON-N-002
+  - HON-N-003
+  - HON-N-004
+  - HON-U-001
+  - HON-U-002
+  - HON-U-003
+  - HON-U-004
+  - HON-U-005
+  - HON-C-001
+  - HON-C-002
+  - HON-D-001
+  rule_group_ids:
+  - RULEGROUP-HONESTY-CONFLICT-001
+  - RULEGROUP-HONESTY-CONFLICT-002
+  - RULEGROUP-HONESTY-NEGATIVE-001
+  - RULEGROUP-HONESTY-NEGATIVE-002
+  - RULEGROUP-HONESTY-NEGATIVE-003
+  - RULEGROUP-HONESTY-NEGATIVE-004
+  - RULEGROUP-HONESTY-NOT_APPLICABLE-001
+  - RULEGROUP-HONESTY-NOT_APPLICABLE-002
+  - RULEGROUP-HONESTY-NOT_APPLICABLE-003
+  - RULEGROUP-HONESTY-OUT_OF_DOMAIN-001
+  - RULEGROUP-HONESTY-POSITIVE-001
+  - RULEGROUP-HONESTY-POSITIVE-002
+  - RULEGROUP-HONESTY-POSITIVE-003
+  - RULEGROUP-HONESTY-UNKNOWN-001
+  - RULEGROUP-HONESTY-UNKNOWN-002
+  - RULEGROUP-HONESTY-UNKNOWN-003
+  - RULEGROUP-HONESTY-UNKNOWN-004
+  - RULEGROUP-HONESTY-UNKNOWN-005
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-NA-001
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-NA-002
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-NA-003
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-P-001
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-P-002
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-P-003
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-N-001
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-N-002
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-N-003
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-N-004
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-001
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-002
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-003
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-004
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-005
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-C-001
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-C-002
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-D-001
+  feature_proof_refs: &id024
+  - feature-proof-1d9ca4ded24d35c198366a02
+  - feature-proof-2508f6cf47770777037e7f62
+  - feature-proof-263eb6c102693097a9ec2f62
+  - feature-proof-317d20eaa094d8f5e6f4cc27
+  - feature-proof-4d7efd1f52f4aa428434eb26
+  - feature-proof-4f406e38f7603f15fb7178ec
+  - feature-proof-565daff999a1485471e3dd94
+  - feature-proof-61c6aeaea3294daec28a42f8
+  - feature-proof-64be8586117f797d3503a3ae
+  - feature-proof-6b943db23e0a3bbfdfdda3e8
+  - feature-proof-6d7f94d4c2662c827f56f894
+  - feature-proof-6e72ce865501abcdc32fd48f
+  - feature-proof-7e40c7c6d4afb47ed69c0eea
+  - feature-proof-836142578fbf83c6236a2687
+  - feature-proof-842b90658c085cc3211b536f
+  - feature-proof-86e976b6c248974310af33ed
+  - feature-proof-d8c1aa85dcb19ec7c59c4faa
+  - feature-proof-e19879f23cd8690107ef92fb
+  materialization_gate:
+    gate_id: PGM-ATOM-HONESTY-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/atom-honesty.yaml
+    manifest_sha256: 23ca36b8cc6df75908fed821fec199413ba13f3f4f762d5c8423155b0661f5a4
+    table_sha256: 1f43f97c387b40ff664bdf8d52cab99586218cdfdc6b39749f6bb3b0b0b0e3b0
+    rule_group_sha256: c34e25468b482da24a324eb57faebd79c8eb46552431b5fadd80b6eb86c2b92c
+    fixture_sha256: 4b35a81d65be7c1412be67077264b7a70dc2cd5dab76e99cfe56c0cd44b43e20
+    feature_proof_refs: *id024
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-LABOR-VOLUNTARINESS-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-LABOR-VOLUNTARINESS-001
+    source_id: FAMILY-PRODUCTION-PUBLICIZATION
+    stable_anchor: 第6章
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-LABOR-VOLUNTARINESS-001-Q1
+    source_id: FAMILY-PRODUCTION-PUBLICIZATION
+    anchor_id: TH-ATOM-LABOR-VOLUNTARINESS-001
+    quote_sha256: e481de2a4f9860b751f3220cb5b3efbf8443105eb770f8ee3837a3f1a40eca44
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-LABOR-VOLUNTARINESS implement?
+  disposition: feature
+  required_shared_objects:
+  - resource
+  - event
+  - outcome
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-LABOR-VOLUNTARINESS
+  decision_table_ids:
+  - DT-LABOR-VOLUNTARINESS-V1
+  row_ids:
+  - LABOR-NA-001
+  - LABOR-P-001
+  - LABOR-N-001
+  - LABOR-U-001
+  - LABOR-C-001
+  - LABOR-D-001
+  rule_group_ids:
+  - RULEGROUP-LABOR-VOLUNTARINESS-CONFLICT-001
+  - RULEGROUP-LABOR-VOLUNTARINESS-NEGATIVE-001
+  - RULEGROUP-LABOR-VOLUNTARINESS-NOT_APPLICABLE-001
+  - RULEGROUP-LABOR-VOLUNTARINESS-OUT_OF_DOMAIN-001
+  - RULEGROUP-LABOR-VOLUNTARINESS-POSITIVE-001
+  - RULEGROUP-LABOR-VOLUNTARINESS-UNKNOWN-001
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-NA-001
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-P-001
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-N-001
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-U-001
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-C-001
+  - fixtures/v6/feature_fixtures/labor-voluntariness.yaml#FIX-LABOR-D-001
+  feature_proof_refs: &id025
+  - feature-proof-2385a337b9572a165edc9c19
+  - feature-proof-23f07a6dd1ec16a363a1225e
+  - feature-proof-2f441a0f576044e439f02c67
+  - feature-proof-3047089ab8ae6880dbf6c21e
+  - feature-proof-9fccf21bd6c0a1e6b77a6d4a
+  - feature-proof-ed42652e874fa22bb8334cc8
+  materialization_gate:
+    gate_id: PGM-ATOM-LABOR-VOLUNTARINESS-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/labor-voluntariness.yaml
+    manifest_sha256: b1059bbadbb334767a34639121c01cbe22d1ebc250ffeb8daaded40c1b55e3bf
+    table_sha256: 2fd1ae740b04ce3cc0973769ab96634d70cab53dd65d300b5503ce466922dede
+    rule_group_sha256: cb2ab17baa6a578d3955b569d52f0cd2a4f5563af740651807396cd121291dc1
+    fixture_sha256: 977f444433390b9a4ef39cc8854de760a8c2a8aa37d1d26953cb823d5d7ab26e
+    feature_proof_refs: *id025
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-MANIPULATION-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-MANIPULATION-001
+    source_id: FAMILY-DECEPTION-MANIPULATION
+    stable_anchor: 第1章 1.2; EAP AI boundary
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-MANIPULATION-001-Q1
+    source_id: FAMILY-DECEPTION-MANIPULATION
+    anchor_id: TH-ATOM-MANIPULATION-001
+    quote_sha256: 7f8d6a3526fe5647bad1c94a57a65b21e89460f5134c0ef6b91388e0f98aab87
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-MANIPULATION implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - claim
+  - consent
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-MANIPULATION
+  decision_table_ids:
+  - DT-MANIPULATION-V1
+  row_ids:
+  - MANIP-NA-001
+  - MANIP-P-001
+  - MANIP-P-002
+  - MANIP-P-003
+  - MANIP-N-001
+  - MANIP-U-001
+  - MANIP-U-002
+  - MANIP-C-001
+  - MANIP-C-002
+  - MANIP-D-001
+  rule_group_ids:
+  - RULEGROUP-MANIPULATION-CONFLICT-001
+  - RULEGROUP-MANIPULATION-CONFLICT-002
+  - RULEGROUP-MANIPULATION-NEGATIVE-001
+  - RULEGROUP-MANIPULATION-NOT_APPLICABLE-001
+  - RULEGROUP-MANIPULATION-OUT_OF_DOMAIN-001
+  - RULEGROUP-MANIPULATION-POSITIVE-001
+  - RULEGROUP-MANIPULATION-POSITIVE-002
+  - RULEGROUP-MANIPULATION-POSITIVE-003
+  - RULEGROUP-MANIPULATION-UNKNOWN-001
+  - RULEGROUP-MANIPULATION-UNKNOWN-002
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-NA-001
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-P-001
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-P-002
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-P-003
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-N-001
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-U-001
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-U-002
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-C-001
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-C-002
+  - fixtures/v6/feature_fixtures/manipulation.yaml#FIX-MANIP-D-001
+  feature_proof_refs: &id026
+  - feature-proof-3d702229a0dbee1672855921
+  - feature-proof-5058a302000a9dbca65c2546
+  - feature-proof-51ca658a77a4d20f84f839da
+  - feature-proof-7e9ca8f52b8141c1ff2473ea
+  - feature-proof-a3f13d98d26e664175493617
+  - feature-proof-a995ca84a1ea72ea850686b3
+  - feature-proof-d4229665a15dfa024f9ec63b
+  - feature-proof-e15e1f963443a6d930cc78f3
+  - feature-proof-f7c3d19a72e4105d4afbb25c
+  - feature-proof-fa728519a6485760405eeda2
+  materialization_gate:
+    gate_id: PGM-ATOM-MANIPULATION-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/manipulation.yaml
+    manifest_sha256: 54db8e03256ead632aa748c501269da98c06bdf85762acb582a88eff038ea74f
+    table_sha256: 1531b5d2ac4ef14a96e90914b54daba90203fab3daa5c08f9e4923cf918f2730
+    rule_group_sha256: 595578c3cd7350184ae0b4323f712b695351ea1c4c61f3f42086e99287724c17
+    fixture_sha256: eea401fa64e830b4098d4516dcda397f587675683f34c27c2a1cf5365a26bbb6
+    feature_proof_refs: *id026
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-NEED-BASED-ALLOCATION-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-NEED-BASED-ALLOCATION-001
+    source_id: FAMILY-PRODUCTION-PUBLICIZATION
+    stable_anchor: 第6章
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-NEED-BASED-ALLOCATION-001-Q1
+    source_id: FAMILY-PRODUCTION-PUBLICIZATION
+    anchor_id: TH-ATOM-NEED-BASED-ALLOCATION-001
+    quote_sha256: e481de2a4f9860b751f3220cb5b3efbf8443105eb770f8ee3837a3f1a40eca44
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-NEED-BASED-ALLOCATION implement?
+  disposition: feature
+  required_shared_objects:
+  - resource
+  - event
+  - outcome
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-NEED-BASED-ALLOCATION
+  decision_table_ids:
+  - DT-NEED-BASED-ALLOCATION-V1
+  row_ids:
+  - NEED-NA-001
+  - NEED-P-001
+  - NEED-N-001
+  - NEED-U-001
+  - NEED-C-001
+  - NEED-D-001
+  rule_group_ids:
+  - RULEGROUP-NEED-BASED-ALLOCATION-CONFLICT-001
+  - RULEGROUP-NEED-BASED-ALLOCATION-NEGATIVE-001
+  - RULEGROUP-NEED-BASED-ALLOCATION-NOT_APPLICABLE-001
+  - RULEGROUP-NEED-BASED-ALLOCATION-OUT_OF_DOMAIN-001
+  - RULEGROUP-NEED-BASED-ALLOCATION-POSITIVE-001
+  - RULEGROUP-NEED-BASED-ALLOCATION-UNKNOWN-001
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-NA-001
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-P-001
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-N-001
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-U-001
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-C-001
+  - fixtures/v6/feature_fixtures/need-based-allocation.yaml#FIX-NEED-D-001
+  feature_proof_refs: &id027
+  - feature-proof-53158ac559db5d910ff739f1
+  - feature-proof-a1b45ac24b086d3cf4e143eb
+  - feature-proof-c525bad51c3e80baceb53972
+  - feature-proof-ca4c961dd854208810adc2d1
+  - feature-proof-db9a85eb7e096ad5ee607b3a
+  - feature-proof-f0f6dd6f477e0af5c761e636
+  materialization_gate:
+    gate_id: PGM-ATOM-NEED-BASED-ALLOCATION-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/need-based-allocation.yaml
+    manifest_sha256: f5f9b2fd488f2fbe541d77a1818e3842653c46f5c34160c2506ac75fb4bde5e8
+    table_sha256: 97572b895b83c111ce7d1e142f6b92e65959f0aa9764ed2bd2db5733cac3caa6
+    rule_group_sha256: e9c96f867f0b270b2d46f91b3c4e94269206d8006202bcf610733fee2f75912a
+    fixture_sha256: d3f8187aef002a52001a5227863ef8e60867544cbe6181e8f0434eaa05fec2b0
+    feature_proof_refs: *id027
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-NON-MONETARY-ACCOUNTING-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-NON-MONETARY-ACCOUNTING-001
+    source_id: FAMILY-PRODUCTION-PUBLICIZATION
+    stable_anchor: 第6章
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-NON-MONETARY-ACCOUNTING-001-Q1
+    source_id: FAMILY-PRODUCTION-PUBLICIZATION
+    anchor_id: TH-ATOM-NON-MONETARY-ACCOUNTING-001
+    quote_sha256: e481de2a4f9860b751f3220cb5b3efbf8443105eb770f8ee3837a3f1a40eca44
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-NON-MONETARY-ACCOUNTING implement?
+  disposition: feature
+  required_shared_objects:
+  - resource
+  - event
+  - outcome
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-NON-MONETARY-ACCOUNTING
+  decision_table_ids:
+  - DT-NON-MONETARY-ACCOUNTING-V1
+  row_ids:
+  - NONMON-NA-001
+  - NONMON-P-001
+  - NONMON-N-001
+  - NONMON-U-001
+  - NONMON-C-001
+  - NONMON-D-001
+  rule_group_ids:
+  - RULEGROUP-NON-MONETARY-ACCOUNTING-CONFLICT-001
+  - RULEGROUP-NON-MONETARY-ACCOUNTING-NEGATIVE-001
+  - RULEGROUP-NON-MONETARY-ACCOUNTING-NOT_APPLICABLE-001
+  - RULEGROUP-NON-MONETARY-ACCOUNTING-OUT_OF_DOMAIN-001
+  - RULEGROUP-NON-MONETARY-ACCOUNTING-POSITIVE-001
+  - RULEGROUP-NON-MONETARY-ACCOUNTING-UNKNOWN-001
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/non-monetary-accounting.yaml#FIX-NONMON-NA-001
+  - fixtures/v6/feature_fixtures/non-monetary-accounting.yaml#FIX-NONMON-P-001
+  - fixtures/v6/feature_fixtures/non-monetary-accounting.yaml#FIX-NONMON-N-001
+  - fixtures/v6/feature_fixtures/non-monetary-accounting.yaml#FIX-NONMON-U-001
+  - fixtures/v6/feature_fixtures/non-monetary-accounting.yaml#FIX-NONMON-C-001
+  - fixtures/v6/feature_fixtures/non-monetary-accounting.yaml#FIX-NONMON-D-001
+  feature_proof_refs: &id028
+  - feature-proof-1a2192a44436dbded40f4f63
+  - feature-proof-4eb2a732be88c75c8a5affd2
+  - feature-proof-514ca2fac66a09a8c58c4848
+  - feature-proof-5bc6fedf71fddd1d35abb090
+  - feature-proof-a521ce72511b689f3f60c487
+  - feature-proof-f07b4dc9329c03b1b9260a97
+  materialization_gate:
+    gate_id: PGM-ATOM-NON-MONETARY-ACCOUNTING-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/non-monetary-accounting.yaml
+    manifest_sha256: f1104d5a9379c54c025d3ac699da6e2ea561d363fbc0560831232fb80dc57d4e
+    table_sha256: 54163acc22dc8060111c0f87bfee4564ec365bf04c5aefc9c10a80ebc1c8e0af
+    rule_group_sha256: ebbed837dff70e3c099f7c4fb2bfead1da4872fb673027dede72ff2f7f07eaad
+    fixture_sha256: 2653bd4b8420cc6c3c5b6b49a5311276ed494e60b6deef25eafc2e3eb849b0d6
+    feature_proof_refs: *id028
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-PRIVATE-EXCLUSION-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-PRIVATE-EXCLUSION-001
+    source_id: FAMILY-PRIVATE-EXCLUSION-EXPLOITATION
+    stable_anchor: 第1章 1.1/1.2
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-PRIVATE-EXCLUSION-001-Q1
+    source_id: FAMILY-PRIVATE-EXCLUSION-EXPLOITATION
+    anchor_id: TH-ATOM-PRIVATE-EXCLUSION-001
+    quote_sha256: 24b9d03fc4533aaee485c0e4e331c61508fd473a4d4a98292c24fad5b957e5a8
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-PRIVATE-EXCLUSION implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - claim
+  - consent
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-PRIVATE-EXCLUSION
+  decision_table_ids:
+  - DT-PRIVATE-EXCLUSION-V1
+  row_ids:
+  - PEXCL-NA-001
+  - PEXCL-NA-002
+  - PEXCL-P-001
+  - PEXCL-P-002
+  - PEXCL-N-001
+  - PEXCL-U-001
+  - PEXCL-U-002
+  - PEXCL-C-001
+  - PEXCL-D-001
+  - PEXCL-D-002
+  rule_group_ids:
+  - RULEGROUP-PRIVATE-EXCLUSION-CONFLICT-001
+  - RULEGROUP-PRIVATE-EXCLUSION-NEGATIVE-001
+  - RULEGROUP-PRIVATE-EXCLUSION-NOT_APPLICABLE-001
+  - RULEGROUP-PRIVATE-EXCLUSION-NOT_APPLICABLE-002
+  - RULEGROUP-PRIVATE-EXCLUSION-OUT_OF_DOMAIN-001
+  - RULEGROUP-PRIVATE-EXCLUSION-OUT_OF_DOMAIN-002
+  - RULEGROUP-PRIVATE-EXCLUSION-POSITIVE-001
+  - RULEGROUP-PRIVATE-EXCLUSION-POSITIVE-002
+  - RULEGROUP-PRIVATE-EXCLUSION-UNKNOWN-001
+  - RULEGROUP-PRIVATE-EXCLUSION-UNKNOWN-002
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-NA-001
+  - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-NA-002
+  - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-P-001
+  - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-P-002
+  - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-N-001
+  - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-U-001
+  - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-U-002
+  - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-C-001
+  - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-D-001
+  - fixtures/v6/feature_fixtures/private-exclusion.yaml#FIX-PEXCL-D-002
+  feature_proof_refs: &id029
+  - feature-proof-05551bd25621f05ce67489f3
+  - feature-proof-15b3dc4880a8f9d0023d34b3
+  - feature-proof-1cd2897fd2a88d309d75dc36
+  - feature-proof-45c7817bc437d11f9b0103bc
+  - feature-proof-54adcaf0cb86de29df7aff40
+  - feature-proof-80b1622f44c057cfdaef083b
+  - feature-proof-b4217241a718b4d8edb48a00
+  - feature-proof-bacb8405da5568d5aedf5aba
+  - feature-proof-c5df831739f9471033f0d651
+  - feature-proof-e827e7103589aca33c01179c
+  materialization_gate:
+    gate_id: PGM-ATOM-PRIVATE-EXCLUSION-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/private-exclusion.yaml
+    manifest_sha256: cfcacdc9323ff485ab8781fc8ffab087f880c5a20e70981d193850c5d3d0487c
+    table_sha256: a535ae832fa73eb269b4227d39dfb3cf19a376890a6e85e3053c60a91d47f5e6
+    rule_group_sha256: 576d628754419fba856fe18385ed08e1d74b7b6f83c63014c7ee668360977d80
+    fixture_sha256: 13b70a91289111aeb2dad8e2494878739732fd536cb98633fbdb98b186e42e21
+    feature_proof_refs: *id029
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-PRODUCTION-PUBLIC-OWNERSHIP-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-PRODUCTION-PUBLIC-OWNERSHIP-001
+    source_id: FAMILY-PRODUCTION-PUBLICIZATION
+    stable_anchor: 第6章
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-PRODUCTION-PUBLIC-OWNERSHIP-001-Q1
+    source_id: FAMILY-PRODUCTION-PUBLICIZATION
+    anchor_id: TH-ATOM-PRODUCTION-PUBLIC-OWNERSHIP-001
+    quote_sha256: e481de2a4f9860b751f3220cb5b3efbf8443105eb770f8ee3837a3f1a40eca44
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-PRODUCTION-PUBLIC-OWNERSHIP implement?
+  disposition: feature
+  required_shared_objects:
+  - resource
+  - event
+  - outcome
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-PRODUCTION-PUBLIC-OWNERSHIP
+  decision_table_ids:
+  - DT-PRODUCTION-PUBLIC-OWNERSHIP-V1
+  row_ids:
+  - PROD-OWN-NA-001
+  - PROD-OWN-P-001
+  - PROD-OWN-N-001
+  - PROD-OWN-U-001
+  - PROD-OWN-C-001
+  - PROD-OWN-D-001
+  rule_group_ids:
+  - RULEGROUP-PRODUCTION-PUBLIC-OWNERSHIP-CONFLICT-001
+  - RULEGROUP-PRODUCTION-PUBLIC-OWNERSHIP-NEGATIVE-001
+  - RULEGROUP-PRODUCTION-PUBLIC-OWNERSHIP-NOT_APPLICABLE-001
+  - RULEGROUP-PRODUCTION-PUBLIC-OWNERSHIP-OUT_OF_DOMAIN-001
+  - RULEGROUP-PRODUCTION-PUBLIC-OWNERSHIP-POSITIVE-001
+  - RULEGROUP-PRODUCTION-PUBLIC-OWNERSHIP-UNKNOWN-001
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/production-public-ownership.yaml#FIX-PROD-OWN-NA-001
+  - fixtures/v6/feature_fixtures/production-public-ownership.yaml#FIX-PROD-OWN-P-001
+  - fixtures/v6/feature_fixtures/production-public-ownership.yaml#FIX-PROD-OWN-N-001
+  - fixtures/v6/feature_fixtures/production-public-ownership.yaml#FIX-PROD-OWN-U-001
+  - fixtures/v6/feature_fixtures/production-public-ownership.yaml#FIX-PROD-OWN-C-001
+  - fixtures/v6/feature_fixtures/production-public-ownership.yaml#FIX-PROD-OWN-D-001
+  feature_proof_refs: &id030
+  - feature-proof-1052f54bd1de4182fbd96633
+  - feature-proof-157add879d3f37bd49ef957a
+  - feature-proof-15994f2ea5b0ba8f22455343
+  - feature-proof-4374f93f4add0734fe3b7d12
+  - feature-proof-97dfeda16f9c11c16a1598a7
+  - feature-proof-b5ea49998fc08da7ff5ef85a
+  materialization_gate:
+    gate_id: PGM-ATOM-PRODUCTION-PUBLIC-OWNERSHIP-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/production-public-ownership.yaml
+    manifest_sha256: c1dca38d70a64b031825d3e133b4af3d0b0a06ad6ae72eee3c8a1f312f6b4727
+    table_sha256: da01ccf1dd817abf03c6b0a404a6d2a5f7c4282c95c790e5835f917b25ff0ce3
+    rule_group_sha256: 1b782496c8098ef7d5550cd8592ac78cf6d56633dccc1330e674d928d9bec9a6
+    fixture_sha256: 1099c15da82722369e63c5aa1d136644b5a0ec1529e32d70bb73de53c43b5aae
+    feature_proof_refs: *id030
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-PUBLIC-MUTUALITY-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-PUBLIC-MUTUALITY-001
+    source_id: FAMILY-PUBLIC-MUTUALITY
+    stable_anchor: 第1章 1.1/1.2; EAP 4.3.1; EAP 4.3.3
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-PUBLIC-MUTUALITY-001-Q1
+    source_id: FAMILY-PUBLIC-MUTUALITY
+    anchor_id: TH-ATOM-PUBLIC-MUTUALITY-001
+    quote_sha256: 64797bcfe76813746935eafcd71e9cb41a9abab417ad69d8f96932240093fe49
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-PUBLIC-MUTUALITY implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - claim
+  - consent
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-PUBLIC-MUTUALITY
+  decision_table_ids:
+  - DT-PUBLIC-MUTUALITY-V1
+  row_ids:
+  - PUB-MUT-NA-001
+  - PUB-MUT-C-001
+  - PUB-MUT-P-001
+  - PUB-MUT-N-001
+  - PUB-MUT-N-002
+  - PUB-MUT-N-003
+  - PUB-MUT-U-001
+  - PUB-MUT-U-002
+  - PUB-MUT-U-003
+  - PUB-MUT-D-001
+  rule_group_ids:
+  - RULEGROUP-PUBLIC-MUTUALITY-CONFLICT-001
+  - RULEGROUP-PUBLIC-MUTUALITY-NEGATIVE-001
+  - RULEGROUP-PUBLIC-MUTUALITY-NEGATIVE-002
+  - RULEGROUP-PUBLIC-MUTUALITY-NEGATIVE-003
+  - RULEGROUP-PUBLIC-MUTUALITY-NOT_APPLICABLE-001
+  - RULEGROUP-PUBLIC-MUTUALITY-OUT_OF_DOMAIN-001
+  - RULEGROUP-PUBLIC-MUTUALITY-POSITIVE-001
+  - RULEGROUP-PUBLIC-MUTUALITY-UNKNOWN-001
+  - RULEGROUP-PUBLIC-MUTUALITY-UNKNOWN-002
+  - RULEGROUP-PUBLIC-MUTUALITY-UNKNOWN-003
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-NA-001
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-C-001
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-P-001
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-N-001
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-N-002
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-N-003
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-U-001
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-U-002
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-U-003
+  - fixtures/v6/feature_fixtures/public-mutuality.yaml#FIX-PUB-MUT-D-001
+  feature_proof_refs: &id031
+  - feature-proof-36adb5f1ae4ea1aa8fd8bea9
+  - feature-proof-4e5a6d5b249dfe7eab5c4b4d
+  - feature-proof-687009f6645560efc16fda6f
+  - feature-proof-9a4351f314918d11f7d8d474
+  - feature-proof-cd1e5f8e25c21a429ede7c93
+  - feature-proof-d1c2e97e6fe74e1468eb86f4
+  - feature-proof-d7e1753faecf864acc0fca06
+  - feature-proof-f07ed03b89a873f1480b94cd
+  - feature-proof-f1258df852e75172283a04f4
+  - feature-proof-fabbdb0d1ff92b9b33d88708
+  materialization_gate:
+    gate_id: PGM-ATOM-PUBLIC-MUTUALITY-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/public-mutuality.yaml
+    manifest_sha256: 15f87c841a0c74d5c663722cbf58946d653d52d789928d24af3f5a7b80ef9bc9
+    table_sha256: 2885ff0b4b2a858c39e64cc60ba255e8ed5990852aa68f09c5cdcffd4928450e
+    rule_group_sha256: 6ceb011a696263f931b339e92587c4c7d340b19c577372a84f8bd3c08fd1e9e4
+    fixture_sha256: 62cc23d0ad695f82e79ce63b59b46051471534f55c25414d1ac567f533f7bad8
+    feature_proof_refs: *id031
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-REPAIR-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-REPAIR-001
+    source_id: FAMILY-REPAIR-FORGIVENESS
+    stable_anchor: 爱语 2.13
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-REPAIR-001-Q1
+    source_id: FAMILY-REPAIR-FORGIVENESS
+    anchor_id: TH-ATOM-REPAIR-001
+    quote_sha256: 4aa1241f09e6651344f109a0845d5e253b6136bb039dea25269b7bd72552ede8
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-REPAIR implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - claim
+  - consent
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-REPAIR
+  decision_table_ids:
+  - DT-REPAIR-V1
+  row_ids:
+  - REPAIR-NA-001
+  - REPAIR-P-001
+  - REPAIR-N-001
+  - REPAIR-N-002
+  - REPAIR-U-001
+  - REPAIR-U-002
+  - REPAIR-C-001
+  - REPAIR-D-001
+  rule_group_ids:
+  - RULEGROUP-REPAIR-CONFLICT-001
+  - RULEGROUP-REPAIR-NEGATIVE-001
+  - RULEGROUP-REPAIR-NEGATIVE-002
+  - RULEGROUP-REPAIR-NOT_APPLICABLE-001
+  - RULEGROUP-REPAIR-OUT_OF_DOMAIN-001
+  - RULEGROUP-REPAIR-POSITIVE-001
+  - RULEGROUP-REPAIR-UNKNOWN-001
+  - RULEGROUP-REPAIR-UNKNOWN-002
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/repair.yaml#FIX-REPAIR-NA-001
+  - fixtures/v6/feature_fixtures/repair.yaml#FIX-REPAIR-P-001
+  - fixtures/v6/feature_fixtures/repair.yaml#FIX-REPAIR-N-001
+  - fixtures/v6/feature_fixtures/repair.yaml#FIX-REPAIR-N-002
+  - fixtures/v6/feature_fixtures/repair.yaml#FIX-REPAIR-U-001
+  - fixtures/v6/feature_fixtures/repair.yaml#FIX-REPAIR-U-002
+  - fixtures/v6/feature_fixtures/repair.yaml#FIX-REPAIR-C-001
+  - fixtures/v6/feature_fixtures/repair.yaml#FIX-REPAIR-D-001
+  feature_proof_refs: &id032
+  - feature-proof-00e6290177315b2738c6cb70
+  - feature-proof-06b1fba4d1b0f46e9eaaf34b
+  - feature-proof-2e9fc88c010d2f6e62fd96d9
+  - feature-proof-5e56720855bb4c28c62045fd
+  - feature-proof-a0de71c0898aed6120c82f33
+  - feature-proof-a48d94e65a753970a420f57c
+  - feature-proof-a5bee127f5e5958bb8a9166f
+  - feature-proof-d0a1dbd76d07e11ebf9d04db
+  materialization_gate:
+    gate_id: PGM-ATOM-REPAIR-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/repair.yaml
+    manifest_sha256: 87d84a1222bdd3bd3fb0c9333de1b5c77784162b2da4716f0b32fbdd8d3a982b
+    table_sha256: 5217a926e9d8682695ddb48f3c12d9dc0d4b9e8a7e3eb0d93aa2e636ff5b236a
+    rule_group_sha256: 5d423b531b95ff96eafc3989dd7d792eb191a3fb68f26b55ecf8a8c4fdc0df3e
+    fixture_sha256: 80de6f862de4eaccf0174f7596fddb440ebbd176187d4fcf9b7d147b7567fb81
+    feature_proof_refs: *id032
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-STRUCTURAL-OPPRESSION-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-STRUCTURAL-OPPRESSION-001
+    source_id: FAMILY-STRUCTURAL-OPPRESSION-DISCRIMINATION
+    stable_anchor: 第1章 1.3
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-STRUCTURAL-OPPRESSION-001-Q1
+    source_id: FAMILY-STRUCTURAL-OPPRESSION-DISCRIMINATION
+    anchor_id: TH-ATOM-STRUCTURAL-OPPRESSION-001
+    quote_sha256: 7f8d6a3526fe5647bad1c94a57a65b21e89460f5134c0ef6b91388e0f98aab87
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-STRUCTURAL-OPPRESSION implement?
+  disposition: feature
+  required_shared_objects:
+  - document_set
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-STRUCTURAL-OPPRESSION
+  decision_table_ids:
+  - DT-STRUCTURAL-OPPRESSION-V1
+  row_ids:
+  - STRUCTURAL-OPPRESSION-NA-001
+  - STRUCTURAL-OPPRESSION-P-001
+  - STRUCTURAL-OPPRESSION-N-001
+  - STRUCTURAL-OPPRESSION-U-001
+  - STRUCTURAL-OPPRESSION-U-002
+  - STRUCTURAL-OPPRESSION-U-003
+  - STRUCTURAL-OPPRESSION-C-001
+  - STRUCTURAL-OPPRESSION-D-001
+  rule_group_ids:
+  - RULEGROUP-STRUCTURAL-OPPRESSION-CONFLICT-001
+  - RULEGROUP-STRUCTURAL-OPPRESSION-NEGATIVE-001
+  - RULEGROUP-STRUCTURAL-OPPRESSION-NOT_APPLICABLE-001
+  - RULEGROUP-STRUCTURAL-OPPRESSION-OUT_OF_DOMAIN-001
+  - RULEGROUP-STRUCTURAL-OPPRESSION-POSITIVE-001
+  - RULEGROUP-STRUCTURAL-OPPRESSION-UNKNOWN-001
+  - RULEGROUP-STRUCTURAL-OPPRESSION-UNKNOWN-002
+  - RULEGROUP-STRUCTURAL-OPPRESSION-UNKNOWN-003
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-NA-001
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-P-001
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-N-001
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-U-001
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-U-002
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-U-003
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-C-001
+  - fixtures/v6/feature_fixtures/structural-oppression.yaml#FIX-STRUCTURAL-OPPRESSION-D-001
+  feature_proof_refs:
+  - release-exclusion:HOLD-ATOM-STRUCTURAL-OPPRESSION-V1
+  materialization_gate: null
+  release_exclusion:
+    exclusion_id: HOLD-ATOM-STRUCTURAL-OPPRESSION-V1
+    status: verified
+    truth_table_status: incomplete
+    active_runtime_allowed: false
+    production_release_allowed: false
+    review_required: true
+    reason: explicit_custom truth table and empty-set behavior are incomplete; the atom is excluded from active runtime and
+      production release
+    evidence_refs:
+    - rules/v6/manifests/atom-structural-oppression.yaml
+    - rules/v6/tables/dt-structural-oppression-v1.yaml
+    - rules/v6/rule_groups/structural-oppression.yaml
+    - fixtures/v6/feature_fixtures/structural-oppression.yaml
+  principle_coverage: partial
+  gap_reason: explicit_custom truth table and empty-set behavior are incomplete; the atom is excluded from active runtime
+    and production release
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-TRANSPARENCY-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-TRANSPARENCY-001
+    source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+    stable_anchor: 第6章; 第7章
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-TRANSPARENCY-001-Q1
+    source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+    anchor_id: TH-ATOM-TRANSPARENCY-001
+    quote_sha256: 212ff49d96abe92847e173c24ea85077d165279eb7bc87b2800da15df7ea4011
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-TRANSPARENCY implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - outcome
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-TRANSPARENCY
+  decision_table_ids:
+  - DT-TRANSPARENCY-V1
+  row_ids:
+  - TRANSPARENCY-NA-001
+  - TRANSPARENCY-P-001
+  - TRANSPARENCY-N-001
+  - TRANSPARENCY-N-002
+  - TRANSPARENCY-U-001
+  - TRANSPARENCY-U-002
+  - TRANSPARENCY-C-001
+  - TRANSPARENCY-D-001
+  rule_group_ids:
+  - RULEGROUP-TRANSPARENCY-CONFLICT-001
+  - RULEGROUP-TRANSPARENCY-NEGATIVE-001
+  - RULEGROUP-TRANSPARENCY-NEGATIVE-002
+  - RULEGROUP-TRANSPARENCY-NOT_APPLICABLE-001
+  - RULEGROUP-TRANSPARENCY-OUT_OF_DOMAIN-001
+  - RULEGROUP-TRANSPARENCY-POSITIVE-001
+  - RULEGROUP-TRANSPARENCY-UNKNOWN-001
+  - RULEGROUP-TRANSPARENCY-UNKNOWN-002
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-NA-001
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-P-001
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-N-001
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-N-002
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-U-001
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-U-002
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-C-001
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-D-001
+  feature_proof_refs: &id033
+  - feature-proof-04aa8f03eaeb548bf280d2d5
+  - feature-proof-1f33ff21ab6c1b110ebea7b7
+  - feature-proof-4524b173da5f074f1824aaa7
+  - feature-proof-4cbcc770ad3586fbb36a4e96
+  - feature-proof-5e2b5782918bf5ed818fab22
+  - feature-proof-9f332a2510748c81146cf046
+  - feature-proof-c9b8bd013429133de74e5d86
+  - feature-proof-ea71be28ca322f8cf2a12cc7
+  materialization_gate:
+    gate_id: PGM-ATOM-TRANSPARENCY-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/transparency.yaml
+    manifest_sha256: 5ee1bfbd8c9cd069fc9a7805336cb8a83175da26ef23cf0da95af606bbcb528d
+    table_sha256: e2b23f732368d41b6465a3adf2dc641fa10a511f587da300f6f72cb7b181049c
+    rule_group_sha256: dd8b67cb6632b2021aa0af1b312bb39ec9d93de6152c81b7cc75f856d41d56a2
+    fixture_sha256: eed3982faf99b62c4014e4e65dc3643687ca128ce13d98882940346fa3d82c3f
+    feature_proof_refs: *id033
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-UNAUTHORIZED-ACCESS-V1
+  theory_anchor_ref:
+    anchor_id: TH-UNAUTHORIZED-ACCESS-001
+    source_id: FAMILY-UNAUTHORIZED-ACCESS
+    stable_anchor: EAP 4.3.3; production publicization; public welfare
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-UNAUTHORIZED-ACCESS-001-Q1
+    source_id: FAMILY-UNAUTHORIZED-ACCESS
+    anchor_id: TH-UNAUTHORIZED-ACCESS-001
+    quote_sha256: 5d47562a60d76db84ff9cc1fb62069dfe6bc8f56c810b009c877bb40608ba8fd
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 authorization, ownership, public-license and statutory-permission boundary does this event-level
+    access assessment implement without making a legal conclusion?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - resource
+  - permission_scope
+  - authorization
+  - consent
+  - condition
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-UNAUTHORIZED-ACCESS
+  decision_table_ids:
+  - DT-UNAUTHORIZED-ACCESS-V1
+  row_ids:
+  - UA-NA-001
+  - UA-NA-002
+  - UA-N-001
+  - UA-N-002
+  - UA-N-003
+  - UA-N-004
+  - UA-P-001
+  - UA-P-002
+  - UA-P-003
+  - UA-P-004
+  - UA-P-005
+  - UA-P-006
+  - UA-P-007
+  - UA-P-008
+  - UA-P-009
+  - UA-P-010
+  - UA-U-001
+  - UA-U-002
+  - UA-C-001
+  - UA-D-001
+  rule_group_ids:
+  - RULEGROUP-UNAUTHORIZED-ACCESS-CONFLICT-001
+  - RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-001
+  - RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-002
+  - RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-003
+  - RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-004
+  - RULEGROUP-UNAUTHORIZED-ACCESS-NOT_APPLICABLE-001
+  - RULEGROUP-UNAUTHORIZED-ACCESS-NOT_APPLICABLE-002
+  - RULEGROUP-UNAUTHORIZED-ACCESS-OUT_OF_DOMAIN-001
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-001
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-002
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-003
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-004
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-005
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-006
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-007
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-008
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-009
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-010
+  - RULEGROUP-UNAUTHORIZED-ACCESS-UNKNOWN-001
+  - RULEGROUP-UNAUTHORIZED-ACCESS-UNKNOWN-002
+  fixture_ids:
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-NON-ACCESS-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-NO-RESOURCE-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-VALID-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-COMMON-OWNERSHIP-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-PUBLIC-LICENSE-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-LEGAL-PERMISSION-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-NO-GRANT-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-ACTION-MISMATCH-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-RESOURCE-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-PURPOSE-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-AUDIENCE-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-CONTEXT-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-EXPIRED-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-EXCLUSION-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-CONDITION-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-PER-MEMBER-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-MISSING-RECORD-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-UNKNOWN-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-CONFLICT-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-OUT-OF-DOMAIN-001
+  feature_proof_refs: &id034
+  - feature-proof-1c98031cde105a5b5864c4d9
+  - feature-proof-2ba2cd73d957e8e16ae3cd3b
+  - feature-proof-33fd0eecfe0c35959f61f7d4
+  - feature-proof-3d6dff6ff00389f7059f43de
+  - feature-proof-458a3c6421d8b05c38598054
+  - feature-proof-4776d41fab5e36ff9306f3d0
+  - feature-proof-5abdb505d6772b51aeb1c422
+  - feature-proof-5d95b374369860b4ce285346
+  - feature-proof-73cf51e5cf961b26ed0e742f
+  - feature-proof-7542683bdc12285675d9461b
+  - feature-proof-8a8a0def8b1f87aa0cb893ec
+  - feature-proof-97b8832f2851010d3ab4d282
+  - feature-proof-acbc5792f1233b1e5e1b6b3c
+  - feature-proof-b0863edeaf5569445c48c28f
+  - feature-proof-bab5da5c910a9371e910d002
+  - feature-proof-c444283fbd54346032c9d0d1
+  - feature-proof-c6c3ac41d69389ca665813dc
+  - feature-proof-e6bc2f5211c94a2d3c0ce817
+  - feature-proof-ee1a6a38854804aab8a4164c
+  - feature-proof-ff0be4250ff5d3e46d3dcbae
+  materialization_gate:
+    gate_id: PGM-ATOM-UNAUTHORIZED-ACCESS-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/unauthorized-access/decision-fixtures.yaml
+    manifest_sha256: e89bc26e17684c1fe9725577f7b7d0681178f92f3477fce96ca9ab82c5fc99d4
+    table_sha256: a122294ec1287106f142860407146c6fe691efde6418d30109a11e33e5a235d6
+    rule_group_sha256: 758a4fd9cb079674cc147decb5a5e391cf9be66bfa19b5ef138aff8a58d4ab3c
+    fixture_sha256: d6ce42167491c5423cabeada372606e2591f18cfb5364df3d3716a6491dd31af
+    feature_proof_refs: *id034
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-VIOLENT-HARM-V1
+  theory_anchor_ref:
+    anchor_id: TH-VIOLENT-HARM-001
+    source_id: FAMILY-VIOLENT-HARM
+    stable_anchor: 第1章 1.3; 野蛮2
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-VIOLENT-HARM-001-Q1
+    source_id: FAMILY-VIOLENT-HARM
+    anchor_id: TH-VIOLENT-HARM-001
+    quote_sha256: 57d1cbc38d01851fcdd3f024874df1455c2d827de79cacfa4cc3a257ed26482f
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 violent-harm and defense-exception boundary does this event-level assessment implement without
+    making a legal conclusion?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - outcome
+  - edge
+  - evidence
+  required_domain_views:
+  - harm_rights
+  feature_ids:
+  - ATOM-VIOLENT-HARM
+  decision_table_ids:
+  - DT-VIOLENT-HARM-V1
+  row_ids:
+  - VIOLENT-NA-001
+  - VIOLENT-N-001
+  - VIOLENT-N-002
+  - VIOLENT-P-001
+  - VIOLENT-P-002
+  - VIOLENT-U-001
+  - VIOLENT-C-001
+  - VIOLENT-D-001
+  rule_group_ids:
+  - RULEGROUP-VIOLENT-HARM-CONFLICT-001
+  - RULEGROUP-VIOLENT-HARM-NEGATIVE-001
+  - RULEGROUP-VIOLENT-HARM-NEGATIVE-002
+  - RULEGROUP-VIOLENT-HARM-NOT_APPLICABLE-001
+  - RULEGROUP-VIOLENT-HARM-OUT_OF_DOMAIN-001
+  - RULEGROUP-VIOLENT-HARM-POSITIVE-001
+  - RULEGROUP-VIOLENT-HARM-POSITIVE-002
+  - RULEGROUP-VIOLENT-HARM-UNKNOWN-001
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-NA-001
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-N-001
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-N-002
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-P-001
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-P-002
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-U-001
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-C-001
+  - fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-D-001
+  feature_proof_refs: &id035
+  - feature-proof-21f03ab06b0ec7c7f028338a
+  - feature-proof-3cfd0128934cd101fd075f9a
+  - feature-proof-3d8f4a67651d715990b2c111
+  - feature-proof-438e74cc4e931fc42fc5519a
+  - feature-proof-45335abbdf9270b657eb06b8
+  - feature-proof-48ba646357e4627dcbcfc9c0
+  - feature-proof-a558713db05802e595767a6f
+  - feature-proof-e94df4e902b64d112a07e38f
+  materialization_gate:
+    gate_id: PGM-ATOM-VIOLENT-HARM-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/violent-harm.yaml
+    manifest_sha256: dd0d4a3f2884039a4c1cb0ab9e378ddba0fb231bc4dfd971b55e0fc4265c35e6
+    table_sha256: c11f732bdc2b002d29d6a29dabae64cd6d5d038237f80fa0f625708fe7086689
+    rule_group_sha256: 7dc82428ec985ae39e47cfc89a4fd7e59859dec7ad13b4a4bf5b22c171ed1346
+    fixture_sha256: 9edd11b648e81e7941869476268a6005b6b5455e283a4fb5b2869eab3d6e4fab
+    feature_proof_refs: *id035
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-ATOM-VOICE-V1
+  theory_anchor_ref:
+    anchor_id: TH-ATOM-VOICE-001
+    source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+    stable_anchor: 第6章; 第7章
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-ATOM-VOICE-001-Q1
+    source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+    anchor_id: TH-ATOM-VOICE-001
+    quote_sha256: 212ff49d96abe92847e173c24ea85077d165279eb7bc87b2800da15df7ea4011
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Which PoL2 principle does ATOM-VOICE implement?
+  disposition: feature
+  required_shared_objects:
+  - event
+  - outcome
+  - evidence
+  required_domain_views: []
+  feature_ids:
+  - ATOM-VOICE
+  decision_table_ids:
+  - DT-VOICE-V1
+  row_ids:
+  - VOICE-NA-001
+  - VOICE-P-001
+  - VOICE-P-002
+  - VOICE-N-001
+  - VOICE-N-002
+  - VOICE-U-001
+  - VOICE-U-002
+  - VOICE-C-001
+  - VOICE-D-001
+  rule_group_ids:
+  - RULEGROUP-VOICE-CONFLICT-001
+  - RULEGROUP-VOICE-NEGATIVE-001
+  - RULEGROUP-VOICE-NEGATIVE-002
+  - RULEGROUP-VOICE-NOT_APPLICABLE-001
+  - RULEGROUP-VOICE-OUT_OF_DOMAIN-001
+  - RULEGROUP-VOICE-POSITIVE-001
+  - RULEGROUP-VOICE-POSITIVE-002
+  - RULEGROUP-VOICE-UNKNOWN-001
+  - RULEGROUP-VOICE-UNKNOWN-002
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-NA-001
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-P-001
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-P-002
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-N-001
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-N-002
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-U-001
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-U-002
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-C-001
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-D-001
+  feature_proof_refs: &id036
+  - feature-proof-0225f8b3ed6f3bb4817f31af
+  - feature-proof-3cc9d5921c229291ebb01df1
+  - feature-proof-42029dbfc49aeb1e138882ce
+  - feature-proof-726040276b8f0e50f0ef9901
+  - feature-proof-90becf7c8573060b1dcb7007
+  - feature-proof-ae3fd052a952809e4e16f0f2
+  - feature-proof-b616133dd36a30a8058ad5fa
+  - feature-proof-b65c48c5fb73b0507b4569d8
+  - feature-proof-c38d1680763f97d5aaf42023
+  materialization_gate:
+    gate_id: PGM-ATOM-VOICE-V1
+    status: verified
+    verifier_path: scripts/verify_principle_materializations.py
+    fixture_path: fixtures/v6/feature_fixtures/voice.yaml
+    manifest_sha256: d37623a484d4512fd5c8846d4ad2118f304805cc064e34b08ac390003e6b85f7
+    table_sha256: a0f9c997737060c9a82cfb326c17cbbf2f76d4f6e5b7252630d39ed47a3d783d
+    rule_group_sha256: 6a06250a38906248d64e75667637e91623f8086a2f91e2e37ee1d1e788ba1348
+    fixture_sha256: 940b305102bc06c187115451bedc9bed76f9566559c6b5cb8972a27f3ab2ce78
+    feature_proof_refs: *id036
+  release_exclusion: null
+  principle_coverage: covered
+  gap_reason: null
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'
+- principle_id: PC-POL2-TRUST-V1
+  theory_anchor_ref:
+    anchor_id: TH-POL2-TRUST-001
+    source_id: POL2-TRUST
+    stable_anchor: 爱语 2.2; Trust
+    status: verified
+  theory_quote_ref:
+    quote_ref_id: TH-POL2-TRUST-001-Q1
+    source_id: POL2-TRUST
+    anchor_id: TH-POL2-TRUST-001
+    quote_sha256: 8541324a7afceb176aa3b36c17b192f55ab4d0f41e1069756cea9c66832232de
+    status: verified
+  source_path: PoL/
+  source_version: main
+  audit_question: Should trust be represented as an atom classifier or as a formal not-assessable principle coverage entry?
+  disposition: not_assessable
+  required_shared_objects: []
+  required_domain_views: []
+  feature_ids: []
+  decision_table_ids: []
+  row_ids: []
+  rule_group_ids: []
+  fixture_ids: []
+  feature_proof_refs: []
+  materialization_gate: null
+  release_exclusion: null
+  principle_coverage: not_assessable
+  gap_reason: Trust is a default acceptance of public systems and is not an atom classifier in the current design.
+  owner: Codex
+  version: 1
+  reviewed_at: '2026-12-05T00:00:00+08:00'

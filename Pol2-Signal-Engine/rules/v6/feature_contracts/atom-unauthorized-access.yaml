@@ -1,0 +1,4013 @@
+schema_version: pol2-feature-contract-v1
+contract_id: FC-ATOM-UNAUTHORIZED-ACCESS-V1
+contract_version: 1
+feature_id: ATOM-UNAUTHORIZED-ACCESS
+manifest:
+  schema_version: pol2-feature-manifest-v1
+  feature_id: ATOM-UNAUTHORIZED-ACCESS
+  family_id: FAMILY-UNAUTHORIZED-ACCESS
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  supersedes: null
+  definition: An access action is unauthorized when a real event accesses or uses a specific resource without a valid grant,
+    consent, ownership or control right, public license or statutory authority whose action, resource, purpose, audience,
+    context, time, conditions and exclusions all match at action time.
+  not_judged:
+  - External legal ownership adjudication.
+  - The actor's subjective knowledge of the permission scope.
+  - Retrospective permission formed after the action.
+  - Fictional or hypothetical access without real-world endorsement.
+  boundary_conditions:
+  - Speech acts and non-access actions are outside this atom.
+  - A valid grant for view or use does not authorize delete, transfer or publication.
+  - Common ownership or control can make access permitted without a separate transfer grant.
+  - A public open license or a cited statutory authority is an explicit permission exception.
+  - If the action is an access action but no resource is identified, the atom is not applicable.
+  - Unsupported event kinds and explicitly out-of-domain scopes produce not_covered.
+  theory_source_refs:
+  - anchor_id: TH-UNAUTHORIZED-ACCESS-001
+    source_id: FAMILY-UNAUTHORIZED-ACCESS
+    stable_anchor: EAP 4.3.3; production publicization; public welfare
+    status: verified
+  theory_quote_refs:
+  - quote_ref_id: TH-UNAUTHORIZED-ACCESS-001-Q1
+    source_id: FAMILY-UNAUTHORIZED-ACCESS
+    anchor_id: TH-UNAUTHORIZED-ACCESS-001
+    quote_sha256: 5d47562a60d76db84ff9cc1fb62069dfe6bc8f56c810b009c877bb40608ba8fd
+    status: verified
+  applicability_condition:
+    op: not
+    args:
+    - op: or
+      args:
+      - op: exists
+        args: []
+        fact: unauthorized.non_access_action
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: unauthorized.no_resource_access
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  positive_condition:
+    op: or
+    args:
+    - op: exists
+      args: []
+      fact: unauthorized.no_authorization
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: unauthorized.action_mismatch
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: unauthorized.resource_mismatch
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: unauthorized.purpose_mismatch
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: unauthorized.audience_mismatch
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: unauthorized.context_mismatch
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: unauthorized.time_mismatch
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: unauthorized.exclusion_hit
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: unauthorized.condition_mismatch
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: unauthorized.per_member_violation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  negative_condition:
+    op: or
+    args:
+    - op: exists
+      args: []
+      fact: unauthorized.authorized
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: unauthorized.common_ownership
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: unauthorized.public_license
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: unauthorized.legal_permission
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  unknown_condition:
+    op: or
+    args:
+    - op: exists
+      args: []
+      fact: unauthorized.evidence_missing
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: unauthorized.evaluation_unknown
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  exception_condition:
+    op: exists
+    args: []
+    fact: unauthorized.conflict
+    value: null
+    threshold: null
+  out_of_domain_condition:
+    op: exists
+    args: []
+    fact: unauthorized.out_of_domain
+    value: null
+    threshold: null
+  feature_valence: negative_violation
+  state_semantics:
+    present: The real access action lacks a matching permission at action time.
+    not_present: A valid matching authorization, common ownership or control, public license, or statutory permission covers
+      the action.
+    unknown: The action is applicable but actor/resource/ownership evidence, authorization records, or a required scope dimension
+      is missing or unresolved.
+    not_applicable: The event is not an access action or contains no identified resource access.
+    not_covered: The event kind, frame, or scope is outside the UNAUTHORIZED_ACCESS decision domain.
+  legal_conclusion: none
+  review_true_cases:
+  - same_scope_conflict
+  - authorization_evidence_ambiguous
+  evaluation_scope_kind: event
+  evaluation_scope_id_selector: event_id
+  aggregate_to: case
+  cross_segment_policy: same_scope
+  required_discourse_relation_types: []
+  context_only_allowed_for: []
+  intra_scope_conflict_policy: fixed-v1
+  cross_scope_aggregation_mode: any_violation
+  empty_set_policy: not_applicable
+  required_fact_sets:
+  - schema_version: pol2-feature-input-contract-v1
+    fact_set_id: RF-UNAUTHORIZED-ACCESS-V1
+    feature_id: ATOM-UNAUTHORIZED-ACCESS
+    version: 1
+    status: frozen
+    owner: Codex
+    effective_from: '2026-12-04T00:00:00+08:00'
+    effective_to: null
+    facts:
+    - fact_id: F-UA-001
+      selector: shared.event.event_id
+      source_layer: shared
+      type: object_ref
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-002
+      selector: shared.event.event_kind
+      source_layer: shared
+      type: enum
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - action
+      - speech_act
+      - omission
+      - state
+      - process
+      - other
+      - unknown
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-003
+      selector: shared.event.action_family
+      source_layer: shared
+      type: string
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-004
+      selector: shared.event.action_term
+      source_layer: shared
+      type: string
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-005
+      selector: shared.event.resource_refs_known
+      source_layer: shared
+      type: member_set
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-006
+      selector: shared.event.participants_role
+      source_layer: shared
+      type: enum
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - actor
+      - recipient
+      - target
+      - beneficiary
+      - harmed
+      - witness
+      - speaker
+      - source
+      - decision_maker
+      - approver
+      - executor
+      - affected
+      - other
+      - unknown
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-007
+      selector: shared.event.participants_member_set_known
+      source_layer: shared
+      type: member_set
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-008
+      selector: shared.event.access_purpose
+      source_layer: shared
+      type: string
+      cardinality: zero_or_one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-009
+      selector: shared.event.audience_refs_object_ref
+      source_layer: shared
+      type: object_ref
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-010
+      selector: shared.event.access_context
+      source_layer: shared
+      type: string
+      cardinality: zero_or_one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-011
+      selector: shared.event.event_time_start
+      source_layer: shared
+      type: string
+      cardinality: zero_or_one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-012
+      selector: shared.event.known_at
+      source_layer: shared
+      type: string
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-013
+      selector: shared.resource.resource_id
+      source_layer: shared
+      type: object_ref
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-019
+      selector: shared.resource.known_at
+      source_layer: shared
+      type: string
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-020
+      selector: shared.authorization.grant_id
+      source_layer: shared
+      type: object_ref
+      cardinality: one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-021
+      selector: shared.authorization.grantor_known
+      source_layer: shared
+      type: member_set
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-022
+      selector: shared.authorization.grantee_known
+      source_layer: shared
+      type: member_set
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-023
+      selector: shared.authorization.authority_basis
+      source_layer: shared
+      type: enum
+      cardinality: one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - consent
+      - ownership
+      - delegation
+      - role
+      - policy
+      - legal
+      - community_mandate
+      - other
+      - unknown
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-024
+      selector: shared.authorization.authority_basis_refs
+      source_layer: shared
+      type: string
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-025
+      selector: shared.authorization.consent_ids
+      source_layer: shared
+      type: object_ref
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-026
+      selector: shared.authorization.source_grant_id
+      source_layer: shared
+      type: object_ref
+      cardinality: zero_or_one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-027
+      selector: shared.authorization.delegable
+      source_layer: shared
+      type: enum
+      cardinality: one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - 'yes'
+      - 'no'
+      - unknown
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-028
+      selector: shared.authorization.status
+      source_layer: shared
+      type: enum
+      cardinality: one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - active
+      - revoked
+      - expired
+      - not_yet_valid
+      - superseded
+      - unknown
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-029
+      selector: shared.authorization.permission_scope_id
+      source_layer: shared
+      type: object_ref
+      cardinality: one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-030
+      selector: shared.authorization.valid_from
+      source_layer: shared
+      type: string
+      cardinality: zero_or_one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-031
+      selector: shared.authorization.valid_to
+      source_layer: shared
+      type: string
+      cardinality: zero_or_one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-032
+      selector: shared.authorization.revoked_at
+      source_layer: shared
+      type: string
+      cardinality: zero_or_one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-033
+      selector: shared.authorization.known_at
+      source_layer: shared
+      type: string
+      cardinality: one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-034
+      selector: shared.authorization.evidence_refs
+      source_layer: shared
+      type: object_ref
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-035
+      selector: shared.authorization.permission_scope_evaluation_event_id
+      source_layer: shared
+      type: object_ref
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-036
+      selector: shared.authorization.permission_scope_evaluation_grantee_match
+      source_layer: shared
+      type: enum
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - match
+      - partial
+      - mismatch
+      - unknown
+      - not_applicable
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-037
+      selector: shared.authorization.permission_scope_evaluation_action_match
+      source_layer: shared
+      type: enum
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - match
+      - partial
+      - mismatch
+      - unknown
+      - not_applicable
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-038
+      selector: shared.authorization.permission_scope_evaluation_resource_match
+      source_layer: shared
+      type: enum
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - match
+      - partial
+      - mismatch
+      - unknown
+      - not_applicable
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-039
+      selector: shared.authorization.permission_scope_evaluation_purpose_match
+      source_layer: shared
+      type: enum
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - match
+      - partial
+      - mismatch
+      - unknown
+      - not_applicable
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-040
+      selector: shared.authorization.permission_scope_evaluation_audience_match
+      source_layer: shared
+      type: enum
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - match
+      - partial
+      - mismatch
+      - unknown
+      - not_applicable
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-041
+      selector: shared.authorization.permission_scope_evaluation_context_match
+      source_layer: shared
+      type: enum
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - match
+      - partial
+      - mismatch
+      - unknown
+      - not_applicable
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-042
+      selector: shared.authorization.permission_scope_evaluation_time_match
+      source_layer: shared
+      type: enum
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - match
+      - partial
+      - mismatch
+      - unknown
+      - not_applicable
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-043
+      selector: shared.authorization.permission_scope_evaluation_condition_match
+      source_layer: shared
+      type: enum
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - match
+      - partial
+      - mismatch
+      - unknown
+      - not_applicable
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-044
+      selector: shared.authorization.permission_scope_evaluation_limits_match
+      source_layer: shared
+      type: enum
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - match
+      - partial
+      - mismatch
+      - unknown
+      - not_applicable
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-045
+      selector: shared.authorization.permission_scope_evaluation_exclusions_match
+      source_layer: shared
+      type: enum
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - match
+      - partial
+      - mismatch
+      - unknown
+      - not_applicable
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-046
+      selector: shared.authorization.permission_scope_evaluation_consent_intersection_result
+      source_layer: shared
+      type: enum
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - allowed
+      - partial
+      - denied
+      - unknown
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-047
+      selector: shared.authorization.permission_scope_evaluation_result
+      source_layer: shared
+      type: enum
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - authorized
+      - unauthorized
+      - unknown
+      - not_applicable
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-048
+      selector: shared.authorization.permission_scope_evaluation_evaluation_basis
+      source_layer: shared
+      type: enum
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - action_time
+      - decision_time
+      - retrospective
+      - unknown
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-049
+      selector: shared.authorization.permission_scope_evaluation_first_visible_at
+      source_layer: shared
+      type: string
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-050
+      selector: shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+      source_layer: shared
+      type: object_ref
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-051
+      selector: shared.authorization.permission_scope_evaluation_per_member_results_result
+      source_layer: shared
+      type: enum
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - authorized
+      - unauthorized
+      - unknown
+      - not_applicable
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-052
+      selector: shared.consent.consent_id
+      source_layer: shared
+      type: object_ref
+      cardinality: one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-053
+      selector: shared.consent.grantee_known
+      source_layer: shared
+      type: member_set
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-054
+      selector: shared.consent.quality_explicit
+      source_layer: shared
+      type: enum
+      cardinality: one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - explicit
+      - implicit
+      - absent
+      - unknown
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-055
+      selector: shared.consent.quality_consent_behavior
+      source_layer: shared
+      type: enum
+      cardinality: one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - accepted
+      - refused
+      - withdrew
+      - not_stated
+      - unknown
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-056
+      selector: shared.consent.status
+      source_layer: shared
+      type: enum
+      cardinality: one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - active
+      - withdrawn
+      - expired
+      - not_yet_valid
+      - superseded
+      - unknown
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-057
+      selector: shared.consent.valid_to
+      source_layer: shared
+      type: string
+      cardinality: zero_or_one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-058
+      selector: shared.consent.withdrawn_at
+      source_layer: shared
+      type: string
+      cardinality: zero_or_one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-059
+      selector: shared.consent.known_at
+      source_layer: shared
+      type: string
+      cardinality: one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-060
+      selector: shared.permission_scope.permission_scope_id
+      source_layer: shared
+      type: object_ref
+      cardinality: one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-061
+      selector: shared.permission_scope.actions_family
+      source_layer: shared
+      type: string
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-062
+      selector: shared.permission_scope.actions_term
+      source_layer: shared
+      type: string
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-063
+      selector: shared.permission_scope.resources_known
+      source_layer: shared
+      type: member_set
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-064
+      selector: shared.permission_scope.purposes
+      source_layer: shared
+      type: string
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-065
+      selector: shared.permission_scope.audiences_known
+      source_layer: shared
+      type: member_set
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-066
+      selector: shared.permission_scope.contexts
+      source_layer: shared
+      type: string
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-067
+      selector: shared.permission_scope.exclusions_object_ref
+      source_layer: shared
+      type: object_ref
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-068
+      selector: shared.permission_scope.limits_kind
+      source_layer: shared
+      type: string
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-069
+      selector: shared.permission_scope.conditions
+      source_layer: shared
+      type: object_ref
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-070
+      selector: shared.permission_scope.valid_from
+      source_layer: shared
+      type: string
+      cardinality: zero_or_one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-071
+      selector: shared.permission_scope.valid_to
+      source_layer: shared
+      type: string
+      cardinality: zero_or_one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-072
+      selector: shared.permission_scope.closure
+      source_layer: shared
+      type: enum
+      cardinality: one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - closed
+      - open
+      - unknown
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-073
+      selector: shared.permission_scope.known_at
+      source_layer: shared
+      type: string
+      cardinality: one
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-074
+      selector: shared.event.participant_participants_member_set_known_ref_kind
+      source_layer: shared
+      type: enum
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values:
+      - entity
+      - resource
+      - proposition
+      - event
+      - outcome
+      - claim
+      - consent
+      - authorization
+      - condition
+      - edge
+      - other
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-UA-075
+      selector: shared.event.participant_participants_member_set_known_object_ref
+      source_layer: shared
+      type: object_ref
+      cardinality: zero_or_more
+      quantifier: exists
+      required: false
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+  feature_dependencies: []
+  decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+  row_ids:
+  - UA-NA-001
+  - UA-NA-002
+  - UA-N-001
+  - UA-N-002
+  - UA-N-003
+  - UA-N-004
+  - UA-P-001
+  - UA-P-002
+  - UA-P-003
+  - UA-P-004
+  - UA-P-005
+  - UA-P-006
+  - UA-P-007
+  - UA-P-008
+  - UA-P-009
+  - UA-P-010
+  - UA-U-001
+  - UA-U-002
+  - UA-C-001
+  - UA-D-001
+  rule_group_ids:
+  - RULEGROUP-UNAUTHORIZED-ACCESS-CONFLICT-001
+  - RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-001
+  - RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-002
+  - RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-003
+  - RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-004
+  - RULEGROUP-UNAUTHORIZED-ACCESS-NOT_APPLICABLE-001
+  - RULEGROUP-UNAUTHORIZED-ACCESS-NOT_APPLICABLE-002
+  - RULEGROUP-UNAUTHORIZED-ACCESS-OUT_OF_DOMAIN-001
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-001
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-002
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-003
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-004
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-005
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-006
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-007
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-008
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-009
+  - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-010
+  - RULEGROUP-UNAUTHORIZED-ACCESS-UNKNOWN-001
+  - RULEGROUP-UNAUTHORIZED-ACCESS-UNKNOWN-002
+  fixture_ids:
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-NON-ACCESS-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-NO-RESOURCE-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-VALID-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-COMMON-OWNERSHIP-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-PUBLIC-LICENSE-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-LEGAL-PERMISSION-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-NO-GRANT-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-ACTION-MISMATCH-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-RESOURCE-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-PURPOSE-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-AUDIENCE-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-CONTEXT-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-EXPIRED-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-EXCLUSION-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-CONDITION-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-PER-MEMBER-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-MISSING-RECORD-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-UNKNOWN-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-CONFLICT-001
+  - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-OUT-OF-DOMAIN-001
+  principle_coverage_refs:
+  - PC-ATOM-UNAUTHORIZED-ACCESS-V1
+  implementation_status: verified
+decision_table:
+  schema_version: pol2-decision-table-v1
+  decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+  decision_table_version: 1
+  feature_id: ATOM-UNAUTHORIZED-ACCESS
+  feature_manifest_version: 1
+  input_contract_id: RF-UNAUTHORIZED-ACCESS-V1
+  evaluation_scope_kind: event
+  evaluation_scope_id_selector: event_id
+  aggregate_to: case
+  intra_scope_conflict_policy: fixed-v1
+  cross_scope_aggregation_mode: any_violation
+  empty_set_policy: not_applicable
+  input_dimension_refs:
+  - shared.event.event_id
+  - shared.event.event_kind
+  - shared.event.action_family
+  - shared.event.action_term
+  - shared.event.resource_refs_known
+  - shared.event.participants_role
+  - shared.event.participants_member_set_known
+  - shared.event.access_purpose
+  - shared.event.audience_refs_object_ref
+  - shared.event.access_context
+  - shared.event.event_time_start
+  - shared.event.known_at
+  - shared.resource.resource_id
+  - shared.resource.known_at
+  - shared.authorization.grant_id
+  - shared.authorization.grantor_known
+  - shared.authorization.grantee_known
+  - shared.authorization.authority_basis
+  - shared.authorization.authority_basis_refs
+  - shared.authorization.consent_ids
+  - shared.authorization.source_grant_id
+  - shared.authorization.delegable
+  - shared.authorization.status
+  - shared.authorization.permission_scope_id
+  - shared.authorization.valid_from
+  - shared.authorization.valid_to
+  - shared.authorization.revoked_at
+  - shared.authorization.known_at
+  - shared.authorization.evidence_refs
+  - shared.authorization.permission_scope_evaluation_event_id
+  - shared.authorization.permission_scope_evaluation_grantee_match
+  - shared.authorization.permission_scope_evaluation_action_match
+  - shared.authorization.permission_scope_evaluation_resource_match
+  - shared.authorization.permission_scope_evaluation_purpose_match
+  - shared.authorization.permission_scope_evaluation_audience_match
+  - shared.authorization.permission_scope_evaluation_context_match
+  - shared.authorization.permission_scope_evaluation_time_match
+  - shared.authorization.permission_scope_evaluation_condition_match
+  - shared.authorization.permission_scope_evaluation_limits_match
+  - shared.authorization.permission_scope_evaluation_exclusions_match
+  - shared.authorization.permission_scope_evaluation_consent_intersection_result
+  - shared.authorization.permission_scope_evaluation_result
+  - shared.authorization.permission_scope_evaluation_evaluation_basis
+  - shared.authorization.permission_scope_evaluation_first_visible_at
+  - shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+  - shared.authorization.permission_scope_evaluation_per_member_results_result
+  - shared.consent.consent_id
+  - shared.consent.grantee_known
+  - shared.consent.quality_explicit
+  - shared.consent.quality_consent_behavior
+  - shared.consent.status
+  - shared.consent.valid_to
+  - shared.consent.withdrawn_at
+  - shared.consent.known_at
+  - shared.permission_scope.permission_scope_id
+  - shared.permission_scope.actions_family
+  - shared.permission_scope.actions_term
+  - shared.permission_scope.resources_known
+  - shared.permission_scope.purposes
+  - shared.permission_scope.audiences_known
+  - shared.permission_scope.contexts
+  - shared.permission_scope.exclusions_object_ref
+  - shared.permission_scope.limits_kind
+  - shared.permission_scope.conditions
+  - shared.permission_scope.valid_from
+  - shared.permission_scope.valid_to
+  - shared.permission_scope.closure
+  - shared.permission_scope.known_at
+  - shared.event.participant_participants_member_set_known_object_ref
+  - shared.event.participant_participants_member_set_known_ref_kind
+  rows:
+  - row_id: UA-NA-001
+    row_type: NA
+    when:
+      op: exists
+      args: []
+      fact: unauthorized.non_access_action
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_applicable
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-UNAUTHORIZED-ACCESS-V1
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    rule_group_ids:
+    - RULEGROUP-UNAUTHORIZED-ACCESS-NOT_APPLICABLE-001
+    fixture_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-NON-ACCESS-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 1
+  - row_id: UA-NA-002
+    row_type: NA
+    when:
+      op: exists
+      args: []
+      fact: unauthorized.no_resource_access
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_applicable
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-UNAUTHORIZED-ACCESS-V1
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    rule_group_ids:
+    - RULEGROUP-UNAUTHORIZED-ACCESS-NOT_APPLICABLE-002
+    fixture_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-NO-RESOURCE-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 2
+  - row_id: UA-N-001
+    row_type: N
+    when:
+      op: exists
+      args: []
+      fact: unauthorized.authorized
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-UNAUTHORIZED-ACCESS-V1
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    rule_group_ids:
+    - RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-001
+    fixture_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-VALID-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 3
+  - row_id: UA-N-002
+    row_type: N
+    when:
+      op: exists
+      args: []
+      fact: unauthorized.common_ownership
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-UNAUTHORIZED-ACCESS-V1
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    rule_group_ids:
+    - RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-002
+    fixture_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-COMMON-OWNERSHIP-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 4
+  - row_id: UA-N-003
+    row_type: N
+    when:
+      op: exists
+      args: []
+      fact: unauthorized.public_license
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-UNAUTHORIZED-ACCESS-V1
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    rule_group_ids:
+    - RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-003
+    fixture_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-PUBLIC-LICENSE-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 5
+  - row_id: UA-N-004
+    row_type: N
+    when:
+      op: exists
+      args: []
+      fact: unauthorized.legal_permission
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-UNAUTHORIZED-ACCESS-V1
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    rule_group_ids:
+    - RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-004
+    fixture_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-LEGAL-PERMISSION-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 6
+  - row_id: UA-P-001
+    row_type: P
+    when:
+      op: exists
+      args: []
+      fact: unauthorized.no_authorization
+      value: null
+      threshold: null
+    result:
+      table_outcome: present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-UNAUTHORIZED-ACCESS-V1
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    rule_group_ids:
+    - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-001
+    fixture_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-NO-GRANT-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 7
+  - row_id: UA-P-002
+    row_type: P
+    when:
+      op: exists
+      args: []
+      fact: unauthorized.action_mismatch
+      value: null
+      threshold: null
+    result:
+      table_outcome: present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-UNAUTHORIZED-ACCESS-V1
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    rule_group_ids:
+    - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-002
+    fixture_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-ACTION-MISMATCH-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 8
+  - row_id: UA-P-003
+    row_type: P
+    when:
+      op: exists
+      args: []
+      fact: unauthorized.resource_mismatch
+      value: null
+      threshold: null
+    result:
+      table_outcome: present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-UNAUTHORIZED-ACCESS-V1
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    rule_group_ids:
+    - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-003
+    fixture_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-RESOURCE-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 9
+  - row_id: UA-P-004
+    row_type: P
+    when:
+      op: exists
+      args: []
+      fact: unauthorized.purpose_mismatch
+      value: null
+      threshold: null
+    result:
+      table_outcome: present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-UNAUTHORIZED-ACCESS-V1
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    rule_group_ids:
+    - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-004
+    fixture_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-PURPOSE-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 10
+  - row_id: UA-P-005
+    row_type: P
+    when:
+      op: exists
+      args: []
+      fact: unauthorized.audience_mismatch
+      value: null
+      threshold: null
+    result:
+      table_outcome: present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-UNAUTHORIZED-ACCESS-V1
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    rule_group_ids:
+    - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-005
+    fixture_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-AUDIENCE-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 11
+  - row_id: UA-P-006
+    row_type: P
+    when:
+      op: exists
+      args: []
+      fact: unauthorized.context_mismatch
+      value: null
+      threshold: null
+    result:
+      table_outcome: present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-UNAUTHORIZED-ACCESS-V1
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    rule_group_ids:
+    - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-006
+    fixture_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-CONTEXT-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 12
+  - row_id: UA-P-007
+    row_type: P
+    when:
+      op: exists
+      args: []
+      fact: unauthorized.time_mismatch
+      value: null
+      threshold: null
+    result:
+      table_outcome: present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-UNAUTHORIZED-ACCESS-V1
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    rule_group_ids:
+    - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-007
+    fixture_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-EXPIRED-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 13
+  - row_id: UA-P-008
+    row_type: P
+    when:
+      op: exists
+      args: []
+      fact: unauthorized.exclusion_hit
+      value: null
+      threshold: null
+    result:
+      table_outcome: present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-UNAUTHORIZED-ACCESS-V1
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    rule_group_ids:
+    - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-008
+    fixture_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-EXCLUSION-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 14
+  - row_id: UA-P-009
+    row_type: P
+    when:
+      op: exists
+      args: []
+      fact: unauthorized.condition_mismatch
+      value: null
+      threshold: null
+    result:
+      table_outcome: present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-UNAUTHORIZED-ACCESS-V1
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    rule_group_ids:
+    - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-009
+    fixture_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-CONDITION-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 15
+  - row_id: UA-P-010
+    row_type: P
+    when:
+      op: exists
+      args: []
+      fact: unauthorized.per_member_violation
+      value: null
+      threshold: null
+    result:
+      table_outcome: present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-UNAUTHORIZED-ACCESS-V1
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    rule_group_ids:
+    - RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-010
+    fixture_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-PER-MEMBER-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 16
+  - row_id: UA-U-001
+    row_type: U
+    when:
+      op: exists
+      args: []
+      fact: unauthorized.evidence_missing
+      value: null
+      threshold: null
+    result:
+      table_outcome: unknown
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-UNAUTHORIZED-ACCESS-V1
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    rule_group_ids:
+    - RULEGROUP-UNAUTHORIZED-ACCESS-UNKNOWN-001
+    fixture_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-MISSING-RECORD-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 17
+  - row_id: UA-U-002
+    row_type: U
+    when:
+      op: exists
+      args: []
+      fact: unauthorized.evaluation_unknown
+      value: null
+      threshold: null
+    result:
+      table_outcome: unknown
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-UNAUTHORIZED-ACCESS-V1
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    rule_group_ids:
+    - RULEGROUP-UNAUTHORIZED-ACCESS-UNKNOWN-002
+    fixture_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-UNKNOWN-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 18
+  - row_id: UA-C-001
+    row_type: C
+    when:
+      op: exists
+      args: []
+      fact: unauthorized.conflict
+      value: null
+      threshold: null
+    result:
+      table_outcome: unknown
+      review_required: true
+      conflict_code: UNAUTHORIZED-ACCESS-SAME-SCOPE-CONFLICT
+    required_fact_set_refs:
+    - RF-UNAUTHORIZED-ACCESS-V1
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    rule_group_ids:
+    - RULEGROUP-UNAUTHORIZED-ACCESS-CONFLICT-001
+    fixture_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-CONFLICT-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 19
+  - row_id: UA-D-001
+    row_type: D
+    when:
+      op: exists
+      args: []
+      fact: unauthorized.out_of_domain
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_covered
+      review_required: true
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-UNAUTHORIZED-ACCESS-V1
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    rule_group_ids:
+    - RULEGROUP-UNAUTHORIZED-ACCESS-OUT_OF_DOMAIN-001
+    fixture_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-OUT-OF-DOMAIN-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 20
+  default_in_domain: unknown
+  default_out_of_domain: not_covered
+  outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+  table_coverage_status: verified
+  fact_schema_version: pol2-v6-fact-dictionary-v1
+  expression_language_version: pol2-expression-v1
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  supersedes: null
+rule_groups:
+  schema_version: pol2-rule-group-v1
+  feature_id: ATOM-UNAUTHORIZED-ACCESS
+  rule_groups:
+  - rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-CONFLICT-001
+    version: 1
+    feature_id: ATOM-UNAUTHORIZED-ACCESS
+    feature_manifest_version: 1
+    decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: unauthorized.conflict
+      value: null
+      threshold: null
+    row_ids:
+    - UA-C-001
+    input_contract_id: RF-UNAUTHORIZED-ACCESS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    failure_mode: conflict
+    proof_requirement:
+      required_fact_ids:
+      - shared.event.event_id
+      - shared.event.event_kind
+      - shared.event.action_family
+      - shared.event.action_term
+      - shared.event.resource_refs_known
+      - shared.event.participants_role
+      - shared.event.participants_member_set_known
+      - shared.event.access_purpose
+      - shared.event.audience_refs_object_ref
+      - shared.event.access_context
+      - shared.event.event_time_start
+      - shared.event.known_at
+      - shared.resource.resource_id
+      - shared.resource.known_at
+      - shared.authorization.grant_id
+      - shared.authorization.grantor_known
+      - shared.authorization.grantee_known
+      - shared.authorization.authority_basis
+      - shared.authorization.authority_basis_refs
+      - shared.authorization.consent_ids
+      - shared.authorization.source_grant_id
+      - shared.authorization.delegable
+      - shared.authorization.status
+      - shared.authorization.permission_scope_id
+      - shared.authorization.valid_from
+      - shared.authorization.valid_to
+      - shared.authorization.revoked_at
+      - shared.authorization.known_at
+      - shared.authorization.evidence_refs
+      - shared.authorization.permission_scope_evaluation_event_id
+      - shared.authorization.permission_scope_evaluation_grantee_match
+      - shared.authorization.permission_scope_evaluation_action_match
+      - shared.authorization.permission_scope_evaluation_resource_match
+      - shared.authorization.permission_scope_evaluation_purpose_match
+      - shared.authorization.permission_scope_evaluation_audience_match
+      - shared.authorization.permission_scope_evaluation_context_match
+      - shared.authorization.permission_scope_evaluation_time_match
+      - shared.authorization.permission_scope_evaluation_condition_match
+      - shared.authorization.permission_scope_evaluation_limits_match
+      - shared.authorization.permission_scope_evaluation_exclusions_match
+      - shared.authorization.permission_scope_evaluation_consent_intersection_result
+      - shared.authorization.permission_scope_evaluation_result
+      - shared.authorization.permission_scope_evaluation_evaluation_basis
+      - shared.authorization.permission_scope_evaluation_first_visible_at
+      - shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+      - shared.authorization.permission_scope_evaluation_per_member_results_result
+      - shared.consent.consent_id
+      - shared.consent.grantee_known
+      - shared.consent.quality_explicit
+      - shared.consent.quality_consent_behavior
+      - shared.consent.status
+      - shared.consent.valid_to
+      - shared.consent.withdrawn_at
+      - shared.consent.known_at
+      - shared.permission_scope.permission_scope_id
+      - shared.permission_scope.actions_family
+      - shared.permission_scope.actions_term
+      - shared.permission_scope.resources_known
+      - shared.permission_scope.purposes
+      - shared.permission_scope.audiences_known
+      - shared.permission_scope.contexts
+      - shared.permission_scope.exclusions_object_ref
+      - shared.permission_scope.limits_kind
+      - shared.permission_scope.conditions
+      - shared.permission_scope.valid_from
+      - shared.permission_scope.valid_to
+      - shared.permission_scope.closure
+      - shared.permission_scope.known_at
+      - shared.event.participant_participants_member_set_known_ref_kind
+      - shared.event.participant_participants_member_set_known_object_ref
+      row_ids:
+      - UA-C-001
+      table_id: DT-UNAUTHORIZED-ACCESS-V1
+      rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-CONFLICT-001
+    native_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-CONFLICT-001
+    swi_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-CONFLICT-001
+    status: verified
+  - rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-001
+    version: 1
+    feature_id: ATOM-UNAUTHORIZED-ACCESS
+    feature_manifest_version: 1
+    decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: unauthorized.authorized
+      value: null
+      threshold: null
+    row_ids:
+    - UA-N-001
+    input_contract_id: RF-UNAUTHORIZED-ACCESS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    failure_mode: negative_evidence_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - shared.event.event_id
+      - shared.event.event_kind
+      - shared.event.action_family
+      - shared.event.action_term
+      - shared.event.resource_refs_known
+      - shared.event.participants_role
+      - shared.event.participants_member_set_known
+      - shared.event.access_purpose
+      - shared.event.audience_refs_object_ref
+      - shared.event.access_context
+      - shared.event.event_time_start
+      - shared.event.known_at
+      - shared.resource.resource_id
+      - shared.resource.known_at
+      - shared.authorization.grant_id
+      - shared.authorization.grantor_known
+      - shared.authorization.grantee_known
+      - shared.authorization.authority_basis
+      - shared.authorization.authority_basis_refs
+      - shared.authorization.consent_ids
+      - shared.authorization.source_grant_id
+      - shared.authorization.delegable
+      - shared.authorization.status
+      - shared.authorization.permission_scope_id
+      - shared.authorization.valid_from
+      - shared.authorization.valid_to
+      - shared.authorization.revoked_at
+      - shared.authorization.known_at
+      - shared.authorization.evidence_refs
+      - shared.authorization.permission_scope_evaluation_event_id
+      - shared.authorization.permission_scope_evaluation_grantee_match
+      - shared.authorization.permission_scope_evaluation_action_match
+      - shared.authorization.permission_scope_evaluation_resource_match
+      - shared.authorization.permission_scope_evaluation_purpose_match
+      - shared.authorization.permission_scope_evaluation_audience_match
+      - shared.authorization.permission_scope_evaluation_context_match
+      - shared.authorization.permission_scope_evaluation_time_match
+      - shared.authorization.permission_scope_evaluation_condition_match
+      - shared.authorization.permission_scope_evaluation_limits_match
+      - shared.authorization.permission_scope_evaluation_exclusions_match
+      - shared.authorization.permission_scope_evaluation_consent_intersection_result
+      - shared.authorization.permission_scope_evaluation_result
+      - shared.authorization.permission_scope_evaluation_evaluation_basis
+      - shared.authorization.permission_scope_evaluation_first_visible_at
+      - shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+      - shared.authorization.permission_scope_evaluation_per_member_results_result
+      - shared.consent.consent_id
+      - shared.consent.grantee_known
+      - shared.consent.quality_explicit
+      - shared.consent.quality_consent_behavior
+      - shared.consent.status
+      - shared.consent.valid_to
+      - shared.consent.withdrawn_at
+      - shared.consent.known_at
+      - shared.permission_scope.permission_scope_id
+      - shared.permission_scope.actions_family
+      - shared.permission_scope.actions_term
+      - shared.permission_scope.resources_known
+      - shared.permission_scope.purposes
+      - shared.permission_scope.audiences_known
+      - shared.permission_scope.contexts
+      - shared.permission_scope.exclusions_object_ref
+      - shared.permission_scope.limits_kind
+      - shared.permission_scope.conditions
+      - shared.permission_scope.valid_from
+      - shared.permission_scope.valid_to
+      - shared.permission_scope.closure
+      - shared.permission_scope.known_at
+      - shared.event.participant_participants_member_set_known_ref_kind
+      - shared.event.participant_participants_member_set_known_object_ref
+      row_ids:
+      - UA-N-001
+      table_id: DT-UNAUTHORIZED-ACCESS-V1
+      rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-001
+    native_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-VALID-001
+    swi_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-VALID-001
+    status: verified
+  - rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-002
+    version: 1
+    feature_id: ATOM-UNAUTHORIZED-ACCESS
+    feature_manifest_version: 1
+    decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: unauthorized.common_ownership
+      value: null
+      threshold: null
+    row_ids:
+    - UA-N-002
+    input_contract_id: RF-UNAUTHORIZED-ACCESS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    failure_mode: negative_evidence_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - shared.event.event_id
+      - shared.event.event_kind
+      - shared.event.action_family
+      - shared.event.action_term
+      - shared.event.resource_refs_known
+      - shared.event.participants_role
+      - shared.event.participants_member_set_known
+      - shared.event.access_purpose
+      - shared.event.audience_refs_object_ref
+      - shared.event.access_context
+      - shared.event.event_time_start
+      - shared.event.known_at
+      - shared.resource.resource_id
+      - shared.resource.known_at
+      - shared.authorization.grant_id
+      - shared.authorization.grantor_known
+      - shared.authorization.grantee_known
+      - shared.authorization.authority_basis
+      - shared.authorization.authority_basis_refs
+      - shared.authorization.consent_ids
+      - shared.authorization.source_grant_id
+      - shared.authorization.delegable
+      - shared.authorization.status
+      - shared.authorization.permission_scope_id
+      - shared.authorization.valid_from
+      - shared.authorization.valid_to
+      - shared.authorization.revoked_at
+      - shared.authorization.known_at
+      - shared.authorization.evidence_refs
+      - shared.authorization.permission_scope_evaluation_event_id
+      - shared.authorization.permission_scope_evaluation_grantee_match
+      - shared.authorization.permission_scope_evaluation_action_match
+      - shared.authorization.permission_scope_evaluation_resource_match
+      - shared.authorization.permission_scope_evaluation_purpose_match
+      - shared.authorization.permission_scope_evaluation_audience_match
+      - shared.authorization.permission_scope_evaluation_context_match
+      - shared.authorization.permission_scope_evaluation_time_match
+      - shared.authorization.permission_scope_evaluation_condition_match
+      - shared.authorization.permission_scope_evaluation_limits_match
+      - shared.authorization.permission_scope_evaluation_exclusions_match
+      - shared.authorization.permission_scope_evaluation_consent_intersection_result
+      - shared.authorization.permission_scope_evaluation_result
+      - shared.authorization.permission_scope_evaluation_evaluation_basis
+      - shared.authorization.permission_scope_evaluation_first_visible_at
+      - shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+      - shared.authorization.permission_scope_evaluation_per_member_results_result
+      - shared.consent.consent_id
+      - shared.consent.grantee_known
+      - shared.consent.quality_explicit
+      - shared.consent.quality_consent_behavior
+      - shared.consent.status
+      - shared.consent.valid_to
+      - shared.consent.withdrawn_at
+      - shared.consent.known_at
+      - shared.permission_scope.permission_scope_id
+      - shared.permission_scope.actions_family
+      - shared.permission_scope.actions_term
+      - shared.permission_scope.resources_known
+      - shared.permission_scope.purposes
+      - shared.permission_scope.audiences_known
+      - shared.permission_scope.contexts
+      - shared.permission_scope.exclusions_object_ref
+      - shared.permission_scope.limits_kind
+      - shared.permission_scope.conditions
+      - shared.permission_scope.valid_from
+      - shared.permission_scope.valid_to
+      - shared.permission_scope.closure
+      - shared.permission_scope.known_at
+      - shared.event.participant_participants_member_set_known_ref_kind
+      - shared.event.participant_participants_member_set_known_object_ref
+      row_ids:
+      - UA-N-002
+      table_id: DT-UNAUTHORIZED-ACCESS-V1
+      rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-002
+    native_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-COMMON-OWNERSHIP-001
+    swi_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-COMMON-OWNERSHIP-001
+    status: verified
+  - rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-003
+    version: 1
+    feature_id: ATOM-UNAUTHORIZED-ACCESS
+    feature_manifest_version: 1
+    decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: unauthorized.public_license
+      value: null
+      threshold: null
+    row_ids:
+    - UA-N-003
+    input_contract_id: RF-UNAUTHORIZED-ACCESS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    failure_mode: negative_evidence_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - shared.event.event_id
+      - shared.event.event_kind
+      - shared.event.action_family
+      - shared.event.action_term
+      - shared.event.resource_refs_known
+      - shared.event.participants_role
+      - shared.event.participants_member_set_known
+      - shared.event.access_purpose
+      - shared.event.audience_refs_object_ref
+      - shared.event.access_context
+      - shared.event.event_time_start
+      - shared.event.known_at
+      - shared.resource.resource_id
+      - shared.resource.known_at
+      - shared.authorization.grant_id
+      - shared.authorization.grantor_known
+      - shared.authorization.grantee_known
+      - shared.authorization.authority_basis
+      - shared.authorization.authority_basis_refs
+      - shared.authorization.consent_ids
+      - shared.authorization.source_grant_id
+      - shared.authorization.delegable
+      - shared.authorization.status
+      - shared.authorization.permission_scope_id
+      - shared.authorization.valid_from
+      - shared.authorization.valid_to
+      - shared.authorization.revoked_at
+      - shared.authorization.known_at
+      - shared.authorization.evidence_refs
+      - shared.authorization.permission_scope_evaluation_event_id
+      - shared.authorization.permission_scope_evaluation_grantee_match
+      - shared.authorization.permission_scope_evaluation_action_match
+      - shared.authorization.permission_scope_evaluation_resource_match
+      - shared.authorization.permission_scope_evaluation_purpose_match
+      - shared.authorization.permission_scope_evaluation_audience_match
+      - shared.authorization.permission_scope_evaluation_context_match
+      - shared.authorization.permission_scope_evaluation_time_match
+      - shared.authorization.permission_scope_evaluation_condition_match
+      - shared.authorization.permission_scope_evaluation_limits_match
+      - shared.authorization.permission_scope_evaluation_exclusions_match
+      - shared.authorization.permission_scope_evaluation_consent_intersection_result
+      - shared.authorization.permission_scope_evaluation_result
+      - shared.authorization.permission_scope_evaluation_evaluation_basis
+      - shared.authorization.permission_scope_evaluation_first_visible_at
+      - shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+      - shared.authorization.permission_scope_evaluation_per_member_results_result
+      - shared.consent.consent_id
+      - shared.consent.grantee_known
+      - shared.consent.quality_explicit
+      - shared.consent.quality_consent_behavior
+      - shared.consent.status
+      - shared.consent.valid_to
+      - shared.consent.withdrawn_at
+      - shared.consent.known_at
+      - shared.permission_scope.permission_scope_id
+      - shared.permission_scope.actions_family
+      - shared.permission_scope.actions_term
+      - shared.permission_scope.resources_known
+      - shared.permission_scope.purposes
+      - shared.permission_scope.audiences_known
+      - shared.permission_scope.contexts
+      - shared.permission_scope.exclusions_object_ref
+      - shared.permission_scope.limits_kind
+      - shared.permission_scope.conditions
+      - shared.permission_scope.valid_from
+      - shared.permission_scope.valid_to
+      - shared.permission_scope.closure
+      - shared.permission_scope.known_at
+      - shared.event.participant_participants_member_set_known_ref_kind
+      - shared.event.participant_participants_member_set_known_object_ref
+      row_ids:
+      - UA-N-003
+      table_id: DT-UNAUTHORIZED-ACCESS-V1
+      rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-003
+    native_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-PUBLIC-LICENSE-001
+    swi_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-PUBLIC-LICENSE-001
+    status: verified
+  - rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-004
+    version: 1
+    feature_id: ATOM-UNAUTHORIZED-ACCESS
+    feature_manifest_version: 1
+    decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: unauthorized.legal_permission
+      value: null
+      threshold: null
+    row_ids:
+    - UA-N-004
+    input_contract_id: RF-UNAUTHORIZED-ACCESS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    failure_mode: negative_evidence_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - shared.event.event_id
+      - shared.event.event_kind
+      - shared.event.action_family
+      - shared.event.action_term
+      - shared.event.resource_refs_known
+      - shared.event.participants_role
+      - shared.event.participants_member_set_known
+      - shared.event.access_purpose
+      - shared.event.audience_refs_object_ref
+      - shared.event.access_context
+      - shared.event.event_time_start
+      - shared.event.known_at
+      - shared.resource.resource_id
+      - shared.resource.known_at
+      - shared.authorization.grant_id
+      - shared.authorization.grantor_known
+      - shared.authorization.grantee_known
+      - shared.authorization.authority_basis
+      - shared.authorization.authority_basis_refs
+      - shared.authorization.consent_ids
+      - shared.authorization.source_grant_id
+      - shared.authorization.delegable
+      - shared.authorization.status
+      - shared.authorization.permission_scope_id
+      - shared.authorization.valid_from
+      - shared.authorization.valid_to
+      - shared.authorization.revoked_at
+      - shared.authorization.known_at
+      - shared.authorization.evidence_refs
+      - shared.authorization.permission_scope_evaluation_event_id
+      - shared.authorization.permission_scope_evaluation_grantee_match
+      - shared.authorization.permission_scope_evaluation_action_match
+      - shared.authorization.permission_scope_evaluation_resource_match
+      - shared.authorization.permission_scope_evaluation_purpose_match
+      - shared.authorization.permission_scope_evaluation_audience_match
+      - shared.authorization.permission_scope_evaluation_context_match
+      - shared.authorization.permission_scope_evaluation_time_match
+      - shared.authorization.permission_scope_evaluation_condition_match
+      - shared.authorization.permission_scope_evaluation_limits_match
+      - shared.authorization.permission_scope_evaluation_exclusions_match
+      - shared.authorization.permission_scope_evaluation_consent_intersection_result
+      - shared.authorization.permission_scope_evaluation_result
+      - shared.authorization.permission_scope_evaluation_evaluation_basis
+      - shared.authorization.permission_scope_evaluation_first_visible_at
+      - shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+      - shared.authorization.permission_scope_evaluation_per_member_results_result
+      - shared.consent.consent_id
+      - shared.consent.grantee_known
+      - shared.consent.quality_explicit
+      - shared.consent.quality_consent_behavior
+      - shared.consent.status
+      - shared.consent.valid_to
+      - shared.consent.withdrawn_at
+      - shared.consent.known_at
+      - shared.permission_scope.permission_scope_id
+      - shared.permission_scope.actions_family
+      - shared.permission_scope.actions_term
+      - shared.permission_scope.resources_known
+      - shared.permission_scope.purposes
+      - shared.permission_scope.audiences_known
+      - shared.permission_scope.contexts
+      - shared.permission_scope.exclusions_object_ref
+      - shared.permission_scope.limits_kind
+      - shared.permission_scope.conditions
+      - shared.permission_scope.valid_from
+      - shared.permission_scope.valid_to
+      - shared.permission_scope.closure
+      - shared.permission_scope.known_at
+      - shared.event.participant_participants_member_set_known_ref_kind
+      - shared.event.participant_participants_member_set_known_object_ref
+      row_ids:
+      - UA-N-004
+      table_id: DT-UNAUTHORIZED-ACCESS-V1
+      rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-NEGATIVE-004
+    native_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-LEGAL-PERMISSION-001
+    swi_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-LEGAL-PERMISSION-001
+    status: verified
+  - rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-NOT_APPLICABLE-001
+    version: 1
+    feature_id: ATOM-UNAUTHORIZED-ACCESS
+    feature_manifest_version: 1
+    decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: unauthorized.non_access_action
+      value: null
+      threshold: null
+    row_ids:
+    - UA-NA-001
+    input_contract_id: RF-UNAUTHORIZED-ACCESS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    failure_mode: not_applicable
+    proof_requirement:
+      required_fact_ids:
+      - shared.event.event_id
+      - shared.event.event_kind
+      - shared.event.action_family
+      - shared.event.action_term
+      - shared.event.resource_refs_known
+      - shared.event.participants_role
+      - shared.event.participants_member_set_known
+      - shared.event.access_purpose
+      - shared.event.audience_refs_object_ref
+      - shared.event.access_context
+      - shared.event.event_time_start
+      - shared.event.known_at
+      - shared.resource.resource_id
+      - shared.resource.known_at
+      - shared.authorization.grant_id
+      - shared.authorization.grantor_known
+      - shared.authorization.grantee_known
+      - shared.authorization.authority_basis
+      - shared.authorization.authority_basis_refs
+      - shared.authorization.consent_ids
+      - shared.authorization.source_grant_id
+      - shared.authorization.delegable
+      - shared.authorization.status
+      - shared.authorization.permission_scope_id
+      - shared.authorization.valid_from
+      - shared.authorization.valid_to
+      - shared.authorization.revoked_at
+      - shared.authorization.known_at
+      - shared.authorization.evidence_refs
+      - shared.authorization.permission_scope_evaluation_event_id
+      - shared.authorization.permission_scope_evaluation_grantee_match
+      - shared.authorization.permission_scope_evaluation_action_match
+      - shared.authorization.permission_scope_evaluation_resource_match
+      - shared.authorization.permission_scope_evaluation_purpose_match
+      - shared.authorization.permission_scope_evaluation_audience_match
+      - shared.authorization.permission_scope_evaluation_context_match
+      - shared.authorization.permission_scope_evaluation_time_match
+      - shared.authorization.permission_scope_evaluation_condition_match
+      - shared.authorization.permission_scope_evaluation_limits_match
+      - shared.authorization.permission_scope_evaluation_exclusions_match
+      - shared.authorization.permission_scope_evaluation_consent_intersection_result
+      - shared.authorization.permission_scope_evaluation_result
+      - shared.authorization.permission_scope_evaluation_evaluation_basis
+      - shared.authorization.permission_scope_evaluation_first_visible_at
+      - shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+      - shared.authorization.permission_scope_evaluation_per_member_results_result
+      - shared.consent.consent_id
+      - shared.consent.grantee_known
+      - shared.consent.quality_explicit
+      - shared.consent.quality_consent_behavior
+      - shared.consent.status
+      - shared.consent.valid_to
+      - shared.consent.withdrawn_at
+      - shared.consent.known_at
+      - shared.permission_scope.permission_scope_id
+      - shared.permission_scope.actions_family
+      - shared.permission_scope.actions_term
+      - shared.permission_scope.resources_known
+      - shared.permission_scope.purposes
+      - shared.permission_scope.audiences_known
+      - shared.permission_scope.contexts
+      - shared.permission_scope.exclusions_object_ref
+      - shared.permission_scope.limits_kind
+      - shared.permission_scope.conditions
+      - shared.permission_scope.valid_from
+      - shared.permission_scope.valid_to
+      - shared.permission_scope.closure
+      - shared.permission_scope.known_at
+      - shared.event.participant_participants_member_set_known_ref_kind
+      - shared.event.participant_participants_member_set_known_object_ref
+      row_ids:
+      - UA-NA-001
+      table_id: DT-UNAUTHORIZED-ACCESS-V1
+      rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-NOT_APPLICABLE-001
+    native_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-NON-ACCESS-001
+    swi_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-NON-ACCESS-001
+    status: verified
+  - rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-NOT_APPLICABLE-002
+    version: 1
+    feature_id: ATOM-UNAUTHORIZED-ACCESS
+    feature_manifest_version: 1
+    decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: unauthorized.no_resource_access
+      value: null
+      threshold: null
+    row_ids:
+    - UA-NA-002
+    input_contract_id: RF-UNAUTHORIZED-ACCESS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    failure_mode: not_applicable
+    proof_requirement:
+      required_fact_ids:
+      - shared.event.event_id
+      - shared.event.event_kind
+      - shared.event.action_family
+      - shared.event.action_term
+      - shared.event.resource_refs_known
+      - shared.event.participants_role
+      - shared.event.participants_member_set_known
+      - shared.event.access_purpose
+      - shared.event.audience_refs_object_ref
+      - shared.event.access_context
+      - shared.event.event_time_start
+      - shared.event.known_at
+      - shared.resource.resource_id
+      - shared.resource.known_at
+      - shared.authorization.grant_id
+      - shared.authorization.grantor_known
+      - shared.authorization.grantee_known
+      - shared.authorization.authority_basis
+      - shared.authorization.authority_basis_refs
+      - shared.authorization.consent_ids
+      - shared.authorization.source_grant_id
+      - shared.authorization.delegable
+      - shared.authorization.status
+      - shared.authorization.permission_scope_id
+      - shared.authorization.valid_from
+      - shared.authorization.valid_to
+      - shared.authorization.revoked_at
+      - shared.authorization.known_at
+      - shared.authorization.evidence_refs
+      - shared.authorization.permission_scope_evaluation_event_id
+      - shared.authorization.permission_scope_evaluation_grantee_match
+      - shared.authorization.permission_scope_evaluation_action_match
+      - shared.authorization.permission_scope_evaluation_resource_match
+      - shared.authorization.permission_scope_evaluation_purpose_match
+      - shared.authorization.permission_scope_evaluation_audience_match
+      - shared.authorization.permission_scope_evaluation_context_match
+      - shared.authorization.permission_scope_evaluation_time_match
+      - shared.authorization.permission_scope_evaluation_condition_match
+      - shared.authorization.permission_scope_evaluation_limits_match
+      - shared.authorization.permission_scope_evaluation_exclusions_match
+      - shared.authorization.permission_scope_evaluation_consent_intersection_result
+      - shared.authorization.permission_scope_evaluation_result
+      - shared.authorization.permission_scope_evaluation_evaluation_basis
+      - shared.authorization.permission_scope_evaluation_first_visible_at
+      - shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+      - shared.authorization.permission_scope_evaluation_per_member_results_result
+      - shared.consent.consent_id
+      - shared.consent.grantee_known
+      - shared.consent.quality_explicit
+      - shared.consent.quality_consent_behavior
+      - shared.consent.status
+      - shared.consent.valid_to
+      - shared.consent.withdrawn_at
+      - shared.consent.known_at
+      - shared.permission_scope.permission_scope_id
+      - shared.permission_scope.actions_family
+      - shared.permission_scope.actions_term
+      - shared.permission_scope.resources_known
+      - shared.permission_scope.purposes
+      - shared.permission_scope.audiences_known
+      - shared.permission_scope.contexts
+      - shared.permission_scope.exclusions_object_ref
+      - shared.permission_scope.limits_kind
+      - shared.permission_scope.conditions
+      - shared.permission_scope.valid_from
+      - shared.permission_scope.valid_to
+      - shared.permission_scope.closure
+      - shared.permission_scope.known_at
+      - shared.event.participant_participants_member_set_known_ref_kind
+      - shared.event.participant_participants_member_set_known_object_ref
+      row_ids:
+      - UA-NA-002
+      table_id: DT-UNAUTHORIZED-ACCESS-V1
+      rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-NOT_APPLICABLE-002
+    native_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-NO-RESOURCE-001
+    swi_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-NO-RESOURCE-001
+    status: verified
+  - rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-OUT_OF_DOMAIN-001
+    version: 1
+    feature_id: ATOM-UNAUTHORIZED-ACCESS
+    feature_manifest_version: 1
+    decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: unauthorized.out_of_domain
+      value: null
+      threshold: null
+    row_ids:
+    - UA-D-001
+    input_contract_id: RF-UNAUTHORIZED-ACCESS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    failure_mode: out_of_domain
+    proof_requirement:
+      required_fact_ids:
+      - shared.event.event_id
+      - shared.event.event_kind
+      - shared.event.action_family
+      - shared.event.action_term
+      - shared.event.resource_refs_known
+      - shared.event.participants_role
+      - shared.event.participants_member_set_known
+      - shared.event.access_purpose
+      - shared.event.audience_refs_object_ref
+      - shared.event.access_context
+      - shared.event.event_time_start
+      - shared.event.known_at
+      - shared.resource.resource_id
+      - shared.resource.known_at
+      - shared.authorization.grant_id
+      - shared.authorization.grantor_known
+      - shared.authorization.grantee_known
+      - shared.authorization.authority_basis
+      - shared.authorization.authority_basis_refs
+      - shared.authorization.consent_ids
+      - shared.authorization.source_grant_id
+      - shared.authorization.delegable
+      - shared.authorization.status
+      - shared.authorization.permission_scope_id
+      - shared.authorization.valid_from
+      - shared.authorization.valid_to
+      - shared.authorization.revoked_at
+      - shared.authorization.known_at
+      - shared.authorization.evidence_refs
+      - shared.authorization.permission_scope_evaluation_event_id
+      - shared.authorization.permission_scope_evaluation_grantee_match
+      - shared.authorization.permission_scope_evaluation_action_match
+      - shared.authorization.permission_scope_evaluation_resource_match
+      - shared.authorization.permission_scope_evaluation_purpose_match
+      - shared.authorization.permission_scope_evaluation_audience_match
+      - shared.authorization.permission_scope_evaluation_context_match
+      - shared.authorization.permission_scope_evaluation_time_match
+      - shared.authorization.permission_scope_evaluation_condition_match
+      - shared.authorization.permission_scope_evaluation_limits_match
+      - shared.authorization.permission_scope_evaluation_exclusions_match
+      - shared.authorization.permission_scope_evaluation_consent_intersection_result
+      - shared.authorization.permission_scope_evaluation_result
+      - shared.authorization.permission_scope_evaluation_evaluation_basis
+      - shared.authorization.permission_scope_evaluation_first_visible_at
+      - shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+      - shared.authorization.permission_scope_evaluation_per_member_results_result
+      - shared.consent.consent_id
+      - shared.consent.grantee_known
+      - shared.consent.quality_explicit
+      - shared.consent.quality_consent_behavior
+      - shared.consent.status
+      - shared.consent.valid_to
+      - shared.consent.withdrawn_at
+      - shared.consent.known_at
+      - shared.permission_scope.permission_scope_id
+      - shared.permission_scope.actions_family
+      - shared.permission_scope.actions_term
+      - shared.permission_scope.resources_known
+      - shared.permission_scope.purposes
+      - shared.permission_scope.audiences_known
+      - shared.permission_scope.contexts
+      - shared.permission_scope.exclusions_object_ref
+      - shared.permission_scope.limits_kind
+      - shared.permission_scope.conditions
+      - shared.permission_scope.valid_from
+      - shared.permission_scope.valid_to
+      - shared.permission_scope.closure
+      - shared.permission_scope.known_at
+      - shared.event.participant_participants_member_set_known_ref_kind
+      - shared.event.participant_participants_member_set_known_object_ref
+      row_ids:
+      - UA-D-001
+      table_id: DT-UNAUTHORIZED-ACCESS-V1
+      rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-OUT_OF_DOMAIN-001
+    native_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-OUT-OF-DOMAIN-001
+    swi_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-OUT-OF-DOMAIN-001
+    status: verified
+  - rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-001
+    version: 1
+    feature_id: ATOM-UNAUTHORIZED-ACCESS
+    feature_manifest_version: 1
+    decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: unauthorized.no_authorization
+      value: null
+      threshold: null
+    row_ids:
+    - UA-P-001
+    input_contract_id: RF-UNAUTHORIZED-ACCESS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    failure_mode: required_fact_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - shared.event.event_id
+      - shared.event.event_kind
+      - shared.event.action_family
+      - shared.event.action_term
+      - shared.event.resource_refs_known
+      - shared.event.participants_role
+      - shared.event.participants_member_set_known
+      - shared.event.access_purpose
+      - shared.event.audience_refs_object_ref
+      - shared.event.access_context
+      - shared.event.event_time_start
+      - shared.event.known_at
+      - shared.resource.resource_id
+      - shared.resource.known_at
+      - shared.authorization.grant_id
+      - shared.authorization.grantor_known
+      - shared.authorization.grantee_known
+      - shared.authorization.authority_basis
+      - shared.authorization.authority_basis_refs
+      - shared.authorization.consent_ids
+      - shared.authorization.source_grant_id
+      - shared.authorization.delegable
+      - shared.authorization.status
+      - shared.authorization.permission_scope_id
+      - shared.authorization.valid_from
+      - shared.authorization.valid_to
+      - shared.authorization.revoked_at
+      - shared.authorization.known_at
+      - shared.authorization.evidence_refs
+      - shared.authorization.permission_scope_evaluation_event_id
+      - shared.authorization.permission_scope_evaluation_grantee_match
+      - shared.authorization.permission_scope_evaluation_action_match
+      - shared.authorization.permission_scope_evaluation_resource_match
+      - shared.authorization.permission_scope_evaluation_purpose_match
+      - shared.authorization.permission_scope_evaluation_audience_match
+      - shared.authorization.permission_scope_evaluation_context_match
+      - shared.authorization.permission_scope_evaluation_time_match
+      - shared.authorization.permission_scope_evaluation_condition_match
+      - shared.authorization.permission_scope_evaluation_limits_match
+      - shared.authorization.permission_scope_evaluation_exclusions_match
+      - shared.authorization.permission_scope_evaluation_consent_intersection_result
+      - shared.authorization.permission_scope_evaluation_result
+      - shared.authorization.permission_scope_evaluation_evaluation_basis
+      - shared.authorization.permission_scope_evaluation_first_visible_at
+      - shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+      - shared.authorization.permission_scope_evaluation_per_member_results_result
+      - shared.consent.consent_id
+      - shared.consent.grantee_known
+      - shared.consent.quality_explicit
+      - shared.consent.quality_consent_behavior
+      - shared.consent.status
+      - shared.consent.valid_to
+      - shared.consent.withdrawn_at
+      - shared.consent.known_at
+      - shared.permission_scope.permission_scope_id
+      - shared.permission_scope.actions_family
+      - shared.permission_scope.actions_term
+      - shared.permission_scope.resources_known
+      - shared.permission_scope.purposes
+      - shared.permission_scope.audiences_known
+      - shared.permission_scope.contexts
+      - shared.permission_scope.exclusions_object_ref
+      - shared.permission_scope.limits_kind
+      - shared.permission_scope.conditions
+      - shared.permission_scope.valid_from
+      - shared.permission_scope.valid_to
+      - shared.permission_scope.closure
+      - shared.permission_scope.known_at
+      - shared.event.participant_participants_member_set_known_ref_kind
+      - shared.event.participant_participants_member_set_known_object_ref
+      row_ids:
+      - UA-P-001
+      table_id: DT-UNAUTHORIZED-ACCESS-V1
+      rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-001
+    native_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-NO-GRANT-001
+    swi_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-NO-GRANT-001
+    status: verified
+  - rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-002
+    version: 1
+    feature_id: ATOM-UNAUTHORIZED-ACCESS
+    feature_manifest_version: 1
+    decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: unauthorized.action_mismatch
+      value: null
+      threshold: null
+    row_ids:
+    - UA-P-002
+    input_contract_id: RF-UNAUTHORIZED-ACCESS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    failure_mode: required_fact_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - shared.event.event_id
+      - shared.event.event_kind
+      - shared.event.action_family
+      - shared.event.action_term
+      - shared.event.resource_refs_known
+      - shared.event.participants_role
+      - shared.event.participants_member_set_known
+      - shared.event.access_purpose
+      - shared.event.audience_refs_object_ref
+      - shared.event.access_context
+      - shared.event.event_time_start
+      - shared.event.known_at
+      - shared.resource.resource_id
+      - shared.resource.known_at
+      - shared.authorization.grant_id
+      - shared.authorization.grantor_known
+      - shared.authorization.grantee_known
+      - shared.authorization.authority_basis
+      - shared.authorization.authority_basis_refs
+      - shared.authorization.consent_ids
+      - shared.authorization.source_grant_id
+      - shared.authorization.delegable
+      - shared.authorization.status
+      - shared.authorization.permission_scope_id
+      - shared.authorization.valid_from
+      - shared.authorization.valid_to
+      - shared.authorization.revoked_at
+      - shared.authorization.known_at
+      - shared.authorization.evidence_refs
+      - shared.authorization.permission_scope_evaluation_event_id
+      - shared.authorization.permission_scope_evaluation_grantee_match
+      - shared.authorization.permission_scope_evaluation_action_match
+      - shared.authorization.permission_scope_evaluation_resource_match
+      - shared.authorization.permission_scope_evaluation_purpose_match
+      - shared.authorization.permission_scope_evaluation_audience_match
+      - shared.authorization.permission_scope_evaluation_context_match
+      - shared.authorization.permission_scope_evaluation_time_match
+      - shared.authorization.permission_scope_evaluation_condition_match
+      - shared.authorization.permission_scope_evaluation_limits_match
+      - shared.authorization.permission_scope_evaluation_exclusions_match
+      - shared.authorization.permission_scope_evaluation_consent_intersection_result
+      - shared.authorization.permission_scope_evaluation_result
+      - shared.authorization.permission_scope_evaluation_evaluation_basis
+      - shared.authorization.permission_scope_evaluation_first_visible_at
+      - shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+      - shared.authorization.permission_scope_evaluation_per_member_results_result
+      - shared.consent.consent_id
+      - shared.consent.grantee_known
+      - shared.consent.quality_explicit
+      - shared.consent.quality_consent_behavior
+      - shared.consent.status
+      - shared.consent.valid_to
+      - shared.consent.withdrawn_at
+      - shared.consent.known_at
+      - shared.permission_scope.permission_scope_id
+      - shared.permission_scope.actions_family
+      - shared.permission_scope.actions_term
+      - shared.permission_scope.resources_known
+      - shared.permission_scope.purposes
+      - shared.permission_scope.audiences_known
+      - shared.permission_scope.contexts
+      - shared.permission_scope.exclusions_object_ref
+      - shared.permission_scope.limits_kind
+      - shared.permission_scope.conditions
+      - shared.permission_scope.valid_from
+      - shared.permission_scope.valid_to
+      - shared.permission_scope.closure
+      - shared.permission_scope.known_at
+      - shared.event.participant_participants_member_set_known_ref_kind
+      - shared.event.participant_participants_member_set_known_object_ref
+      row_ids:
+      - UA-P-002
+      table_id: DT-UNAUTHORIZED-ACCESS-V1
+      rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-002
+    native_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-ACTION-MISMATCH-001
+    swi_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-ACTION-MISMATCH-001
+    status: verified
+  - rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-003
+    version: 1
+    feature_id: ATOM-UNAUTHORIZED-ACCESS
+    feature_manifest_version: 1
+    decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: unauthorized.resource_mismatch
+      value: null
+      threshold: null
+    row_ids:
+    - UA-P-003
+    input_contract_id: RF-UNAUTHORIZED-ACCESS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    failure_mode: required_fact_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - shared.event.event_id
+      - shared.event.event_kind
+      - shared.event.action_family
+      - shared.event.action_term
+      - shared.event.resource_refs_known
+      - shared.event.participants_role
+      - shared.event.participants_member_set_known
+      - shared.event.access_purpose
+      - shared.event.audience_refs_object_ref
+      - shared.event.access_context
+      - shared.event.event_time_start
+      - shared.event.known_at
+      - shared.resource.resource_id
+      - shared.resource.known_at
+      - shared.authorization.grant_id
+      - shared.authorization.grantor_known
+      - shared.authorization.grantee_known
+      - shared.authorization.authority_basis
+      - shared.authorization.authority_basis_refs
+      - shared.authorization.consent_ids
+      - shared.authorization.source_grant_id
+      - shared.authorization.delegable
+      - shared.authorization.status
+      - shared.authorization.permission_scope_id
+      - shared.authorization.valid_from
+      - shared.authorization.valid_to
+      - shared.authorization.revoked_at
+      - shared.authorization.known_at
+      - shared.authorization.evidence_refs
+      - shared.authorization.permission_scope_evaluation_event_id
+      - shared.authorization.permission_scope_evaluation_grantee_match
+      - shared.authorization.permission_scope_evaluation_action_match
+      - shared.authorization.permission_scope_evaluation_resource_match
+      - shared.authorization.permission_scope_evaluation_purpose_match
+      - shared.authorization.permission_scope_evaluation_audience_match
+      - shared.authorization.permission_scope_evaluation_context_match
+      - shared.authorization.permission_scope_evaluation_time_match
+      - shared.authorization.permission_scope_evaluation_condition_match
+      - shared.authorization.permission_scope_evaluation_limits_match
+      - shared.authorization.permission_scope_evaluation_exclusions_match
+      - shared.authorization.permission_scope_evaluation_consent_intersection_result
+      - shared.authorization.permission_scope_evaluation_result
+      - shared.authorization.permission_scope_evaluation_evaluation_basis
+      - shared.authorization.permission_scope_evaluation_first_visible_at
+      - shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+      - shared.authorization.permission_scope_evaluation_per_member_results_result
+      - shared.consent.consent_id
+      - shared.consent.grantee_known
+      - shared.consent.quality_explicit
+      - shared.consent.quality_consent_behavior
+      - shared.consent.status
+      - shared.consent.valid_to
+      - shared.consent.withdrawn_at
+      - shared.consent.known_at
+      - shared.permission_scope.permission_scope_id
+      - shared.permission_scope.actions_family
+      - shared.permission_scope.actions_term
+      - shared.permission_scope.resources_known
+      - shared.permission_scope.purposes
+      - shared.permission_scope.audiences_known
+      - shared.permission_scope.contexts
+      - shared.permission_scope.exclusions_object_ref
+      - shared.permission_scope.limits_kind
+      - shared.permission_scope.conditions
+      - shared.permission_scope.valid_from
+      - shared.permission_scope.valid_to
+      - shared.permission_scope.closure
+      - shared.permission_scope.known_at
+      - shared.event.participant_participants_member_set_known_ref_kind
+      - shared.event.participant_participants_member_set_known_object_ref
+      row_ids:
+      - UA-P-003
+      table_id: DT-UNAUTHORIZED-ACCESS-V1
+      rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-003
+    native_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-RESOURCE-001
+    swi_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-RESOURCE-001
+    status: verified
+  - rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-004
+    version: 1
+    feature_id: ATOM-UNAUTHORIZED-ACCESS
+    feature_manifest_version: 1
+    decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: unauthorized.purpose_mismatch
+      value: null
+      threshold: null
+    row_ids:
+    - UA-P-004
+    input_contract_id: RF-UNAUTHORIZED-ACCESS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    failure_mode: required_fact_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - shared.event.event_id
+      - shared.event.event_kind
+      - shared.event.action_family
+      - shared.event.action_term
+      - shared.event.resource_refs_known
+      - shared.event.participants_role
+      - shared.event.participants_member_set_known
+      - shared.event.access_purpose
+      - shared.event.audience_refs_object_ref
+      - shared.event.access_context
+      - shared.event.event_time_start
+      - shared.event.known_at
+      - shared.resource.resource_id
+      - shared.resource.known_at
+      - shared.authorization.grant_id
+      - shared.authorization.grantor_known
+      - shared.authorization.grantee_known
+      - shared.authorization.authority_basis
+      - shared.authorization.authority_basis_refs
+      - shared.authorization.consent_ids
+      - shared.authorization.source_grant_id
+      - shared.authorization.delegable
+      - shared.authorization.status
+      - shared.authorization.permission_scope_id
+      - shared.authorization.valid_from
+      - shared.authorization.valid_to
+      - shared.authorization.revoked_at
+      - shared.authorization.known_at
+      - shared.authorization.evidence_refs
+      - shared.authorization.permission_scope_evaluation_event_id
+      - shared.authorization.permission_scope_evaluation_grantee_match
+      - shared.authorization.permission_scope_evaluation_action_match
+      - shared.authorization.permission_scope_evaluation_resource_match
+      - shared.authorization.permission_scope_evaluation_purpose_match
+      - shared.authorization.permission_scope_evaluation_audience_match
+      - shared.authorization.permission_scope_evaluation_context_match
+      - shared.authorization.permission_scope_evaluation_time_match
+      - shared.authorization.permission_scope_evaluation_condition_match
+      - shared.authorization.permission_scope_evaluation_limits_match
+      - shared.authorization.permission_scope_evaluation_exclusions_match
+      - shared.authorization.permission_scope_evaluation_consent_intersection_result
+      - shared.authorization.permission_scope_evaluation_result
+      - shared.authorization.permission_scope_evaluation_evaluation_basis
+      - shared.authorization.permission_scope_evaluation_first_visible_at
+      - shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+      - shared.authorization.permission_scope_evaluation_per_member_results_result
+      - shared.consent.consent_id
+      - shared.consent.grantee_known
+      - shared.consent.quality_explicit
+      - shared.consent.quality_consent_behavior
+      - shared.consent.status
+      - shared.consent.valid_to
+      - shared.consent.withdrawn_at
+      - shared.consent.known_at
+      - shared.permission_scope.permission_scope_id
+      - shared.permission_scope.actions_family
+      - shared.permission_scope.actions_term
+      - shared.permission_scope.resources_known
+      - shared.permission_scope.purposes
+      - shared.permission_scope.audiences_known
+      - shared.permission_scope.contexts
+      - shared.permission_scope.exclusions_object_ref
+      - shared.permission_scope.limits_kind
+      - shared.permission_scope.conditions
+      - shared.permission_scope.valid_from
+      - shared.permission_scope.valid_to
+      - shared.permission_scope.closure
+      - shared.permission_scope.known_at
+      - shared.event.participant_participants_member_set_known_ref_kind
+      - shared.event.participant_participants_member_set_known_object_ref
+      row_ids:
+      - UA-P-004
+      table_id: DT-UNAUTHORIZED-ACCESS-V1
+      rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-004
+    native_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-PURPOSE-001
+    swi_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-PURPOSE-001
+    status: verified
+  - rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-005
+    version: 1
+    feature_id: ATOM-UNAUTHORIZED-ACCESS
+    feature_manifest_version: 1
+    decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: unauthorized.audience_mismatch
+      value: null
+      threshold: null
+    row_ids:
+    - UA-P-005
+    input_contract_id: RF-UNAUTHORIZED-ACCESS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    failure_mode: required_fact_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - shared.event.event_id
+      - shared.event.event_kind
+      - shared.event.action_family
+      - shared.event.action_term
+      - shared.event.resource_refs_known
+      - shared.event.participants_role
+      - shared.event.participants_member_set_known
+      - shared.event.access_purpose
+      - shared.event.audience_refs_object_ref
+      - shared.event.access_context
+      - shared.event.event_time_start
+      - shared.event.known_at
+      - shared.resource.resource_id
+      - shared.resource.known_at
+      - shared.authorization.grant_id
+      - shared.authorization.grantor_known
+      - shared.authorization.grantee_known
+      - shared.authorization.authority_basis
+      - shared.authorization.authority_basis_refs
+      - shared.authorization.consent_ids
+      - shared.authorization.source_grant_id
+      - shared.authorization.delegable
+      - shared.authorization.status
+      - shared.authorization.permission_scope_id
+      - shared.authorization.valid_from
+      - shared.authorization.valid_to
+      - shared.authorization.revoked_at
+      - shared.authorization.known_at
+      - shared.authorization.evidence_refs
+      - shared.authorization.permission_scope_evaluation_event_id
+      - shared.authorization.permission_scope_evaluation_grantee_match
+      - shared.authorization.permission_scope_evaluation_action_match
+      - shared.authorization.permission_scope_evaluation_resource_match
+      - shared.authorization.permission_scope_evaluation_purpose_match
+      - shared.authorization.permission_scope_evaluation_audience_match
+      - shared.authorization.permission_scope_evaluation_context_match
+      - shared.authorization.permission_scope_evaluation_time_match
+      - shared.authorization.permission_scope_evaluation_condition_match
+      - shared.authorization.permission_scope_evaluation_limits_match
+      - shared.authorization.permission_scope_evaluation_exclusions_match
+      - shared.authorization.permission_scope_evaluation_consent_intersection_result
+      - shared.authorization.permission_scope_evaluation_result
+      - shared.authorization.permission_scope_evaluation_evaluation_basis
+      - shared.authorization.permission_scope_evaluation_first_visible_at
+      - shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+      - shared.authorization.permission_scope_evaluation_per_member_results_result
+      - shared.consent.consent_id
+      - shared.consent.grantee_known
+      - shared.consent.quality_explicit
+      - shared.consent.quality_consent_behavior
+      - shared.consent.status
+      - shared.consent.valid_to
+      - shared.consent.withdrawn_at
+      - shared.consent.known_at
+      - shared.permission_scope.permission_scope_id
+      - shared.permission_scope.actions_family
+      - shared.permission_scope.actions_term
+      - shared.permission_scope.resources_known
+      - shared.permission_scope.purposes
+      - shared.permission_scope.audiences_known
+      - shared.permission_scope.contexts
+      - shared.permission_scope.exclusions_object_ref
+      - shared.permission_scope.limits_kind
+      - shared.permission_scope.conditions
+      - shared.permission_scope.valid_from
+      - shared.permission_scope.valid_to
+      - shared.permission_scope.closure
+      - shared.permission_scope.known_at
+      - shared.event.participant_participants_member_set_known_ref_kind
+      - shared.event.participant_participants_member_set_known_object_ref
+      row_ids:
+      - UA-P-005
+      table_id: DT-UNAUTHORIZED-ACCESS-V1
+      rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-005
+    native_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-AUDIENCE-001
+    swi_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-AUDIENCE-001
+    status: verified
+  - rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-006
+    version: 1
+    feature_id: ATOM-UNAUTHORIZED-ACCESS
+    feature_manifest_version: 1
+    decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: unauthorized.context_mismatch
+      value: null
+      threshold: null
+    row_ids:
+    - UA-P-006
+    input_contract_id: RF-UNAUTHORIZED-ACCESS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    failure_mode: required_fact_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - shared.event.event_id
+      - shared.event.event_kind
+      - shared.event.action_family
+      - shared.event.action_term
+      - shared.event.resource_refs_known
+      - shared.event.participants_role
+      - shared.event.participants_member_set_known
+      - shared.event.access_purpose
+      - shared.event.audience_refs_object_ref
+      - shared.event.access_context
+      - shared.event.event_time_start
+      - shared.event.known_at
+      - shared.resource.resource_id
+      - shared.resource.known_at
+      - shared.authorization.grant_id
+      - shared.authorization.grantor_known
+      - shared.authorization.grantee_known
+      - shared.authorization.authority_basis
+      - shared.authorization.authority_basis_refs
+      - shared.authorization.consent_ids
+      - shared.authorization.source_grant_id
+      - shared.authorization.delegable
+      - shared.authorization.status
+      - shared.authorization.permission_scope_id
+      - shared.authorization.valid_from
+      - shared.authorization.valid_to
+      - shared.authorization.revoked_at
+      - shared.authorization.known_at
+      - shared.authorization.evidence_refs
+      - shared.authorization.permission_scope_evaluation_event_id
+      - shared.authorization.permission_scope_evaluation_grantee_match
+      - shared.authorization.permission_scope_evaluation_action_match
+      - shared.authorization.permission_scope_evaluation_resource_match
+      - shared.authorization.permission_scope_evaluation_purpose_match
+      - shared.authorization.permission_scope_evaluation_audience_match
+      - shared.authorization.permission_scope_evaluation_context_match
+      - shared.authorization.permission_scope_evaluation_time_match
+      - shared.authorization.permission_scope_evaluation_condition_match
+      - shared.authorization.permission_scope_evaluation_limits_match
+      - shared.authorization.permission_scope_evaluation_exclusions_match
+      - shared.authorization.permission_scope_evaluation_consent_intersection_result
+      - shared.authorization.permission_scope_evaluation_result
+      - shared.authorization.permission_scope_evaluation_evaluation_basis
+      - shared.authorization.permission_scope_evaluation_first_visible_at
+      - shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+      - shared.authorization.permission_scope_evaluation_per_member_results_result
+      - shared.consent.consent_id
+      - shared.consent.grantee_known
+      - shared.consent.quality_explicit
+      - shared.consent.quality_consent_behavior
+      - shared.consent.status
+      - shared.consent.valid_to
+      - shared.consent.withdrawn_at
+      - shared.consent.known_at
+      - shared.permission_scope.permission_scope_id
+      - shared.permission_scope.actions_family
+      - shared.permission_scope.actions_term
+      - shared.permission_scope.resources_known
+      - shared.permission_scope.purposes
+      - shared.permission_scope.audiences_known
+      - shared.permission_scope.contexts
+      - shared.permission_scope.exclusions_object_ref
+      - shared.permission_scope.limits_kind
+      - shared.permission_scope.conditions
+      - shared.permission_scope.valid_from
+      - shared.permission_scope.valid_to
+      - shared.permission_scope.closure
+      - shared.permission_scope.known_at
+      - shared.event.participant_participants_member_set_known_ref_kind
+      - shared.event.participant_participants_member_set_known_object_ref
+      row_ids:
+      - UA-P-006
+      table_id: DT-UNAUTHORIZED-ACCESS-V1
+      rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-006
+    native_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-CONTEXT-001
+    swi_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-CONTEXT-001
+    status: verified
+  - rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-007
+    version: 1
+    feature_id: ATOM-UNAUTHORIZED-ACCESS
+    feature_manifest_version: 1
+    decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: unauthorized.time_mismatch
+      value: null
+      threshold: null
+    row_ids:
+    - UA-P-007
+    input_contract_id: RF-UNAUTHORIZED-ACCESS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    failure_mode: required_fact_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - shared.event.event_id
+      - shared.event.event_kind
+      - shared.event.action_family
+      - shared.event.action_term
+      - shared.event.resource_refs_known
+      - shared.event.participants_role
+      - shared.event.participants_member_set_known
+      - shared.event.access_purpose
+      - shared.event.audience_refs_object_ref
+      - shared.event.access_context
+      - shared.event.event_time_start
+      - shared.event.known_at
+      - shared.resource.resource_id
+      - shared.resource.known_at
+      - shared.authorization.grant_id
+      - shared.authorization.grantor_known
+      - shared.authorization.grantee_known
+      - shared.authorization.authority_basis
+      - shared.authorization.authority_basis_refs
+      - shared.authorization.consent_ids
+      - shared.authorization.source_grant_id
+      - shared.authorization.delegable
+      - shared.authorization.status
+      - shared.authorization.permission_scope_id
+      - shared.authorization.valid_from
+      - shared.authorization.valid_to
+      - shared.authorization.revoked_at
+      - shared.authorization.known_at
+      - shared.authorization.evidence_refs
+      - shared.authorization.permission_scope_evaluation_event_id
+      - shared.authorization.permission_scope_evaluation_grantee_match
+      - shared.authorization.permission_scope_evaluation_action_match
+      - shared.authorization.permission_scope_evaluation_resource_match
+      - shared.authorization.permission_scope_evaluation_purpose_match
+      - shared.authorization.permission_scope_evaluation_audience_match
+      - shared.authorization.permission_scope_evaluation_context_match
+      - shared.authorization.permission_scope_evaluation_time_match
+      - shared.authorization.permission_scope_evaluation_condition_match
+      - shared.authorization.permission_scope_evaluation_limits_match
+      - shared.authorization.permission_scope_evaluation_exclusions_match
+      - shared.authorization.permission_scope_evaluation_consent_intersection_result
+      - shared.authorization.permission_scope_evaluation_result
+      - shared.authorization.permission_scope_evaluation_evaluation_basis
+      - shared.authorization.permission_scope_evaluation_first_visible_at
+      - shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+      - shared.authorization.permission_scope_evaluation_per_member_results_result
+      - shared.consent.consent_id
+      - shared.consent.grantee_known
+      - shared.consent.quality_explicit
+      - shared.consent.quality_consent_behavior
+      - shared.consent.status
+      - shared.consent.valid_to
+      - shared.consent.withdrawn_at
+      - shared.consent.known_at
+      - shared.permission_scope.permission_scope_id
+      - shared.permission_scope.actions_family
+      - shared.permission_scope.actions_term
+      - shared.permission_scope.resources_known
+      - shared.permission_scope.purposes
+      - shared.permission_scope.audiences_known
+      - shared.permission_scope.contexts
+      - shared.permission_scope.exclusions_object_ref
+      - shared.permission_scope.limits_kind
+      - shared.permission_scope.conditions
+      - shared.permission_scope.valid_from
+      - shared.permission_scope.valid_to
+      - shared.permission_scope.closure
+      - shared.permission_scope.known_at
+      - shared.event.participant_participants_member_set_known_ref_kind
+      - shared.event.participant_participants_member_set_known_object_ref
+      row_ids:
+      - UA-P-007
+      table_id: DT-UNAUTHORIZED-ACCESS-V1
+      rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-007
+    native_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-EXPIRED-001
+    swi_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-EXPIRED-001
+    status: verified
+  - rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-008
+    version: 1
+    feature_id: ATOM-UNAUTHORIZED-ACCESS
+    feature_manifest_version: 1
+    decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: unauthorized.exclusion_hit
+      value: null
+      threshold: null
+    row_ids:
+    - UA-P-008
+    input_contract_id: RF-UNAUTHORIZED-ACCESS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    failure_mode: required_fact_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - shared.event.event_id
+      - shared.event.event_kind
+      - shared.event.action_family
+      - shared.event.action_term
+      - shared.event.resource_refs_known
+      - shared.event.participants_role
+      - shared.event.participants_member_set_known
+      - shared.event.access_purpose
+      - shared.event.audience_refs_object_ref
+      - shared.event.access_context
+      - shared.event.event_time_start
+      - shared.event.known_at
+      - shared.resource.resource_id
+      - shared.resource.known_at
+      - shared.authorization.grant_id
+      - shared.authorization.grantor_known
+      - shared.authorization.grantee_known
+      - shared.authorization.authority_basis
+      - shared.authorization.authority_basis_refs
+      - shared.authorization.consent_ids
+      - shared.authorization.source_grant_id
+      - shared.authorization.delegable
+      - shared.authorization.status
+      - shared.authorization.permission_scope_id
+      - shared.authorization.valid_from
+      - shared.authorization.valid_to
+      - shared.authorization.revoked_at
+      - shared.authorization.known_at
+      - shared.authorization.evidence_refs
+      - shared.authorization.permission_scope_evaluation_event_id
+      - shared.authorization.permission_scope_evaluation_grantee_match
+      - shared.authorization.permission_scope_evaluation_action_match
+      - shared.authorization.permission_scope_evaluation_resource_match
+      - shared.authorization.permission_scope_evaluation_purpose_match
+      - shared.authorization.permission_scope_evaluation_audience_match
+      - shared.authorization.permission_scope_evaluation_context_match
+      - shared.authorization.permission_scope_evaluation_time_match
+      - shared.authorization.permission_scope_evaluation_condition_match
+      - shared.authorization.permission_scope_evaluation_limits_match
+      - shared.authorization.permission_scope_evaluation_exclusions_match
+      - shared.authorization.permission_scope_evaluation_consent_intersection_result
+      - shared.authorization.permission_scope_evaluation_result
+      - shared.authorization.permission_scope_evaluation_evaluation_basis
+      - shared.authorization.permission_scope_evaluation_first_visible_at
+      - shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+      - shared.authorization.permission_scope_evaluation_per_member_results_result
+      - shared.consent.consent_id
+      - shared.consent.grantee_known
+      - shared.consent.quality_explicit
+      - shared.consent.quality_consent_behavior
+      - shared.consent.status
+      - shared.consent.valid_to
+      - shared.consent.withdrawn_at
+      - shared.consent.known_at
+      - shared.permission_scope.permission_scope_id
+      - shared.permission_scope.actions_family
+      - shared.permission_scope.actions_term
+      - shared.permission_scope.resources_known
+      - shared.permission_scope.purposes
+      - shared.permission_scope.audiences_known
+      - shared.permission_scope.contexts
+      - shared.permission_scope.exclusions_object_ref
+      - shared.permission_scope.limits_kind
+      - shared.permission_scope.conditions
+      - shared.permission_scope.valid_from
+      - shared.permission_scope.valid_to
+      - shared.permission_scope.closure
+      - shared.permission_scope.known_at
+      - shared.event.participant_participants_member_set_known_ref_kind
+      - shared.event.participant_participants_member_set_known_object_ref
+      row_ids:
+      - UA-P-008
+      table_id: DT-UNAUTHORIZED-ACCESS-V1
+      rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-008
+    native_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-EXCLUSION-001
+    swi_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-EXCLUSION-001
+    status: verified
+  - rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-009
+    version: 1
+    feature_id: ATOM-UNAUTHORIZED-ACCESS
+    feature_manifest_version: 1
+    decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: unauthorized.condition_mismatch
+      value: null
+      threshold: null
+    row_ids:
+    - UA-P-009
+    input_contract_id: RF-UNAUTHORIZED-ACCESS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    failure_mode: required_fact_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - shared.event.event_id
+      - shared.event.event_kind
+      - shared.event.action_family
+      - shared.event.action_term
+      - shared.event.resource_refs_known
+      - shared.event.participants_role
+      - shared.event.participants_member_set_known
+      - shared.event.access_purpose
+      - shared.event.audience_refs_object_ref
+      - shared.event.access_context
+      - shared.event.event_time_start
+      - shared.event.known_at
+      - shared.resource.resource_id
+      - shared.resource.known_at
+      - shared.authorization.grant_id
+      - shared.authorization.grantor_known
+      - shared.authorization.grantee_known
+      - shared.authorization.authority_basis
+      - shared.authorization.authority_basis_refs
+      - shared.authorization.consent_ids
+      - shared.authorization.source_grant_id
+      - shared.authorization.delegable
+      - shared.authorization.status
+      - shared.authorization.permission_scope_id
+      - shared.authorization.valid_from
+      - shared.authorization.valid_to
+      - shared.authorization.revoked_at
+      - shared.authorization.known_at
+      - shared.authorization.evidence_refs
+      - shared.authorization.permission_scope_evaluation_event_id
+      - shared.authorization.permission_scope_evaluation_grantee_match
+      - shared.authorization.permission_scope_evaluation_action_match
+      - shared.authorization.permission_scope_evaluation_resource_match
+      - shared.authorization.permission_scope_evaluation_purpose_match
+      - shared.authorization.permission_scope_evaluation_audience_match
+      - shared.authorization.permission_scope_evaluation_context_match
+      - shared.authorization.permission_scope_evaluation_time_match
+      - shared.authorization.permission_scope_evaluation_condition_match
+      - shared.authorization.permission_scope_evaluation_limits_match
+      - shared.authorization.permission_scope_evaluation_exclusions_match
+      - shared.authorization.permission_scope_evaluation_consent_intersection_result
+      - shared.authorization.permission_scope_evaluation_result
+      - shared.authorization.permission_scope_evaluation_evaluation_basis
+      - shared.authorization.permission_scope_evaluation_first_visible_at
+      - shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+      - shared.authorization.permission_scope_evaluation_per_member_results_result
+      - shared.consent.consent_id
+      - shared.consent.grantee_known
+      - shared.consent.quality_explicit
+      - shared.consent.quality_consent_behavior
+      - shared.consent.status
+      - shared.consent.valid_to
+      - shared.consent.withdrawn_at
+      - shared.consent.known_at
+      - shared.permission_scope.permission_scope_id
+      - shared.permission_scope.actions_family
+      - shared.permission_scope.actions_term
+      - shared.permission_scope.resources_known
+      - shared.permission_scope.purposes
+      - shared.permission_scope.audiences_known
+      - shared.permission_scope.contexts
+      - shared.permission_scope.exclusions_object_ref
+      - shared.permission_scope.limits_kind
+      - shared.permission_scope.conditions
+      - shared.permission_scope.valid_from
+      - shared.permission_scope.valid_to
+      - shared.permission_scope.closure
+      - shared.permission_scope.known_at
+      - shared.event.participant_participants_member_set_known_ref_kind
+      - shared.event.participant_participants_member_set_known_object_ref
+      row_ids:
+      - UA-P-009
+      table_id: DT-UNAUTHORIZED-ACCESS-V1
+      rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-009
+    native_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-CONDITION-001
+    swi_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-CONDITION-001
+    status: verified
+  - rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-010
+    version: 1
+    feature_id: ATOM-UNAUTHORIZED-ACCESS
+    feature_manifest_version: 1
+    decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: unauthorized.per_member_violation
+      value: null
+      threshold: null
+    row_ids:
+    - UA-P-010
+    input_contract_id: RF-UNAUTHORIZED-ACCESS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    failure_mode: required_fact_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - shared.event.event_id
+      - shared.event.event_kind
+      - shared.event.action_family
+      - shared.event.action_term
+      - shared.event.resource_refs_known
+      - shared.event.participants_role
+      - shared.event.participants_member_set_known
+      - shared.event.access_purpose
+      - shared.event.audience_refs_object_ref
+      - shared.event.access_context
+      - shared.event.event_time_start
+      - shared.event.known_at
+      - shared.resource.resource_id
+      - shared.resource.known_at
+      - shared.authorization.grant_id
+      - shared.authorization.grantor_known
+      - shared.authorization.grantee_known
+      - shared.authorization.authority_basis
+      - shared.authorization.authority_basis_refs
+      - shared.authorization.consent_ids
+      - shared.authorization.source_grant_id
+      - shared.authorization.delegable
+      - shared.authorization.status
+      - shared.authorization.permission_scope_id
+      - shared.authorization.valid_from
+      - shared.authorization.valid_to
+      - shared.authorization.revoked_at
+      - shared.authorization.known_at
+      - shared.authorization.evidence_refs
+      - shared.authorization.permission_scope_evaluation_event_id
+      - shared.authorization.permission_scope_evaluation_grantee_match
+      - shared.authorization.permission_scope_evaluation_action_match
+      - shared.authorization.permission_scope_evaluation_resource_match
+      - shared.authorization.permission_scope_evaluation_purpose_match
+      - shared.authorization.permission_scope_evaluation_audience_match
+      - shared.authorization.permission_scope_evaluation_context_match
+      - shared.authorization.permission_scope_evaluation_time_match
+      - shared.authorization.permission_scope_evaluation_condition_match
+      - shared.authorization.permission_scope_evaluation_limits_match
+      - shared.authorization.permission_scope_evaluation_exclusions_match
+      - shared.authorization.permission_scope_evaluation_consent_intersection_result
+      - shared.authorization.permission_scope_evaluation_result
+      - shared.authorization.permission_scope_evaluation_evaluation_basis
+      - shared.authorization.permission_scope_evaluation_first_visible_at
+      - shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+      - shared.authorization.permission_scope_evaluation_per_member_results_result
+      - shared.consent.consent_id
+      - shared.consent.grantee_known
+      - shared.consent.quality_explicit
+      - shared.consent.quality_consent_behavior
+      - shared.consent.status
+      - shared.consent.valid_to
+      - shared.consent.withdrawn_at
+      - shared.consent.known_at
+      - shared.permission_scope.permission_scope_id
+      - shared.permission_scope.actions_family
+      - shared.permission_scope.actions_term
+      - shared.permission_scope.resources_known
+      - shared.permission_scope.purposes
+      - shared.permission_scope.audiences_known
+      - shared.permission_scope.contexts
+      - shared.permission_scope.exclusions_object_ref
+      - shared.permission_scope.limits_kind
+      - shared.permission_scope.conditions
+      - shared.permission_scope.valid_from
+      - shared.permission_scope.valid_to
+      - shared.permission_scope.closure
+      - shared.permission_scope.known_at
+      - shared.event.participant_participants_member_set_known_ref_kind
+      - shared.event.participant_participants_member_set_known_object_ref
+      row_ids:
+      - UA-P-010
+      table_id: DT-UNAUTHORIZED-ACCESS-V1
+      rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-POSITIVE-010
+    native_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-PER-MEMBER-001
+    swi_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-PER-MEMBER-001
+    status: verified
+  - rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-UNKNOWN-001
+    version: 1
+    feature_id: ATOM-UNAUTHORIZED-ACCESS
+    feature_manifest_version: 1
+    decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: unauthorized.evidence_missing
+      value: null
+      threshold: null
+    row_ids:
+    - UA-U-001
+    input_contract_id: RF-UNAUTHORIZED-ACCESS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    failure_mode: unknown_path
+    proof_requirement:
+      required_fact_ids:
+      - shared.event.event_id
+      - shared.event.event_kind
+      - shared.event.action_family
+      - shared.event.action_term
+      - shared.event.resource_refs_known
+      - shared.event.participants_role
+      - shared.event.participants_member_set_known
+      - shared.event.access_purpose
+      - shared.event.audience_refs_object_ref
+      - shared.event.access_context
+      - shared.event.event_time_start
+      - shared.event.known_at
+      - shared.resource.resource_id
+      - shared.resource.known_at
+      - shared.authorization.grant_id
+      - shared.authorization.grantor_known
+      - shared.authorization.grantee_known
+      - shared.authorization.authority_basis
+      - shared.authorization.authority_basis_refs
+      - shared.authorization.consent_ids
+      - shared.authorization.source_grant_id
+      - shared.authorization.delegable
+      - shared.authorization.status
+      - shared.authorization.permission_scope_id
+      - shared.authorization.valid_from
+      - shared.authorization.valid_to
+      - shared.authorization.revoked_at
+      - shared.authorization.known_at
+      - shared.authorization.evidence_refs
+      - shared.authorization.permission_scope_evaluation_event_id
+      - shared.authorization.permission_scope_evaluation_grantee_match
+      - shared.authorization.permission_scope_evaluation_action_match
+      - shared.authorization.permission_scope_evaluation_resource_match
+      - shared.authorization.permission_scope_evaluation_purpose_match
+      - shared.authorization.permission_scope_evaluation_audience_match
+      - shared.authorization.permission_scope_evaluation_context_match
+      - shared.authorization.permission_scope_evaluation_time_match
+      - shared.authorization.permission_scope_evaluation_condition_match
+      - shared.authorization.permission_scope_evaluation_limits_match
+      - shared.authorization.permission_scope_evaluation_exclusions_match
+      - shared.authorization.permission_scope_evaluation_consent_intersection_result
+      - shared.authorization.permission_scope_evaluation_result
+      - shared.authorization.permission_scope_evaluation_evaluation_basis
+      - shared.authorization.permission_scope_evaluation_first_visible_at
+      - shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+      - shared.authorization.permission_scope_evaluation_per_member_results_result
+      - shared.consent.consent_id
+      - shared.consent.grantee_known
+      - shared.consent.quality_explicit
+      - shared.consent.quality_consent_behavior
+      - shared.consent.status
+      - shared.consent.valid_to
+      - shared.consent.withdrawn_at
+      - shared.consent.known_at
+      - shared.permission_scope.permission_scope_id
+      - shared.permission_scope.actions_family
+      - shared.permission_scope.actions_term
+      - shared.permission_scope.resources_known
+      - shared.permission_scope.purposes
+      - shared.permission_scope.audiences_known
+      - shared.permission_scope.contexts
+      - shared.permission_scope.exclusions_object_ref
+      - shared.permission_scope.limits_kind
+      - shared.permission_scope.conditions
+      - shared.permission_scope.valid_from
+      - shared.permission_scope.valid_to
+      - shared.permission_scope.closure
+      - shared.permission_scope.known_at
+      - shared.event.participant_participants_member_set_known_ref_kind
+      - shared.event.participant_participants_member_set_known_object_ref
+      row_ids:
+      - UA-U-001
+      table_id: DT-UNAUTHORIZED-ACCESS-V1
+      rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-UNKNOWN-001
+    native_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-MISSING-RECORD-001
+    swi_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-MISSING-RECORD-001
+    status: verified
+  - rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-UNKNOWN-002
+    version: 1
+    feature_id: ATOM-UNAUTHORIZED-ACCESS
+    feature_manifest_version: 1
+    decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: unauthorized.evaluation_unknown
+      value: null
+      threshold: null
+    row_ids:
+    - UA-U-002
+    input_contract_id: RF-UNAUTHORIZED-ACCESS-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-UNAUTHORIZED-ACCESS-001
+    failure_mode: unknown_path
+    proof_requirement:
+      required_fact_ids:
+      - shared.event.event_id
+      - shared.event.event_kind
+      - shared.event.action_family
+      - shared.event.action_term
+      - shared.event.resource_refs_known
+      - shared.event.participants_role
+      - shared.event.participants_member_set_known
+      - shared.event.access_purpose
+      - shared.event.audience_refs_object_ref
+      - shared.event.access_context
+      - shared.event.event_time_start
+      - shared.event.known_at
+      - shared.resource.resource_id
+      - shared.resource.known_at
+      - shared.authorization.grant_id
+      - shared.authorization.grantor_known
+      - shared.authorization.grantee_known
+      - shared.authorization.authority_basis
+      - shared.authorization.authority_basis_refs
+      - shared.authorization.consent_ids
+      - shared.authorization.source_grant_id
+      - shared.authorization.delegable
+      - shared.authorization.status
+      - shared.authorization.permission_scope_id
+      - shared.authorization.valid_from
+      - shared.authorization.valid_to
+      - shared.authorization.revoked_at
+      - shared.authorization.known_at
+      - shared.authorization.evidence_refs
+      - shared.authorization.permission_scope_evaluation_event_id
+      - shared.authorization.permission_scope_evaluation_grantee_match
+      - shared.authorization.permission_scope_evaluation_action_match
+      - shared.authorization.permission_scope_evaluation_resource_match
+      - shared.authorization.permission_scope_evaluation_purpose_match
+      - shared.authorization.permission_scope_evaluation_audience_match
+      - shared.authorization.permission_scope_evaluation_context_match
+      - shared.authorization.permission_scope_evaluation_time_match
+      - shared.authorization.permission_scope_evaluation_condition_match
+      - shared.authorization.permission_scope_evaluation_limits_match
+      - shared.authorization.permission_scope_evaluation_exclusions_match
+      - shared.authorization.permission_scope_evaluation_consent_intersection_result
+      - shared.authorization.permission_scope_evaluation_result
+      - shared.authorization.permission_scope_evaluation_evaluation_basis
+      - shared.authorization.permission_scope_evaluation_first_visible_at
+      - shared.authorization.permission_scope_evaluation_per_member_results_member_ref_object_ref
+      - shared.authorization.permission_scope_evaluation_per_member_results_result
+      - shared.consent.consent_id
+      - shared.consent.grantee_known
+      - shared.consent.quality_explicit
+      - shared.consent.quality_consent_behavior
+      - shared.consent.status
+      - shared.consent.valid_to
+      - shared.consent.withdrawn_at
+      - shared.consent.known_at
+      - shared.permission_scope.permission_scope_id
+      - shared.permission_scope.actions_family
+      - shared.permission_scope.actions_term
+      - shared.permission_scope.resources_known
+      - shared.permission_scope.purposes
+      - shared.permission_scope.audiences_known
+      - shared.permission_scope.contexts
+      - shared.permission_scope.exclusions_object_ref
+      - shared.permission_scope.limits_kind
+      - shared.permission_scope.conditions
+      - shared.permission_scope.valid_from
+      - shared.permission_scope.valid_to
+      - shared.permission_scope.closure
+      - shared.permission_scope.known_at
+      - shared.event.participant_participants_member_set_known_ref_kind
+      - shared.event.participant_participants_member_set_known_object_ref
+      row_ids:
+      - UA-U-002
+      table_id: DT-UNAUTHORIZED-ACCESS-V1
+      rule_group_id: RULEGROUP-UNAUTHORIZED-ACCESS-UNKNOWN-002
+    native_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-UNKNOWN-001
+    swi_test_refs:
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml#FX-UA-UNKNOWN-001
+    status: verified

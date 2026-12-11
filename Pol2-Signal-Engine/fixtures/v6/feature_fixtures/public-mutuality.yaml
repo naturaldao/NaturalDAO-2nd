@@ -1,0 +1,259 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-PUBLIC-MUTUALITY
+decision_table_id: DT-PUBLIC-MUTUALITY-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-PUB-MUT-NA-001
+  row_id: PUB-MUT-NA-001
+  description: PUB-MUT-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - mutuality.private_scope
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - PUB-MUT-NA-001
+    support_row_ids:
+    - PUB-MUT-NA-001
+    required_fact_paths:
+    - mutuality.private_scope
+    - mutuality.public_scope
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-PUB-MUT-C-001
+  row_id: PUB-MUT-C-001
+  description: PUB-MUT-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - mutuality.private_scope
+    - mutuality.public_scope
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - PUB-MUT-C-001
+    support_row_ids:
+    - PUB-MUT-C-001
+    required_fact_paths:
+    - mutuality.private_scope
+    - mutuality.public_scope
+    review_required: true
+    conflict_code: PUBLIC-MUTUALITY-SCOPE-CONFLICT
+    runtime_coverage: unknown
+- fixture_id: FIX-PUB-MUT-P-001
+  row_id: PUB-MUT-P-001
+  description: PUB-MUT-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - mutuality.choice_preserved
+    - mutuality.consent_voluntary
+    - mutuality.exit_available
+    - mutuality.net_positive_outcome
+    - mutuality.public_scope
+    - mutuality.reciprocal_outcome
+    - mutuality.resource_known
+    - mutuality.shared_participants
+    - mutuality.support_event
+    - mutuality.target_known
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - PUB-MUT-P-001
+    support_row_ids:
+    - PUB-MUT-P-001
+    required_fact_paths:
+    - mutuality.public_scope
+    - mutuality.shared_participants
+    - mutuality.support_event
+    - mutuality.target_known
+    - mutuality.resource_known
+    - mutuality.reciprocal_outcome
+    - mutuality.net_positive_outcome
+    - mutuality.choice_preserved
+    - mutuality.consent_voluntary
+    - mutuality.exit_available
+    - mutuality.power_asymmetry
+    - mutuality.one_sided_extraction
+    - mutuality.choice_reduced
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-PUB-MUT-N-001
+  row_id: PUB-MUT-N-001
+  description: PUB-MUT-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - mutuality.one_sided_extraction
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - PUB-MUT-N-001
+    support_row_ids:
+    - PUB-MUT-N-001
+    required_fact_paths:
+    - mutuality.one_sided_extraction
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-PUB-MUT-N-002
+  row_id: PUB-MUT-N-002
+  description: PUB-MUT-N-002 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - mutuality.choice_reduced
+    - mutuality.power_asymmetry
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - PUB-MUT-N-002
+    support_row_ids:
+    - PUB-MUT-N-002
+    required_fact_paths:
+    - mutuality.power_asymmetry
+    - mutuality.choice_reduced
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-PUB-MUT-N-003
+  row_id: PUB-MUT-N-003
+  description: PUB-MUT-N-003 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - mutuality.net_negative_outcome
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - PUB-MUT-N-003
+    support_row_ids:
+    - PUB-MUT-N-003
+    required_fact_paths:
+    - mutuality.net_negative_outcome
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-PUB-MUT-U-001
+  row_id: PUB-MUT-U-001
+  description: PUB-MUT-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - mutuality.public_scope
+    - mutuality.support_event
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - PUB-MUT-U-001
+    support_row_ids:
+    - PUB-MUT-U-001
+    required_fact_paths:
+    - mutuality.public_scope
+    - mutuality.support_event
+    - mutuality.target_known
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-PUB-MUT-U-002
+  row_id: PUB-MUT-U-002
+  description: PUB-MUT-U-002 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - mutuality.public_scope
+    - mutuality.support_event
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - PUB-MUT-U-002
+    support_row_ids:
+    - PUB-MUT-U-002
+    required_fact_paths:
+    - mutuality.public_scope
+    - mutuality.support_event
+    - mutuality.reciprocal_outcome
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-PUB-MUT-U-003
+  row_id: PUB-MUT-U-003
+  description: PUB-MUT-U-003 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - mutuality.shared_participants
+    - mutuality.support_event
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - PUB-MUT-U-003
+    support_row_ids:
+    - PUB-MUT-U-003
+    required_fact_paths:
+    - mutuality.shared_participants
+    - mutuality.support_event
+    - mutuality.public_scope
+    - mutuality.private_scope
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-PUB-MUT-D-001
+  row_id: PUB-MUT-D-001
+  description: PUB-MUT-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts: []
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - PUB-MUT-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - mutuality.shared_participants
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

@@ -1,0 +1,42 @@
+utterance($utterance, $case) IF false # rule: VOCAB-UTTERANCE
+event($event, $utterance) IF false # rule: VOCAB-EVENT
+actor($event, $actor) IF false # rule: VOCAB-ACTOR
+target($event, $target) IF false # rule: VOCAB-TARGET
+modality($event, $value) IF false # rule: VOCAB-MODALITY
+frequency($event, $value) IF false # rule: VOCAB-FREQUENCY
+effect($event, $party, $interest, $direction) IF false # rule: VOCAB-EFFECT
+condition($event, $condition) IF false # rule: VOCAB-CONDITION
+consequence($condition, $value) IF false # rule: VOCAB-CONSEQUENCE
+choice_impact($event, $party, $value) IF false # rule: VOCAB-CHOICE-IMPACT
+consent($event, $party, $value) IF false # rule: VOCAB-CONSENT
+exit_option($event, $party, $value) IF false # rule: VOCAB-EXIT-OPTION
+beneficiary($event, $party) IF false # rule: VOCAB-BENEFICIARY
+cost_bearer($event, $party) IF false # rule: VOCAB-COST-BEARER
+authority_over($event, $actor, $target) IF false # rule: VOCAB-AUTHORITY-OVER
+dependency($event, $party, $on_party) IF false # rule: VOCAB-DEPENDENCY
+power($event, $actor, $target, $relation) IF false # rule: VOCAB-POWER
+exclusion_domain($event, $domain) IF false # rule: VOCAB-EXCLUSION-DOMAIN
+hazard($event, $party, $hazard) IF false # rule: VOCAB-HAZARD
+response_presence($case, $value) IF false # rule: VOCAB-RESPONSE-PRESENCE
+interference($case, $value) IF false # rule: VOCAB-INTERFERENCE
+relation_presence($case, $value) IF false # rule: VOCAB-RELATION-PRESENCE
+none_conflict_count($case, $value) IF false # rule: VOCAB-NONE-CONFLICT-COUNT
+monitoring_case($case, $event) IF false # rule: VOCAB-MONITORING
+conditional_affection($case, $value) IF false # rule: VOCAB-CONDITIONAL-AFFECTION
+coercive_control($case, $value) IF false # rule: VOCAB-COERCIVE-CONTROL
+autonomy_restriction($case, $value) IF false # rule: VOCAB-AUTONOMY-RESTRICTION
+mutual_benefit($case, $value) IF false # rule: VOCAB-MUTUAL-BENEFIT
+care_expression($case, $value) IF false # rule: VOCAB-CARE-EXPRESSION
+exclusive_control($case, $value) IF false # rule: VOCAB-EXCLUSIVE-CONTROL
+exploitative_exchange($case, $value) IF false # rule: VOCAB-EXPLOITATIVE-EXCHANGE
+relation_sparsity_verified($case) IF false # rule: VOCAB-SPARSITY
+relation_analysis_incomplete($case) IF false # rule: VOCAB-INCOMPLETE
+relation_conclusion_status($case, $status) IF false # rule: VOCAB-CONCLUSION-STATUS
+mixed_evidence($case, $value) IF false # rule: VOCAB-MIXED-EVIDENCE
+coverage_gap($case, $value) IF false # rule: VOCAB-COVERAGE-GAP
+public_scope($event, $scope) IF false # rule: VOCAB-PUBLIC-SCOPE
+claim_mode($event, $mode) IF false # rule: VOCAB-CLAIM-MODE
+source_status($event, $status) IF false # rule: VOCAB-SOURCE-STATUS
+claim_consistency($event, $value) IF false # rule: VOCAB-CLAIM-CONSISTENCY
+recognition($event, $actor, $target) IF false # rule: VOCAB-RECOGNITION
+boundary_impact($event, $party, $value) IF false # rule: VOCAB-BOUNDARY-IMPACT

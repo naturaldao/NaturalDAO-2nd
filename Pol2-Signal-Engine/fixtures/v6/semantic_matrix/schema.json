@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pol2.local/schemas/v6/active-atom-semantic-matrix-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "provenance", "atoms", "semantic_digest"],
+  "properties": {
+    "schema_version": {"const": "pol2-v6-active-atom-semantic-matrix-v1"},
+    "provenance": {"$ref": "#/$defs/provenance"},
+    "atoms": {
+      "type": "array",
+      "minItems": 36,
+      "maxItems": 36,
+      "items": {"$ref": "#/$defs/atom"}
+    },
+    "semantic_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "source",
+        "author",
+        "generated_by",
+        "generated_at",
+        "reviewed_by",
+        "reviewed_at",
+        "review_status",
+        "domain_owner_review",
+        "time_dependency",
+        "existing_row_fixtures_used",
+        "existing_row_fixtures_used_as_expected_gold",
+        "regeneration_policy"
+      ],
+      "properties": {
+        "record_id": {"const": "PROV-WP9-ACTIVE-ATOM-MATRIX-V1"},
+        "source": {"type": "string", "minLength": 1},
+        "author": {"type": "string", "minLength": 1},
+        "generated_by": {"type": "string", "minLength": 1},
+        "generated_at": {"type": "string", "minLength": 1},
+        "reviewed_by": {"type": "string", "minLength": 1},
+        "reviewed_at": {"type": "string", "minLength": 1},
+        "review_status": {"enum": ["engineering_reviewed"]},
+        "domain_owner_review": {"enum": ["pending", "approved"]},
+        "time_dependency": {"const": "metadata_only"},
+        "existing_row_fixtures_used": {"const": false},
+        "existing_row_fixtures_used_as_expected_gold": {"const": false},
+        "regeneration_policy": {"const": "validate_and_refresh_hashes_only"}
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fixture_id",
+        "scenario_kind",
+        "scenario",
+        "input_mode",
+        "facts",
+        "expected",
+        "case_fingerprint"
+      ],
+      "properties": {
+        "fixture_id": {"type": "string", "pattern": "^SEM-[A-Z0-9_-]+$"},
+        "scenario_kind": {
+          "enum": ["primary_semantics", "counterexample", "counterexample_conflict", "missing_evidence"]
+        },
+        "scenario": {"type": "string", "minLength": 1},
+        "input_mode": {"const": "explicit_complete_fact_state"},
+        "facts": {
+          "type": "object",
+          "minProperties": 2,
+          "additionalProperties": {
+            "anyOf": [
+              {"type": ["boolean", "integer"]},
+              {"const": "unknown"}
+            ]
+          }
+        },
+        "expected": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["table_outcome", "feature_state", "review_required", "runtime_coverage"],
+          "properties": {
+            "table_outcome": {"enum": ["present", "not_present", "unknown"]},
+            "feature_state": {"enum": ["present", "not_present", "unknown"]},
+            "review_required": {"type": "boolean"},
+            "runtime_coverage": {"enum": ["covered", "partially_covered", "unknown"]}
+          }
+        },
+        "case_fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "atom": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "feature_id",
+        "definition",
+        "definition_sha256",
+        "decision_table_id",
+        "scope_kind",
+        "provenance_ref",
+        "cases"
+      ],
+      "properties": {
+        "feature_id": {"type": "string", "pattern": "^ATOM-"},
+        "definition": {"type": "string", "minLength": 1},
+        "definition_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "decision_table_id": {"type": "string", "minLength": 1},
+        "scope_kind": {
+          "enum": ["claim", "event", "relationship", "decision", "entity", "production", "ecology"]
+        },
+        "provenance_ref": {"const": "PROV-WP9-ACTIVE-ATOM-MATRIX-V1"},
+        "cases": {
+          "type": "array",
+          "minItems": 3,
+          "items": {"$ref": "#/$defs/case"}
+        }
+      }
+    }
+  }
+}

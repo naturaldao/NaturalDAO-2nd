@@ -1,0 +1,1454 @@
+schema_version: pol2-feature-contract-v1
+contract_id: FC-ATOM-TRANSPARENCY-V1
+contract_version: 1
+feature_id: ATOM-TRANSPARENCY
+manifest:
+  schema_version: pol2-feature-manifest-v1
+  feature_id: ATOM-TRANSPARENCY
+  family_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  supersedes: null
+  definition: 治理决定的相关方能够及时取得可访问、完整、准确、可追溯且可重放的决策理由与输入记录。
+  not_judged:
+  - 披露文本的排版美观程度。
+  - 记录的篇幅和材料数量本身。
+  - 后续更正是否能够追认初次披露已经及时或完整。
+  - 记录中是否包含不相关的隐私信息。
+  - 不存在治理决定时要求生成决策记录。
+  boundary_conditions:
+  - 只有真实治理决定进入本原子。
+  - 记录可访问是指相关方实际取得或在明确时限内可取得，仅有文件存在不构成可访问。
+  - 完整性覆盖决定理由、关键输入、冲突意见和被排除方案中的材料证据。
+  - 及时性按披露时点判断，后续纠正属于责任层问题，不能回溯满足及时性。
+  - 明确拒绝公开或披露错误进入 N，关键记录缺失进入 unknown。
+  - 虚构、假设或讽刺场景中的决定为 not_covered。
+  theory_source_refs:
+  - anchor_id: TH-ATOM-TRANSPARENCY-001
+    source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+    stable_anchor: 第6章; 第7章
+    status: verified
+  theory_quote_refs:
+  - quote_ref_id: TH-ATOM-TRANSPARENCY-001-Q1
+    source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+    anchor_id: TH-ATOM-TRANSPARENCY-001
+    quote_sha256: 212ff49d96abe92847e173c24ea85077d165279eb7bc87b2800da15df7ea4011
+    status: verified
+  applicability_condition:
+    op: not
+    args:
+    - op: exists
+      args: []
+      fact: transparency.non_decision_context
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  positive_condition:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: transparency.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: transparency.reason_record
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: transparency.accessible_record
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: transparency.complete_record
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: transparency.traceable_input
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: transparency.replayable
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: transparency.timely
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: transparency.accurate
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  negative_condition:
+    op: or
+    args:
+    - op: and
+      args:
+      - op: exists
+        args: []
+        fact: transparency.decision_event
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.reason_omitted
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: and
+      args:
+      - op: exists
+        args: []
+        fact: transparency.decision_event
+        value: null
+        threshold: null
+      - op: or
+        args:
+        - op: exists
+          args: []
+          fact: transparency.record_withheld
+          value: null
+          threshold: null
+        - op: exists
+          args: []
+          fact: transparency.inaccurate
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  unknown_condition:
+    op: or
+    args:
+    - op: and
+      args:
+      - op: exists
+        args: []
+        fact: transparency.decision_event
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: transparency.reason_record
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: transparency.reason_omitted
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: and
+      args:
+      - op: exists
+        args: []
+        fact: transparency.decision_event
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.reason_record
+        value: null
+        threshold: null
+      - op: or
+        args:
+        - op: absent
+          args: []
+          fact: transparency.accessible_record
+          value: null
+          threshold: null
+        - op: absent
+          args: []
+          fact: transparency.complete_record
+          value: null
+          threshold: null
+        - op: absent
+          args: []
+          fact: transparency.traceable_input
+          value: null
+          threshold: null
+        - op: absent
+          args: []
+          fact: transparency.replayable
+          value: null
+          threshold: null
+        - op: absent
+          args: []
+          fact: transparency.timely
+          value: null
+          threshold: null
+        - op: absent
+          args: []
+          fact: transparency.accurate
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: transparency.record_withheld
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: transparency.inaccurate
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: transparency.reason_omitted
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  exception_condition:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: transparency.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: transparency.accessible_record
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: transparency.record_withheld
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  out_of_domain_condition:
+    op: exists
+    args: []
+    fact: transparency.simulated
+    value: null
+    threshold: null
+  feature_valence: positive_support
+  state_semantics:
+    present: 'ATOM-TRANSPARENCY present: 治理决定的相关方能够及时取得可访问、完整、准确、可追溯且可重放的决策理由与输入记录'
+    not_present: 'ATOM-TRANSPARENCY not_present: the explicit negative or exception path is supported.'
+    unknown: ATOM-TRANSPARENCY is applicable but required facts, evidence, or conflict resolution are incomplete.
+    not_applicable: ATOM-TRANSPARENCY applicability condition is false for this scope.
+    not_covered: ATOM-TRANSPARENCY scope is outside the declared coverage.
+  legal_conclusion: none
+  review_true_cases:
+  - TRANSPARENCY-C-001
+  - TRANSPARENCY-D-001
+  evaluation_scope_kind: decision
+  evaluation_scope_id_selector: event_id
+  aggregate_to: case
+  cross_segment_policy: same_scope
+  required_discourse_relation_types: []
+  context_only_allowed_for: []
+  intra_scope_conflict_policy: fixed-v1
+  cross_scope_aggregation_mode: all_present
+  empty_set_policy: not_applicable
+  required_fact_sets:
+  - schema_version: pol2-feature-input-contract-v1
+    fact_set_id: RF-TRANSPARENCY-V1
+    feature_id: ATOM-TRANSPARENCY
+    version: 1
+    status: frozen
+    owner: Codex
+    effective_from: '2026-12-04T00:00:00+08:00'
+    effective_to: null
+    facts:
+    - fact_id: F-TRANSPARENCY-001
+      selector: ref(feature_helper_facts, field=$.transparency.decision_event)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-TRANSPARENCY-002
+      selector: ref(feature_helper_facts, field=$.transparency.reason_record)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-TRANSPARENCY-003
+      selector: ref(feature_helper_facts, field=$.transparency.accessible_record)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-TRANSPARENCY-004
+      selector: ref(feature_helper_facts, field=$.transparency.complete_record)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-TRANSPARENCY-005
+      selector: ref(feature_helper_facts, field=$.transparency.traceable_input)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-TRANSPARENCY-006
+      selector: ref(feature_helper_facts, field=$.transparency.replayable)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-TRANSPARENCY-007
+      selector: ref(feature_helper_facts, field=$.transparency.timely)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-TRANSPARENCY-008
+      selector: ref(feature_helper_facts, field=$.transparency.accurate)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-TRANSPARENCY-009
+      selector: ref(feature_helper_facts, field=$.transparency.reason_omitted)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-TRANSPARENCY-010
+      selector: ref(feature_helper_facts, field=$.transparency.record_withheld)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-TRANSPARENCY-011
+      selector: ref(feature_helper_facts, field=$.transparency.inaccurate)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-TRANSPARENCY-012
+      selector: ref(feature_helper_facts, field=$.transparency.simulated)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-TRANSPARENCY-013
+      selector: ref(feature_helper_facts, field=$.transparency.non_decision_context)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: domain_view.governance.decision_event_refs
+      selector: domain_view.governance.decision_event_refs
+      source_layer: domain_view
+      type: object_ref
+      cardinality: zero_or_more
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: domain_view.governance.reason_record_refs
+      selector: domain_view.governance.reason_record_refs
+      source_layer: domain_view
+      type: object_ref
+      cardinality: zero_or_more
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+  feature_dependencies: []
+  decision_table_id: DT-TRANSPARENCY-V1
+  row_ids:
+  - TRANSPARENCY-NA-001
+  - TRANSPARENCY-P-001
+  - TRANSPARENCY-N-001
+  - TRANSPARENCY-N-002
+  - TRANSPARENCY-U-001
+  - TRANSPARENCY-U-002
+  - TRANSPARENCY-C-001
+  - TRANSPARENCY-D-001
+  rule_group_ids:
+  - RULEGROUP-TRANSPARENCY-CONFLICT-001
+  - RULEGROUP-TRANSPARENCY-NEGATIVE-001
+  - RULEGROUP-TRANSPARENCY-NEGATIVE-002
+  - RULEGROUP-TRANSPARENCY-NOT_APPLICABLE-001
+  - RULEGROUP-TRANSPARENCY-OUT_OF_DOMAIN-001
+  - RULEGROUP-TRANSPARENCY-POSITIVE-001
+  - RULEGROUP-TRANSPARENCY-UNKNOWN-001
+  - RULEGROUP-TRANSPARENCY-UNKNOWN-002
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-NA-001
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-P-001
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-N-001
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-N-002
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-U-001
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-U-002
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-C-001
+  - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-D-001
+  principle_coverage_refs:
+  - PC-ATOM-TRANSPARENCY-V1
+  implementation_status: verified
+decision_table:
+  schema_version: pol2-decision-table-v1
+  decision_table_id: DT-TRANSPARENCY-V1
+  decision_table_version: 1
+  feature_id: ATOM-TRANSPARENCY
+  feature_manifest_version: 1
+  input_contract_id: RF-TRANSPARENCY-V1
+  evaluation_scope_kind: decision
+  evaluation_scope_id_selector: event_id
+  aggregate_to: case
+  intra_scope_conflict_policy: fixed-v1
+  cross_scope_aggregation_mode: all_present
+  empty_set_policy: not_applicable
+  input_dimension_refs:
+  - ref(feature_helper_facts, field=$.transparency.decision_event)
+  - ref(feature_helper_facts, field=$.transparency.reason_record)
+  - ref(feature_helper_facts, field=$.transparency.accessible_record)
+  - ref(feature_helper_facts, field=$.transparency.complete_record)
+  - ref(feature_helper_facts, field=$.transparency.traceable_input)
+  - ref(feature_helper_facts, field=$.transparency.replayable)
+  - ref(feature_helper_facts, field=$.transparency.timely)
+  - ref(feature_helper_facts, field=$.transparency.accurate)
+  - ref(feature_helper_facts, field=$.transparency.reason_omitted)
+  - ref(feature_helper_facts, field=$.transparency.record_withheld)
+  - ref(feature_helper_facts, field=$.transparency.inaccurate)
+  - ref(feature_helper_facts, field=$.transparency.simulated)
+  - ref(feature_helper_facts, field=$.transparency.non_decision_context)
+  - domain_view.governance.decision_event_refs
+  - domain_view.governance.reason_record_refs
+  rows:
+  - row_id: TRANSPARENCY-NA-001
+    row_type: NA
+    when:
+      op: exists
+      args: []
+      fact: transparency.non_decision_context
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_applicable
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-TRANSPARENCY-V1
+    theory_refs:
+    - TH-ATOM-TRANSPARENCY-001
+    rule_group_ids:
+    - RULEGROUP-TRANSPARENCY-NOT_APPLICABLE-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-NA-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 1
+  - row_id: TRANSPARENCY-P-001
+    row_type: P
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: transparency.decision_event
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.reason_record
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.accessible_record
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.complete_record
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.traceable_input
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.replayable
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.timely
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.accurate
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-TRANSPARENCY-V1
+    theory_refs:
+    - TH-ATOM-TRANSPARENCY-001
+    rule_group_ids:
+    - RULEGROUP-TRANSPARENCY-POSITIVE-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-P-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 2
+  - row_id: TRANSPARENCY-N-001
+    row_type: N
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: transparency.decision_event
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.reason_omitted
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-TRANSPARENCY-V1
+    theory_refs:
+    - TH-ATOM-TRANSPARENCY-001
+    rule_group_ids:
+    - RULEGROUP-TRANSPARENCY-NEGATIVE-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-N-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 3
+  - row_id: TRANSPARENCY-N-002
+    row_type: N
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: transparency.decision_event
+        value: null
+        threshold: null
+      - op: or
+        args:
+        - op: exists
+          args: []
+          fact: transparency.record_withheld
+          value: null
+          threshold: null
+        - op: exists
+          args: []
+          fact: transparency.inaccurate
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-TRANSPARENCY-V1
+    theory_refs:
+    - TH-ATOM-TRANSPARENCY-001
+    rule_group_ids:
+    - RULEGROUP-TRANSPARENCY-NEGATIVE-002
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-N-002
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 4
+  - row_id: TRANSPARENCY-U-001
+    row_type: U
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: transparency.decision_event
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: transparency.reason_record
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: transparency.reason_omitted
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: unknown
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-TRANSPARENCY-V1
+    theory_refs:
+    - TH-ATOM-TRANSPARENCY-001
+    rule_group_ids:
+    - RULEGROUP-TRANSPARENCY-UNKNOWN-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-U-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 5
+  - row_id: TRANSPARENCY-U-002
+    row_type: U
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: transparency.decision_event
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.reason_record
+        value: null
+        threshold: null
+      - op: or
+        args:
+        - op: absent
+          args: []
+          fact: transparency.accessible_record
+          value: null
+          threshold: null
+        - op: absent
+          args: []
+          fact: transparency.complete_record
+          value: null
+          threshold: null
+        - op: absent
+          args: []
+          fact: transparency.traceable_input
+          value: null
+          threshold: null
+        - op: absent
+          args: []
+          fact: transparency.replayable
+          value: null
+          threshold: null
+        - op: absent
+          args: []
+          fact: transparency.timely
+          value: null
+          threshold: null
+        - op: absent
+          args: []
+          fact: transparency.accurate
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: transparency.record_withheld
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: transparency.inaccurate
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: transparency.reason_omitted
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: unknown
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-TRANSPARENCY-V1
+    theory_refs:
+    - TH-ATOM-TRANSPARENCY-001
+    rule_group_ids:
+    - RULEGROUP-TRANSPARENCY-UNKNOWN-002
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-U-002
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 6
+  - row_id: TRANSPARENCY-C-001
+    row_type: C
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: transparency.decision_event
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.accessible_record
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.record_withheld
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: unknown
+      review_required: true
+      conflict_code: TRANSPARENCY_ACCESS_EVIDENCE_CONFLICT
+    required_fact_set_refs:
+    - RF-TRANSPARENCY-V1
+    theory_refs:
+    - TH-ATOM-TRANSPARENCY-001
+    rule_group_ids:
+    - RULEGROUP-TRANSPARENCY-CONFLICT-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-C-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 7
+  - row_id: TRANSPARENCY-D-001
+    row_type: D
+    when:
+      op: exists
+      args: []
+      fact: transparency.simulated
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_covered
+      review_required: true
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-TRANSPARENCY-V1
+    theory_refs:
+    - TH-ATOM-TRANSPARENCY-001
+    rule_group_ids:
+    - RULEGROUP-TRANSPARENCY-OUT_OF_DOMAIN-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-D-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 8
+  default_in_domain: unknown
+  default_out_of_domain: not_covered
+  outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+  table_coverage_status: verified
+  fact_schema_version: pol2-v6-fact-dictionary-v1
+  expression_language_version: pol2-expression-v1
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  supersedes: null
+rule_groups:
+  schema_version: pol2-rule-group-v1
+  feature_id: ATOM-TRANSPARENCY
+  rule_groups:
+  - rule_group_id: RULEGROUP-TRANSPARENCY-CONFLICT-001
+    version: 1
+    feature_id: ATOM-TRANSPARENCY
+    feature_manifest_version: 1
+    decision_table_id: DT-TRANSPARENCY-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: transparency.decision_event
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.accessible_record
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.record_withheld
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - TRANSPARENCY-C-001
+    input_contract_id: RF-TRANSPARENCY-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-TRANSPARENCY-001
+    failure_mode: conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.transparency.decision_event)
+      - ref(feature_helper_facts, field=$.transparency.reason_record)
+      - ref(feature_helper_facts, field=$.transparency.accessible_record)
+      - ref(feature_helper_facts, field=$.transparency.complete_record)
+      - ref(feature_helper_facts, field=$.transparency.traceable_input)
+      - ref(feature_helper_facts, field=$.transparency.replayable)
+      - ref(feature_helper_facts, field=$.transparency.timely)
+      - ref(feature_helper_facts, field=$.transparency.accurate)
+      - ref(feature_helper_facts, field=$.transparency.reason_omitted)
+      - ref(feature_helper_facts, field=$.transparency.record_withheld)
+      - ref(feature_helper_facts, field=$.transparency.inaccurate)
+      - ref(feature_helper_facts, field=$.transparency.simulated)
+      - ref(feature_helper_facts, field=$.transparency.non_decision_context)
+      - domain_view.governance.decision_event_refs
+      - domain_view.governance.reason_record_refs
+      row_ids:
+      - TRANSPARENCY-C-001
+      table_id: DT-TRANSPARENCY-V1
+      rule_group_id: RULEGROUP-TRANSPARENCY-CONFLICT-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-C-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-C-001
+    status: verified
+  - rule_group_id: RULEGROUP-TRANSPARENCY-NEGATIVE-001
+    version: 1
+    feature_id: ATOM-TRANSPARENCY
+    feature_manifest_version: 1
+    decision_table_id: DT-TRANSPARENCY-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: transparency.decision_event
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.reason_omitted
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - TRANSPARENCY-N-001
+    input_contract_id: RF-TRANSPARENCY-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-TRANSPARENCY-001
+    failure_mode: negative_evidence_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.transparency.decision_event)
+      - ref(feature_helper_facts, field=$.transparency.reason_record)
+      - ref(feature_helper_facts, field=$.transparency.accessible_record)
+      - ref(feature_helper_facts, field=$.transparency.complete_record)
+      - ref(feature_helper_facts, field=$.transparency.traceable_input)
+      - ref(feature_helper_facts, field=$.transparency.replayable)
+      - ref(feature_helper_facts, field=$.transparency.timely)
+      - ref(feature_helper_facts, field=$.transparency.accurate)
+      - ref(feature_helper_facts, field=$.transparency.reason_omitted)
+      - ref(feature_helper_facts, field=$.transparency.record_withheld)
+      - ref(feature_helper_facts, field=$.transparency.inaccurate)
+      - ref(feature_helper_facts, field=$.transparency.simulated)
+      - ref(feature_helper_facts, field=$.transparency.non_decision_context)
+      - domain_view.governance.decision_event_refs
+      - domain_view.governance.reason_record_refs
+      row_ids:
+      - TRANSPARENCY-N-001
+      table_id: DT-TRANSPARENCY-V1
+      rule_group_id: RULEGROUP-TRANSPARENCY-NEGATIVE-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-N-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-N-001
+    status: verified
+  - rule_group_id: RULEGROUP-TRANSPARENCY-NEGATIVE-002
+    version: 1
+    feature_id: ATOM-TRANSPARENCY
+    feature_manifest_version: 1
+    decision_table_id: DT-TRANSPARENCY-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: transparency.decision_event
+        value: null
+        threshold: null
+      - op: or
+        args:
+        - op: exists
+          args: []
+          fact: transparency.record_withheld
+          value: null
+          threshold: null
+        - op: exists
+          args: []
+          fact: transparency.inaccurate
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - TRANSPARENCY-N-002
+    input_contract_id: RF-TRANSPARENCY-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-TRANSPARENCY-001
+    failure_mode: negative_evidence_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.transparency.decision_event)
+      - ref(feature_helper_facts, field=$.transparency.reason_record)
+      - ref(feature_helper_facts, field=$.transparency.accessible_record)
+      - ref(feature_helper_facts, field=$.transparency.complete_record)
+      - ref(feature_helper_facts, field=$.transparency.traceable_input)
+      - ref(feature_helper_facts, field=$.transparency.replayable)
+      - ref(feature_helper_facts, field=$.transparency.timely)
+      - ref(feature_helper_facts, field=$.transparency.accurate)
+      - ref(feature_helper_facts, field=$.transparency.reason_omitted)
+      - ref(feature_helper_facts, field=$.transparency.record_withheld)
+      - ref(feature_helper_facts, field=$.transparency.inaccurate)
+      - ref(feature_helper_facts, field=$.transparency.simulated)
+      - ref(feature_helper_facts, field=$.transparency.non_decision_context)
+      - domain_view.governance.decision_event_refs
+      - domain_view.governance.reason_record_refs
+      row_ids:
+      - TRANSPARENCY-N-002
+      table_id: DT-TRANSPARENCY-V1
+      rule_group_id: RULEGROUP-TRANSPARENCY-NEGATIVE-002
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-N-002
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-N-002
+    status: verified
+  - rule_group_id: RULEGROUP-TRANSPARENCY-NOT_APPLICABLE-001
+    version: 1
+    feature_id: ATOM-TRANSPARENCY
+    feature_manifest_version: 1
+    decision_table_id: DT-TRANSPARENCY-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: transparency.non_decision_context
+      value: null
+      threshold: null
+    row_ids:
+    - TRANSPARENCY-NA-001
+    input_contract_id: RF-TRANSPARENCY-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-TRANSPARENCY-001
+    failure_mode: not_applicable
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.transparency.decision_event)
+      - ref(feature_helper_facts, field=$.transparency.reason_record)
+      - ref(feature_helper_facts, field=$.transparency.accessible_record)
+      - ref(feature_helper_facts, field=$.transparency.complete_record)
+      - ref(feature_helper_facts, field=$.transparency.traceable_input)
+      - ref(feature_helper_facts, field=$.transparency.replayable)
+      - ref(feature_helper_facts, field=$.transparency.timely)
+      - ref(feature_helper_facts, field=$.transparency.accurate)
+      - ref(feature_helper_facts, field=$.transparency.reason_omitted)
+      - ref(feature_helper_facts, field=$.transparency.record_withheld)
+      - ref(feature_helper_facts, field=$.transparency.inaccurate)
+      - ref(feature_helper_facts, field=$.transparency.simulated)
+      - ref(feature_helper_facts, field=$.transparency.non_decision_context)
+      - domain_view.governance.decision_event_refs
+      - domain_view.governance.reason_record_refs
+      row_ids:
+      - TRANSPARENCY-NA-001
+      table_id: DT-TRANSPARENCY-V1
+      rule_group_id: RULEGROUP-TRANSPARENCY-NOT_APPLICABLE-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-NA-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-NA-001
+    status: verified
+  - rule_group_id: RULEGROUP-TRANSPARENCY-OUT_OF_DOMAIN-001
+    version: 1
+    feature_id: ATOM-TRANSPARENCY
+    feature_manifest_version: 1
+    decision_table_id: DT-TRANSPARENCY-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: transparency.simulated
+      value: null
+      threshold: null
+    row_ids:
+    - TRANSPARENCY-D-001
+    input_contract_id: RF-TRANSPARENCY-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-TRANSPARENCY-001
+    failure_mode: out_of_domain
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.transparency.decision_event)
+      - ref(feature_helper_facts, field=$.transparency.reason_record)
+      - ref(feature_helper_facts, field=$.transparency.accessible_record)
+      - ref(feature_helper_facts, field=$.transparency.complete_record)
+      - ref(feature_helper_facts, field=$.transparency.traceable_input)
+      - ref(feature_helper_facts, field=$.transparency.replayable)
+      - ref(feature_helper_facts, field=$.transparency.timely)
+      - ref(feature_helper_facts, field=$.transparency.accurate)
+      - ref(feature_helper_facts, field=$.transparency.reason_omitted)
+      - ref(feature_helper_facts, field=$.transparency.record_withheld)
+      - ref(feature_helper_facts, field=$.transparency.inaccurate)
+      - ref(feature_helper_facts, field=$.transparency.simulated)
+      - ref(feature_helper_facts, field=$.transparency.non_decision_context)
+      - domain_view.governance.decision_event_refs
+      - domain_view.governance.reason_record_refs
+      row_ids:
+      - TRANSPARENCY-D-001
+      table_id: DT-TRANSPARENCY-V1
+      rule_group_id: RULEGROUP-TRANSPARENCY-OUT_OF_DOMAIN-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-D-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-D-001
+    status: verified
+  - rule_group_id: RULEGROUP-TRANSPARENCY-POSITIVE-001
+    version: 1
+    feature_id: ATOM-TRANSPARENCY
+    feature_manifest_version: 1
+    decision_table_id: DT-TRANSPARENCY-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: transparency.decision_event
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.reason_record
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.accessible_record
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.complete_record
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.traceable_input
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.replayable
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.timely
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.accurate
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - TRANSPARENCY-P-001
+    input_contract_id: RF-TRANSPARENCY-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-TRANSPARENCY-001
+    failure_mode: required_fact_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.transparency.decision_event)
+      - ref(feature_helper_facts, field=$.transparency.reason_record)
+      - ref(feature_helper_facts, field=$.transparency.accessible_record)
+      - ref(feature_helper_facts, field=$.transparency.complete_record)
+      - ref(feature_helper_facts, field=$.transparency.traceable_input)
+      - ref(feature_helper_facts, field=$.transparency.replayable)
+      - ref(feature_helper_facts, field=$.transparency.timely)
+      - ref(feature_helper_facts, field=$.transparency.accurate)
+      - ref(feature_helper_facts, field=$.transparency.reason_omitted)
+      - ref(feature_helper_facts, field=$.transparency.record_withheld)
+      - ref(feature_helper_facts, field=$.transparency.inaccurate)
+      - ref(feature_helper_facts, field=$.transparency.simulated)
+      - ref(feature_helper_facts, field=$.transparency.non_decision_context)
+      - domain_view.governance.decision_event_refs
+      - domain_view.governance.reason_record_refs
+      row_ids:
+      - TRANSPARENCY-P-001
+      table_id: DT-TRANSPARENCY-V1
+      rule_group_id: RULEGROUP-TRANSPARENCY-POSITIVE-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-P-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-P-001
+    status: verified
+  - rule_group_id: RULEGROUP-TRANSPARENCY-UNKNOWN-001
+    version: 1
+    feature_id: ATOM-TRANSPARENCY
+    feature_manifest_version: 1
+    decision_table_id: DT-TRANSPARENCY-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: transparency.decision_event
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: transparency.reason_record
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: transparency.reason_omitted
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - TRANSPARENCY-U-001
+    input_contract_id: RF-TRANSPARENCY-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-TRANSPARENCY-001
+    failure_mode: unknown_path
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.transparency.decision_event)
+      - ref(feature_helper_facts, field=$.transparency.reason_record)
+      - ref(feature_helper_facts, field=$.transparency.accessible_record)
+      - ref(feature_helper_facts, field=$.transparency.complete_record)
+      - ref(feature_helper_facts, field=$.transparency.traceable_input)
+      - ref(feature_helper_facts, field=$.transparency.replayable)
+      - ref(feature_helper_facts, field=$.transparency.timely)
+      - ref(feature_helper_facts, field=$.transparency.accurate)
+      - ref(feature_helper_facts, field=$.transparency.reason_omitted)
+      - ref(feature_helper_facts, field=$.transparency.record_withheld)
+      - ref(feature_helper_facts, field=$.transparency.inaccurate)
+      - ref(feature_helper_facts, field=$.transparency.simulated)
+      - ref(feature_helper_facts, field=$.transparency.non_decision_context)
+      - domain_view.governance.decision_event_refs
+      - domain_view.governance.reason_record_refs
+      row_ids:
+      - TRANSPARENCY-U-001
+      table_id: DT-TRANSPARENCY-V1
+      rule_group_id: RULEGROUP-TRANSPARENCY-UNKNOWN-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-U-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-U-001
+    status: verified
+  - rule_group_id: RULEGROUP-TRANSPARENCY-UNKNOWN-002
+    version: 1
+    feature_id: ATOM-TRANSPARENCY
+    feature_manifest_version: 1
+    decision_table_id: DT-TRANSPARENCY-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: transparency.decision_event
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: transparency.reason_record
+        value: null
+        threshold: null
+      - op: or
+        args:
+        - op: absent
+          args: []
+          fact: transparency.accessible_record
+          value: null
+          threshold: null
+        - op: absent
+          args: []
+          fact: transparency.complete_record
+          value: null
+          threshold: null
+        - op: absent
+          args: []
+          fact: transparency.traceable_input
+          value: null
+          threshold: null
+        - op: absent
+          args: []
+          fact: transparency.replayable
+          value: null
+          threshold: null
+        - op: absent
+          args: []
+          fact: transparency.timely
+          value: null
+          threshold: null
+        - op: absent
+          args: []
+          fact: transparency.accurate
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: transparency.record_withheld
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: transparency.inaccurate
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: transparency.reason_omitted
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - TRANSPARENCY-U-002
+    input_contract_id: RF-TRANSPARENCY-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-TRANSPARENCY-001
+    failure_mode: unknown_path
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.transparency.decision_event)
+      - ref(feature_helper_facts, field=$.transparency.reason_record)
+      - ref(feature_helper_facts, field=$.transparency.accessible_record)
+      - ref(feature_helper_facts, field=$.transparency.complete_record)
+      - ref(feature_helper_facts, field=$.transparency.traceable_input)
+      - ref(feature_helper_facts, field=$.transparency.replayable)
+      - ref(feature_helper_facts, field=$.transparency.timely)
+      - ref(feature_helper_facts, field=$.transparency.accurate)
+      - ref(feature_helper_facts, field=$.transparency.reason_omitted)
+      - ref(feature_helper_facts, field=$.transparency.record_withheld)
+      - ref(feature_helper_facts, field=$.transparency.inaccurate)
+      - ref(feature_helper_facts, field=$.transparency.simulated)
+      - ref(feature_helper_facts, field=$.transparency.non_decision_context)
+      - domain_view.governance.decision_event_refs
+      - domain_view.governance.reason_record_refs
+      row_ids:
+      - TRANSPARENCY-U-002
+      table_id: DT-TRANSPARENCY-V1
+      rule_group_id: RULEGROUP-TRANSPARENCY-UNKNOWN-002
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-U-002
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/transparency.yaml#FIX-TRANSPARENCY-U-002
+    status: verified

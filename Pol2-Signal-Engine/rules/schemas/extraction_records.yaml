@@ -1,0 +1,37 @@
+type: jsonl
+common_required:
+  - record_id
+  - source_id
+  - source_span
+  - normative_type
+  - relation_dimensions
+  - agent_run_id
+  - context_id
+  - model_version
+  - prompt_sha256
+  - source_snapshot_sha256
+  - input_sha256
+  - output_sha256
+pass1_codex:
+  required: [pass, candidate_feature_ids, proposed_disposition, rationale]
+pass2_blind:
+  required: [pass, proposed_feature_signature, proposed_disposition, rationale]
+  forbidden_inputs: [pass1_codex, theory_unit_matrix, feature_matrix, rule_test_matrix, adjudication, candidate_feature_ids, expected]
+adjudication:
+  required:
+    - adjudication_id
+    - pass1_record_ids
+    - pass2_record_ids
+    - agreement
+    - difference_type
+    - resolver_kind
+    - resolution
+    - round
+    - final_disposition
+    - resolver_agent_run_id
+    - resolver_context_id
+    - round1_diff_ref
+    - round2_evidence_ref
+    - status
+    - adjudication_sha256
+  status_enum: [resolved, hold, human_escalated]

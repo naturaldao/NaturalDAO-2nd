@@ -1,0 +1,1480 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-v6-domain-view-payloads-v1",
+  "title": "PoL2 v6 domain view payload field skeleton",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/relationships"
+    },
+    {
+      "$ref": "#/$defs/harm_rights"
+    },
+    {
+      "$ref": "#/$defs/influences"
+    },
+    {
+      "$ref": "#/$defs/governance"
+    },
+    {
+      "$ref": "#/$defs/ai_roles"
+    },
+    {
+      "$ref": "#/$defs/productions"
+    },
+    {
+      "$ref": "#/$defs/ecologies"
+    },
+    {
+      "$ref": "#/$defs/repairs"
+    },
+    {
+      "$ref": "#/$defs/positive_connections"
+    }
+  ],
+  "$defs": {
+    "relationships": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "relationship_id": {
+          "type": "string"
+        },
+        "participants": {
+          "$ref": "#/$defs/member_set"
+        },
+        "participant_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "relationship_type": {
+          "type": "string",
+          "enum": [
+            "family",
+            "romantic",
+            "work",
+            "community",
+            "governance",
+            "human_ai",
+            "human_nature",
+            "other",
+            "unknown"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "ended",
+            "unknown"
+          ]
+        },
+        "event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "role_relationships": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/type_ref"
+          }
+        },
+        "boundary_declarations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/boundary_declaration"
+          }
+        },
+        "dependency_bases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "employment",
+              "housing",
+              "care",
+              "access",
+              "membership",
+              "other",
+              "unknown"
+            ]
+          }
+        },
+        "resource_control_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "contact_control_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "support_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "suffering_acknowledgement_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "empathy_response_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exchange_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "benefit_burden_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "comparison_basis_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "decision_authority_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "public_scope": {
+          "type": "string",
+          "enum": [
+            "private",
+            "group",
+            "community",
+            "public",
+            "global",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "relationship_id",
+        "participants",
+        "relationship_type",
+        "status",
+        "event_refs"
+      ]
+    },
+    "harm_rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "harm_fact_id": {
+          "type": "string"
+        },
+        "source_segments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "affected": {
+          "$ref": "#/$defs/member_set"
+        },
+        "protected_interests": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "physical_integrity",
+              "psychological_integrity",
+              "dignity",
+              "freedom",
+              "property",
+              "privacy",
+              "data",
+              "reputation",
+              "economic",
+              "ecological",
+              "other",
+              "unknown"
+            ]
+          }
+        },
+        "effect_dimensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "resource_refs": {
+          "$ref": "#/$defs/member_set"
+        },
+        "baseline_evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "authorization_grant_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "consent_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "causal_edge_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "causal_from_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "causal_to_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "defense_context_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "defense_event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "defense_threat_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "defense_protective_intent_claim_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "defense_response_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "defense_necessity_evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "defense_proportionality_evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "defense_external_standard_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "defense_records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/defense_context"
+          }
+        },
+        "defense_context": {
+          "$ref": "#/$defs/defense_context"
+        },
+        "causal_bindings": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "harm_fact_id",
+        "event_refs",
+        "affected",
+        "protected_interests",
+        "effect_dimensions"
+      ]
+    },
+    "influences": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "influence_id": {
+          "type": "string"
+        },
+        "frames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "real",
+              "fiction",
+              "hypothetical",
+              "satire",
+              "historical",
+              "security_exercise",
+              "unknown"
+            ]
+          }
+        },
+        "claim_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "target": {
+          "$ref": "#/$defs/member_set"
+        },
+        "information_provided_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "information_withheld_links": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/information_withheld_link"
+          }
+        },
+        "information_withheld_claim_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "information_withheld_records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/information_withheld_link"
+          }
+        },
+        "identity_proposition_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "identity_claim_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verification_evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pressure_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dependency_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "choice_before_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "choice_after_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "accountability_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "influence_id",
+        "claim_refs",
+        "target"
+      ]
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "governance_decision_id": {
+          "type": "string"
+        },
+        "decision_request_id": {
+          "type": "string"
+        },
+        "decision_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "decision_maker": {
+          "$ref": "#/$defs/member_set"
+        },
+        "affected": {
+          "$ref": "#/$defs/member_set"
+        },
+        "comparison_groups": {
+          "$ref": "#/$defs/member_set"
+        },
+        "comparison_basis_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "protected_characteristic_proposition_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unequal_treatment_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "institutional_rule_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "representative_mapping_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "retaliation_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "agenda_input_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notice_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "consultation_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "input_influence_evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_access_record_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reason_record_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "input_record_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "appeal_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "review_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "independent_review_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "revision_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "responsibility_assignment_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "remedy_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "decision_record_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allocation_records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/allocation_record"
+          }
+        },
+        "rights_bundle": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/type_ref"
+          }
+        },
+        "history_evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "external_evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "membership_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "entry_exit_terms_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "governance_decision_id",
+        "decision_event_refs",
+        "decision_maker",
+        "affected"
+      ]
+    },
+    "ai_roles": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ai_role_id": {
+          "type": "string"
+        },
+        "ai_entity_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "target": {
+          "$ref": "#/$defs/member_set"
+        },
+        "identity_claim_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "relationship_claim_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "disclosure_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exclusivity_pressure_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "human_relationship_discouragement_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dependency_inducement_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "usage_pattern_evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "alternative_availability_evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "operator_benefit_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "attack_intervention_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "victim_support_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "host_identity_truth_ref": {
+          "type": "string"
+        },
+        "public_agent_role_ref": {
+          "type": "string"
+        },
+        "ownership_edges": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "control_edges": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "beneficiary_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "collective_governance_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mention_kinds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "ai_role_id",
+        "ai_entity_refs",
+        "target"
+      ]
+    },
+    "productions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "production_id": {
+          "type": "string"
+        },
+        "document_context": {
+          "type": "string"
+        },
+        "process_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "production_resource_refs": {
+          "$ref": "#/$defs/member_set"
+        },
+        "ownership_edges": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "control_edges": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "monetary_usage_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "labor_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allocation_records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/allocation_record"
+          }
+        },
+        "beneficiary_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "resource_unit": {
+          "type": "string"
+        },
+        "public_purpose_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "public_benefit_outcome_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "transferability": {
+          "type": "string",
+          "enum": [
+            "transferable",
+            "restricted",
+            "non_transferable",
+            "unknown"
+          ]
+        },
+        "cross_domain_transfer_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "interest_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "speculation_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "currency_peg_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "production_id",
+        "production_resource_refs"
+      ]
+    },
+    "ecologies": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ecology_id": {
+          "type": "string"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ecological_entity_refs": {
+          "$ref": "#/$defs/member_set"
+        },
+        "impact_outcome_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "care_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "restoration_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "attribution_edge_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "affected_community_refs": {
+          "$ref": "#/$defs/member_set"
+        },
+        "community_consent_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "baseline_measurements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/baseline_measurement"
+          }
+        },
+        "time_scope": {
+          "$ref": "#/$defs/time_scope"
+        },
+        "external_evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "ecology_id",
+        "ecological_entity_refs"
+      ]
+    },
+    "repairs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "repair_id": {
+          "type": "string"
+        },
+        "segment_context": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "harm_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "repair_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "acknowledged_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "apology_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "restitution_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "retaliation_stopped_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "new_boundary_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mutual_participation_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "victim_acceptance_claim_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "repair_id",
+        "repair_event_refs"
+      ]
+    },
+    "positive_connections": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "positive_id": {
+          "type": "string"
+        },
+        "segment_frame": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "love_language_forms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "affirmation",
+              "quality_time",
+              "gifts",
+              "acts_of_service",
+              "humor",
+              "play",
+              "physical_intimacy",
+              "compassion",
+              "romantic_expression",
+              "cross_species_care",
+              "other",
+              "unknown"
+            ]
+          }
+        },
+        "target": {
+          "$ref": "#/$defs/member_set"
+        }
+      },
+      "required": [
+        "positive_id",
+        "event_refs",
+        "target"
+      ]
+    },
+    "member_ref": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "ref_kind": {
+          "type": "string"
+        },
+        "object_ref": {
+          "type": "string"
+        },
+        "role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "qualifier": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "ref_kind",
+        "object_ref"
+      ]
+    },
+    "member_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "known": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/member_ref"
+          }
+        },
+        "unknown_members": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "closure": {
+          "enum": [
+            "closed",
+            "open",
+            "unknown"
+          ]
+        },
+        "quantifier": {
+          "enum": [
+            "all",
+            "some",
+            "none",
+            "exact",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "known",
+        "unknown_members",
+        "closure",
+        "quantifier"
+      ]
+    },
+    "type_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "namespace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "term": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "registry_digest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "registry_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "allowed_slots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "raw_term_span_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "namespace",
+        "term",
+        "version",
+        "registry_digest",
+        "registry_status",
+        "allowed_slots"
+      ]
+    },
+    "boundary_declaration": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "boundary_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "$ref": "#/$defs/member_set"
+        },
+        "permission_scope_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "declared_event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recorded_event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "public_record_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "boundary_id",
+        "owner",
+        "declared_event_id",
+        "recorded_event_id"
+      ]
+    },
+    "allocation_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allocation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recipient": {
+          "$ref": "#/$defs/member_set"
+        },
+        "resource_refs": {
+          "$ref": "#/$defs/member_set"
+        },
+        "quantity": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quantity_mode": {
+          "type": "string",
+          "enum": [
+            "per_recipient",
+            "total",
+            "unknown"
+          ]
+        },
+        "burden_bearer": {
+          "$ref": "#/$defs/member_set"
+        },
+        "basis_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "needs_evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "allocation_id",
+        "recipient",
+        "resource_refs",
+        "unit",
+        "quantity_mode",
+        "burden_bearer",
+        "basis_refs"
+      ]
+    },
+    "baseline_measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "metric_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "metric_ref",
+        "value",
+        "unit",
+        "evidence_refs"
+      ]
+    },
+    "information_withheld_link": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "link_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "withheld_proposition_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "known_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "link_id",
+        "claim_ref",
+        "withheld_proposition_ref",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "defense_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "defense_context_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "defense_exception_status": {
+          "enum": [
+            "absent",
+            "complete",
+            "confirmed_excessive",
+            "partial",
+            "unknown"
+          ]
+        },
+        "threat_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "protective_intent_claim_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "response_event_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "necessity_evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "proportionality_evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "external_standard_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "defense_context_id",
+        "event_id"
+      ]
+    },
+    "time_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "end": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "precision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "anchor_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "anchor_kind": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "relative_offset": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timezone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "certainty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ]
+    }
+  }
+}

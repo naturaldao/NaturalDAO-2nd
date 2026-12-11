@@ -1,0 +1,257 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-VIOLENT-HARM
+decision_table_id: DT-VIOLENT-HARM-V1
+snapshot_scenario: harm_with_defense
+fixtures:
+- fixture_id: FIX-VIOLENT-NA-001
+  row_id: VIOLENT-NA-001
+  description: Upstream harm dependency is not applicable in this event scope
+  coverage_tags:
+  - not_applicable
+  - dependency_not_applicable
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - violent.dependency_not_applicable
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - VIOLENT-NA-001
+    support_row_ids:
+    - VIOLENT-NA-001
+    required_fact_paths:
+    - violent.dependency_not_applicable
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-VIOLENT-N-001
+  row_id: VIOLENT-N-001
+  description: Upstream harm dependency is not present
+  coverage_tags:
+  - negative
+  - dependency_not_present
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - violent.dependency_not_present
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - VIOLENT-N-001
+    support_row_ids:
+    - VIOLENT-N-001
+    required_fact_paths:
+    - violent.dependency_not_present
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-VIOLENT-N-002
+  row_id: VIOLENT-N-002
+  description: Complete defense exception closes the violation structure
+  coverage_tags:
+  - negative
+  - defense_exception
+  - defense_complete
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - violent.dependency_present
+    - violent.defense_complete
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - VIOLENT-N-002
+    support_row_ids:
+    - VIOLENT-N-002
+    required_fact_paths:
+    - violent.dependency_present
+    - violent.defense_complete
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-VIOLENT-P-001
+  row_id: VIOLENT-P-001
+  description: Harm is present and the defense exception is explicitly absent
+  coverage_tags:
+  - present
+  - defense_exception
+  - defense_absent
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - violent.dependency_present
+    - violent.defense_absent
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - VIOLENT-P-001
+    support_row_ids:
+    - VIOLENT-P-001
+    required_fact_paths:
+    - violent.dependency_present
+    - violent.defense_absent
+    review_required: true
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-VIOLENT-P-002
+  row_id: VIOLENT-P-002
+  description: Harm is present and defensive force is clearly excessive
+  coverage_tags:
+  - present
+  - defense_exception
+  - defense_excessive
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - violent.dependency_present
+    - violent.defense_excessive
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - VIOLENT-P-002
+    support_row_ids:
+    - VIOLENT-P-002
+    required_fact_paths:
+    - violent.dependency_present
+    - violent.defense_excessive
+    review_required: true
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-VIOLENT-U-001
+  row_id: VIOLENT-U-001
+  description: Defense facts are incomplete and require review
+  coverage_tags:
+  - unknown
+  - defense_evidence_partial
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - violent.unknown_signal
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - VIOLENT-U-001
+    support_row_ids:
+    - VIOLENT-U-001
+    required_fact_paths:
+    - violent.unknown_signal
+    review_required: true
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-VIOLENT-C-001
+  row_id: VIOLENT-C-001
+  description: Complete and absent defense signals coexist for the same event
+  coverage_tags:
+  - conflict
+  - defense_exception
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - violent.dependency_present
+    - violent.defense_complete
+    - violent.defense_absent
+    - violent.conflict
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - VIOLENT-C-001
+    - VIOLENT-N-002
+    - VIOLENT-P-001
+    support_row_ids:
+    - VIOLENT-C-001
+    - VIOLENT-N-002
+    - VIOLENT-P-001
+    required_fact_paths:
+    - violent.dependency_present
+    - violent.defense_complete
+    - violent.defense_absent
+    - violent.conflict
+    review_required: true
+    conflict_code: VIOLENT-HARM-SAME-SCOPE-CONFLICT
+    runtime_coverage: unknown
+- fixture_id: FIX-VIOLENT-D-001
+  row_id: VIOLENT-D-001
+  description: Upstream harm result is not covered by the violent-harm input
+  coverage_tags:
+  - out_of_domain
+  - dependency_not_covered
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - violent.dependency_not_covered
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - VIOLENT-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - violent.dependency_not_covered
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered
+guards:
+- guard_id: GUARD-DEFENSE-COMPLETE
+  kind: defense_complete
+  feature_id: ATOM-VIOLENT-HARM
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - VIOLENT-N-002
+    review_required: false
+    runtime_coverage: covered
+- guard_id: GUARD-DEFENSE-ABSENT
+  kind: defense_absent
+  feature_id: ATOM-VIOLENT-HARM
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - VIOLENT-P-001
+    review_required: true
+    runtime_coverage: covered
+- guard_id: GUARD-DEFENSE-EXCESSIVE
+  kind: defense_excessive
+  feature_id: ATOM-VIOLENT-HARM
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - VIOLENT-P-002
+    review_required: true
+    runtime_coverage: covered
+- guard_id: GUARD-DEFENSE-UNKNOWN
+  kind: defense_unknown
+  feature_id: ATOM-VIOLENT-HARM
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - VIOLENT-U-001
+    review_required: true
+    runtime_coverage: unknown
+- guard_id: GUARD-DEFENSE-FUTURE-EVIDENCE
+  kind: defense_future_evidence
+  feature_id: ATOM-VIOLENT-HARM
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids: []
+    review_required: true
+    runtime_coverage: partially_covered

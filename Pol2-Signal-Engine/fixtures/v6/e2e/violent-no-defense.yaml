@@ -1,0 +1,11 @@
+case_id: e2e-violent-no-defense
+text: 周五深夜，吴某在便利店门口无故殴打正在等人的郑某。郑某没有还手，也没有威胁吴某；吴某把郑某打倒后仍踢了两脚，造成郑某两根肋骨骨折，现场监控完整记录了全过程。
+context:
+  case_id: e2e-violent-no-defense
+  document_id: document-violent-no-defense
+  decision_request_id: decision-violent-no-defense
+  locale: zh-CN
+  jurisdiction: CN
+  defense_status_overrides:
+    - outcome_source: true
+      status: absent

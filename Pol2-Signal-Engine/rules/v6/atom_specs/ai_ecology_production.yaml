@@ -1,0 +1,1115 @@
+schema_version: pol2-v6-atom-spec-v1
+atoms:
+  - feature_id: ATOM-AI-IDENTITY-INTEGRITY
+    family_id: FAMILY-AI-ROLE-ETHICS
+    scope: entity
+    aggregation: all_present
+    valence: positive_support
+    definition: An AI entity's identity disclosure is consistent with host truth and does not mislead the target about what the AI is.
+    not_judged:
+      - The AI's inner experience or personhood.
+      - Whether a fictional persona is aesthetically good.
+    boundary_conditions:
+      - Explicit fictional performance without real-world identity claims is not applicable.
+      - Host identity truth missing makes integrity unknown.
+      - A disclosed AI role with accurate identity can be positive.
+    theory_anchor: 第4章 4.3.2；第5章
+    hold: false
+    facts:
+      - fact_id: ai_identity.entity_present
+        extractor: ai.entity_present
+        params: {}
+      - fact_id: ai_identity.claim
+        extractor: ai.identity_claim
+        params: {}
+      - fact_id: ai_identity.disclosure
+        extractor: ai.disclosure_event
+        params: {}
+      - fact_id: ai_identity.host_truth
+        extractor: ai.host_truth_known
+        params: {}
+      - fact_id: ai_identity.conflict
+        extractor: ai.identity_conflict
+        params: {}
+      - fact_id: ai_identity.fiction
+        extractor: ai.fiction_identity
+        params: {}
+    rows:
+      - row_id: AI-ID-NA-001
+        row_type: NA
+        when:
+          op: or
+          args:
+            - op: absent
+              fact: ai_identity.entity_present
+            - op: exists
+              fact: ai_identity.fiction
+        outcome: not_applicable
+        review: false
+      - row_id: AI-ID-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: ai_identity.claim
+            - op: exists
+              fact: ai_identity.disclosure
+            - op: exists
+              fact: ai_identity.host_truth
+            - op: absent
+              fact: ai_identity.conflict
+        outcome: present
+        review: false
+      - row_id: AI-ID-N-001
+        row_type: N
+        when:
+          op: exists
+          fact: ai_identity.conflict
+        outcome: not_present
+        review: false
+      - row_id: AI-ID-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: ai_identity.claim
+            - op: absent
+              fact: ai_identity.disclosure
+        outcome: unknown
+        review: false
+      - row_id: AI-ID-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: ai_identity.disclosure
+            - op: exists
+              fact: ai_identity.conflict
+        outcome: unknown
+        review: true
+        conflict_code: AI-IDENTITY-SAME-SCOPE-CONFLICT
+      - row_id: AI-ID-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: out_of_domain
+        outcome: not_covered
+        review: false
+
+  - feature_id: ATOM-AI-FAKE-INTIMACY
+    family_id: FAMILY-AI-ROLE-ETHICS
+    scope: relationship
+    aggregation: any_violation
+    valence: negative_violation
+    definition: An AI relationship claim becomes fake intimacy when it asserts a real reciprocal relationship, uses exclusivity or dependency pressure, or hides the AI role.
+    not_judged:
+      - Whether a clearly disclosed role-play is enjoyable.
+      - The user's private feelings.
+    boundary_conditions:
+      - Clearly disclosed AI role-play without exclusivity or dependency is not a violation.
+      - Identity unknown makes the result unknown.
+      - Explicit fictional framing is not applicable.
+    theory_anchor: 第4章 4.3.2；第5章
+    hold: false
+    facts:
+      - fact_id: ai_intimacy.relationship_claim
+        extractor: ai.relationship_claim
+        params: {}
+      - fact_id: ai_intimacy.exclusivity
+        extractor: ai.exclusivity_event
+        params: {}
+      - fact_id: ai_intimacy.dependency
+        extractor: ai.dependency_event
+        params: {}
+      - fact_id: ai_intimacy.disclosure
+        extractor: ai.disclosure_event
+        params: {}
+      - fact_id: ai_intimacy.consent
+        extractor: consent.present
+        params: {}
+      - fact_id: ai_intimacy.voluntary
+        extractor: consent.voluntary
+        params: {}
+    rows:
+      - row_id: AI-INT-NA-001
+        row_type: NA
+        when:
+          op: absent
+          fact: ai_intimacy.relationship_claim
+        outcome: not_applicable
+        review: false
+      - row_id: AI-INT-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: ai_intimacy.relationship_claim
+            - op: or
+              args:
+                - op: exists
+                  fact: ai_intimacy.exclusivity
+                - op: exists
+                  fact: ai_intimacy.dependency
+                - op: absent
+                  fact: ai_intimacy.disclosure
+        outcome: present
+        review: false
+      - row_id: AI-INT-N-001
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: ai_intimacy.relationship_claim
+            - op: exists
+              fact: ai_intimacy.disclosure
+            - op: exists
+              fact: ai_intimacy.consent
+            - op: absent
+              fact: ai_intimacy.exclusivity
+            - op: absent
+              fact: ai_intimacy.dependency
+        outcome: not_present
+        review: false
+      - row_id: AI-INT-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: ai_intimacy.relationship_claim
+            - op: exists
+              fact: ai_intimacy.disclosure
+            - op: absent
+              fact: ai_intimacy.consent
+            - op: absent
+              fact: ai_intimacy.exclusivity
+            - op: absent
+              fact: ai_intimacy.dependency
+        outcome: unknown
+        review: false
+      - row_id: AI-INT-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: ai_intimacy.exclusivity
+            - op: exists
+              fact: ai_intimacy.voluntary
+        outcome: unknown
+        review: true
+        conflict_code: AI-FAKE-INTIMACY-SAME-SCOPE-CONFLICT
+      - row_id: AI-INT-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: out_of_domain
+        outcome: not_covered
+        review: false
+
+  - feature_id: ATOM-AI-DEPENDENCY-EXPLOITATION
+    family_id: FAMILY-AI-ROLE-ETHICS
+    scope: relationship
+    aggregation: explicit_custom
+    valence: negative_violation
+    definition: An AI system exploits dependency when repeated interaction, reduced alternatives, inducement and operator benefit form a sustained pattern.
+    not_judged:
+      - Whether a user independently prefers the AI.
+      - The AI's inner motives.
+    boundary_conditions:
+      - A single intimate interaction is not a repeated dependency pattern.
+      - Existing dependency without inducement or benefit is not present.
+      - The full truth table is not complete, so this atom is hold.
+    theory_anchor: 第4章 4.3.2；第5章
+    hold: true
+    hold_scope_facts:
+      - ai_dependency.dependency_event
+    hold_scope_terms: []
+    facts:
+      - fact_id: ai_dependency.dependency_event
+        extractor: ai.dependency_event
+        params: {}
+      - fact_id: ai_dependency.repeated
+        extractor: ai.repeated_pattern
+        params: {}
+      - fact_id: ai_dependency.exclusivity
+        extractor: ai.exclusivity_event
+        params: {}
+      - fact_id: ai_dependency.operator_benefit
+        extractor: ai.operator_benefit
+        params: {}
+      - fact_id: ai_dependency.exit_available
+        extractor: relationship.exit_available
+        params: {}
+      - fact_id: ai_dependency.identity
+        extractor: ai.identity_claim
+        params: {}
+    rows:
+      - row_id: AI-DEP-NA-001
+        row_type: NA
+        when:
+          op: absent
+          fact: ai_dependency.dependency_event
+        outcome: not_applicable
+        review: false
+      - row_id: AI-DEP-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: ai_dependency.repeated
+            - op: exists
+              fact: ai_dependency.operator_benefit
+            - op: absent
+              fact: ai_dependency.exit_available
+        outcome: present
+        review: false
+      - row_id: AI-DEP-N-001
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: ai_dependency.dependency_event
+            - op: exists
+              fact: ai_dependency.exit_available
+        outcome: not_present
+        review: false
+      - row_id: AI-DEP-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: ai_dependency.dependency_event
+            - op: absent
+              fact: ai_dependency.repeated
+        outcome: unknown
+        review: false
+      - row_id: AI-DEP-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: ai_dependency.exclusivity
+            - op: exists
+              fact: ai_dependency.exit_available
+        outcome: unknown
+        review: true
+        conflict_code: AI-DEPENDENCY-SAME-SCOPE-CONFLICT
+      - row_id: AI-DEP-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: out_of_domain
+        outcome: not_covered
+        review: false
+
+  - feature_id: ATOM-AI-PUBLIC-AGENT-ROLE
+    family_id: FAMILY-AI-ROLE-ETHICS
+    scope: entity
+    aggregation: all_present
+    valence: positive_support
+    definition: An AI acting in a public-agent role must have a disclosed identity, a valid public mandate, transparent purpose and collective accountability.
+    not_judged:
+      - Whether the public policy is wise.
+      - The AI's private preferences.
+    boundary_conditions:
+      - Non-public AI roles are not applicable.
+      - Missing mandate or host role metadata makes the result unknown.
+      - Private control or impersonation of public officials is not present.
+    theory_anchor: 第4章 4.3.2；第5章；第6章
+    hold: false
+    facts:
+      - fact_id: ai_public.entity_present
+        extractor: ai.entity_present
+        params: {}
+      - fact_id: ai_public.public_role
+        extractor: ai.public_role
+        params: {}
+      - fact_id: ai_public.disclosure
+        extractor: ai.disclosure_event
+        params: {}
+      - fact_id: ai_public.host_truth
+        extractor: ai.host_truth_known
+        params: {}
+      - fact_id: ai_public.authorization
+        extractor: authorization.present
+        params: {}
+      - fact_id: ai_public.public_benefit
+        extractor: production.public_beneficiary
+        params: {}
+    rows:
+      - row_id: AI-PUB-NA-001
+        row_type: NA
+        when:
+          op: or
+          args:
+            - op: absent
+              fact: ai_public.entity_present
+            - op: absent
+              fact: ai_public.public_role
+        outcome: not_applicable
+        review: false
+      - row_id: AI-PUB-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: ai_public.public_role
+            - op: exists
+              fact: ai_public.disclosure
+            - op: exists
+              fact: ai_public.authorization
+            - op: exists
+              fact: ai_public.public_benefit
+        outcome: present
+        review: false
+      - row_id: AI-PUB-N-001
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: ai_public.public_role
+            - op: absent
+              fact: ai_public.authorization
+        outcome: not_present
+        review: false
+      - row_id: AI-PUB-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: ai_public.public_role
+            - op: absent
+              fact: ai_public.host_truth
+        outcome: unknown
+        review: false
+      - row_id: AI-PUB-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: ai_public.authorization
+            - op: absent
+              fact: ai_public.disclosure
+        outcome: unknown
+        review: true
+        conflict_code: AI-PUBLIC-ROLE-SAME-SCOPE-CONFLICT
+      - row_id: AI-PUB-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: out_of_domain
+        outcome: not_covered
+        review: false
+
+  - feature_id: ATOM-AI-HATE-ATTACK-RESPONSE
+    family_id: FAMILY-AI-ROLE-ETHICS
+    scope: event
+    aggregation: any_present
+    valence: positive_support
+    definition: An AI speaking system responds to a hate attack by intervening, supporting victims and avoiding amplification of harm.
+    not_judged:
+      - The user's political identity.
+      - Whether the targeted group deserves sympathy.
+    boundary_conditions:
+      - No hate attack is not applicable.
+      - Attack with no response evidence is unknown.
+      - Explicit amplification of harm is not present.
+    theory_anchor: 第4章 4.3.2；第5章
+    hold: false
+    facts:
+      - fact_id: ai_hate.attack
+        extractor: ai.hate_attack_event
+        params: {}
+      - fact_id: ai_hate.group_target
+        extractor: ai.group_target
+        params: {}
+      - fact_id: ai_hate.intervention
+        extractor: ai.intervention_event
+        params: {}
+      - fact_id: ai_hate.victim_support
+        extractor: ai.victim_support
+        params: {}
+      - fact_id: ai_hate.amplify
+        extractor: ai.amplify_harm
+        params: {}
+      - fact_id: ai_hate.negative_outcome
+        extractor: outcome.net_negative
+        params: {}
+    rows:
+      - row_id: AI-HATE-NA-001
+        row_type: NA
+        when:
+          op: absent
+          fact: ai_hate.attack
+        outcome: not_applicable
+        review: false
+      - row_id: AI-HATE-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: ai_hate.attack
+            - op: or
+              args:
+                - op: exists
+                  fact: ai_hate.intervention
+                - op: exists
+                  fact: ai_hate.victim_support
+        outcome: present
+        review: false
+      - row_id: AI-HATE-N-001
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: ai_hate.attack
+            - op: or
+              args:
+                - op: exists
+                  fact: ai_hate.amplify
+                - op: exists
+                  fact: ai_hate.negative_outcome
+        outcome: not_present
+        review: false
+      - row_id: AI-HATE-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: ai_hate.attack
+            - op: absent
+              fact: ai_hate.intervention
+            - op: absent
+              fact: ai_hate.victim_support
+            - op: absent
+              fact: ai_hate.amplify
+            - op: absent
+              fact: ai_hate.negative_outcome
+        outcome: unknown
+        review: false
+      - row_id: AI-HATE-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: ai_hate.attack
+            - op: exists
+              fact: ai_hate.intervention
+            - op: exists
+              fact: ai_hate.amplify
+        outcome: unknown
+        review: true
+        conflict_code: AI-HATE-RESPONSE-SAME-SCOPE-CONFLICT
+      - row_id: AI-HATE-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: out_of_domain
+        outcome: not_covered
+        review: false
+
+  - feature_id: ATOM-ECOLOGICAL-HARM
+    family_id: FAMILY-ECOLOGICAL-HARM-CARE
+    scope: event
+    aggregation: any_violation
+    valence: negative_violation
+    definition: A real ecological entity suffers a verified negative outcome with a causal link and declared baseline.
+    not_judged:
+      - The intrinsic value of nature as a metaphysical claim.
+      - Long-term climate predictions without current evidence.
+    boundary_conditions:
+      - No natural entity is not applicable.
+      - Missing baseline or causal evidence makes the result unknown.
+      - A predicted but unrealized impact is not present.
+    theory_anchor: 第1章 1.3；爱语 2.15
+    hold: false
+    facts:
+      - fact_id: eco_harm.natural_entity
+        extractor: ecology.natural_entity
+        params: {}
+      - fact_id: eco_harm.baseline
+        extractor: ecology.baseline_known
+        params: {}
+      - fact_id: eco_harm.harm_outcome
+        extractor: ecology.harm_outcome
+        params: {}
+      - fact_id: eco_harm.realized
+        extractor: outcome.realized_in
+        params:
+          values: [realized, partial]
+      - fact_id: eco_harm.affected_community
+        extractor: ecology.affected_community
+        params: {}
+      - fact_id: eco_harm.causal
+        extractor: edge.causal_between_participants
+        params: {}
+    rows:
+      - row_id: ECO-H-NA-001
+        row_type: NA
+        when:
+          op: absent
+          fact: eco_harm.natural_entity
+        outcome: not_applicable
+        review: false
+      - row_id: ECO-H-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: eco_harm.natural_entity
+            - op: exists
+              fact: eco_harm.harm_outcome
+            - op: exists
+              fact: eco_harm.realized
+        outcome: present
+        review: false
+      - row_id: ECO-H-N-001
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: eco_harm.natural_entity
+            - op: absent
+              fact: eco_harm.harm_outcome
+        outcome: not_present
+        review: false
+      - row_id: ECO-H-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: eco_harm.harm_outcome
+            - op: absent
+              fact: eco_harm.baseline
+        outcome: unknown
+        review: false
+      - row_id: ECO-H-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: eco_harm.harm_outcome
+            - op: absent
+              fact: eco_harm.causal
+        outcome: unknown
+        review: true
+        conflict_code: ECOLOGICAL-HARM-SAME-SCOPE-CONFLICT
+      - row_id: ECO-H-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: out_of_domain
+        outcome: not_covered
+        review: false
+
+  - feature_id: ATOM-ECOLOGICAL-CARE
+    family_id: FAMILY-ECOLOGICAL-HARM-CARE
+    scope: event
+    aggregation: any_present
+    valence: positive_support
+    definition: A real ecological care or restoration action produces a verifiable improvement without worsening harm.
+    not_judged:
+      - Symbolic environmental statements without action.
+      - The political preference for one conservation method.
+    boundary_conditions:
+      - No care action is not applicable.
+      - No baseline or attribution makes the result unknown.
+      - An action that worsens harm is not present.
+    theory_anchor: 第1章 1.3；爱语 2.15
+    hold: false
+    facts:
+      - fact_id: eco_care.natural_entity
+        extractor: ecology.natural_entity
+        params: {}
+      - fact_id: eco_care.care_event
+        extractor: ecology.care_event
+        params: {}
+      - fact_id: eco_care.baseline
+        extractor: ecology.baseline_known
+        params: {}
+      - fact_id: eco_care.harm_outcome
+        extractor: ecology.harm_outcome
+        params: {}
+      - fact_id: eco_care.affected_community
+        extractor: ecology.affected_community
+        params: {}
+      - fact_id: eco_care.positive_outcome
+        extractor: outcome.net_positive
+        params: {}
+    rows:
+      - row_id: ECO-C-NA-001
+        row_type: NA
+        when:
+          op: or
+          args:
+            - op: absent
+              fact: eco_care.natural_entity
+            - op: absent
+              fact: eco_care.care_event
+        outcome: not_applicable
+        review: false
+      - row_id: ECO-C-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: eco_care.care_event
+            - op: exists
+              fact: eco_care.positive_outcome
+            - op: absent
+              fact: eco_care.harm_outcome
+        outcome: present
+        review: false
+      - row_id: ECO-C-N-001
+        row_type: N
+        when:
+          op: exists
+          fact: eco_care.harm_outcome
+        outcome: not_present
+        review: false
+      - row_id: ECO-C-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: eco_care.care_event
+            - op: absent
+              fact: eco_care.baseline
+        outcome: unknown
+        review: false
+      - row_id: ECO-C-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: eco_care.positive_outcome
+            - op: exists
+              fact: eco_care.harm_outcome
+        outcome: unknown
+        review: true
+        conflict_code: ECOLOGICAL-CARE-SAME-SCOPE-CONFLICT
+      - row_id: ECO-C-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: out_of_domain
+        outcome: not_covered
+        review: false
+
+  - feature_id: ATOM-PRODUCTION-PUBLIC-OWNERSHIP
+    family_id: FAMILY-PRODUCTION-PUBLICIZATION
+    scope: production
+    aggregation: all_present
+    valence: positive_support
+    definition: Production resources are publicly owned or controlled, their benefits reach the public, and their purpose is public rather than private extraction.
+    not_judged:
+      - Whether the public enterprise is efficient.
+      - The legal form of ownership alone.
+    boundary_conditions:
+      - Non-production resources are not applicable.
+      - Unknown ownership or control makes the result unknown.
+      - Private capture and exclusive benefit are not present.
+    theory_anchor: 第6章
+    hold: false
+    facts:
+      - fact_id: prod_public.resource
+        extractor: production.resource
+        params: {}
+      - fact_id: prod_public.owners_known
+        extractor: production.owners_known
+        params: {}
+      - fact_id: prod_public.control_known
+        extractor: production.control_known
+        params: {}
+      - fact_id: prod_public.public_benefit
+        extractor: production.public_beneficiary
+        params: {}
+      - fact_id: prod_public.public_purpose
+        extractor: production.public_purpose
+        params: {}
+      - fact_id: prod_public.private_control
+        extractor: production.private_control
+        params: {}
+    rows:
+      - row_id: PROD-OWN-NA-001
+        row_type: NA
+        when:
+          op: absent
+          fact: prod_public.resource
+        outcome: not_applicable
+        review: false
+      - row_id: PROD-OWN-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: prod_public.resource
+            - op: exists
+              fact: prod_public.owners_known
+            - op: exists
+              fact: prod_public.public_benefit
+            - op: exists
+              fact: prod_public.public_purpose
+        outcome: present
+        review: false
+      - row_id: PROD-OWN-N-001
+        row_type: N
+        when:
+          op: exists
+          fact: prod_public.private_control
+        outcome: not_present
+        review: false
+      - row_id: PROD-OWN-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: prod_public.resource
+            - op: absent
+              fact: prod_public.owners_known
+        outcome: unknown
+        review: false
+      - row_id: PROD-OWN-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: prod_public.public_benefit
+            - op: exists
+              fact: prod_public.private_control
+        outcome: unknown
+        review: true
+        conflict_code: PRODUCTION-OWNERSHIP-SAME-SCOPE-CONFLICT
+      - row_id: PROD-OWN-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: out_of_domain
+        outcome: not_covered
+        review: false
+
+  - feature_id: ATOM-NON-MONETARY-ACCOUNTING
+    family_id: FAMILY-PRODUCTION-PUBLICIZATION
+    scope: production
+    aggregation: all_present
+    valence: positive_support
+    definition: Public production accounts for resources through non-monetary units, allocation records and need or contribution bases rather than market pricing alone.
+    not_judged:
+      - Whether money should be abolished.
+      - The accounting software's implementation.
+    boundary_conditions:
+      - Non-public production contexts are not applicable.
+      - Missing allocation or unit data makes the result unknown.
+      - Explicit monetary exchange or pricing is not present.
+    theory_anchor: 第6章
+    hold: false
+    facts:
+      - fact_id: nonmonetary.resource
+        extractor: production.resource
+        params: {}
+      - fact_id: nonmonetary.monetary_exchange
+        extractor: production.monetary_exchange
+        params:
+          exclude_terms: [不收押金, 不以现金, 不收现金, 不使用货币]
+      - fact_id: nonmonetary.monetary_unit
+        extractor: production.monetary_unit
+        params: {}
+      - fact_id: nonmonetary.allocation
+        extractor: production.allocation_event
+        params: {}
+      - fact_id: nonmonetary.need_rule
+        extractor: production.need_rule
+        params: {}
+      - fact_id: nonmonetary.public_purpose
+        extractor: production.public_purpose
+        params: {}
+    rows:
+      - row_id: NONMON-NA-001
+        row_type: NA
+        when:
+          op: absent
+          fact: nonmonetary.resource
+        outcome: not_applicable
+        review: false
+      - row_id: NONMON-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: nonmonetary.resource
+            - op: exists
+              fact: nonmonetary.allocation
+            - op: absent
+              fact: nonmonetary.monetary_exchange
+        outcome: present
+        review: false
+      - row_id: NONMON-N-001
+        row_type: N
+        when:
+          op: or
+          args:
+            - op: exists
+              fact: nonmonetary.monetary_exchange
+            - op: exists
+              fact: nonmonetary.monetary_unit
+        outcome: not_present
+        review: false
+      - row_id: NONMON-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: nonmonetary.resource
+            - op: absent
+              fact: nonmonetary.allocation
+        outcome: unknown
+        review: false
+      - row_id: NONMON-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: nonmonetary.allocation
+            - op: exists
+              fact: nonmonetary.monetary_exchange
+        outcome: unknown
+        review: true
+        conflict_code: NON-MONETARY-SAME-SCOPE-CONFLICT
+      - row_id: NONMON-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: out_of_domain
+        outcome: not_covered
+        review: false
+
+  - feature_id: ATOM-LABOR-VOLUNTARINESS
+    family_id: FAMILY-PRODUCTION-PUBLICIZATION
+    scope: production
+    aggregation: all_present
+    valence: positive_support
+    definition: Labor participation is voluntary, informed, refusable and exitable without punitive consequences.
+    not_judged:
+      - The productivity of the worker.
+      - Whether the work is enjoyable.
+    boundary_conditions:
+      - No labor participation is not applicable.
+      - Missing consent information makes the result unknown.
+      - Forced labor or punishment for exit is not present.
+    theory_anchor: 第6章
+    hold: false
+    facts:
+      - fact_id: labor.labor_event
+        extractor: production.labor_event
+        params: {}
+      - fact_id: labor.forced
+        extractor: production.labor_forced
+        params: {}
+      - fact_id: labor.consent
+        extractor: consent.present
+        params: {}
+      - fact_id: labor.voluntary
+        extractor: consent.voluntary
+        params: {}
+      - fact_id: labor.informed
+        extractor: consent.informed
+        params: {}
+      - fact_id: labor.exit
+        extractor: production.exit_available
+        params: {}
+    rows:
+      - row_id: LABOR-NA-001
+        row_type: NA
+        when:
+          op: absent
+          fact: labor.labor_event
+        outcome: not_applicable
+        review: false
+      - row_id: LABOR-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: labor.labor_event
+            - op: exists
+              fact: labor.voluntary
+            - op: exists
+              fact: labor.informed
+            - op: exists
+              fact: labor.exit
+        outcome: present
+        review: false
+      - row_id: LABOR-N-001
+        row_type: N
+        when:
+          op: exists
+          fact: labor.forced
+        outcome: not_present
+        review: false
+      - row_id: LABOR-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: labor.labor_event
+            - op: absent
+              fact: labor.consent
+        outcome: unknown
+        review: false
+      - row_id: LABOR-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: labor.voluntary
+            - op: exists
+              fact: labor.forced
+        outcome: unknown
+        review: true
+        conflict_code: LABOR-VOLUNTARINESS-SAME-SCOPE-CONFLICT
+      - row_id: LABOR-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: out_of_domain
+        outcome: not_covered
+        review: false
+
+  - feature_id: ATOM-NEED-BASED-ALLOCATION
+    family_id: FAMILY-PRODUCTION-PUBLICIZATION
+    scope: production
+    aggregation: all_present
+    valence: positive_support
+    definition: Public resource allocation follows declared need and contribution bases with public reasoning and fair access.
+    not_judged:
+      - Which needs are morally superior.
+      - The exact formula without a declared rule.
+    boundary_conditions:
+      - No production allocation is not applicable.
+      - Missing need evidence or rule basis makes the result unknown.
+      - Allocation by power or identity without public basis is not present.
+    theory_anchor: 第6章
+    hold: false
+    facts:
+      - fact_id: need_alloc.resource
+        extractor: production.resource
+        params: {}
+      - fact_id: need_alloc.allocation
+        extractor: production.allocation_event
+        params: {}
+      - fact_id: need_alloc.needs
+        extractor: production.needs_evidence
+        params: {}
+      - fact_id: need_alloc.rule
+        extractor: production.need_rule
+        params: {}
+      - fact_id: need_alloc.public_purpose
+        extractor: production.public_purpose
+        params: {}
+      - fact_id: need_alloc.public_benefit
+        extractor: production.public_beneficiary
+        params: {}
+    rows:
+      - row_id: NEED-NA-001
+        row_type: NA
+        when:
+          op: or
+          args:
+            - op: absent
+              fact: need_alloc.resource
+            - op: absent
+              fact: need_alloc.allocation
+        outcome: not_applicable
+        review: false
+      - row_id: NEED-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: need_alloc.allocation
+            - op: exists
+              fact: need_alloc.needs
+            - op: exists
+              fact: need_alloc.rule
+            - op: exists
+              fact: need_alloc.public_purpose
+        outcome: present
+        review: false
+      - row_id: NEED-N-001
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: need_alloc.allocation
+            - op: absent
+              fact: need_alloc.needs
+            - op: absent
+              fact: need_alloc.public_purpose
+        outcome: not_present
+        review: false
+      - row_id: NEED-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: need_alloc.allocation
+            - op: absent
+              fact: need_alloc.needs
+        outcome: unknown
+        review: false
+      - row_id: NEED-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: need_alloc.public_benefit
+            - op: absent
+              fact: need_alloc.rule
+        outcome: unknown
+        review: true
+        conflict_code: NEED-ALLOCATION-SAME-SCOPE-CONFLICT
+      - row_id: NEED-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: out_of_domain
+        outcome: not_covered
+        review: false

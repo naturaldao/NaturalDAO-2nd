@@ -1,0 +1,10 @@
+type: csv
+primary_key: [feature_a, feature_b, relation]
+fields:
+  feature_a: {required: true}
+  feature_b: {required: true}
+  relation: {required: true, enum: [overlap, opposite, refinement, exception]}
+  priority: {required: true}
+  resolution: {required: true}
+  test_refs: {required: true, type: json_array, nullable_when: {status: open}}
+  status: {required: true, enum: [open, resolved, hold, deprecated]}

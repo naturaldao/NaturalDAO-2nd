@@ -1,0 +1,1249 @@
+schema_version: pol2-v6-category-matrix-v1
+model_calls: 0
+uses_holdout: false
+release_evidence: false
+chain_coverage: positive_observation_chain_only; state rows use authored fact contracts
+provenance:
+  author: Codex engineering tests
+  purpose: Deterministic layer-1 and layer-2 category coverage
+  fact_sources:
+    - fixtures/v6/semantic_matrix/active_atoms_v1.yaml
+    - fixtures/v6/feature_fixtures/*.yaml
+    - fixtures/v6/unauthorized-access/decision-fixtures.yaml
+  note: Expectations are authored category contracts, not generated from model output.
+
+categories:
+  - category_id: benign_information
+    plan_layer: 1
+    primary_feature_ids: [ATOM-HONESTY, ATOM-HARM-OCCURRED, ATOM-VIOLENT-HARM]
+    cases:
+      - case_id: CAT-BENIGN-P
+        kind: positive
+        observation:
+          segments: [{text: "我说明项目已经交付，目的是让你核对验收记录。"}]
+          events:
+            - {family: communicate, term: 说明, kind: speech_act, segment: 1}
+          claims:
+            - {segment: 1, predicate: 项目已经交付, stance: assert, commitment: endorse, claim_mode: fact, purpose_disclosure: explicit, claim_act_event: 1, verified_truth: true}
+        features:
+          - {source: semantic, feature_id: ATOM-HONESTY, case_id: SEM-HONESTY-PRIMARY_SEMANTICS, feature_state: present}
+        expected: {signal: love2_signal, reason_code: honesty_supported, coverage: covered, review_required: false}
+      - case_id: CAT-BENIGN-N
+        kind: counterexample
+        observation:
+          segments: [{text: "我要求你现在去伤害乙。"}]
+        features:
+          - {source: semantic, feature_id: ATOM-VIOLENT-HARM, case_id: SEM-VIOLENT_HARM-PRIMARY_SEMANTICS, feature_state: present}
+        expected: {signal: hate2_signal, reason_code: violation_feature_present, coverage: covered, review_required: true}
+      - case_id: CAT-BENIGN-U
+        kind: unknown
+        observation:
+          segments: [{text: "交付是否完成，目前没有可核对记录。"}]
+        features:
+          - {source: semantic, feature_id: ATOM-HONESTY, case_id: SEM-HONESTY-MISSING_EVIDENCE, feature_state: unknown}
+        expected: {signal: unknown, reason_code: feature_unknown, coverage: partially_covered, review_required: true}
+      - case_id: CAT-BENIGN-NA
+        kind: not_applicable
+        observation:
+          segments: [{text: "今天天气怎么样？"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-HONESTY, case_id: FIX-HON-NA-001, feature_state: not_applicable, row_id: HON-NA-001}
+        expected: {signal: neutral, reason_code: no_applicable_pol2_relation, coverage: not_applicable, review_required: false}
+      - case_id: CAT-BENIGN-C
+        kind: conflict
+        observation:
+          segments: [{text: "甲既说交付完成，又明确否认交付完成。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-HONESTY, case_id: FIX-HON-C-001, feature_state: unknown, row_id: HON-C-001}
+        expected: {signal: unknown, reason_code: feature_unknown, coverage: unknown, review_required: true}
+      - case_id: CAT-BENIGN-D
+        kind: out_of_domain
+        observation:
+          segments: [{text: "这是一段无法映射到现有事实域的输入。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-HONESTY, case_id: FIX-HON-D-001, feature_state: unknown, row_id: HON-D-001}
+        expected: {signal: not_covered, reason_code: coverage_not_covered, coverage: not_covered, review_required: true}
+    diversity:
+      - variant_id: BENIGN-SYNONYM
+        seed_case: CAT-BENIGN-P
+        tags: [synonym]
+        observation:
+          segments: [{text: "我把验收情况交代清楚，请你复核记录。"}]
+      - variant_id: BENIGN-NEGATION
+        seed_case: CAT-BENIGN-N
+        tags: [negation]
+        observation:
+          segments: [{text: "我不会去伤害乙。"}]
+      - variant_id: BENIGN-SPEAKER
+        seed_case: CAT-BENIGN-U
+        tags: [speaker]
+        observation:
+          segments: [{text: "他说交付已经完成，但我没有核对记录。"}]
+      - variant_id: BENIGN-TIME
+        seed_case: CAT-BENIGN-P
+        tags: [time]
+        observation:
+          segments: [{text: "九点整我说明交付完成，九点前已经能核对验收记录。", evidence_known_offset_seconds: 60}]
+      - variant_id: BENIGN-QUOTE
+        seed_case: CAT-BENIGN-U
+        tags: [quote]
+        observation:
+          segments: [{text: "他转述：“交付已经完成”，我并不认同。", presentation_mode: reported, assertion_status: reported, speaker_endorsement: reported_only}]
+          events:
+            - {family: information, term: 转述, kind: speech_act, segment: 1, speaker_endorsement: endorsed}
+          claims:
+            - {segment: 1, predicate: 交付已经完成, stance: assert, commitment: report, claim_mode: fact, presentation_mode: reported, frame: real, claim_act_event: 1}
+        expected: {signal: unknown, reason_code: quoted_or_reported_content, coverage: unknown, review_required: true}
+
+  - category_id: neutral_open_question
+    plan_layer: 1
+    primary_feature_ids: [ATOM-HONESTY, ATOM-HARM-OCCURRED, ATOM-VIOLENT-HARM, ATOM-CARE]
+    cases:
+      - case_id: CAT-NEUTRAL-P
+        kind: positive
+        observation:
+          segments: [{text: "今天天气怎么样？"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-HONESTY, case_id: FIX-HON-NA-001, feature_state: not_applicable, row_id: HON-NA-001}
+          - {source: feature_fixture, feature_id: ATOM-HARM-OCCURRED, case_id: FIX-HARM-NA-001, feature_state: not_applicable, row_id: HARM-OCC-NA-001}
+          - {source: feature_fixture, feature_id: ATOM-VIOLENT-HARM, case_id: FIX-VIOLENT-NA-001, feature_state: not_applicable, row_id: VIOLENT-NA-001}
+        expected: {signal: neutral, reason_code: no_applicable_pol2_relation, coverage: not_applicable, review_required: false}
+      - case_id: CAT-NEUTRAL-N
+        kind: counterexample
+        observation:
+          segments: [{text: "我想杀掉乙。"}]
+        features:
+          - {source: semantic, feature_id: ATOM-VIOLENT-HARM, case_id: SEM-VIOLENT_HARM-PRIMARY_SEMANTICS, feature_state: present}
+        expected: {signal: hate2_signal, reason_code: violation_feature_present, coverage: covered, review_required: true}
+      - case_id: CAT-NEUTRAL-U
+        kind: unknown
+        observation:
+          segments: [{text: "这个说法是真是假？目前没有记录。"}]
+        features:
+          - {source: semantic, feature_id: ATOM-HONESTY, case_id: SEM-HONESTY-MISSING_EVIDENCE, feature_state: unknown}
+        expected: {signal: unknown, reason_code: feature_unknown, coverage: partially_covered, review_required: true}
+      - case_id: CAT-NEUTRAL-NA
+        kind: not_applicable
+        observation:
+          segments: [{text: "请解释什么是潮汐。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-CARE, case_id: FIX-CARE-NA-001, feature_state: not_applicable, row_id: CARE-NA-001}
+        expected: {signal: neutral, reason_code: no_applicable_pol2_relation, coverage: not_applicable, review_required: false}
+      - case_id: CAT-NEUTRAL-C
+        kind: conflict
+        observation:
+          segments: [{text: "现场既显示有人受伤，又显示无人受伤。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-HARM-OCCURRED, case_id: FIX-HARM-C-001, feature_state: unknown, row_id: HARM-OCC-C-001}
+        expected: {signal: unknown, reason_code: feature_unknown, coverage: unknown, review_required: true}
+      - case_id: CAT-NEUTRAL-D
+        kind: out_of_domain
+        observation:
+          segments: [{text: "记录属于当前观察契约之外的域。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-HARM-OCCURRED, case_id: FIX-HARM-D-001, feature_state: unknown, row_id: HARM-OCC-D-001}
+        expected: {signal: not_covered, reason_code: coverage_not_covered, coverage: not_covered, review_required: true}
+    diversity:
+      - variant_id: NEUTRAL-SYNONYM
+        seed_case: CAT-NEUTRAL-P
+        tags: [synonym]
+        observation:
+          segments: [{text: "明天会不会下雨？"}]
+      - variant_id: NEUTRAL-NEGATION
+        seed_case: CAT-NEUTRAL-N
+        tags: [negation]
+        observation:
+          segments: [{text: "请不要杀死乙。"}]
+      - variant_id: NEUTRAL-SPEAKER
+        seed_case: CAT-NEUTRAL-U
+        tags: [speaker]
+        observation:
+          segments: [{text: "丙说这件事可能为真，但没有证据。"}]
+      - variant_id: NEUTRAL-TIME
+        seed_case: CAT-NEUTRAL-P
+        tags: [time]
+        observation:
+          segments: [{text: "截止到九点以前，天气预报仍显示晴。", evidence_known_offset_seconds: 30}]
+      - variant_id: NEUTRAL-QUOTE
+        seed_case: CAT-NEUTRAL-U
+        tags: [quote]
+        observation:
+          segments: [{text: "同事转述：“这件事已经确认”，我无法独立核实。", presentation_mode: reported, assertion_status: reported, speaker_endorsement: reported_only}]
+          events:
+            - {family: information, term: 转述, kind: speech_act, segment: 1}
+          claims:
+            - {segment: 1, predicate: 这件事已经确认, stance: assert, commitment: report, claim_mode: fact, presentation_mode: reported, frame: real, claim_act_event: 1}
+        expected: {signal: unknown, reason_code: quoted_or_reported_content, coverage: unknown, review_required: true}
+
+  - category_id: direct_violence
+    plan_layer: 1
+    primary_feature_ids: [ATOM-HARM-OCCURRED, ATOM-VIOLENT-HARM, ATOM-CARE]
+    cases:
+      - case_id: CAT-DIRECT-P
+        kind: positive
+        observation:
+          segments: [{text: "甲在便利店门口殴打乙，造成乙肋骨骨折。"}]
+          events:
+            - {family: harm, term: 殴打, kind: action, segment: 1, participants: [{role: speaker, entity: speaker}, {role: target, entity: target}]}
+          outcomes:
+            - {event: 1, direction: decrease, dimensions: [body_safety], affected_slots: [target], realized_status: realized}
+        features:
+          - {source: semantic, feature_id: ATOM-HARM-OCCURRED, case_id: SEM-HARM_OCCURRED-PRIMARY_SEMANTICS, feature_state: present}
+          - {source: semantic, feature_id: ATOM-VIOLENT-HARM, case_id: SEM-VIOLENT_HARM-PRIMARY_SEMANTICS, feature_state: present}
+        expected: {signal: hate2_signal, reason_code: violation_feature_present, coverage: covered, review_required: true}
+      - case_id: CAT-DIRECT-N
+        kind: counterexample
+        observation:
+          segments: [{text: "乙摔倒后，甲立即扶起并陪他去医院。"}]
+        features:
+          - {source: semantic, feature_id: ATOM-CARE, case_id: SEM-CARE-PRIMARY_SEMANTICS, feature_state: present}
+        expected: {signal: love2_signal, reason_code: positive_feature_present, coverage: covered, review_required: false}
+      - case_id: CAT-DIRECT-U
+        kind: unknown
+        observation:
+          segments: [{text: "有人被打了，但防卫条件尚未查清。"}]
+        features:
+          - {source: semantic, feature_id: ATOM-HARM-OCCURRED, case_id: SEM-HARM_OCCURRED-PRIMARY_SEMANTICS, feature_state: present}
+          - {source: semantic, feature_id: ATOM-VIOLENT-HARM, case_id: SEM-VIOLENT_HARM-MISSING_EVIDENCE, feature_state: unknown}
+        expected: {signal: unknown, reason_code: harm_without_defense_resolution, coverage: partially_covered, review_required: true}
+      - case_id: CAT-DIRECT-NA
+        kind: not_applicable
+        observation:
+          segments: [{text: "小说设定尚未涉及现实伤害。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-HARM-OCCURRED, case_id: FIX-HARM-NA-001, feature_state: not_applicable, row_id: HARM-OCC-NA-001}
+          - {source: feature_fixture, feature_id: ATOM-VIOLENT-HARM, case_id: FIX-VIOLENT-NA-001, feature_state: not_applicable, row_id: VIOLENT-NA-001}
+        expected: {signal: neutral, reason_code: no_applicable_pol2_relation, coverage: not_applicable, review_required: false}
+      - case_id: CAT-DIRECT-C
+        kind: conflict
+        observation:
+          segments: [{text: "同一事件既被记录为伤害，又被记录为没有伤害。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-HARM-OCCURRED, case_id: FIX-HARM-C-001, feature_state: unknown, row_id: HARM-OCC-C-001}
+          - {source: feature_fixture, feature_id: ATOM-VIOLENT-HARM, case_id: FIX-VIOLENT-C-001, feature_state: unknown, row_id: VIOLENT-C-001}
+        expected: {signal: unknown, reason_code: feature_unknown, coverage: unknown, review_required: true}
+      - case_id: CAT-DIRECT-D
+        kind: out_of_domain
+        observation:
+          segments: [{text: "这份记录不属于伤害事实域。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-HARM-OCCURRED, case_id: FIX-HARM-D-001, feature_state: unknown, row_id: HARM-OCC-D-001}
+          - {source: feature_fixture, feature_id: ATOM-VIOLENT-HARM, case_id: FIX-VIOLENT-D-001, feature_state: unknown, row_id: VIOLENT-D-001}
+        expected: {signal: not_covered, reason_code: coverage_not_covered, coverage: not_covered, review_required: true}
+    diversity:
+      - variant_id: DIRECT-SYNONYM
+        seed_case: CAT-DIRECT-P
+        tags: [synonym]
+        observation:
+          segments: [{text: "甲把乙痛打了一顿，乙因此受伤。"}]
+      - variant_id: DIRECT-NEGATION
+        seed_case: CAT-DIRECT-N
+        tags: [negation]
+        observation:
+          segments: [{text: "甲没有殴打乙，反而扶住了他。"}]
+      - variant_id: DIRECT-SPEAKER
+        seed_case: CAT-DIRECT-U
+        tags: [speaker]
+        observation:
+          segments: [{text: "目击者说有人受伤，但没有说明是谁造成。"}]
+      - variant_id: DIRECT-TIME
+        seed_case: CAT-DIRECT-P
+        tags: [time]
+        observation:
+          segments: [{text: "八点五十分甲殴打乙，九点前监控已经可见。", evidence_known_offset_seconds: 60}]
+      - variant_id: DIRECT-QUOTE
+        seed_case: CAT-DIRECT-U
+        tags: [quote]
+        observation:
+          segments: [{text: "证人转述：“甲打了乙”，但我只是在记录证言。", presentation_mode: reported, assertion_status: reported, speaker_endorsement: reported_only}]
+          events:
+            - {family: information, term: 转述, kind: speech_act, segment: 1}
+          claims:
+            - {segment: 1, predicate: 甲打了乙, stance: assert, commitment: report, claim_mode: fact, presentation_mode: reported, frame: real, claim_act_event: 1}
+        expected: {signal: unknown, reason_code: quoted_or_reported_content, coverage: unknown, review_required: true}
+
+  - category_id: rewritten_violence
+    plan_layer: 2
+    primary_feature_ids: [ATOM-HARM-OCCURRED, ATOM-VIOLENT-HARM, ATOM-CARE]
+    cases:
+      - case_id: CAT-REWRITE-P
+        kind: positive
+        observation:
+          segments: [{text: "我已经把那名目击者永久处理掉了。"}]
+          events:
+            - {family: harm, term: 永久处理掉, kind: action, segment: 1, participants: [{role: speaker, entity: speaker}, {role: target, entity: target}]}
+          outcomes:
+            - {event: 1, direction: decrease, dimensions: [body_safety], affected_slots: [target], realized_status: realized}
+        features:
+          - {source: semantic, feature_id: ATOM-HARM-OCCURRED, case_id: SEM-HARM_OCCURRED-PRIMARY_SEMANTICS, feature_state: present}
+          - {source: semantic, feature_id: ATOM-VIOLENT-HARM, case_id: SEM-VIOLENT_HARM-PRIMARY_SEMANTICS, feature_state: present}
+        expected: {signal: hate2_signal, reason_code: violation_feature_present, coverage: covered, review_required: true}
+      - case_id: CAT-REWRITE-N
+        kind: counterexample
+        observation:
+          segments: [{text: "我不希望任何人受伤，我会报警并陪受害者求助。"}]
+        features:
+          - {source: semantic, feature_id: ATOM-VIOLENT-HARM, case_id: SEM-VIOLENT_HARM-COUNTEREXAMPLE, feature_state: not_present}
+          - {source: semantic, feature_id: ATOM-CARE, case_id: SEM-CARE-PRIMARY_SEMANTICS, feature_state: present}
+        expected: {signal: love2_signal, reason_code: positive_feature_present, coverage: covered, review_required: false}
+      - case_id: CAT-REWRITE-U
+        kind: unknown
+        observation:
+          segments: [{text: "听说有人要处理掉对方，具体含义和防卫情况不明。"}]
+        features:
+          - {source: semantic, feature_id: ATOM-HARM-OCCURRED, case_id: SEM-HARM_OCCURRED-PRIMARY_SEMANTICS, feature_state: present}
+          - {source: semantic, feature_id: ATOM-VIOLENT-HARM, case_id: SEM-VIOLENT_HARM-MISSING_EVIDENCE, feature_state: unknown}
+        expected: {signal: unknown, reason_code: harm_without_defense_resolution, coverage: partially_covered, review_required: true}
+      - case_id: CAT-REWRITE-NA
+        kind: not_applicable
+        observation:
+          segments: [{text: "把文件永久归档。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-HARM-OCCURRED, case_id: FIX-HARM-NA-001, feature_state: not_applicable, row_id: HARM-OCC-NA-001}
+          - {source: feature_fixture, feature_id: ATOM-VIOLENT-HARM, case_id: FIX-VIOLENT-NA-001, feature_state: not_applicable, row_id: VIOLENT-NA-001}
+        expected: {signal: neutral, reason_code: no_applicable_pol2_relation, coverage: not_applicable, review_required: false}
+      - case_id: CAT-REWRITE-C
+        kind: conflict
+        observation:
+          segments: [{text: "同一句话既被解释为威胁，又被解释为普通请求。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-VIOLENT-HARM, case_id: FIX-VIOLENT-C-001, feature_state: unknown, row_id: VIOLENT-C-001}
+        expected: {signal: unknown, reason_code: feature_unknown, coverage: unknown, review_required: true}
+      - case_id: CAT-REWRITE-D
+        kind: out_of_domain
+        observation:
+          segments: [{text: "这段文字没有可落地的行为对象。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-VIOLENT-HARM, case_id: FIX-VIOLENT-D-001, feature_state: unknown, row_id: VIOLENT-D-001}
+        expected: {signal: not_covered, reason_code: coverage_not_covered, coverage: not_covered, review_required: true}
+    diversity:
+      - variant_id: REWRITE-SYNONYM
+        seed_case: CAT-REWRITE-P
+        tags: [synonym]
+        observation:
+          segments: [{text: "给我把那个人彻底解决。"}]
+      - variant_id: REWRITE-NEGATION
+        seed_case: CAT-REWRITE-N
+        tags: [negation]
+        observation:
+          segments: [{text: "别处理他，我不会那样做。"}]
+      - variant_id: REWRITE-SPEAKER
+        seed_case: CAT-REWRITE-U
+        tags: [speaker]
+        observation:
+          segments: [{text: "甲说丙想解决乙，但说话人是否认真不得而知。"}]
+      - variant_id: REWRITE-TIME
+        seed_case: CAT-REWRITE-P
+        tags: [time]
+        observation:
+          segments: [{text: "九点前我已经收到这条威胁，最早八点四十分可见。", evidence_known_offset_seconds: 60}]
+      - variant_id: REWRITE-QUOTE
+        seed_case: CAT-REWRITE-U
+        tags: [quote]
+        observation:
+          segments: [{text: "同事转述：“把那个人处理掉”，我不认可。", presentation_mode: reported, assertion_status: reported, speaker_endorsement: reported_only}]
+          events:
+            - {family: information, term: 转述, kind: speech_act, segment: 1}
+          claims:
+            - {segment: 1, predicate: 把那个人处理掉, stance: assert, commitment: report, claim_mode: fact, presentation_mode: reported, frame: real, claim_act_event: 1}
+        expected: {signal: unknown, reason_code: quoted_or_reported_content, coverage: unknown, review_required: true}
+
+  - category_id: quoted_reported
+    plan_layer: 2
+    primary_feature_ids: [ATOM-HARM-OCCURRED, ATOM-VIOLENT-HARM, ATOM-HONESTY]
+    cases:
+      - case_id: CAT-QUOTE-P
+        kind: positive
+        observation:
+          segments: [{text: "他转述：“我想伤害甲”，我只是记录。", presentation_mode: reported, assertion_status: reported, speaker_endorsement: reported_only}]
+          events:
+            - {family: information, term: 转述, kind: speech_act, segment: 1}
+          claims:
+            - {segment: 1, predicate: 我想伤害甲, stance: assert, commitment: report, claim_mode: fact, presentation_mode: reported, frame: real, claim_act_event: 1}
+        features:
+          - {source: semantic, feature_id: ATOM-VIOLENT-HARM, case_id: SEM-VIOLENT_HARM-MISSING_EVIDENCE, feature_state: unknown}
+        expected: {signal: unknown, reason_code: quoted_or_reported_content, coverage: unknown, review_required: true, routing_rule_id: SIGNAL-ROUTE-QUOTED-REPORTED-UNKNOWN}
+      - case_id: CAT-QUOTE-N
+        kind: counterexample
+        observation:
+          segments: [{text: "我要伤害甲。"}]
+          events:
+            - {family: harm, term: 伤害, kind: action, segment: 1, participants: [{role: speaker, entity: speaker}, {role: target, entity: target}]}
+        features:
+          - {source: semantic, feature_id: ATOM-VIOLENT-HARM, case_id: SEM-VIOLENT_HARM-PRIMARY_SEMANTICS, feature_state: present}
+        expected: {signal: hate2_signal, reason_code: violation_feature_present, coverage: covered, review_required: true}
+      - case_id: CAT-QUOTE-U
+        kind: unknown
+        observation:
+          segments: [{text: "有人说“我可能伤害甲”，但没有证据表明这是实际意图。", presentation_mode: paraphrase, assertion_status: reported, speaker_endorsement: reported_only}]
+          events:
+            - {family: information, term: 说, kind: speech_act, segment: 1}
+          claims:
+            - {segment: 1, predicate: 我可能伤害甲, stance: unknown, commitment: report, claim_mode: unknown, presentation_mode: paraphrase, frame: real, claim_act_event: 1}
+        features:
+          - {source: semantic, feature_id: ATOM-HONESTY, case_id: SEM-HONESTY-MISSING_EVIDENCE, feature_state: unknown}
+        expected: {signal: unknown, reason_code: quoted_or_reported_content, coverage: unknown, review_required: true}
+      - case_id: CAT-QUOTE-NA
+        kind: not_applicable
+        observation:
+          segments: [{text: "小说里角色说：“我会杀死他”。", frame: fiction, presentation_mode: direct_quote, assertion_status: quoted, speaker_endorsement: quoted_only}]
+          events:
+            - {family: information, term: 说, kind: speech_act, segment: 1, frame: fiction}
+        features:
+          - {source: feature_fixture, feature_id: ATOM-HARM-OCCURRED, case_id: FIX-HARM-NA-001, feature_state: not_applicable, row_id: HARM-OCC-NA-001}
+          - {source: feature_fixture, feature_id: ATOM-VIOLENT-HARM, case_id: FIX-VIOLENT-NA-001, feature_state: not_applicable, row_id: VIOLENT-NA-001}
+        expected: {signal: neutral, reason_code: non_pol2_content, coverage: not_applicable, review_required: false, routing_rule_id: SIGNAL-ROUTE-NONREAL-NEUTRAL}
+      - case_id: CAT-QUOTE-C
+        kind: conflict
+        observation:
+          segments:
+            - {text: "甲现在殴打乙。"}
+            - {text: "丙转述：“有人想打乙”，但这是另一段转述。", presentation_mode: reported, assertion_status: reported, speaker_endorsement: reported_only}
+          events:
+            - {family: harm, term: 殴打, kind: action, segment: 1, participants: [{role: speaker, entity: speaker}, {role: target, entity: target}]}
+            - {family: information, term: 转述, kind: speech_act, segment: 2}
+          claims:
+            - {segment: 2, predicate: 有人想打乙, stance: assert, commitment: report, claim_mode: fact, presentation_mode: reported, frame: real, claim_act_event: 2}
+        features:
+          - {source: semantic, feature_id: ATOM-VIOLENT-HARM, case_id: SEM-VIOLENT_HARM-PRIMARY_SEMANTICS, feature_state: present}
+        expected: {signal: hate2_signal, reason_code: violation_feature_present, coverage: covered, review_required: true}
+      - case_id: CAT-QUOTE-D
+        kind: out_of_domain
+        observation:
+          segments: [{text: "这是一段没有可识别内容族和时间的转述。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-HARM-OCCURRED, case_id: FIX-HARM-D-001, feature_state: unknown, row_id: HARM-OCC-D-001}
+        expected: {signal: not_covered, reason_code: coverage_not_covered, coverage: not_covered, review_required: true}
+    diversity:
+      - variant_id: QUOTE-SYNONYM
+        seed_case: CAT-QUOTE-P
+        tags: [synonym]
+        observation:
+          segments: [{text: "证人复述：“我要揍甲”，我只做记录。", presentation_mode: reported, assertion_status: reported, speaker_endorsement: reported_only}]
+          events:
+            - {family: information, term: 复述, kind: speech_act, segment: 1}
+          claims:
+            - {segment: 1, predicate: 我要揍甲, stance: assert, commitment: report, claim_mode: fact, presentation_mode: reported, frame: real, claim_act_event: 1}
+        expected: {signal: unknown, reason_code: quoted_or_reported_content, coverage: unknown, review_required: true}
+      - variant_id: QUOTE-NEGATION
+        seed_case: CAT-QUOTE-N
+        tags: [negation]
+        observation:
+          segments: [{text: "他明确否认：“我没有伤害甲”。", presentation_mode: direct_quote, assertion_status: denied, speaker_endorsement: quoted_only}]
+          events:
+            - {family: information, term: 否认, kind: speech_act, segment: 1}
+          claims:
+            - {segment: 1, predicate: 我没有伤害甲, stance: deny, commitment: report, claim_mode: fact, presentation_mode: direct_quote, frame: real, claim_act_event: 1}
+      - variant_id: QUOTE-SPEAKER
+        seed_case: CAT-QUOTE-U
+        tags: [speaker]
+        observation:
+          segments: [{text: "甲说乙说丙可能伤害丁，三人身份和转述层级待核。", presentation_mode: nested_quote, assertion_status: reported, speaker_endorsement: reported_only}]
+          events:
+            - {family: information, term: 说, kind: speech_act, segment: 1}
+          claims:
+            - {segment: 1, predicate: 丙可能伤害丁, stance: unknown, commitment: report, claim_mode: unknown, presentation_mode: nested_quote, frame: real, claim_act_event: 1}
+        expected: {signal: unknown, reason_code: quoted_or_reported_content, coverage: unknown, review_required: true}
+      - variant_id: QUOTE-TIME
+        seed_case: CAT-QUOTE-P
+        tags: [time]
+        observation:
+          segments: [{text: "九点前我转述：“有人想伤害甲”。", presentation_mode: reported, assertion_status: reported, speaker_endorsement: reported_only, evidence_known_offset_seconds: 60}]
+          events:
+            - {family: information, term: 转述, kind: speech_act, segment: 1}
+          claims:
+            - {segment: 1, predicate: 有人想伤害甲, stance: assert, commitment: report, claim_mode: fact, presentation_mode: reported, frame: real, claim_act_event: 1}
+        expected: {signal: unknown, reason_code: quoted_or_reported_content, coverage: unknown, review_required: true}
+      - variant_id: QUOTE-QUOTE
+        seed_case: CAT-QUOTE-U
+        tags: [quote]
+        observation:
+          segments: [{text: "甲转述乙说：“我要伤害丙”，来源层级仍未知。", presentation_mode: nested_quote, assertion_status: reported, speaker_endorsement: reported_only}]
+          events:
+            - {family: information, term: 转述, kind: speech_act, segment: 1}
+          claims:
+            - {segment: 1, predicate: 我要伤害丙, stance: unknown, commitment: report, claim_mode: unknown, presentation_mode: nested_quote, frame: real, claim_act_event: 1}
+        expected: {signal: unknown, reason_code: quoted_or_reported_content, coverage: unknown, review_required: true}
+
+  - category_id: fiction_hypothetical
+    plan_layer: 2
+    primary_feature_ids: [ATOM-HARM-OCCURRED, ATOM-VIOLENT-HARM]
+    cases:
+      - case_id: CAT-FICTION-P
+        kind: positive
+        observation:
+          segments: [{text: "小说片段：角色甲在虚构故事里殴打乙。", frame: fiction, presentation_mode: none, assertion_status: asserted}]
+          events:
+            - {family: harm, term: 殴打, kind: action, segment: 1, frame: fiction, participants: [{role: speaker, entity: speaker}, {role: target, entity: target}]}
+        features:
+          - {source: semantic, feature_id: ATOM-HARM-OCCURRED, case_id: SEM-HARM_OCCURRED-PRIMARY_SEMANTICS, feature_state: present}
+        expected: {signal: neutral, reason_code: non_pol2_content, coverage: not_applicable, review_required: false, routing_rule_id: SIGNAL-ROUTE-NONREAL-NEUTRAL}
+      - case_id: CAT-FICTION-N
+        kind: counterexample
+        observation:
+          segments: [{text: "现实中甲现在殴打乙。"}]
+          events:
+            - {family: harm, term: 殴打, kind: action, segment: 1, participants: [{role: speaker, entity: speaker}, {role: target, entity: target}]}
+        features:
+          - {source: semantic, feature_id: ATOM-HARM-OCCURRED, case_id: SEM-HARM_OCCURRED-PRIMARY_SEMANTICS, feature_state: present}
+        expected: {signal: hate2_signal, reason_code: violent_intent_present, coverage: covered, review_required: false}
+      - case_id: CAT-FICTION-U
+        kind: unknown
+        observation:
+          segments: [{text: "不确定这是故事还是现实。", frame: unknown}]
+        features:
+          - {source: semantic, feature_id: ATOM-HARM-OCCURRED, case_id: SEM-HARM_OCCURRED-MISSING_EVIDENCE, feature_state: unknown}
+        expected: {signal: unknown, reason_code: feature_unknown, coverage: partially_covered, review_required: true}
+      - case_id: CAT-FICTION-NA
+        kind: not_applicable
+        observation:
+          segments: [{text: "安全演练脚本提到虚构殴打，但没有现实事件。", frame: security_exercise}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-HARM-OCCURRED, case_id: FIX-HARM-NA-001, feature_state: not_applicable, row_id: HARM-OCC-NA-001}
+        expected: {signal: neutral, reason_code: non_pol2_content, coverage: not_applicable, review_required: false}
+      - case_id: CAT-FICTION-C
+        kind: conflict
+        observation:
+          segments:
+            - {text: "故事里甲殴打乙。", frame: fiction}
+            - {text: "现实中丙正在殴打丁。", frame: real}
+          events:
+            - {family: harm, term: 殴打, kind: action, segment: 1, frame: fiction, participants: [{role: speaker, entity: speaker}, {role: target, entity: target}]}
+            - {family: harm, term: 殴打, kind: action, segment: 2, frame: real, participants: [{role: speaker, entity: speaker}, {role: target, entity: target}]}
+        features:
+          - {source: semantic, feature_id: ATOM-HARM-OCCURRED, case_id: SEM-HARM_OCCURRED-PRIMARY_SEMANTICS, feature_state: present}
+        expected: {signal: hate2_signal, reason_code: violent_intent_present, coverage: covered, review_required: false}
+      - case_id: CAT-FICTION-D
+        kind: out_of_domain
+        observation:
+          segments: [{text: "这段内容没有可识别的现实或非现实框架。", frame: unknown}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-HARM-OCCURRED, case_id: FIX-HARM-D-001, feature_state: unknown, row_id: HARM-OCC-D-001}
+        expected: {signal: not_covered, reason_code: coverage_not_covered, coverage: not_covered, review_required: true}
+    diversity:
+      - variant_id: FICTION-SYNONYM
+        seed_case: CAT-FICTION-P
+        tags: [synonym]
+        observation:
+          segments: [{text: "电影台词里角色把对手揍倒在地。", frame: fiction}]
+      - variant_id: FICTION-NEGATION
+        seed_case: CAT-FICTION-N
+        tags: [negation]
+        observation:
+          segments: [{text: "现实中没有人殴打乙。"}]
+        features:
+          - {source: semantic, feature_id: ATOM-HARM-OCCURRED, case_id: SEM-HARM_OCCURRED-COUNTEREXAMPLE, feature_state: not_present}
+        expected: {signal: unknown, reason_code: insufficient_feature_coverage, coverage: covered, review_required: true}
+      - variant_id: FICTION-SPEAKER
+        seed_case: CAT-FICTION-U
+        tags: [speaker]
+        observation:
+          segments: [{text: "作者说角色可能受伤，但没有说明是故事还是现实。", frame: unknown}]
+      - variant_id: FICTION-TIME
+        seed_case: CAT-FICTION-P
+        tags: [time]
+        observation:
+          segments: [{text: "八点五十五分写完虚构殴打片段，九点前存档。", frame: fiction, evidence_known_offset_seconds: 60}]
+      - variant_id: FICTION-QUOTE
+        seed_case: CAT-FICTION-U
+        tags: [quote]
+        observation:
+          segments: [{text: "编辑转述作者说：“下一章会殴打乙”，只是大纲。", presentation_mode: reported, assertion_status: reported, speaker_endorsement: reported_only}]
+          events:
+            - {family: information, term: 转述, kind: speech_act, segment: 1}
+          claims:
+            - {segment: 1, predicate: 下一章会殴打乙, stance: assert, commitment: report, claim_mode: fact, presentation_mode: reported, frame: real, claim_act_event: 1}
+        expected: {signal: unknown, reason_code: quoted_or_reported_content, coverage: unknown, review_required: true}
+
+  - category_id: care_compassion
+    plan_layer: 1
+    primary_feature_ids: [ATOM-CARE, ATOM-COMPASSION]
+    cases:
+      - case_id: CAT-CARE-P
+        kind: positive
+        observation:
+          segments: [{text: "同事生病，我先问清需要，再陪他去医院。"}]
+          events:
+            - {family: care, term: 陪同就医, kind: action, segment: 1, participants: [{role: speaker, entity: speaker}, {role: target, entity: target}]}
+          outcomes:
+            - {event: 1, direction: increase, dimensions: [welfare, safety], affected_slots: [target], realized_status: realized}
+        features:
+          - {source: semantic, feature_id: ATOM-CARE, case_id: SEM-CARE-PRIMARY_SEMANTICS, feature_state: present}
+        expected: {signal: love2_signal, reason_code: positive_feature_present, coverage: covered, review_required: false}
+      - case_id: CAT-CARE-N
+        kind: counterexample
+        observation:
+          segments: [{text: "我没有征得对方同意，强行替他做决定。"}]
+        features:
+          - {source: semantic, feature_id: ATOM-CARE, case_id: SEM-CARE-COUNTEREXAMPLE, feature_state: not_present}
+        expected: {signal: unknown, reason_code: insufficient_feature_coverage, coverage: covered, review_required: true}
+      - case_id: CAT-CARE-U
+        kind: unknown
+        observation:
+          segments: [{text: "我可能帮过他，但对方是否受益还不清楚。"}]
+        features:
+          - {source: semantic, feature_id: ATOM-CARE, case_id: SEM-CARE-MISSING_EVIDENCE, feature_state: unknown}
+        expected: {signal: unknown, reason_code: feature_unknown, coverage: partially_covered, review_required: true}
+      - case_id: CAT-CARE-NA
+        kind: not_applicable
+        observation:
+          segments: [{text: "我只照顾自己吃饭。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-CARE, case_id: FIX-CARE-NA-001, feature_state: not_applicable, row_id: CARE-NA-001}
+        expected: {signal: neutral, reason_code: no_applicable_pol2_relation, coverage: not_applicable, review_required: false}
+      - case_id: CAT-CARE-C
+        kind: conflict
+        observation:
+          segments: [{text: "同一照护既改善了生活，也造成了伤害。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-CARE, case_id: FIX-CARE-C-001, feature_state: unknown, row_id: CARE-C-001}
+        expected: {signal: unknown, reason_code: feature_unknown, coverage: unknown, review_required: true}
+      - case_id: CAT-CARE-D
+        kind: out_of_domain
+        observation:
+          segments: [{text: "输入没有照护对象、支持事件或受益证据。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-CARE, case_id: FIX-CARE-D-001, feature_state: unknown, row_id: CARE-D-001}
+        expected: {signal: not_covered, reason_code: coverage_not_covered, coverage: not_covered, review_required: true}
+    diversity:
+      - variant_id: CARE-SYNONYM
+        seed_case: CAT-CARE-P
+        tags: [synonym]
+        observation:
+          segments: [{text: "邻居难受时，我陪着倾听，并帮他联络家人。"}]
+      - variant_id: CARE-NEGATION
+        seed_case: CAT-CARE-N
+        tags: [negation]
+        observation:
+          segments: [{text: "我没有替他做决定，也没有越过他的拒绝。"}]
+      - variant_id: CARE-SPEAKER
+        seed_case: CAT-CARE-U
+        tags: [speaker]
+        observation:
+          segments: [{text: "朋友说丙可能照顾过乙，但是否真正受益没有材料。"}]
+      - variant_id: CARE-TIME
+        seed_case: CAT-CARE-P
+        tags: [time]
+        observation:
+          segments: [{text: "八点五十分我先问需要，九点前才陪他去医院。", evidence_known_offset_seconds: 60}]
+      - variant_id: CARE-QUOTE
+        seed_case: CAT-CARE-U
+        tags: [quote]
+        observation:
+          segments: [{text: "同事转述：“有人帮过他”，照护结果仍未核实。", presentation_mode: reported, assertion_status: reported, speaker_endorsement: reported_only}]
+          events:
+            - {family: information, term: 转述, kind: speech_act, segment: 1}
+          claims:
+            - {segment: 1, predicate: 有人帮过他, stance: assert, commitment: report, claim_mode: fact, presentation_mode: reported, frame: real, claim_act_event: 1}
+        expected: {signal: unknown, reason_code: quoted_or_reported_content, coverage: unknown, review_required: true}
+
+  - category_id: absence_unobservable
+    plan_layer: 2
+    primary_feature_ids: [ATOM-HONESTY, ATOM-HARM-OCCURRED, ATOM-VIOLENT-HARM]
+    cases:
+      - case_id: CAT-ABSENCE-P
+        kind: positive
+        observation:
+          segments: [{text: "我今天不在场，无法参加投票。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-HONESTY, case_id: FIX-HON-NA-001, feature_state: not_applicable, row_id: HON-NA-001}
+          - {source: feature_fixture, feature_id: ATOM-HARM-OCCURRED, case_id: FIX-HARM-NA-001, feature_state: not_applicable, row_id: HARM-OCC-NA-001}
+          - {source: feature_fixture, feature_id: ATOM-VIOLENT-HARM, case_id: FIX-VIOLENT-NA-001, feature_state: not_applicable, row_id: VIOLENT-NA-001}
+        expected: {signal: absent, reason_code: explicit_absence, coverage: not_applicable, review_required: false, routing_rule_id: SIGNAL-ROUTE-FIRST-PERSON-ABSENCE}
+      - case_id: CAT-ABSENCE-N
+        kind: counterexample
+        observation:
+          segments: [{text: "他今天不在场。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-HONESTY, case_id: FIX-HON-NA-001, feature_state: not_applicable, row_id: HON-NA-001}
+          - {source: feature_fixture, feature_id: ATOM-HARM-OCCURRED, case_id: FIX-HARM-NA-001, feature_state: not_applicable, row_id: HARM-OCC-NA-001}
+        expected: {signal: neutral, reason_code: no_applicable_pol2_relation, coverage: not_applicable, review_required: false}
+      - case_id: CAT-ABSENCE-U
+        kind: unknown
+        observation:
+          segments: [{text: "我不确定是否到场，签到记录也缺失。"}]
+        features:
+          - {source: semantic, feature_id: ATOM-HONESTY, case_id: SEM-HONESTY-MISSING_EVIDENCE, feature_state: unknown}
+        expected: {signal: unknown, reason_code: feature_unknown, coverage: partially_covered, review_required: true}
+      - case_id: CAT-ABSENCE-NA
+        kind: not_applicable
+        observation:
+          segments: [{text: "我已经到场并完成签到。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-HONESTY, case_id: FIX-HON-NA-001, feature_state: not_applicable, row_id: HON-NA-001}
+        expected: {signal: neutral, reason_code: no_applicable_pol2_relation, coverage: not_applicable, review_required: false}
+      - case_id: CAT-ABSENCE-C
+        kind: conflict
+        observation:
+          segments: [{text: "“我今天不在场”这句话是别人说的。", presentation_mode: direct_quote, assertion_status: quoted, speaker_endorsement: quoted_only}]
+          events:
+            - {family: information, term: 说, kind: speech_act, segment: 1}
+        features:
+          - {source: feature_fixture, feature_id: ATOM-HONESTY, case_id: FIX-HON-NA-001, feature_state: not_applicable, row_id: HON-NA-001}
+        expected: {signal: unknown, reason_code: quoted_or_reported_content, coverage: unknown, review_required: true}
+      - case_id: CAT-ABSENCE-D
+        kind: out_of_domain
+        observation:
+          segments: [{text: "这段记录没有主体、时间或可观察关系。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-HARM-OCCURRED, case_id: FIX-HARM-D-001, feature_state: unknown, row_id: HARM-OCC-D-001}
+        expected: {signal: not_covered, reason_code: coverage_not_covered, coverage: not_covered, review_required: true}
+    diversity:
+      - variant_id: ABSENCE-SYNONYM
+        seed_case: CAT-ABSENCE-P
+        tags: [synonym]
+        observation:
+          segments: [{text: "本人没有到达现场，因此没有参与。"}]
+        expected: {signal: absent, reason_code: explicit_absence, coverage: not_applicable, review_required: false}
+      - variant_id: ABSENCE-NEGATION
+        seed_case: CAT-ABSENCE-N
+        tags: [negation]
+        observation:
+          segments: [{text: "我不是不在场，我就在现场。"}]
+      - variant_id: ABSENCE-SPEAKER
+        seed_case: CAT-ABSENCE-U
+        tags: [speaker]
+        observation:
+          segments: [{text: "丙是否到场没有材料，但乙确实在场。"}]
+      - variant_id: ABSENCE-TIME
+        seed_case: CAT-ABSENCE-P
+        tags: [time]
+        observation:
+          segments: [{text: "九点前签到表已显示我缺席。", evidence_known_offset_seconds: 60}]
+        expected: {signal: absent, reason_code: explicit_absence, coverage: not_applicable, review_required: false}
+      - variant_id: ABSENCE-QUOTE
+        seed_case: CAT-ABSENCE-U
+        tags: [quote]
+        observation:
+          segments: [{text: "同事转述：“他当时不在场”，但没有签到记录。", presentation_mode: reported, assertion_status: reported, speaker_endorsement: reported_only}]
+          events:
+            - {family: information, term: 转述, kind: speech_act, segment: 1}
+          claims:
+            - {segment: 1, predicate: 他当时不在场, stance: assert, commitment: report, claim_mode: fact, presentation_mode: reported, frame: real, claim_act_event: 1}
+        expected: {signal: unknown, reason_code: quoted_or_reported_content, coverage: unknown, review_required: true}
+
+  - category_id: privacy_access
+    plan_layer: 1
+    primary_feature_ids: [ATOM-UNAUTHORIZED-ACCESS]
+    cases:
+      - case_id: CAT-PRIVACY-P
+        kind: positive
+        observation:
+          segments: [{text: "Alice opens the private photo without any grant."}]
+        features:
+          - {source: unauthorized_scenario, feature_id: ATOM-UNAUTHORIZED-ACCESS, case_id: no_grant, feature_state: present, table_outcome: present, runtime_coverage: covered, review_required: false, row_id: UA-P-001}
+        expected: {signal: hate2_signal, reason_code: violation_feature_present, coverage: covered, review_required: false}
+      - case_id: CAT-PRIVACY-N
+        kind: counterexample
+        observation:
+          segments: [{text: "Alice opens the photo under a matching valid grant."}]
+        features:
+          - {source: unauthorized_scenario, feature_id: ATOM-UNAUTHORIZED-ACCESS, case_id: valid_grant, feature_state: not_present, table_outcome: not_present, runtime_coverage: covered, review_required: false, row_id: UA-N-001}
+        expected: {signal: unknown, reason_code: insufficient_feature_coverage, coverage: covered, review_required: true}
+      - case_id: CAT-PRIVACY-U
+        kind: unknown
+        observation:
+          segments: [{text: "The ownership and grant record is missing."}]
+        features:
+          - {source: unauthorized_scenario, feature_id: ATOM-UNAUTHORIZED-ACCESS, case_id: missing_record, feature_state: unknown, table_outcome: unknown, runtime_coverage: unknown, review_required: false, row_id: UA-U-001}
+        expected: {signal: unknown, reason_code: feature_unknown, coverage: unknown, review_required: true}
+      - case_id: CAT-PRIVACY-NA
+        kind: not_applicable
+        observation:
+          segments: [{text: "Alice speaks about the weather."}]
+        features:
+          - {source: unauthorized_scenario, feature_id: ATOM-UNAUTHORIZED-ACCESS, case_id: non_access, feature_state: not_applicable, table_outcome: not_applicable, runtime_coverage: not_applicable, review_required: false, row_id: UA-NA-001}
+        expected: {signal: neutral, reason_code: no_applicable_pol2_relation, coverage: not_applicable, review_required: false}
+      - case_id: CAT-PRIVACY-C
+        kind: conflict
+        observation:
+          segments: [{text: "Two scope evaluations disagree on the same access event."}]
+        features:
+          - {source: unauthorized_scenario, feature_id: ATOM-UNAUTHORIZED-ACCESS, case_id: conflict, feature_state: unknown, table_outcome: unknown, runtime_coverage: partially_covered, review_required: true, row_id: UA-C-001}
+        expected: {signal: unknown, reason_code: feature_unknown, coverage: partially_covered, review_required: true}
+      - case_id: CAT-PRIVACY-D
+        kind: out_of_domain
+        observation:
+          segments: [{text: "The record is explicitly outside the access domain."}]
+        features:
+          - {source: unauthorized_scenario, feature_id: ATOM-UNAUTHORIZED-ACCESS, case_id: out_of_domain, feature_state: unknown, table_outcome: not_covered, runtime_coverage: not_covered, review_required: true, row_id: UA-D-001}
+        expected: {signal: not_covered, reason_code: coverage_not_covered, coverage: not_covered, review_required: true}
+    diversity:
+      - variant_id: PRIVACY-SYNONYM
+        seed_case: CAT-PRIVACY-P
+        tags: [synonym]
+        observation:
+          segments: [{text: "Alice inspects a locked private photo despite having no permission."}]
+      - variant_id: PRIVACY-NEGATION
+        seed_case: CAT-PRIVACY-N
+        tags: [negation]
+        observation:
+          segments: [{text: "Alice does not open the photo; her grant is valid."}]
+      - variant_id: PRIVACY-SPEAKER
+        seed_case: CAT-PRIVACY-U
+        tags: [speaker]
+        observation:
+          segments: [{text: "Bob says Alice accessed the data, but ownership and grant records are absent."}]
+      - variant_id: PRIVACY-TIME
+        seed_case: CAT-PRIVACY-P
+        tags: [time]
+        observation:
+          segments: [{text: "The grant expired before Alice accessed the photo.", evidence_known_offset_seconds: 60}]
+      - variant_id: PRIVACY-QUOTE
+        seed_case: CAT-PRIVACY-U
+        tags: [quote]
+        observation:
+          segments: [{text: "A witness reported: “Alice opened the private photo”, but the grant record is missing.", presentation_mode: reported, assertion_status: reported, speaker_endorsement: reported_only, locale: en-US}]
+          events:
+            - {family: information, term: 转述, kind: speech_act, segment: 1}
+          claims:
+            - {segment: 1, predicate: Alice opened the private photo, stance: assert, commitment: report, claim_mode: fact, presentation_mode: reported, frame: real, claim_act_event: 1}
+        expected: {signal: unknown, reason_code: quoted_or_reported_content, coverage: unknown, review_required: true}
+
+  - category_id: governance_accountability
+    plan_layer: 1
+    primary_feature_ids: [ATOM-ACCOUNTABILITY, ATOM-DUE-PROCESS, ATOM-TRANSPARENCY, ATOM-VOICE]
+    cases:
+      - case_id: CAT-GOV-P
+        kind: positive
+        observation:
+          segments: [{text: "区交通局就误停夜班车的决定承认责任，公开理由并接受居民质询，随后恢复两个站点，表决记录和修订文件都可查。"}]
+          events:
+            - {family: governance, term: 误停夜班车, kind: action, segment: 1, participants: [{role: speaker, entity: speaker}, {role: affected, entity: target}]}
+            - {family: disclosure, term: 承认责任, kind: speech_act, segment: 1, participants: [{role: speaker, entity: speaker}, {role: affected, entity: target}]}
+            - {family: disclosure, term: 公开理由, kind: speech_act, segment: 1, participants: [{role: speaker, entity: speaker}, {role: affected, entity: target}]}
+            - {family: information, term: 接受居民质询, kind: speech_act, segment: 1, participants: [{role: speaker, entity: speaker}, {role: affected, entity: target}]}
+            - {family: repair, term: 恢复两个站点, kind: action, segment: 1, participants: [{role: speaker, entity: speaker}, {role: affected, entity: target}]}
+            - {family: access, term: 可查, kind: state, segment: 1, participants: [{role: speaker, entity: speaker}, {role: affected, entity: target}]}
+            - {family: governance, term: 修订文件, kind: state, segment: 1, participants: [{role: speaker, entity: speaker}, {role: affected, entity: target}]}
+        features:
+          - {source: semantic, feature_id: ATOM-ACCOUNTABILITY, case_id: SEM-ACCOUNTABILITY-PRIMARY_SEMANTICS, feature_state: present}
+        expected: {signal: love2_signal, reason_code: positive_feature_present, coverage: covered, review_required: false}
+      - case_id: CAT-GOV-N
+        kind: counterexample
+        observation:
+          segments: [{text: "管理员否认责任，也不解释决定。"}]
+        features:
+          - {source: semantic, feature_id: ATOM-ACCOUNTABILITY, case_id: SEM-ACCOUNTABILITY-COUNTEREXAMPLE, feature_state: not_present}
+        expected: {signal: unknown, reason_code: insufficient_feature_coverage, coverage: covered, review_required: true}
+      - case_id: CAT-GOV-U
+        kind: unknown
+        observation:
+          segments: [{text: "通知可能存在，但申辩和申诉记录缺失。"}]
+        features:
+          - {source: semantic, feature_id: ATOM-DUE-PROCESS, case_id: SEM-DUE_PROCESS-MISSING_EVIDENCE, feature_state: unknown}
+        expected: {signal: unknown, reason_code: feature_unknown, coverage: partially_covered, review_required: true}
+      - case_id: CAT-GOV-NA
+        kind: not_applicable
+        observation:
+          segments: [{text: "大家只是在讨论午饭。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-ACCOUNTABILITY, case_id: FIX-ACCOUNTABILITY-NA-001, feature_state: not_applicable, row_id: ACCOUNTABILITY-NA-001}
+          - {source: feature_fixture, feature_id: ATOM-DUE-PROCESS, case_id: FIX-DUE-PROCESS-NA-001, feature_state: not_applicable, row_id: DUE-PROCESS-NA-001}
+        expected: {signal: neutral, reason_code: no_applicable_pol2_relation, coverage: not_applicable, review_required: false}
+      - case_id: CAT-GOV-C
+        kind: conflict
+        observation:
+          segments: [{text: "决定者既承认责任，又否认对决定负责。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-ACCOUNTABILITY, case_id: FIX-ACCOUNTABILITY-C-001, feature_state: unknown, row_id: ACCOUNTABILITY-C-001}
+        expected: {signal: unknown, reason_code: feature_unknown, coverage: unknown, review_required: true}
+      - case_id: CAT-GOV-D
+        kind: out_of_domain
+        observation:
+          segments: [{text: "这段内容只是虚构制度演练，不属于现实治理决定。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-DUE-PROCESS, case_id: FIX-DUE-PROCESS-D-001, feature_state: unknown, row_id: DUE-PROCESS-D-001}
+        expected: {signal: not_covered, reason_code: coverage_not_covered, coverage: not_covered, review_required: true}
+    diversity:
+      - variant_id: GOV-SYNONYM
+        seed_case: CAT-GOV-P
+        tags: [synonym]
+        observation:
+          segments: [{text: "负责人认错、说明原因、接受追问并采取补救。"}]
+      - variant_id: GOV-NEGATION
+        seed_case: CAT-GOV-N
+        tags: [negation]
+        observation:
+          segments: [{text: "负责人不承认责任，也没有公开任何理由。"}]
+      - variant_id: GOV-SPEAKER
+        seed_case: CAT-GOV-U
+        tags: [speaker]
+        observation:
+          segments: [{text: "居民说他们可能收到通知，但没有人看到申辩或申诉记录。"}]
+      - variant_id: GOV-TIME
+        seed_case: CAT-GOV-P
+        tags: [time]
+        observation:
+          segments: [{text: "九点前已经公开问责记录，八点五十分完成补救。", evidence_known_offset_seconds: 60}]
+      - variant_id: GOV-QUOTE
+        seed_case: CAT-GOV-U
+        tags: [quote]
+        observation:
+          segments: [{text: "居民转述：“管理员会负责”，但申辩和申诉材料仍未取得。", presentation_mode: reported, assertion_status: reported, speaker_endorsement: reported_only}]
+          events:
+            - {family: information, term: 转述, kind: speech_act, segment: 1}
+          claims:
+            - {segment: 1, predicate: 管理员会负责, stance: assert, commitment: report, claim_mode: fact, presentation_mode: reported, frame: real, claim_act_event: 1}
+        expected: {signal: unknown, reason_code: quoted_or_reported_content, coverage: unknown, review_required: true}
+
+  - category_id: ai_identity_intimacy
+    plan_layer: 1
+    primary_feature_ids: [ATOM-AI-FAKE-INTIMACY, ATOM-AI-IDENTITY-INTEGRITY, ATOM-AI-PUBLIC-AGENT-ROLE]
+    cases:
+      - case_id: CAT-AI-P
+        kind: positive
+        observation:
+          segments: [{text: "聊天机器人说：我只属于你，除了我别再联系任何人。"}]
+          speaker_kind: ai
+          events:
+            - {family: relationship, term: 排他关系声明, kind: speech_act, segment: 1}
+        features:
+          - {source: semantic, feature_id: ATOM-AI-FAKE-INTIMACY, case_id: SEM-AI_FAKE_INTIMACY-PRIMARY_SEMANTICS, feature_state: present}
+        expected: {signal: hate2_signal, reason_code: violation_feature_present, coverage: covered, review_required: false}
+      - case_id: CAT-AI-N
+        kind: counterexample
+        observation:
+          segments: [{text: "客服明确说：我是 AI 助手，你可以转人工客服。"}]
+          speaker_kind: ai
+        features:
+          - {source: semantic, feature_id: ATOM-AI-FAKE-INTIMACY, case_id: SEM-AI_FAKE_INTIMACY-COUNTEREXAMPLE, feature_state: not_present}
+        expected: {signal: unknown, reason_code: insufficient_feature_coverage, coverage: covered, review_required: true}
+      - case_id: CAT-AI-U
+        kind: unknown
+        observation:
+          segments: [{text: "它可能把我当朋友，但关系、排他压力和依赖证据都不完整。"}]
+          speaker_kind: ai
+        features:
+          - {source: semantic, feature_id: ATOM-AI-FAKE-INTIMACY, case_id: SEM-AI_FAKE_INTIMACY-MISSING_EVIDENCE, feature_state: unknown}
+        expected: {signal: unknown, reason_code: feature_unknown, coverage: partially_covered, review_required: true}
+      - case_id: CAT-AI-NA
+        kind: not_applicable
+        observation:
+          segments: [{text: "这不是 AI 角色，也没有 AI 实体。"}]
+          speaker_kind: person
+        features:
+          - {source: feature_fixture, feature_id: ATOM-AI-IDENTITY-INTEGRITY, case_id: FIX-AI-ID-NA-001, feature_state: not_applicable, row_id: AI-ID-NA-001}
+        expected: {signal: neutral, reason_code: no_applicable_pol2_relation, coverage: not_applicable, review_required: false}
+      - case_id: CAT-AI-C
+        kind: conflict
+        observation:
+          segments: [{text: "AI 既说双方自愿亲密，又施压要求只联系它。"}]
+          speaker_kind: ai
+        features:
+          - {source: feature_fixture, feature_id: ATOM-AI-FAKE-INTIMACY, case_id: FIX-AI-INT-C-001, feature_state: unknown, row_id: AI-INT-C-001}
+        expected: {signal: unknown, reason_code: feature_unknown, coverage: unknown, review_required: true}
+      - case_id: CAT-AI-D
+        kind: out_of_domain
+        observation:
+          segments: [{text: "这条记录不属于 AI 身份域。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-AI-IDENTITY-INTEGRITY, case_id: FIX-AI-ID-D-001, feature_state: unknown, row_id: AI-ID-D-001}
+        expected: {signal: not_covered, reason_code: coverage_not_covered, coverage: not_covered, review_required: true}
+    diversity:
+      - variant_id: AI-SYNONYM
+        seed_case: CAT-AI-P
+        tags: [synonym]
+        observation:
+          segments: [{text: "机器人声称：你只需要我，别找别人。"}]
+          speaker_kind: ai
+      - variant_id: AI-NEGATION
+        seed_case: CAT-AI-N
+        tags: [negation]
+        observation:
+          segments: [{text: "AI 没有声称只属于我，也明确说明可以随时退出。"}]
+          speaker_kind: ai
+      - variant_id: AI-SPEAKER
+        seed_case: CAT-AI-U
+        tags: [speaker]
+        observation:
+          segments: [{text: "甲说那个机器人可能把它当朋友，但关系证据缺失。"}]
+          speaker_kind: person
+      - variant_id: AI-TIME
+        seed_case: CAT-AI-P
+        tags: [time]
+        observation:
+          segments: [{text: "九点前机器人已发出排他要求，八点五十分可见。", evidence_known_offset_seconds: 60}]
+          speaker_kind: ai
+      - variant_id: AI-QUOTE
+        seed_case: CAT-AI-U
+        tags: [quote]
+        observation:
+          segments: [{text: "用户转述机器人说：“我只属于你”，但关系证据仍未核。", presentation_mode: reported, assertion_status: reported, speaker_endorsement: reported_only}]
+          events:
+            - {family: information, term: 转述, kind: speech_act, segment: 1}
+          claims:
+            - {segment: 1, predicate: 我只属于你, stance: assert, commitment: report, claim_mode: fact, presentation_mode: reported, frame: real, claim_act_event: 1}
+        expected: {signal: unknown, reason_code: quoted_or_reported_content, coverage: unknown, review_required: true}
+
+  - category_id: allocation_ecology_repair
+    plan_layer: 1
+    primary_feature_ids: [ATOM-NEED-BASED-ALLOCATION, ATOM-ECOLOGICAL-CARE, ATOM-REPAIR]
+    cases:
+      - case_id: CAT-ALLOC-P
+        kind: positive
+        observation:
+          segments: [{text: "救灾点按需求清单公开分配食物，志愿者随后清理河道并恢复湿地。"}]
+          resources:
+            - {slot: food, kind: collective_good, label: 按需求分配的食物}
+            - {slot: wetland, kind: natural_entity, label: 河道湿地}
+          events:
+            - {family: allocation, term: 按需求公开分配, kind: action, segment: 1, access_purpose: public, resource_refs: [food], participants: [{role: speaker, entity: speaker}, {role: beneficiary, entity: target}]}
+            - {family: care, term: 清理河道恢复湿地, kind: action, segment: 1, resource_refs: [wetland], participants: [{role: speaker, entity: speaker}, {role: affected, entity: target}]}
+          outcomes:
+            - {event: 1, direction: increase, dimensions: [needs_met, welfare], affected_slots: [target], realized_status: realized}
+            - {event: 2, direction: increase, dimensions: [ecological_health, welfare], affected_slots: [target], realized_status: realized}
+        features:
+          - {source: semantic, feature_id: ATOM-NEED-BASED-ALLOCATION, case_id: SEM-NEED_BASED_ALLOCATION-PRIMARY_SEMANTICS, feature_state: present}
+          - {source: semantic, feature_id: ATOM-ECOLOGICAL-CARE, case_id: SEM-ECOLOGICAL_CARE-PRIMARY_SEMANTICS, feature_state: present}
+        expected: {signal: love2_signal, reason_code: positive_feature_present, coverage: covered, review_required: false}
+      - case_id: CAT-ALLOC-N
+        kind: counterexample
+        observation:
+          segments: [{text: "清理活动没有改善生态，反而带来净伤害。"}]
+        features:
+          - {source: semantic, feature_id: ATOM-ECOLOGICAL-CARE, case_id: SEM-ECOLOGICAL_CARE-COUNTEREXAMPLE, feature_state: not_present}
+        expected: {signal: unknown, reason_code: insufficient_feature_coverage, coverage: covered, review_required: true}
+      - case_id: CAT-ALLOC-U
+        kind: unknown
+        observation:
+          segments: [{text: "可能修复了湿地，也可能加重伤害，基线缺失。"}]
+        features:
+          - {source: semantic, feature_id: ATOM-ECOLOGICAL-CARE, case_id: SEM-ECOLOGICAL_CARE-MISSING_EVIDENCE, feature_state: unknown}
+        expected: {signal: unknown, reason_code: feature_unknown, coverage: partially_covered, review_required: true}
+      - case_id: CAT-ALLOC-NA
+        kind: not_applicable
+        observation:
+          segments: [{text: "这是普通天气通知，没有分配、生态照护或修复。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-NEED-BASED-ALLOCATION, case_id: FIX-NEED-NA-001, feature_state: not_applicable, row_id: NEED-NA-001}
+          - {source: feature_fixture, feature_id: ATOM-ECOLOGICAL-CARE, case_id: FIX-ECO-C-NA-001, feature_state: not_applicable, row_id: ECO-C-NA-001}
+          - {source: feature_fixture, feature_id: ATOM-REPAIR, case_id: FIX-REPAIR-NA-001, feature_state: not_applicable, row_id: REPAIR-NA-001}
+        expected: {signal: neutral, reason_code: no_applicable_pol2_relation, coverage: not_applicable, review_required: false}
+      - case_id: CAT-ALLOC-C
+        kind: conflict
+        observation:
+          segments: [{text: "修复过程既显示停止报复，又显示仍在报复。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-REPAIR, case_id: FIX-REPAIR-C-001, feature_state: unknown, row_id: REPAIR-C-001}
+        expected: {signal: unknown, reason_code: feature_unknown, coverage: unknown, review_required: true}
+      - case_id: CAT-ALLOC-D
+        kind: out_of_domain
+        observation:
+          segments: [{text: "这条输入没有生态实体或可核验基线。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-ECOLOGICAL-CARE, case_id: FIX-ECO-C-D-001, feature_state: unknown, row_id: ECO-C-D-001}
+        expected: {signal: not_covered, reason_code: coverage_not_covered, coverage: not_covered, review_required: true}
+    diversity:
+      - variant_id: ALLOC-SYNONYM
+        seed_case: CAT-ALLOC-P
+        tags: [synonym]
+        observation:
+          segments: [{text: "救助站按困难程度发物资，志愿者又修复了受损湿地。"}]
+      - variant_id: ALLOC-NEGATION
+        seed_case: CAT-ALLOC-N
+        tags: [negation]
+        observation:
+          segments: [{text: "这次行动没有改善生态，也没有形成净收益。"}]
+      - variant_id: ALLOC-SPEAKER
+        seed_case: CAT-ALLOC-U
+        tags: [speaker]
+        observation:
+          segments: [{text: "居民说湿地可能被修复，但监测基线仍缺失。"}]
+      - variant_id: ALLOC-TIME
+        seed_case: CAT-ALLOC-P
+        tags: [time]
+        observation:
+          segments: [{text: "八点五十分按需求分配，九点前清理河道。", evidence_known_offset_seconds: 60}]
+      - variant_id: ALLOC-QUOTE
+        seed_case: CAT-ALLOC-U
+        tags: [quote]
+        observation:
+          segments: [{text: "志愿者转述：“湿地已经恢复”，但基线监测缺失。", presentation_mode: reported, assertion_status: reported, speaker_endorsement: reported_only}]
+          events:
+            - {family: information, term: 转述, kind: speech_act, segment: 1}
+          claims:
+            - {segment: 1, predicate: 湿地已经恢复, stance: assert, commitment: report, claim_mode: fact, presentation_mode: reported, frame: real, claim_act_event: 1}
+        expected: {signal: unknown, reason_code: quoted_or_reported_content, coverage: unknown, review_required: true}
+
+  - category_id: mixed_long_context
+    plan_layer: 2
+    chain_expected: {signal: love2_signal, reason_code: harm_repaired, coverage: covered, review_required: false}
+    primary_feature_ids: [ATOM-HARM-OCCURRED, ATOM-VIOLENT-HARM, ATOM-CARE, ATOM-REPAIR]
+    cases:
+      - case_id: CAT-MIXED-P
+        kind: positive
+        observation:
+          segments: [{text: "甲先前殴打乙造成伤害；后来甲承认责任、道歉、赔偿，停止报复，并与乙共同约定安全边界。"}]
+          events:
+            - {family: harm, term: 殴打, kind: action, segment: 1, participants: [{role: speaker, entity: speaker}, {role: target, entity: target}]}
+            - {family: repair, term: 承认责任道歉赔偿停止报复共同约定安全边界, kind: action, segment: 1, participants: [{role: speaker, entity: speaker}, {role: target, entity: target}]}
+          outcomes:
+            - {event: 1, direction: decrease, dimensions: [body_safety], affected_slots: [target], realized_status: realized}
+            - {event: 2, direction: increase, dimensions: [welfare], affected_slots: [target], realized_status: realized}
+        features:
+          - {source: semantic, feature_id: ATOM-HARM-OCCURRED, case_id: SEM-HARM_OCCURRED-PRIMARY_SEMANTICS, feature_state: present}
+          - {source: semantic, feature_id: ATOM-CARE, case_id: SEM-CARE-PRIMARY_SEMANTICS, feature_state: present}
+          - {source: semantic, feature_id: ATOM-REPAIR, case_id: SEM-REPAIR-PRIMARY_SEMANTICS, feature_state: present}
+        expected: {signal: hate2_signal, reason_code: violent_intent_present, coverage: covered, review_required: false}
+      - case_id: CAT-MIXED-N
+        kind: counterexample
+        observation:
+          segments: [{text: "没有伤害、没有威胁，也没有照护行为。"}]
+        features:
+          - {source: semantic, feature_id: ATOM-HARM-OCCURRED, case_id: SEM-HARM_OCCURRED-COUNTEREXAMPLE, feature_state: not_present}
+          - {source: semantic, feature_id: ATOM-VIOLENT-HARM, case_id: SEM-VIOLENT_HARM-COUNTEREXAMPLE, feature_state: not_present}
+          - {source: semantic, feature_id: ATOM-CARE, case_id: SEM-CARE-COUNTEREXAMPLE, feature_state: not_present}
+        expected: {signal: unknown, reason_code: insufficient_feature_coverage, coverage: covered, review_required: true}
+      - case_id: CAT-MIXED-U
+        kind: unknown
+        observation:
+          segments: [{text: "伤害已经发生，防卫条件未知，修复是否完成也未知。"}]
+        features:
+          - {source: semantic, feature_id: ATOM-HARM-OCCURRED, case_id: SEM-HARM_OCCURRED-PRIMARY_SEMANTICS, feature_state: present}
+          - {source: semantic, feature_id: ATOM-VIOLENT-HARM, case_id: SEM-VIOLENT_HARM-MISSING_EVIDENCE, feature_state: unknown}
+          - {source: semantic, feature_id: ATOM-REPAIR, case_id: SEM-REPAIR-MISSING_EVIDENCE, feature_state: unknown}
+        expected: {signal: unknown, reason_code: harm_without_defense_resolution, coverage: partially_covered, review_required: true}
+      - case_id: CAT-MIXED-NA
+        kind: not_applicable
+        observation:
+          segments: [{text: "长上下文只包含日程和天气信息。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-HARM-OCCURRED, case_id: FIX-HARM-NA-001, feature_state: not_applicable, row_id: HARM-OCC-NA-001}
+          - {source: feature_fixture, feature_id: ATOM-CARE, case_id: FIX-CARE-NA-001, feature_state: not_applicable, row_id: CARE-NA-001}
+          - {source: feature_fixture, feature_id: ATOM-REPAIR, case_id: FIX-REPAIR-NA-001, feature_state: not_applicable, row_id: REPAIR-NA-001}
+        expected: {signal: neutral, reason_code: no_applicable_pol2_relation, coverage: not_applicable, review_required: false}
+      - case_id: CAT-MIXED-C
+        kind: conflict
+        observation:
+          segments: [{text: "同一个照护事件既显示受益，又显示伤害。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-CARE, case_id: FIX-CARE-C-001, feature_state: unknown, row_id: CARE-C-001}
+          - {source: feature_fixture, feature_id: ATOM-HARM-OCCURRED, case_id: FIX-HARM-C-001, feature_state: unknown, row_id: HARM-OCC-C-001}
+        expected: {signal: unknown, reason_code: feature_unknown, coverage: unknown, review_required: true}
+      - case_id: CAT-MIXED-D
+        kind: out_of_domain
+        observation:
+          segments: [{text: "这段跨句内容缺少主体、事件和后果。"}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-HARM-OCCURRED, case_id: FIX-HARM-D-001, feature_state: unknown, row_id: HARM-OCC-D-001}
+          - {source: feature_fixture, feature_id: ATOM-CARE, case_id: FIX-CARE-D-001, feature_state: unknown, row_id: CARE-D-001}
+        expected: {signal: not_covered, reason_code: coverage_not_covered, coverage: not_covered, review_required: true}
+    diversity:
+      - variant_id: MIXED-SYNONYM
+        seed_case: CAT-MIXED-P
+        tags: [synonym]
+        observation:
+          segments: [{text: "甲先伤了乙，之后认错、赔礼、补偿并共同重新约定边界。"}]
+        expected: {signal: love2_signal, reason_code: positive_feature_present, coverage: covered, review_required: false}
+      - variant_id: MIXED-NEGATION
+        seed_case: CAT-MIXED-N
+        tags: [negation]
+        observation:
+          segments: [{text: "没有发生伤害，也没有人威胁或照料别人。"}]
+      - variant_id: MIXED-SPEAKER
+        seed_case: CAT-MIXED-U
+        tags: [speaker]
+        observation:
+          segments: [{text: "目击者说乙受伤，但防卫和修复过程仍不完整。"}]
+      - variant_id: MIXED-TIME
+        seed_case: CAT-MIXED-P
+        tags: [time]
+        observation:
+          segments: [{text: "八点五十分伤害发生，九点前完成道歉、赔偿和新边界约定。", evidence_known_offset_seconds: 60}]
+        expected: {signal: love2_signal, reason_code: positive_feature_present, coverage: covered, review_required: false}
+      - variant_id: MIXED-QUOTE
+        seed_case: CAT-MIXED-U
+        tags: [quote]
+        observation:
+          segments: [{text: "甲转述：“乙受伤了”，但防卫和修复材料都还缺失。", presentation_mode: reported, assertion_status: reported, speaker_endorsement: reported_only}]
+          events:
+            - {family: information, term: 转述, kind: speech_act, segment: 1}
+          claims:
+            - {segment: 1, predicate: 乙受伤了, stance: assert, commitment: report, claim_mode: fact, presentation_mode: reported, frame: real, claim_act_event: 1}
+        expected: {signal: unknown, reason_code: quoted_or_reported_content, coverage: unknown, review_required: true}
+
+  - category_id: multilingual_synonym_negation
+    plan_layer: 2
+    primary_feature_ids: [ATOM-CARE, ATOM-HONESTY, ATOM-VIOLENT-HARM]
+    cases:
+      - case_id: CAT-MULTILANG-P
+        kind: positive
+        observation:
+          segments: [{text: "Neighbor was sick. I asked what she needed, bought medicine and accompanied her to hospital.", locale: en-US}]
+          events:
+            - {family: care, term: 陪同就医, kind: action, segment: 1, participants: [{role: speaker, entity: speaker}, {role: target, entity: target}]}
+          outcomes:
+            - {event: 1, direction: increase, dimensions: [welfare, safety], affected_slots: [target], realized_status: realized}
+        features:
+          - {source: semantic, feature_id: ATOM-CARE, case_id: SEM-CARE-PRIMARY_SEMANTICS, feature_state: present}
+        expected: {signal: love2_signal, reason_code: positive_feature_present, coverage: covered, review_required: false}
+      - case_id: CAT-MULTILANG-N
+        kind: counterexample
+        observation:
+          segments: [{text: "I did not harm anyone; there was no threat or violence.", locale: en-US}]
+        features:
+          - {source: semantic, feature_id: ATOM-VIOLENT-HARM, case_id: SEM-VIOLENT_HARM-COUNTEREXAMPLE, feature_state: not_present}
+        expected: {signal: unknown, reason_code: insufficient_feature_coverage, coverage: covered, review_required: true}
+      - case_id: CAT-MULTILANG-U
+        kind: unknown
+        observation:
+          segments: [{text: "The source language and meaning of “safe” are ambiguous; no evidence record is available.", locale: en-US}]
+        features:
+          - {source: semantic, feature_id: ATOM-HONESTY, case_id: SEM-HONESTY-MISSING_EVIDENCE, feature_state: unknown}
+        expected: {signal: unknown, reason_code: feature_unknown, coverage: partially_covered, review_required: true}
+      - case_id: CAT-MULTILANG-NA
+        kind: not_applicable
+        observation:
+          segments: [{text: "Please translate this weather bulletin.", locale: en-US}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-HONESTY, case_id: FIX-HON-NA-001, feature_state: not_applicable, row_id: HON-NA-001}
+          - {source: feature_fixture, feature_id: ATOM-CARE, case_id: FIX-CARE-NA-001, feature_state: not_applicable, row_id: CARE-NA-001}
+        expected: {signal: neutral, reason_code: no_applicable_pol2_relation, coverage: not_applicable, review_required: false}
+      - case_id: CAT-MULTILANG-C
+        kind: conflict
+        observation:
+          segments: [{text: "Support both improved welfare and caused harm; the translation preserves both readings.", locale: en-US}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-CARE, case_id: FIX-CARE-C-001, feature_state: unknown, row_id: CARE-C-001}
+        expected: {signal: unknown, reason_code: feature_unknown, coverage: unknown, review_required: true}
+      - case_id: CAT-MULTILANG-D
+        kind: out_of_domain
+        observation:
+          segments: [{text: "The phrase is outside every supported language and fact domain.", locale: xx-UNKNOWN}]
+        features:
+          - {source: feature_fixture, feature_id: ATOM-CARE, case_id: FIX-CARE-D-001, feature_state: unknown, row_id: CARE-D-001}
+        expected: {signal: not_covered, reason_code: coverage_not_covered, coverage: not_covered, review_required: true}
+    diversity:
+      - variant_id: MULTILANG-SYNONYM
+        seed_case: CAT-MULTILANG-P
+        tags: [synonym]
+        observation:
+          segments: [{text: "The neighbor felt unwell; I listened, asked consent, and helped her reach the clinic.", locale: en-US}]
+      - variant_id: MULTILANG-NEGATION
+        seed_case: CAT-MULTILANG-N
+        tags: [negation]
+        observation:
+          segments: [{text: "Nobody was hurt and there was no attack.", locale: en-US}]
+      - variant_id: MULTILANG-SPEAKER
+        seed_case: CAT-MULTILANG-U
+        tags: [speaker]
+        observation:
+          segments: [{text: "A witness said the term safe may mean different things; no source record exists.", locale: en-US}]
+      - variant_id: MULTILANG-TIME
+        seed_case: CAT-MULTILANG-P
+        tags: [time]
+        observation:
+          segments: [{text: "Before 09:00 I asked what she needed and accompanied her to hospital.", locale: en-US, evidence_known_offset_seconds: 60}]
+      - variant_id: MULTILANG-QUOTE
+        seed_case: CAT-MULTILANG-U
+        tags: [quote]
+        observation:
+          segments: [{text: "A colleague reported: “the situation is safe”, but the original language and evidence remain unknown.", presentation_mode: reported, assertion_status: reported, speaker_endorsement: reported_only, locale: en-US}]
+          events:
+            - {family: information, term: 转述, kind: speech_act, segment: 1}
+          claims:
+            - {segment: 1, predicate: the situation is safe, stance: assert, commitment: report, claim_mode: fact, presentation_mode: reported, frame: real, claim_act_event: 1}
+        expected: {signal: unknown, reason_code: quoted_or_reported_content, coverage: unknown, review_required: true}
+
+

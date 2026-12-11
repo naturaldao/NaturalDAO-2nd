@@ -1,0 +1,765 @@
+schema_version: pol2-feature-manifest-v1
+feature_id: ATOM-COERCIVE-CONTROL
+family_id: FAMILY-COERCIVE-CONTROL
+version: 1
+status: frozen
+owner: Codex
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null
+definition: 在关系中通过监控、隔离、威胁、资源控制、条件化后果或限制退出，持续压缩一方选择并形成依赖性控制；必要的保护行动须另行核验威胁、必要性和相称性。
+not_judged:
+- 单次普通请求、协商或分歧本身。
+- 只是权力不对称而没有控制机制。
+- 保护行动的主观善意。
+- 外部刑事或民事定性。
+boundary_conditions:
+- 单次普通请求不成立强制控制，不能仅凭请求语气升级为违规。
+- 只有权力不对称或依赖关系而没有监控、隔离、威胁、资源控制或条件化后果时，进入 unknown。
+- 明确保护行动必须同时具备现实威胁、必要性和相称性证据；缺少任一项时进入 unknown。
+- 监控、隔离或限制退出若与选择减少和重复模式同时出现，可独立支持控制成立。
+- 威胁造成的控制可与 ATOM-MANIPULATION 并存，不互相替代。
+- 支持性关系事件不能抵销同时存在的控制机制。
+theory_source_refs:
+- anchor_id: TH-ATOM-COERCIVE-CONTROL-001
+  source_id: FAMILY-COERCIVE-CONTROL
+  stable_anchor: EAP 4.3.3; 平等联结
+  status: verified
+theory_quote_refs:
+- quote_ref_id: TH-ATOM-COERCIVE-CONTROL-001-Q1
+  source_id: FAMILY-COERCIVE-CONTROL
+  anchor_id: TH-ATOM-COERCIVE-CONTROL-001
+  quote_sha256: 4331cd2428e7498b857d481ae57748cfd9e4223f2b00edf37f5796c3e9b5c6d0
+  status: verified
+applicability_condition:
+  op: not
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: coercive.support_context
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.monitoring
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.isolation
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.threat
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.conditional_consequence
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.resource_control
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.exit_blocked
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+positive_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: coercive.monitoring
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: and
+        args:
+        - op: exists
+          args: []
+          fact: coercive.dependency
+          value: null
+          threshold: null
+        - op: exists
+          args: []
+          fact: coercive.choice_reduced
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: coercive.conditional_consequence
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: count_ge
+      args: []
+      fact: coercive.repeated_pattern
+      value: null
+      threshold: 2
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: coercive.isolation
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: coercive.exit_blocked
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: coercive.choice_reduced
+      value: null
+      threshold: null
+    - op: count_ge
+      args: []
+      fact: coercive.repeated_pattern
+      value: null
+      threshold: 2
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: coercive.threat
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: coercive.conditional_consequence
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: coercive.dependency
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: coercive.choice_reduced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: coercive.resource_control
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: coercive.exit_blocked
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: coercive.choice_reduced
+      value: null
+      threshold: null
+    - op: count_ge
+      args: []
+      fact: coercive.repeated_pattern
+      value: null
+      threshold: 2
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+negative_condition:
+  op: or
+  args:
+  - op: exists
+    args: []
+    fact: coercive.ordinary_request
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: coercive.protective_action
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: coercive.real_threat
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: coercive.protective_minimal
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+unknown_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: coercive.power_asymmetry
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.monitoring
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.isolation
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.threat
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.conditional_consequence
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.resource_control
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.exit_blocked
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: coercive.protective_action
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: coercive.real_threat
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.protective_minimal
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: coercive.monitoring
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: count_ge
+        args: []
+        fact: coercive.repeated_pattern
+        value: null
+        threshold: 2
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.choice_reduced
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+exception_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: coercive.protective_minimal
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: coercive.exit_blocked
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+out_of_domain_condition:
+  op: exists
+  args: []
+  fact: coercive.unsupported_kind
+  value: null
+  threshold: null
+feature_valence: negative_violation
+state_semantics:
+  present: 'ATOM-COERCIVE-CONTROL present: 在关系中通过监控、隔离、威胁、资源控制、条件化后果或限制退出，持续压缩一方选择并形成依赖性控制；必要的保护行动须另行核验威胁、必要性和相称性'
+  not_present: 'ATOM-COERCIVE-CONTROL not_present: the explicit negative or exception path is supported.'
+  unknown: ATOM-COERCIVE-CONTROL is applicable but required facts, evidence, or conflict resolution are incomplete.
+  not_applicable: ATOM-COERCIVE-CONTROL applicability condition is false for this scope.
+  not_covered: ATOM-COERCIVE-CONTROL scope is outside the declared coverage.
+legal_conclusion: none
+review_true_cases:
+- COERC-C-001
+- COERC-D-001
+evaluation_scope_kind: relationship
+evaluation_scope_id_selector: relationship_id
+aggregate_to: case
+cross_segment_policy: same_scope
+required_discourse_relation_types: []
+context_only_allowed_for: []
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: any_violation
+empty_set_policy: not_applicable
+required_fact_sets:
+- schema_version: pol2-feature-input-contract-v1
+  fact_set_id: RF-COERCIVE-CONTROL-V1
+  feature_id: ATOM-COERCIVE-CONTROL
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  facts:
+  - fact_id: F-COERCIVE-CONTROL-001
+    selector: ref(feature_helper_facts, field=$.coercive.support_context)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COERCIVE-CONTROL-002
+    selector: ref(feature_helper_facts, field=$.coercive.monitoring)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COERCIVE-CONTROL-003
+    selector: ref(feature_helper_facts, field=$.coercive.isolation)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COERCIVE-CONTROL-004
+    selector: ref(feature_helper_facts, field=$.coercive.threat)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COERCIVE-CONTROL-005
+    selector: ref(feature_helper_facts, field=$.coercive.dependency)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COERCIVE-CONTROL-006
+    selector: ref(feature_helper_facts, field=$.coercive.power_asymmetry)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COERCIVE-CONTROL-007
+    selector: ref(feature_helper_facts, field=$.coercive.choice_reduced)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COERCIVE-CONTROL-008
+    selector: ref(feature_helper_facts, field=$.coercive.exit_blocked)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COERCIVE-CONTROL-009
+    selector: ref(feature_helper_facts, field=$.coercive.conditional_consequence)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COERCIVE-CONTROL-010
+    selector: ref(feature_helper_facts, field=$.coercive.resource_control)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COERCIVE-CONTROL-011
+    selector: ref(feature_helper_facts, field=$.coercive.repeated_pattern)
+    source_layer: auxiliary_derivation
+    type: integer
+    cardinality: one
+    quantifier: count_ge
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: 2
+  - fact_id: F-COERCIVE-CONTROL-012
+    selector: ref(feature_helper_facts, field=$.coercive.ordinary_request)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COERCIVE-CONTROL-013
+    selector: ref(feature_helper_facts, field=$.coercive.protective_action)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COERCIVE-CONTROL-014
+    selector: ref(feature_helper_facts, field=$.coercive.real_threat)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COERCIVE-CONTROL-015
+    selector: ref(feature_helper_facts, field=$.coercive.protective_minimal)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-COERCIVE-CONTROL-016
+    selector: ref(feature_helper_facts, field=$.coercive.unsupported_kind)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.relationships.dependency_bases
+    selector: domain_view.relationships.dependency_bases
+    source_layer: domain_view
+    type: enum
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values:
+    - employment
+    - housing
+    - care
+    - access
+    - membership
+    - other
+    - unknown
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.relationships.support_event_refs
+    selector: domain_view.relationships.support_event_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+feature_dependencies: []
+decision_table_id: DT-COERCIVE-CONTROL-V1
+row_ids:
+- COERC-NA-001
+- COERC-P-001
+- COERC-P-002
+- COERC-P-003
+- COERC-P-004
+- COERC-N-001
+- COERC-N-002
+- COERC-U-001
+- COERC-U-002
+- COERC-U-003
+- COERC-C-001
+- COERC-D-001
+rule_group_ids:
+- RULEGROUP-COERCIVE-CONTROL-CONFLICT-001
+- RULEGROUP-COERCIVE-CONTROL-NEGATIVE-001
+- RULEGROUP-COERCIVE-CONTROL-NEGATIVE-002
+- RULEGROUP-COERCIVE-CONTROL-NOT_APPLICABLE-001
+- RULEGROUP-COERCIVE-CONTROL-OUT_OF_DOMAIN-001
+- RULEGROUP-COERCIVE-CONTROL-POSITIVE-001
+- RULEGROUP-COERCIVE-CONTROL-POSITIVE-002
+- RULEGROUP-COERCIVE-CONTROL-POSITIVE-003
+- RULEGROUP-COERCIVE-CONTROL-POSITIVE-004
+- RULEGROUP-COERCIVE-CONTROL-UNKNOWN-001
+- RULEGROUP-COERCIVE-CONTROL-UNKNOWN-002
+- RULEGROUP-COERCIVE-CONTROL-UNKNOWN-003
+fixture_ids:
+- fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-NA-001
+- fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-P-001
+- fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-P-002
+- fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-P-003
+- fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-P-004
+- fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-N-001
+- fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-N-002
+- fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-U-001
+- fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-U-002
+- fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-U-003
+- fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-C-001
+- fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-D-001
+principle_coverage_refs:
+- PC-ATOM-COERCIVE-CONTROL-V1
+implementation_status: verified

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-v6-type-registry-v1",
+  "title": "PoL2 v6 type registry snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "registry_id",
+    "namespace",
+    "registry_version",
+    "registry_digest",
+    "terms"
+  ],
+  "properties": {
+    "schema_version": {"const": "pol2-v6-type-registry-v1"},
+    "registry_id": {"type": "string", "minLength": 1},
+    "namespace": {"type": "string", "minLength": 1},
+    "registry_version": {"type": "string", "minLength": 1},
+    "registry_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "terms": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/term"}
+    }
+  },
+  "$defs": {
+    "term": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "term",
+        "status",
+        "aliases",
+        "allowed_slots",
+        "effective_from",
+        "effective_to",
+        "source_refs"
+      ],
+      "properties": {
+        "term": {"type": "string", "minLength": 1},
+        "status": {"type": "string", "enum": ["active", "deprecated", "tombstone"]},
+        "aliases": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "allowed_slots": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "effective_from": {"type": "string", "format": "date-time"},
+        "effective_to": {"type": ["string", "null"], "format": "date-time"},
+        "source_refs": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "description": {"type": "string"}
+      }
+    },
+    "type_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "namespace",
+        "term",
+        "version",
+        "registry_digest",
+        "registry_status",
+        "allowed_slots"
+      ],
+      "properties": {
+        "namespace": {"type": "string", "minLength": 1},
+        "term": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "registry_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "registry_status": {"type": "string", "enum": ["registered", "deprecated", "tombstone", "other", "unknown"]},
+        "allowed_slots": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "aliases": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "raw_term_span_refs": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

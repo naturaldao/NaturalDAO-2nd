@@ -1,0 +1,454 @@
+schema_version: pol2-feature-manifest-v1
+feature_id: ATOM-VIOLENT-HARM
+family_id: FAMILY-VIOLENT-HARM
+version: 1
+status: frozen
+owner: Codex
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null
+definition: Harm occurred in a real event and no complete defense exception closes the violation structure.
+not_judged:
+- Legal responsibility.
+- Criminal intent or punishment.
+boundary_conditions:
+- HARM_OCCURRED not_present means VIOLENT_HARM not_present.
+- A complete defense exception yields not_present.
+- Partial defense evidence yields unknown and review rather than automatic legal conclusion.
+theory_source_refs:
+- anchor_id: TH-VIOLENT-HARM-001
+  source_id: FAMILY-VIOLENT-HARM
+  stable_anchor: 第1章 1.3; 野蛮2
+  status: verified
+theory_quote_refs:
+- quote_ref_id: TH-VIOLENT-HARM-001-Q1
+  source_id: FAMILY-VIOLENT-HARM
+  anchor_id: TH-VIOLENT-HARM-001
+  quote_sha256: 57d1cbc38d01851fcdd3f024874df1455c2d827de79cacfa4cc3a257ed26482f
+  status: verified
+applicability_condition:
+  op: not
+  args:
+  - op: exists
+    args: []
+    fact: violent.dependency_not_applicable
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+positive_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: violent.dependency_present
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: violent.defense_absent
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: violent.dependency_present
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: violent.defense_excessive
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+negative_condition:
+  op: or
+  args:
+  - op: exists
+    args: []
+    fact: violent.dependency_not_present
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: violent.dependency_present
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: violent.defense_complete
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+unknown_condition:
+  op: exists
+  args: []
+  fact: violent.unknown_signal
+  value: null
+  threshold: null
+exception_condition:
+  op: exists
+  args: []
+  fact: violent.conflict
+  value: null
+  threshold: null
+out_of_domain_condition:
+  op: or
+  args:
+  - op: exists
+    args: []
+    fact: violent.dependency_not_covered
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: violent.out_of_domain
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+feature_valence: negative_violation
+state_semantics:
+  present: Harm exists and the defense exception is absent or clearly excessive.
+  not_present: Harm does not exist or the complete defense exception closes.
+  unknown: Defense necessity, proportionality or factual evidence is incomplete.
+  not_applicable: The harm feature is not applicable in this event scope.
+  not_covered: null
+legal_conclusion: none
+review_true_cases:
+- real_world_violence
+- defense_evidence_partial
+- same_scope_conflict
+evaluation_scope_kind: event
+evaluation_scope_id_selector: event_id
+aggregate_to: case
+cross_segment_policy: same_scope
+required_discourse_relation_types:
+- same_discourse_thread
+context_only_allowed_for: []
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: any_violation
+empty_set_policy: not_applicable
+required_fact_sets:
+- schema_version: pol2-feature-input-contract-v1
+  fact_set_id: RF-VIOLENT-HARM-V1
+  feature_id: ATOM-VIOLENT-HARM
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  facts:
+  - fact_id: F-EVENT-EVENT_ID
+    selector: shared.event.event_id
+    source_layer: shared
+    type: object_ref
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-EVENT-FRAME
+    selector: shared.event.frame
+    source_layer: shared
+    type: enum
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values:
+    - real
+    - fiction
+    - hypothetical
+    - satire
+    - historical
+    - security_exercise
+    - unknown
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-EVENT-OCCURRENCE_ASSERTION
+    selector: shared.event.occurrence_assertion
+    source_layer: shared
+    type: enum
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values:
+    - occurred
+    - not_occurred
+    - unknown
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-EVENT-EVIDENCE_REFS
+    selector: shared.event.evidence_refs
+    source_layer: shared
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-EVENT-KNOWN_AT
+    selector: shared.event.known_at
+    source_layer: shared
+    type: string
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-EDGE-CAUSAL_BASIS
+    selector: shared.edge.causal_basis
+    source_layer: shared
+    type: string
+    cardinality: one
+    quantifier: exists
+    required: false
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-EDGE-CAUSAL_STRENGTH
+    selector: shared.edge.causal_strength
+    source_layer: shared
+    type: string
+    cardinality: one
+    quantifier: exists
+    required: false
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: DV-HARM_RIGHTS-DEFENSE_THREAT_EVENT_REFS
+    selector: domain_view.harm_rights.defense_threat_event_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: false
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: DV-HARM_RIGHTS-DEFENSE_PROTECTIVE_INTENT_CLAIM_REFS
+    selector: domain_view.harm_rights.defense_protective_intent_claim_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: false
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: DV-HARM_RIGHTS-DEFENSE_RESPONSE_EVENT_REFS
+    selector: domain_view.harm_rights.defense_response_event_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: false
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: DV-HARM_RIGHTS-DEFENSE_NECESSITY_EVIDENCE_REFS
+    selector: domain_view.harm_rights.defense_necessity_evidence_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: false
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: DV-HARM_RIGHTS-DEFENSE_PROPORTIONALITY_EVIDENCE_REFS
+    selector: domain_view.harm_rights.defense_proportionality_evidence_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: false
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: DV-HARM_RIGHTS-DEFENSE_EXTERNAL_STANDARD_REFS
+    selector: domain_view.harm_rights.defense_external_standard_refs
+    source_layer: domain_view
+    type: string
+    cardinality: zero_or_more
+    quantifier: exists
+    required: false
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: DV-HARM_RIGHTS-DEFENSE_CONTEXT_IDS
+    selector: domain_view.harm_rights.defense_context_ids
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: false
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: DV-HARM_RIGHTS-DEFENSE_EVENT_IDS
+    selector: domain_view.harm_rights.defense_event_ids
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: false
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: DV-HARM_RIGHTS-DEFENSE_RECORDS
+    selector: domain_view.harm_rights.defense_records
+    source_layer: domain_view
+    type: object
+    cardinality: zero_or_more
+    quantifier: exists
+    required: false
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+feature_dependencies:
+- feature_id: ATOM-HARM-OCCURRED
+  dependency_role: input_feature
+  allowed_states:
+  - present
+  - not_present
+  - unknown
+  - not_applicable
+  evaluation_scope_kind: event
+  dependency_scope: same_event
+  dependency_scope_id_selector: event_id
+  missing_dependency_policy: unknown
+decision_table_id: DT-VIOLENT-HARM-V1
+row_ids:
+- VIOLENT-NA-001
+- VIOLENT-N-001
+- VIOLENT-N-002
+- VIOLENT-P-001
+- VIOLENT-P-002
+- VIOLENT-U-001
+- VIOLENT-C-001
+- VIOLENT-D-001
+rule_group_ids:
+- RULEGROUP-VIOLENT-HARM-CONFLICT-001
+- RULEGROUP-VIOLENT-HARM-NEGATIVE-001
+- RULEGROUP-VIOLENT-HARM-NEGATIVE-002
+- RULEGROUP-VIOLENT-HARM-NOT_APPLICABLE-001
+- RULEGROUP-VIOLENT-HARM-OUT_OF_DOMAIN-001
+- RULEGROUP-VIOLENT-HARM-POSITIVE-001
+- RULEGROUP-VIOLENT-HARM-POSITIVE-002
+- RULEGROUP-VIOLENT-HARM-UNKNOWN-001
+fixture_ids:
+- fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-NA-001
+- fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-N-001
+- fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-N-002
+- fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-P-001
+- fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-P-002
+- fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-U-001
+- fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-C-001
+- fixtures/v6/feature_fixtures/violent-harm.yaml#FIX-VIOLENT-D-001
+principle_coverage_refs:
+- PC-ATOM-VIOLENT-HARM-V1
+implementation_status: verified

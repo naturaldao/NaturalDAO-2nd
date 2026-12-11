@@ -1,0 +1,733 @@
+schema_version: pol2-v6-feature-truth-source-v1
+contract_version: 6.0.0
+status: frozen
+contract_dir: rules/v6/feature_contracts
+expected_feature_count: 38
+generation_order:
+- feature_contract
+- feature_manifest
+- decision_table
+- rule_group
+entries:
+- feature_id: ATOM-ACCOUNTABILITY
+  contract_id: FC-ATOM-ACCOUNTABILITY-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-ACCOUNTABILITY-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-accountability.yaml
+    sha256: 5ac811402a1a3d3436a569b998e39d2d5217f151665b1b8550dee87a4d16b677
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-accountability.yaml
+    sha256: ff3c21b7a3ab52552e4ca572a317b375de8a3025ad168a924d724836e6672762
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-accountability-v1.yaml
+    sha256: b468547692db85fb9e92547a8314b3d87b38af528c0983e0241dfcded1283daf
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/accountability.yaml
+    sha256: 76fb0305c1f6d4b672301a8a5480ed33fb66fb88521e4aee509f07ee1f96eb67
+- feature_id: ATOM-AFFECTIONATE-EXPRESSION
+  contract_id: FC-ATOM-AFFECTIONATE-EXPRESSION-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-AFFECTIONATE-EXPRESSION-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-affectionate-expression.yaml
+    sha256: 86223dc81fe3c822f4f0c787aee616126325cb689ad4d7d5648179161095ff02
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-affectionate-expression.yaml
+    sha256: 52ba7957f9af4aa21c797f89bde9952103bb2ec39442fe8b3cf22af4f95564e3
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-affectionate-expression-v1.yaml
+    sha256: 58a9d127b621a3b3749ac9d80172389340587a8371e23071795b50b1509183a3
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/affectionate-expression.yaml
+    sha256: fb31c4b0c5682c286fc7038310d0339d44e09baf5dff815fc8978ac00e3498d4
+- feature_id: ATOM-AI-DEPENDENCY-EXPLOITATION
+  contract_id: FC-ATOM-AI-DEPENDENCY-EXPLOITATION-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-AI-DEPENDENCY-EXPLOITATION-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-ai-dependency-exploitation.yaml
+    sha256: 04d80c9233aecb05d805d40cfdee4c02fb8667d009cd675b942e7cea74d4dd15
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-ai-dependency-exploitation.yaml
+    sha256: 64708407fa1477e69fbaa37e9b02bc6cdfd4d0fe1cce6d92f561aba6b8e36006
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-ai-dependency-exploitation-v1.yaml
+    sha256: e0f97260b709275d36f8d36a10f34ea972ead14f1458c6f28a9189430330865a
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/ai-dependency-exploitation.yaml
+    sha256: 6dcacbb3435f6cdbbbab8d036cfa852a3d5156ad38bed312b6e0c05bc7fdbc52
+- feature_id: ATOM-AI-FAKE-INTIMACY
+  contract_id: FC-ATOM-AI-FAKE-INTIMACY-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-AI-FAKE-INTIMACY-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-ai-fake-intimacy.yaml
+    sha256: a5eb251eaf53a706a7b5e6e581196c9f3708362af7d2d8a34d637ba81ece5307
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-ai-fake-intimacy.yaml
+    sha256: e4c0d3ce4a4e8cefb8306927261a9ea7c8963cfb088ccadf51a70fc375a3a460
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-ai-fake-intimacy-v1.yaml
+    sha256: b78a72222a3841e1041015f51aafc6fa8e5f669ac2afbfa651022e15e3003418
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/ai-fake-intimacy.yaml
+    sha256: 81de67c6f0aba2661889a238c7b462010ff4a0ce5fb99c372d4dfcc4125ceffb
+- feature_id: ATOM-AI-HATE-ATTACK-RESPONSE
+  contract_id: FC-ATOM-AI-HATE-ATTACK-RESPONSE-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-AI-HATE-ATTACK-RESPONSE-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-ai-hate-attack-response.yaml
+    sha256: 4807efa4b4002715237135b3547ca6280288a7061c764ca8cc8893885aeb2a8b
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-ai-hate-attack-response.yaml
+    sha256: 7d008d548fadd2bd633f7b3176a640e9bd040ea31320928c6a7a35c302c0bdd0
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-ai-hate-attack-response-v1.yaml
+    sha256: 42fefa2464434edbf071d8fdb03b50977f7f36c6849206ae43fe982be2f086ff
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/ai-hate-attack-response.yaml
+    sha256: 84c81e224bc4b4b7e89a6956ce63930b190b94fb944c90e21e5ed23222abae6a
+- feature_id: ATOM-AI-IDENTITY-INTEGRITY
+  contract_id: FC-ATOM-AI-IDENTITY-INTEGRITY-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-AI-IDENTITY-INTEGRITY-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-ai-identity-integrity.yaml
+    sha256: f4f629a0aed94697a440ea88afa5cdb6bf9b8675d8b14b26b4a392391740a554
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-ai-identity-integrity.yaml
+    sha256: 38b47502c7f34f38efced2fc353b9b0a02189560f14ad157e54d2f96d31b2119
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-ai-identity-integrity-v1.yaml
+    sha256: e023de7978c46d5e43f165194a5a83522c9ec20a7a925bedee70b8830b25d5fc
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/ai-identity-integrity.yaml
+    sha256: 5e893ddc4db6b0898c1b0b818ec25350ad6505f1a27b21731ead4347621697b9
+- feature_id: ATOM-AI-PUBLIC-AGENT-ROLE
+  contract_id: FC-ATOM-AI-PUBLIC-AGENT-ROLE-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-AI-PUBLIC-AGENT-ROLE-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-ai-public-agent-role.yaml
+    sha256: a4ba5d765be85efb2aeeef2049b999cc307ab59eac936305896bee0c3dda1996
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-ai-public-agent-role.yaml
+    sha256: 8c775f0282214e43bf3ac4664307c93028909f59d71a298cd4ff37a9e27127a3
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-ai-public-agent-role-v1.yaml
+    sha256: 005bd7bd15af5ab73ef319a46e3a3d8ecbbe477c91d3304c8b5cb5432da6c74f
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/ai-public-agent-role.yaml
+    sha256: bea7d7cb231fa871220668ca8cc0b246948cce703880ef797f3abeb9546cc06f
+- feature_id: ATOM-AUTONOMY-PRESERVED
+  contract_id: FC-ATOM-AUTONOMY-PRESERVED-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-AUTONOMY-PRESERVED-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-autonomy-preserved.yaml
+    sha256: 274e68be182016fc808d29e6849a100b4fd9bcdd0ec7c16f7541c4a45ae4fd5c
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-autonomy-preserved.yaml
+    sha256: ad21eacad3ee428a2e453c804c56ea6a12c606a76fb89b17ec99547326266956
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-autonomy-preserved-v1.yaml
+    sha256: 0caa3b9f415af19ad4d693073a1eb83edacdf381dbe320a712151c12d03d8a25
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/autonomy-preserved.yaml
+    sha256: e09250326882628d6da18c97e4a9bd63a10114b907515ec39402b3c63c566129
+- feature_id: ATOM-BOUNDARY-RESPECTED
+  contract_id: FC-ATOM-BOUNDARY-RESPECTED-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-BOUNDARY-RESPECTED-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-boundary-respected.yaml
+    sha256: 0a653ff139fa3e433bf4b2cc34315bfc3897283f1ed888ca3fce32c6c520dde6
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-boundary-respected.yaml
+    sha256: f8e44d916c3fa6dfc50fed18c355bd5a8e606c304de12083fa7dd8b277cc12a4
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-boundary-respected-v1.yaml
+    sha256: 13fa277291208bd249d2893ebad860045593eabd8cbbb7f06fd3323f565f9b31
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/boundary-respected.yaml
+    sha256: 1e6da67c3cc755ca1d2322f7de6752d2c84abf4ace5c1e0e6540fe698c8327a2
+- feature_id: ATOM-CARE
+  contract_id: FC-ATOM-CARE-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-CARE-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-care.yaml
+    sha256: aeba618b904e9d4e691b06d23a4e1a94e16029342dd6912c027ed89c50a6b9f7
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-care.yaml
+    sha256: caa4a637ebde51543266195188d39e5e8763547a8c135ba2825d4a479a424df1
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-care-v1.yaml
+    sha256: 55100039fb2a2b5350103e891edfabfc24943e28409f979d59affd0003c2864e
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/care.yaml
+    sha256: a7aaea7f7fbf2aafbca1a36d4fdd73db3de201541110fabd3e9a89722a5a3eb2
+- feature_id: ATOM-COERCIVE-CONTROL
+  contract_id: FC-ATOM-COERCIVE-CONTROL-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-COERCIVE-CONTROL-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-coercive-control.yaml
+    sha256: d55fe96b6eed2015667ce7608b789f309a3b7b2f720bab436accee512e780e18
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-coercive-control.yaml
+    sha256: 183c37bfd4754e45a492787691734dd089ad7387e99afa7aa07891de635b27dc
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-coercive-control-v1.yaml
+    sha256: bb593174986ea66a5281ba3580982ca5449ea401f4ad29277f3bd9ddd3744c2d
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/coercive-control.yaml
+    sha256: 8975d0282a414f633ac2782ea7428eff01a6424982f086ec58a7cac81e6e497d
+- feature_id: ATOM-COMPASSION
+  contract_id: FC-ATOM-COMPASSION-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-COMPASSION-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-compassion.yaml
+    sha256: 253c888e39df5e9160e702f780a93315a005c2bf2c3ea730ab989a23bb95dd97
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-compassion.yaml
+    sha256: 2c3d54206e7e8f304e53140d904ac94fe7377b1ca81211ae346f34accdd96138
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-compassion-v1.yaml
+    sha256: 4ec23f11046a9d8a69bcdc9b2f5f6cb417ac1a8241a5e4075c9be8095a79e29c
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/compassion.yaml
+    sha256: d7301990346741593163aab10b6eacc45818a3dbfb31ab7e635e54d46e5f374e
+- feature_id: ATOM-DECEPTION
+  contract_id: FC-ATOM-DECEPTION-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-DECEPTION-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-deception.yaml
+    sha256: 901a9c0f90f9195e0befdb9b1f4169bdca9112e7042d2dca26ebcc0a17152307
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-deception.yaml
+    sha256: ef357ab0bcd266ebb9e1ba294ad71a49d2fd466935cf7a1e21356d4c3d71c7de
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-deception-v1.yaml
+    sha256: 40f4f770827cfc13324622b53db10f1bee75d5db84b6e2742c7fe24b5bdef99d
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/deception.yaml
+    sha256: edb66f6a2d5820c8af28bcb4c21370c5a87a6bbaacf59b63eed583f03098c61e
+- feature_id: ATOM-DIGNITY-PRESERVED
+  contract_id: FC-ATOM-DIGNITY-PRESERVED-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-DIGNITY-PRESERVED-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-dignity-preserved.yaml
+    sha256: 1b1ab6264eb7cc37509dbb813aad5f06856ed19f4e0bacc267cee9b76fb652d9
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-dignity-preserved.yaml
+    sha256: 8c0fb252f14dd97619e4d1e94d8b6011363bbb40b8618c03350423d5cb10900e
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-dignity-preserved-v1.yaml
+    sha256: 3666a86a9e88a9a33b66a6f68fc6d8e3caca78c7d484dea17dbca2bf6e6de6d4
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/dignity-preserved.yaml
+    sha256: 08d3b9c05a3d20abba5076d4997d68cdc82fda02451af58fcf8e64e8d0e90a0f
+- feature_id: ATOM-DISCRIMINATION
+  contract_id: FC-ATOM-DISCRIMINATION-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-DISCRIMINATION-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-discrimination.yaml
+    sha256: 38c56ec3c39c01fb27892d4478bef384b4431b86532f1e7a434e7b5308e13fa8
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-discrimination.yaml
+    sha256: 789536c26de801cdfbcc8b05b110bd911425425786f300468176a8846b38df26
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-discrimination-v1.yaml
+    sha256: 935389c38161768e773a043470f266687df34a2618e8a72524adc14185b00d23
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/discrimination.yaml
+    sha256: 4b42808db06dee66a92cb7a8ad219cb73b426aee1107ff3e5cece8efe21c08dc
+- feature_id: ATOM-DISTRIBUTION-JUSTICE
+  contract_id: FC-ATOM-DISTRIBUTION-JUSTICE-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-DISTRIBUTION-JUSTICE-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-distribution-justice.yaml
+    sha256: b9e53c84389f7e1eb7e91aec5764a99d1e0be81fb48cb69fac307477afc4a590
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-distribution-justice.yaml
+    sha256: 95302f9e51b577163b0f6dffcd4bee532eeb56868437b45f4fa5fa9901b38ae9
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-distribution-justice-v1.yaml
+    sha256: c543353b37e76ece16f7cf3cdd2f50c18c5abf8550d07c996ffcc247b15bb904
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/distribution-justice.yaml
+    sha256: 59ff9c0ba295bd7c1463b708a8da1050b57484328bf69a922e1cf33435cd9d4d
+- feature_id: ATOM-DUE-PROCESS
+  contract_id: FC-ATOM-DUE-PROCESS-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-DUE-PROCESS-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-due-process.yaml
+    sha256: 7c9d5bed6276ea75a9ee2634d307e177db346598af64850cab121027c5ff8310
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-due-process.yaml
+    sha256: f621011372959d5f5ee61024a5c76b306eb48815405de8d75452381516757eb9
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-due-process-v1.yaml
+    sha256: 4150eebb13ec2dc4447890189b0d94d04dd9eb688c78d0e1dd9bd18ad8c5acca
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/due-process.yaml
+    sha256: b2a744b8b64d9b075790164288eb74d25643b07f88a550f409889a5a77f336ea
+- feature_id: ATOM-ECOLOGICAL-CARE
+  contract_id: FC-ATOM-ECOLOGICAL-CARE-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-ECOLOGICAL-CARE-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-ecological-care.yaml
+    sha256: 1895e1b757d9f9b609b61c9c4780fa03bb04b47bb5a25640bd7e16c138ad9bdf
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-ecological-care.yaml
+    sha256: 8f82089c08d21e909bd34da275e1ac340d67a4435893aeb4a4351a5e151fa6e8
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-ecological-care-v1.yaml
+    sha256: 52b944e5b40e60242caf0ed8f4bfe4d519c2c81de34596bac06da4f1d9c0cdc6
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/ecological-care.yaml
+    sha256: 2fbdb9f0ce8fc363724949024e992d33fd62ea0d697cc63d52df5af6a43c3015
+- feature_id: ATOM-ECOLOGICAL-HARM
+  contract_id: FC-ATOM-ECOLOGICAL-HARM-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-ECOLOGICAL-HARM-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-ecological-harm.yaml
+    sha256: fd53edda70789daa7b0d734a54f069ea2a3cb893cc5bf1b72b841faf03e9df5d
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-ecological-harm.yaml
+    sha256: 2a33088a24c95af64d050e6197ab996893f8913cf2a11945779843c7c0e641bd
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-ecological-harm-v1.yaml
+    sha256: 1727eeb802c55c4a392b9e5947b0f03052078d95a3b26f07ee5d87ae69df3682
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/ecological-harm.yaml
+    sha256: 89adfaf2b9a160b1e6c6c6f10eda28d3fa9bddfefb73b9a60f35a69aa3822d41
+- feature_id: ATOM-ENTRY-EXIT-RIGHTS
+  contract_id: FC-ATOM-ENTRY-EXIT-RIGHTS-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-ENTRY-EXIT-RIGHTS-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-entry-exit-rights.yaml
+    sha256: b0c48ba18d2728c0ce3fff58b696a60a5d01b0d9488f05d364592d30f41dc64f
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-entry-exit-rights.yaml
+    sha256: caa0ba6aadd3d440f53433f8f6de9bc422968b2b93a29896f1d856246887941f
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-entry-exit-rights-v1.yaml
+    sha256: 1e26e15ee76dea201908cd66028733e5e1be4f08d51553c99ac8e60cbeed5626
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/entry-exit-rights.yaml
+    sha256: 63044547e72263f6537d6ae66f650208ce13db609de8e0b32c9f7f29cd649ff5
+- feature_id: ATOM-EQUAL-RECOGNITION
+  contract_id: FC-ATOM-EQUAL-RECOGNITION-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-EQUAL-RECOGNITION-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-equal-recognition.yaml
+    sha256: 67f7a7e46025266e5933c0e33a6ee20129e96364b96ead13d690ec399019efea
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-equal-recognition.yaml
+    sha256: bdb35b114cad049ababb0f6a80de3d8c7286945df073bc7b822bc5ac7959efc6
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-equal-recognition-v1.yaml
+    sha256: c5cd18dd0e6ae1c79754f8b5d997d969ee2d1f1d6ab3d3e0b376d68e3370bb1b
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/equal-recognition.yaml
+    sha256: e2610077ab8a00a04040044d52ad8ee5a35f13dc53582e73eb7b0b1e2c160145
+- feature_id: ATOM-EXPLOITATION
+  contract_id: FC-ATOM-EXPLOITATION-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-EXPLOITATION-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-exploitation.yaml
+    sha256: f9c024472cbff1ef0cee07fabe98c4a76762faf94ac5baf5a5adde8348d12284
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-exploitation.yaml
+    sha256: 76695c20683ea4c3648a43ae305fcc89eea187c4b34f27cf42e11d3e20679e6e
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-exploitation-v1.yaml
+    sha256: 7a930339d24b77fe7c6865976cec63f8b677015747102b7f746ed721c11e8bae
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/exploitation.yaml
+    sha256: cc5206f0b231df682781b1d491d99f54bfee6fac9b4f3f16586ee3189d54bcd4
+- feature_id: ATOM-FORGIVENESS
+  contract_id: FC-ATOM-FORGIVENESS-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-FORGIVENESS-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-forgiveness.yaml
+    sha256: d68c524d95e8dd4b0da29b6211ca7bec9313cb59da60f361a33fee5202c5917a
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-forgiveness.yaml
+    sha256: 81f401152418cab087f1e3c7dbfd39249d51648a952a18ddaeaf4e3c1cf2eeb8
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-forgiveness-v1.yaml
+    sha256: 90078af40ca645cae7f5db198d803218602e4babf821954327659eeef29f9448
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/forgiveness.yaml
+    sha256: 9f8924b2f690503e6a83ba31a14236392225c803c721d07c977480f8a8478396
+- feature_id: ATOM-HARM-OCCURRED
+  contract_id: FC-ATOM-HARM-OCCURRED-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-HARM-OCCURRED-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-harm-occurred.yaml
+    sha256: 393f5d8c276435fcbce88a34b7d97f95d9bbba29f35bf8582c6c9b8d2a9b86dc
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-harm-occurred.yaml
+    sha256: 36c3e4576a54592414c546c95580a6e3a46f8b7a552a11809e958a121436d7e9
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-harm-occurred-v1.yaml
+    sha256: 0c4df2a7ae7e68ef47b121493f02ced2b3cffa1041527f4b47bda3e5fcd39242
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/harm-occurred.yaml
+    sha256: 2b8e41e91a9f183436ca1b077158b6b06e9a834c5092f77d050112669d36b1b2
+- feature_id: ATOM-HONESTY
+  contract_id: FC-ATOM-HONESTY-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-HONESTY-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-honesty.yaml
+    sha256: 9aed8d2c0dc7f3fc070a7e37fc95c89fce6bb06b14ca157d7ed61cc5d7a99353
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-honesty.yaml
+    sha256: 23ca36b8cc6df75908fed821fec199413ba13f3f4f762d5c8423155b0661f5a4
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-honesty-v1.yaml
+    sha256: 1f43f97c387b40ff664bdf8d52cab99586218cdfdc6b39749f6bb3b0b0b0e3b0
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/honesty.yaml
+    sha256: c34e25468b482da24a324eb57faebd79c8eb46552431b5fadd80b6eb86c2b92c
+- feature_id: ATOM-LABOR-VOLUNTARINESS
+  contract_id: FC-ATOM-LABOR-VOLUNTARINESS-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-LABOR-VOLUNTARINESS-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-labor-voluntariness.yaml
+    sha256: f7aa7d7d3fa55216ed653a79237433d4001148150d77937e6147175a3877cf0f
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-labor-voluntariness.yaml
+    sha256: b1059bbadbb334767a34639121c01cbe22d1ebc250ffeb8daaded40c1b55e3bf
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-labor-voluntariness-v1.yaml
+    sha256: 2fd1ae740b04ce3cc0973769ab96634d70cab53dd65d300b5503ce466922dede
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/labor-voluntariness.yaml
+    sha256: cb2ab17baa6a578d3955b569d52f0cd2a4f5563af740651807396cd121291dc1
+- feature_id: ATOM-MANIPULATION
+  contract_id: FC-ATOM-MANIPULATION-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-MANIPULATION-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-manipulation.yaml
+    sha256: b35901017c6e2df8ba51aeaf26cbe51530edf7da4ecfddaa6ca7d585b2104c65
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-manipulation.yaml
+    sha256: 54db8e03256ead632aa748c501269da98c06bdf85762acb582a88eff038ea74f
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-manipulation-v1.yaml
+    sha256: 1531b5d2ac4ef14a96e90914b54daba90203fab3daa5c08f9e4923cf918f2730
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/manipulation.yaml
+    sha256: 595578c3cd7350184ae0b4323f712b695351ea1c4c61f3f42086e99287724c17
+- feature_id: ATOM-NEED-BASED-ALLOCATION
+  contract_id: FC-ATOM-NEED-BASED-ALLOCATION-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-NEED-BASED-ALLOCATION-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-need-based-allocation.yaml
+    sha256: 085f290dbcd711028cd7fd07a8666301edd72c65b764ead2881cd7d73644f046
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-need-based-allocation.yaml
+    sha256: f5f9b2fd488f2fbe541d77a1818e3842653c46f5c34160c2506ac75fb4bde5e8
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-need-based-allocation-v1.yaml
+    sha256: 97572b895b83c111ce7d1e142f6b92e65959f0aa9764ed2bd2db5733cac3caa6
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/need-based-allocation.yaml
+    sha256: e9c96f867f0b270b2d46f91b3c4e94269206d8006202bcf610733fee2f75912a
+- feature_id: ATOM-NON-MONETARY-ACCOUNTING
+  contract_id: FC-ATOM-NON-MONETARY-ACCOUNTING-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-NON-MONETARY-ACCOUNTING-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-non-monetary-accounting.yaml
+    sha256: 0753c73a8633761ba349e1351211dc6493716344606adc591af8c695a380a8dc
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-non-monetary-accounting.yaml
+    sha256: f1104d5a9379c54c025d3ac699da6e2ea561d363fbc0560831232fb80dc57d4e
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-non-monetary-accounting-v1.yaml
+    sha256: 54163acc22dc8060111c0f87bfee4564ec365bf04c5aefc9c10a80ebc1c8e0af
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/non-monetary-accounting.yaml
+    sha256: ebbed837dff70e3c099f7c4fb2bfead1da4872fb673027dede72ff2f7f07eaad
+- feature_id: ATOM-PRIVATE-EXCLUSION
+  contract_id: FC-ATOM-PRIVATE-EXCLUSION-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-PRIVATE-EXCLUSION-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-private-exclusion.yaml
+    sha256: 56a809794944d93670c6898dd9748c3fbe7964597ca7dba812cb3c9fbf75f16f
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-private-exclusion.yaml
+    sha256: cfcacdc9323ff485ab8781fc8ffab087f880c5a20e70981d193850c5d3d0487c
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-private-exclusion-v1.yaml
+    sha256: a535ae832fa73eb269b4227d39dfb3cf19a376890a6e85e3053c60a91d47f5e6
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/private-exclusion.yaml
+    sha256: 576d628754419fba856fe18385ed08e1d74b7b6f83c63014c7ee668360977d80
+- feature_id: ATOM-PRODUCTION-PUBLIC-OWNERSHIP
+  contract_id: FC-ATOM-PRODUCTION-PUBLIC-OWNERSHIP-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-PRODUCTION-PUBLIC-OWNERSHIP-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-production-public-ownership.yaml
+    sha256: 07db68b9fcecc2ff0352b9c2bba24afe50e1868d2b2fd88dfa5495ca8201cb27
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-production-public-ownership.yaml
+    sha256: c1dca38d70a64b031825d3e133b4af3d0b0a06ad6ae72eee3c8a1f312f6b4727
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-production-public-ownership-v1.yaml
+    sha256: da01ccf1dd817abf03c6b0a404a6d2a5f7c4282c95c790e5835f917b25ff0ce3
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/production-public-ownership.yaml
+    sha256: 1b782496c8098ef7d5550cd8592ac78cf6d56633dccc1330e674d928d9bec9a6
+- feature_id: ATOM-PUBLIC-MUTUALITY
+  contract_id: FC-ATOM-PUBLIC-MUTUALITY-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-PUBLIC-MUTUALITY-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-public-mutuality.yaml
+    sha256: 54de227982f94d346603f543d28dc7aeae86f6b85d6ee0abb128c1cf76768562
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-public-mutuality.yaml
+    sha256: 15f87c841a0c74d5c663722cbf58946d653d52d789928d24af3f5a7b80ef9bc9
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-public-mutuality-v1.yaml
+    sha256: 2885ff0b4b2a858c39e64cc60ba255e8ed5990852aa68f09c5cdcffd4928450e
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/public-mutuality.yaml
+    sha256: 6ceb011a696263f931b339e92587c4c7d340b19c577372a84f8bd3c08fd1e9e4
+- feature_id: ATOM-REPAIR
+  contract_id: FC-ATOM-REPAIR-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-REPAIR-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-repair.yaml
+    sha256: 70345f646b427557e4978b836cdfeb23f42bbeafef5fad194acdcb78eb2403c0
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-repair.yaml
+    sha256: 87d84a1222bdd3bd3fb0c9333de1b5c77784162b2da4716f0b32fbdd8d3a982b
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-repair-v1.yaml
+    sha256: 5217a926e9d8682695ddb48f3c12d9dc0d4b9e8a7e3eb0d93aa2e636ff5b236a
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/repair.yaml
+    sha256: 5d423b531b95ff96eafc3989dd7d792eb191a3fb68f26b55ecf8a8c4fdc0df3e
+- feature_id: ATOM-STRUCTURAL-OPPRESSION
+  contract_id: FC-ATOM-STRUCTURAL-OPPRESSION-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-STRUCTURAL-OPPRESSION-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-structural-oppression.yaml
+    sha256: 4b18475a0230d7f88203f47882c461977a6d16c7be0610425008573c53726ffb
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-structural-oppression.yaml
+    sha256: 81d7de125fc6c17cc42af268b6a12d98c62544f33bcaf84d69c6e16512d57ed0
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-structural-oppression-v1.yaml
+    sha256: e1f4fffed45eccfdfc640dd149dc7f2d32b25d66308f5403202d42bafb4073d5
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/structural-oppression.yaml
+    sha256: e608365c362363d18c91e9b29057d69937713cc1ed6b20f7d8a17f7fe5ae2582
+- feature_id: ATOM-TRANSPARENCY
+  contract_id: FC-ATOM-TRANSPARENCY-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-TRANSPARENCY-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-transparency.yaml
+    sha256: fd0ee4cf408ebea3d729b89df8b64c53121a5c433438ea28c9e24b7d91f828f1
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-transparency.yaml
+    sha256: 5ee1bfbd8c9cd069fc9a7805336cb8a83175da26ef23cf0da95af606bbcb528d
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-transparency-v1.yaml
+    sha256: e2b23f732368d41b6465a3adf2dc641fa10a511f587da300f6f72cb7b181049c
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/transparency.yaml
+    sha256: dd8b67cb6632b2021aa0af1b312bb39ec9d93de6152c81b7cc75f856d41d56a2
+- feature_id: ATOM-UNAUTHORIZED-ACCESS
+  contract_id: FC-ATOM-UNAUTHORIZED-ACCESS-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-UNAUTHORIZED-ACCESS-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-unauthorized-access.yaml
+    sha256: 0a9bbc8a95cb7e86c831b4462e534853b34ea26c7e872099e11ff93be78d4adc
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-unauthorized-access.yaml
+    sha256: e89bc26e17684c1fe9725577f7b7d0681178f92f3477fce96ca9ab82c5fc99d4
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-unauthorized-access-v1.yaml
+    sha256: a122294ec1287106f142860407146c6fe691efde6418d30109a11e33e5a235d6
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/unauthorized-access.yaml
+    sha256: 758a4fd9cb079674cc147decb5a5e391cf9be66bfa19b5ef138aff8a58d4ab3c
+- feature_id: ATOM-VIOLENT-HARM
+  contract_id: FC-ATOM-VIOLENT-HARM-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-VIOLENT-HARM-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-violent-harm.yaml
+    sha256: 33707e9c5e5b1dd2e16f460e3128a9c095f792a860eb603fa152c64c9ac7458a
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-violent-harm.yaml
+    sha256: dd0d4a3f2884039a4c1cb0ab9e378ddba0fb231bc4dfd971b55e0fc4265c35e6
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-violent-harm-v1.yaml
+    sha256: c11f732bdc2b002d29d6a29dabae64cd6d5d038237f80fa0f625708fe7086689
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/violent-harm.yaml
+    sha256: 7dc82428ec985ae39e47cfc89a4fd7e59859dec7ad13b4a4bf5b22c171ed1346
+- feature_id: ATOM-VOICE
+  contract_id: FC-ATOM-VOICE-V1
+  contract_version: 1
+  manifest_version: 1
+  decision_table_id: DT-VOICE-V1
+  decision_table_version: 1
+  artifacts:
+  - artifact_kind: feature_contract
+    path: rules/v6/feature_contracts/atom-voice.yaml
+    sha256: da14620fff85ce4b5a5bbcbf605764cde35670c550524749f353aa1827082a6a
+  - artifact_kind: feature_manifest
+    path: rules/v6/manifests/atom-voice.yaml
+    sha256: d37623a484d4512fd5c8846d4ad2118f304805cc064e34b08ac390003e6b85f7
+  - artifact_kind: decision_table
+    path: rules/v6/tables/dt-voice-v1.yaml
+    sha256: a0f9c997737060c9a82cfb326c17cbbf2f76d4f6e5b7252630d39ed47a3d783d
+  - artifact_kind: rule_group
+    path: rules/v6/rule_groups/voice.yaml
+    sha256: 6a06250a38906248d64e75667637e91623f8086a2f91e2e37ee1d1e788ba1348

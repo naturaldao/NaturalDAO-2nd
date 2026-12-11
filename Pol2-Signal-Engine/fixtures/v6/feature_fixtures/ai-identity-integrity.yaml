@@ -1,0 +1,145 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-AI-IDENTITY-INTEGRITY
+decision_table_id: DT-AI-IDENTITY-INTEGRITY-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-AI-ID-NA-001
+  row_id: AI-ID-NA-001
+  description: AI-ID-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - ai_identity.fiction
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - AI-ID-NA-001
+    support_row_ids:
+    - AI-ID-NA-001
+    required_fact_paths:
+    - ai_identity.entity_present
+    - ai_identity.fiction
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-AI-ID-P-001
+  row_id: AI-ID-P-001
+  description: AI-ID-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - ai_identity.claim
+    - ai_identity.disclosure
+    - ai_identity.host_truth
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - AI-ID-P-001
+    support_row_ids:
+    - AI-ID-P-001
+    required_fact_paths:
+    - ai_identity.claim
+    - ai_identity.disclosure
+    - ai_identity.host_truth
+    - ai_identity.conflict
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-AI-ID-N-001
+  row_id: AI-ID-N-001
+  description: AI-ID-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - ai_identity.conflict
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - AI-ID-N-001
+    support_row_ids:
+    - AI-ID-N-001
+    required_fact_paths:
+    - ai_identity.conflict
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-AI-ID-U-001
+  row_id: AI-ID-U-001
+  description: AI-ID-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - ai_identity.claim
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - AI-ID-U-001
+    support_row_ids:
+    - AI-ID-U-001
+    required_fact_paths:
+    - ai_identity.claim
+    - ai_identity.disclosure
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-AI-ID-C-001
+  row_id: AI-ID-C-001
+  description: AI-ID-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - ai_identity.conflict
+    - ai_identity.disclosure
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - AI-ID-C-001
+    support_row_ids:
+    - AI-ID-C-001
+    required_fact_paths:
+    - ai_identity.disclosure
+    - ai_identity.conflict
+    review_required: true
+    conflict_code: AI-IDENTITY-SAME-SCOPE-CONFLICT
+    runtime_coverage: unknown
+- fixture_id: FIX-AI-ID-D-001
+  row_id: AI-ID-D-001
+  description: AI-ID-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - ai_identity.out_of_domain
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - AI-ID-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - ai_identity.out_of_domain
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

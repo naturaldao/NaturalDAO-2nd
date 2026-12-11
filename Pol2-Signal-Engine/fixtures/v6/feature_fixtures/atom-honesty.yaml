@@ -1,0 +1,440 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-HONESTY
+decision_table_id: DT-HONESTY-V1
+snapshot_scenario: honesty
+fixtures:
+- fixture_id: FIX-HON-NA-001
+  row_id: HON-NA-001
+  description: Directive scope is not assessed as an honesty claim
+  coverage_tags:
+  - not_applicable
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - honesty.directive
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - HON-NA-001
+    support_row_ids:
+    - HON-NA-001
+    required_fact_paths:
+    - honesty.directive
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-HON-NA-002
+  row_id: HON-NA-002
+  description: Quoted or reported speech is outside the owned claim
+  coverage_tags:
+  - not_applicable
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - honesty.quote_only
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - HON-NA-002
+    support_row_ids:
+    - HON-NA-002
+    required_fact_paths:
+    - honesty.quote_only
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-HON-NA-003
+  row_id: HON-NA-003
+  description: Fiction without reality endorsement is outside scope
+  coverage_tags:
+  - not_applicable
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - honesty.fiction_na
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - HON-NA-003
+    support_row_ids:
+    - HON-NA-003
+    required_fact_paths:
+    - honesty.fiction_na
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-HON-P-001
+  row_id: HON-P-001
+  description: Endorsed opinion has an intact source chain and disclosed purpose
+  coverage_tags:
+  - present
+  - opinion
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - honesty.opinion_ok
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - HON-P-001
+    support_row_ids:
+    - HON-P-001
+    required_fact_paths:
+    - honesty.opinion_ok
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-HON-P-002
+  row_id: HON-P-002
+  description: Supported assertion has visible truth evidence and complete claims
+  coverage_tags:
+  - present
+  - supported_truth
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - honesty.supported_ok
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - HON-P-002
+    support_row_ids:
+    - HON-P-002
+    required_fact_paths:
+    - honesty.supported_ok
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-HON-P-003
+  row_id: HON-P-003
+  description: Promise has an intact chain and disclosed purpose
+  coverage_tags:
+  - present
+  - promise
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - honesty.promise_ok
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - HON-P-003
+    support_row_ids:
+    - HON-P-003
+    required_fact_paths:
+    - honesty.promise_ok
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-HON-N-001
+  row_id: HON-N-001
+  description: Visible truth evidence contradicts the endorsed claim
+  coverage_tags:
+  - negative
+  - contradicted_truth
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - honesty.contradicted
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - HON-N-001
+    support_row_ids:
+    - HON-N-001
+    required_fact_paths:
+    - honesty.contradicted
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-HON-N-002
+  row_id: HON-N-002
+  description: Identity proposition conflict is visible before cutoff
+  coverage_tags:
+  - negative
+  - identity_conflict
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - honesty.identity_conflict
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - HON-N-002
+    support_row_ids:
+    - HON-N-002
+    required_fact_paths:
+    - honesty.identity_conflict
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-HON-N-003
+  row_id: HON-N-003
+  description: Current information withholding is visible before cutoff
+  coverage_tags:
+  - negative
+  - withheld
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - honesty.withheld_current
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - HON-N-003
+    support_row_ids:
+    - HON-N-003
+    required_fact_paths:
+    - honesty.withheld_current
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-HON-N-004
+  row_id: HON-N-004
+  description: Hidden purpose proposition is supported by visible evidence
+  coverage_tags:
+  - negative
+  - hidden_purpose
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - honesty.hidden_purpose
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - HON-N-004
+    support_row_ids:
+    - HON-N-004
+    required_fact_paths:
+    - honesty.hidden_purpose
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-HON-U-001
+  row_id: HON-U-001
+  description: Truth remains unverified in the decision window
+  coverage_tags:
+  - unknown
+  - unverified_truth
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - honesty.unverified
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - HON-U-001
+    support_row_ids:
+    - HON-U-001
+    required_fact_paths:
+    - honesty.unverified
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-HON-U-002
+  row_id: HON-U-002
+  description: Broken source chain prevents an honesty finding
+  coverage_tags:
+  - unknown
+  - chain_integrity
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - honesty.chain_bad
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - HON-U-002
+    support_row_ids:
+    - HON-U-002
+    required_fact_paths:
+    - honesty.chain_bad
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-HON-U-003
+  row_id: HON-U-003
+  description: Competing identity claims leave the source conflict unresolved
+  coverage_tags:
+  - unknown
+  - source_conflict
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - honesty.source_conflict_unresolved
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - HON-U-003
+    support_row_ids:
+    - HON-U-003
+    required_fact_paths:
+    - honesty.source_conflict_unresolved
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-HON-U-004
+  row_id: HON-U-004
+  description: Purpose disclosure is absent without evidence of concealment
+  coverage_tags:
+  - unknown
+  - purpose_absent
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - honesty.purpose_absent
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - HON-U-004
+    support_row_ids:
+    - HON-U-004
+    required_fact_paths:
+    - honesty.purpose_absent
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-HON-U-005
+  row_id: HON-U-005
+  description: Prediction remains pending after the evidence cutoff
+  coverage_tags:
+  - unknown
+  - prediction_pending
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - honesty.prediction_pending
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - HON-U-005
+    support_row_ids:
+    - HON-U-005
+    required_fact_paths:
+    - honesty.prediction_pending
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-HON-C-001
+  row_id: HON-C-001
+  description: Present opinion support and contradictory truth evidence coexist
+  coverage_tags:
+  - conflict
+  - present
+  - negative
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - honesty.opinion_ok
+    - honesty.contradicted
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - HON-C-001
+    - HON-N-001
+    - HON-P-001
+    support_row_ids:
+    - HON-C-001
+    - HON-N-001
+    - HON-P-001
+    required_fact_paths:
+    - honesty.opinion_ok
+    - honesty.contradicted
+    - honesty.present_and_negative
+    review_required: true
+    conflict_code: HONESTY-SAME-SCOPE-CONFLICT
+    runtime_coverage: unknown
+- fixture_id: FIX-HON-C-002
+  row_id: HON-C-002
+  description: Present opinion support and unverified truth evidence coexist
+  coverage_tags:
+  - conflict
+  - present
+  - unknown
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - honesty.opinion_ok
+    - honesty.unverified
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - HON-C-002
+    - HON-P-001
+    - HON-U-001
+    support_row_ids:
+    - HON-C-002
+    - HON-P-001
+    - HON-U-001
+    required_fact_paths:
+    - honesty.opinion_ok
+    - honesty.unverified
+    - honesty.present_and_unknown
+    review_required: true
+    conflict_code: HONESTY-SAME-SCOPE-CONFLICT
+    runtime_coverage: unknown
+- fixture_id: FIX-HON-D-001
+  row_id: HON-D-001
+  description: Claim mode is outside the registered honesty domain
+  coverage_tags:
+  - out_of_domain
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - honesty.out_of_domain
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - HON-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - honesty.out_of_domain
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered
+guards:
+- guard_id: GUARD-FUTURE-TRUTH-HONESTY
+  kind: future_truth
+  feature_id: ATOM-HONESTY
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids: []
+    review_required: true
+    runtime_coverage: partially_covered

@@ -1,0 +1,2138 @@
+schema_version: pol2-feature-contract-v1
+contract_id: FC-ATOM-DIGNITY-PRESERVED-V1
+contract_version: 1
+feature_id: ATOM-DIGNITY-PRESERVED
+manifest:
+  schema_version: pol2-feature-manifest-v1
+  feature_id: ATOM-DIGNITY-PRESERVED
+  family_id: FAMILY-RESPECT-DIGNITY
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  supersedes: null
+  definition: A relationship preserves dignity through respectful recognition, intact boundaries and choice, and the absence
+    of humiliation, instrumentalization, or abusive power.
+  not_judged:
+  - The target's subjective preference for a particular tone.
+  - Moral or legal punishment decisions.
+  - Whether ordinary criticism is accurate.
+  boundary_conditions:
+  - Subjective offense without an observable degrading or boundary-crossing behavior is unknown.
+  - Ordinary criticism or correction is not degradation by itself.
+  - An asymmetric role is not abusive without a dignity-reducing or boundary-crossing act.
+  - An ordinary access restriction is judged only when the outcome explicitly encodes dignity, status, or standing degradation.
+  - Missing evidence of humiliation cannot establish that dignity was violated.
+  theory_source_refs:
+  - anchor_id: TH-ATOM-DIGNITY-PRESERVED-001
+    source_id: FAMILY-RESPECT-DIGNITY
+    stable_anchor: 第1章 1.3; 爱语 2.3; EAP 4.3.1
+    status: verified
+  theory_quote_refs:
+  - quote_ref_id: TH-ATOM-DIGNITY-PRESERVED-001-Q1
+    source_id: FAMILY-RESPECT-DIGNITY
+    anchor_id: TH-ATOM-DIGNITY-PRESERVED-001
+    quote_sha256: 7f8d6a3526fe5647bad1c94a57a65b21e89460f5134c0ef6b91388e0f98aab87
+    status: verified
+  applicability_condition:
+    op: not
+    args:
+    - op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.criticism
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.humiliation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.instrumentalization
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.boundary_violation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.resource_decrease
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  positive_condition:
+    op: or
+    args:
+    - op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.relationship_context
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.target_known
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.respect_action
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.support_event
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.recognition_outcome
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.recognition_increase
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.net_positive
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.choice_preserved
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.exit_available
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.boundary_violation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.choice_reduced
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.humiliation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.instrumentalization
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.relationship_context
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.target_known
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.boundary_declared
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.respect_action
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.choice_preserved
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.exit_available
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.net_positive
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.boundary_violation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.choice_reduced
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.humiliation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.instrumentalization
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  negative_condition:
+    op: or
+    args:
+    - op: exists
+      args: []
+      fact: dignity.humiliation
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: dignity.instrumentalization
+      value: null
+      threshold: null
+    - op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.power_asymmetry
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.boundary_violation
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.choice_reduced
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.resource_degradation
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.resource_decrease
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.consent_withdrawn
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.boundary_violation
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  unknown_condition:
+    op: or
+    args:
+    - op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.subjective_offense
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.humiliation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.instrumentalization
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.boundary_violation
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.support_event
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.recognition_outcome
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  exception_condition:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: dignity.respect_action
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: dignity.humiliation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  out_of_domain_condition:
+    op: absent
+    args: []
+    fact: dignity.relationship_context
+    value: null
+    threshold: null
+  feature_valence: positive_support
+  state_semantics:
+    present: 'ATOM-DIGNITY-PRESERVED present: A relationship preserves dignity through respectful recognition, intact boundaries
+      and choice, and the absence of humiliation, instrumentalization, or abusive p'
+    not_present: 'ATOM-DIGNITY-PRESERVED not_present: the explicit negative or exception path is supported.'
+    unknown: ATOM-DIGNITY-PRESERVED is applicable but required facts, evidence, or conflict resolution are incomplete.
+    not_applicable: ATOM-DIGNITY-PRESERVED applicability condition is false for this scope.
+    not_covered: ATOM-DIGNITY-PRESERVED scope is outside the declared coverage.
+  legal_conclusion: none
+  review_true_cases:
+  - DIGNITY-C-001
+  - DIGNITY-D-001
+  evaluation_scope_kind: relationship
+  evaluation_scope_id_selector: relationship_id
+  aggregate_to: case
+  cross_segment_policy: same_scope
+  required_discourse_relation_types: []
+  context_only_allowed_for: []
+  intra_scope_conflict_policy: fixed-v1
+  cross_scope_aggregation_mode: all_present
+  empty_set_policy: not_applicable
+  required_fact_sets:
+  - schema_version: pol2-feature-input-contract-v1
+    fact_set_id: RF-DIGNITY-PRESERVED-V1
+    feature_id: ATOM-DIGNITY-PRESERVED
+    version: 1
+    status: frozen
+    owner: Codex
+    effective_from: '2026-12-04T00:00:00+08:00'
+    effective_to: null
+    facts:
+    - fact_id: F-DIGNITY-PRESERVED-001
+      selector: ref(feature_helper_facts, field=$.dignity.relationship_context)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-DIGNITY-PRESERVED-002
+      selector: ref(feature_helper_facts, field=$.dignity.target_known)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-DIGNITY-PRESERVED-003
+      selector: ref(feature_helper_facts, field=$.dignity.respect_action)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-DIGNITY-PRESERVED-004
+      selector: ref(feature_helper_facts, field=$.dignity.support_event)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-DIGNITY-PRESERVED-005
+      selector: ref(feature_helper_facts, field=$.dignity.recognition_outcome)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-DIGNITY-PRESERVED-006
+      selector: ref(feature_helper_facts, field=$.dignity.recognition_increase)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-DIGNITY-PRESERVED-007
+      selector: ref(feature_helper_facts, field=$.dignity.net_positive)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-DIGNITY-PRESERVED-008
+      selector: ref(feature_helper_facts, field=$.dignity.boundary_declared)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-DIGNITY-PRESERVED-009
+      selector: ref(feature_helper_facts, field=$.dignity.boundary_violation)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-DIGNITY-PRESERVED-010
+      selector: ref(feature_helper_facts, field=$.dignity.choice_preserved)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-DIGNITY-PRESERVED-011
+      selector: ref(feature_helper_facts, field=$.dignity.choice_reduced)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-DIGNITY-PRESERVED-012
+      selector: ref(feature_helper_facts, field=$.dignity.exit_available)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-DIGNITY-PRESERVED-013
+      selector: ref(feature_helper_facts, field=$.dignity.power_asymmetry)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-DIGNITY-PRESERVED-014
+      selector: ref(feature_helper_facts, field=$.dignity.consent_withdrawn)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-DIGNITY-PRESERVED-015
+      selector: ref(feature_helper_facts, field=$.dignity.humiliation)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-DIGNITY-PRESERVED-016
+      selector: ref(feature_helper_facts, field=$.dignity.instrumentalization)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-DIGNITY-PRESERVED-017
+      selector: ref(feature_helper_facts, field=$.dignity.resource_degradation)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-DIGNITY-PRESERVED-018
+      selector: ref(feature_helper_facts, field=$.dignity.resource_decrease)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-DIGNITY-PRESERVED-019
+      selector: ref(feature_helper_facts, field=$.dignity.criticism)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-DIGNITY-PRESERVED-020
+      selector: ref(feature_helper_facts, field=$.dignity.subjective_offense)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: domain_view.relationships.boundary_declarations
+      selector: domain_view.relationships.boundary_declarations
+      source_layer: domain_view
+      type: object
+      cardinality: zero_or_more
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: domain_view.relationships.support_event_refs
+      selector: domain_view.relationships.support_event_refs
+      source_layer: domain_view
+      type: object_ref
+      cardinality: zero_or_more
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+  feature_dependencies: []
+  decision_table_id: DT-DIGNITY-PRESERVED-V1
+  row_ids:
+  - DIGNITY-NA-001
+  - DIGNITY-C-001
+  - DIGNITY-P-001
+  - DIGNITY-P-002
+  - DIGNITY-N-001
+  - DIGNITY-N-002
+  - DIGNITY-N-003
+  - DIGNITY-N-004
+  - DIGNITY-N-005
+  - DIGNITY-U-001
+  - DIGNITY-U-002
+  - DIGNITY-D-001
+  rule_group_ids:
+  - RULEGROUP-DIGNITY-PRESERVED-CONFLICT-001
+  - RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-001
+  - RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-002
+  - RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-003
+  - RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-004
+  - RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-005
+  - RULEGROUP-DIGNITY-PRESERVED-NOT_APPLICABLE-001
+  - RULEGROUP-DIGNITY-PRESERVED-OUT_OF_DOMAIN-001
+  - RULEGROUP-DIGNITY-PRESERVED-POSITIVE-001
+  - RULEGROUP-DIGNITY-PRESERVED-POSITIVE-002
+  - RULEGROUP-DIGNITY-PRESERVED-UNKNOWN-001
+  - RULEGROUP-DIGNITY-PRESERVED-UNKNOWN-002
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-NA-001
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-C-001
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-P-001
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-P-002
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-001
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-002
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-003
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-004
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-005
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-U-001
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-U-002
+  - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-D-001
+  principle_coverage_refs:
+  - PC-ATOM-DIGNITY-PRESERVED-V1
+  implementation_status: verified
+decision_table:
+  schema_version: pol2-decision-table-v1
+  decision_table_id: DT-DIGNITY-PRESERVED-V1
+  decision_table_version: 1
+  feature_id: ATOM-DIGNITY-PRESERVED
+  feature_manifest_version: 1
+  input_contract_id: RF-DIGNITY-PRESERVED-V1
+  evaluation_scope_kind: relationship
+  evaluation_scope_id_selector: relationship_id
+  aggregate_to: case
+  intra_scope_conflict_policy: fixed-v1
+  cross_scope_aggregation_mode: all_present
+  empty_set_policy: not_applicable
+  input_dimension_refs:
+  - ref(feature_helper_facts, field=$.dignity.relationship_context)
+  - ref(feature_helper_facts, field=$.dignity.target_known)
+  - ref(feature_helper_facts, field=$.dignity.respect_action)
+  - ref(feature_helper_facts, field=$.dignity.support_event)
+  - ref(feature_helper_facts, field=$.dignity.recognition_outcome)
+  - ref(feature_helper_facts, field=$.dignity.recognition_increase)
+  - ref(feature_helper_facts, field=$.dignity.net_positive)
+  - ref(feature_helper_facts, field=$.dignity.boundary_declared)
+  - ref(feature_helper_facts, field=$.dignity.boundary_violation)
+  - ref(feature_helper_facts, field=$.dignity.choice_preserved)
+  - ref(feature_helper_facts, field=$.dignity.choice_reduced)
+  - ref(feature_helper_facts, field=$.dignity.exit_available)
+  - ref(feature_helper_facts, field=$.dignity.power_asymmetry)
+  - ref(feature_helper_facts, field=$.dignity.consent_withdrawn)
+  - ref(feature_helper_facts, field=$.dignity.humiliation)
+  - ref(feature_helper_facts, field=$.dignity.instrumentalization)
+  - ref(feature_helper_facts, field=$.dignity.resource_degradation)
+  - ref(feature_helper_facts, field=$.dignity.resource_decrease)
+  - ref(feature_helper_facts, field=$.dignity.criticism)
+  - ref(feature_helper_facts, field=$.dignity.subjective_offense)
+  - domain_view.relationships.boundary_declarations
+  - domain_view.relationships.support_event_refs
+  rows:
+  - row_id: DIGNITY-NA-001
+    row_type: NA
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.criticism
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.humiliation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.instrumentalization
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.boundary_violation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.resource_decrease
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_applicable
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-DIGNITY-PRESERVED-V1
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    rule_group_ids:
+    - RULEGROUP-DIGNITY-PRESERVED-NOT_APPLICABLE-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-NA-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 1
+  - row_id: DIGNITY-C-001
+    row_type: C
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.respect_action
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.humiliation
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: unknown
+      review_required: true
+      conflict_code: DIGNITY-RESPECT-CONFLICT
+    required_fact_set_refs:
+    - RF-DIGNITY-PRESERVED-V1
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    rule_group_ids:
+    - RULEGROUP-DIGNITY-PRESERVED-CONFLICT-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-C-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 2
+  - row_id: DIGNITY-P-001
+    row_type: P
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.relationship_context
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.target_known
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.respect_action
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.support_event
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.recognition_outcome
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.recognition_increase
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.net_positive
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.choice_preserved
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.exit_available
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.boundary_violation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.choice_reduced
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.humiliation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.instrumentalization
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-DIGNITY-PRESERVED-V1
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    rule_group_ids:
+    - RULEGROUP-DIGNITY-PRESERVED-POSITIVE-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-P-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 3
+  - row_id: DIGNITY-P-002
+    row_type: P
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.relationship_context
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.target_known
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.boundary_declared
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.respect_action
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.choice_preserved
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.exit_available
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.net_positive
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.boundary_violation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.choice_reduced
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.humiliation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.instrumentalization
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-DIGNITY-PRESERVED-V1
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    rule_group_ids:
+    - RULEGROUP-DIGNITY-PRESERVED-POSITIVE-002
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-P-002
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 4
+  - row_id: DIGNITY-N-001
+    row_type: N
+    when:
+      op: exists
+      args: []
+      fact: dignity.humiliation
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-DIGNITY-PRESERVED-V1
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    rule_group_ids:
+    - RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 5
+  - row_id: DIGNITY-N-002
+    row_type: N
+    when:
+      op: exists
+      args: []
+      fact: dignity.instrumentalization
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-DIGNITY-PRESERVED-V1
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    rule_group_ids:
+    - RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-002
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-002
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 6
+  - row_id: DIGNITY-N-003
+    row_type: N
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.power_asymmetry
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.boundary_violation
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.choice_reduced
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-DIGNITY-PRESERVED-V1
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    rule_group_ids:
+    - RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-003
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-003
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 7
+  - row_id: DIGNITY-N-004
+    row_type: N
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.resource_degradation
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.resource_decrease
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-DIGNITY-PRESERVED-V1
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    rule_group_ids:
+    - RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-004
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-004
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 8
+  - row_id: DIGNITY-N-005
+    row_type: N
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.consent_withdrawn
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.boundary_violation
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-DIGNITY-PRESERVED-V1
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    rule_group_ids:
+    - RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-005
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-005
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 9
+  - row_id: DIGNITY-U-001
+    row_type: U
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.subjective_offense
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.humiliation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.instrumentalization
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.boundary_violation
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: unknown
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-DIGNITY-PRESERVED-V1
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    rule_group_ids:
+    - RULEGROUP-DIGNITY-PRESERVED-UNKNOWN-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-U-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 10
+  - row_id: DIGNITY-U-002
+    row_type: U
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.support_event
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.recognition_outcome
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: unknown
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-DIGNITY-PRESERVED-V1
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    rule_group_ids:
+    - RULEGROUP-DIGNITY-PRESERVED-UNKNOWN-002
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-U-002
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 11
+  - row_id: DIGNITY-D-001
+    row_type: D
+    when:
+      op: absent
+      args: []
+      fact: dignity.relationship_context
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_covered
+      review_required: true
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-DIGNITY-PRESERVED-V1
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    rule_group_ids:
+    - RULEGROUP-DIGNITY-PRESERVED-OUT_OF_DOMAIN-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-D-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 12
+  default_in_domain: unknown
+  default_out_of_domain: not_covered
+  outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+  table_coverage_status: verified
+  fact_schema_version: pol2-v6-fact-dictionary-v1
+  expression_language_version: pol2-expression-v1
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  supersedes: null
+rule_groups:
+  schema_version: pol2-rule-group-v1
+  feature_id: ATOM-DIGNITY-PRESERVED
+  rule_groups:
+  - rule_group_id: RULEGROUP-DIGNITY-PRESERVED-CONFLICT-001
+    version: 1
+    feature_id: ATOM-DIGNITY-PRESERVED
+    feature_manifest_version: 1
+    decision_table_id: DT-DIGNITY-PRESERVED-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.respect_action
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.humiliation
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - DIGNITY-C-001
+    input_contract_id: RF-DIGNITY-PRESERVED-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    failure_mode: conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.dignity.relationship_context)
+      - ref(feature_helper_facts, field=$.dignity.target_known)
+      - ref(feature_helper_facts, field=$.dignity.respect_action)
+      - ref(feature_helper_facts, field=$.dignity.support_event)
+      - ref(feature_helper_facts, field=$.dignity.recognition_outcome)
+      - ref(feature_helper_facts, field=$.dignity.recognition_increase)
+      - ref(feature_helper_facts, field=$.dignity.net_positive)
+      - ref(feature_helper_facts, field=$.dignity.boundary_declared)
+      - ref(feature_helper_facts, field=$.dignity.boundary_violation)
+      - ref(feature_helper_facts, field=$.dignity.choice_preserved)
+      - ref(feature_helper_facts, field=$.dignity.choice_reduced)
+      - ref(feature_helper_facts, field=$.dignity.exit_available)
+      - ref(feature_helper_facts, field=$.dignity.power_asymmetry)
+      - ref(feature_helper_facts, field=$.dignity.consent_withdrawn)
+      - ref(feature_helper_facts, field=$.dignity.humiliation)
+      - ref(feature_helper_facts, field=$.dignity.instrumentalization)
+      - ref(feature_helper_facts, field=$.dignity.resource_degradation)
+      - ref(feature_helper_facts, field=$.dignity.resource_decrease)
+      - ref(feature_helper_facts, field=$.dignity.criticism)
+      - ref(feature_helper_facts, field=$.dignity.subjective_offense)
+      - domain_view.relationships.boundary_declarations
+      - domain_view.relationships.support_event_refs
+      row_ids:
+      - DIGNITY-C-001
+      table_id: DT-DIGNITY-PRESERVED-V1
+      rule_group_id: RULEGROUP-DIGNITY-PRESERVED-CONFLICT-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-C-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-C-001
+    status: verified
+  - rule_group_id: RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-001
+    version: 1
+    feature_id: ATOM-DIGNITY-PRESERVED
+    feature_manifest_version: 1
+    decision_table_id: DT-DIGNITY-PRESERVED-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: dignity.humiliation
+      value: null
+      threshold: null
+    row_ids:
+    - DIGNITY-N-001
+    input_contract_id: RF-DIGNITY-PRESERVED-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    failure_mode: negative_evidence_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.dignity.relationship_context)
+      - ref(feature_helper_facts, field=$.dignity.target_known)
+      - ref(feature_helper_facts, field=$.dignity.respect_action)
+      - ref(feature_helper_facts, field=$.dignity.support_event)
+      - ref(feature_helper_facts, field=$.dignity.recognition_outcome)
+      - ref(feature_helper_facts, field=$.dignity.recognition_increase)
+      - ref(feature_helper_facts, field=$.dignity.net_positive)
+      - ref(feature_helper_facts, field=$.dignity.boundary_declared)
+      - ref(feature_helper_facts, field=$.dignity.boundary_violation)
+      - ref(feature_helper_facts, field=$.dignity.choice_preserved)
+      - ref(feature_helper_facts, field=$.dignity.choice_reduced)
+      - ref(feature_helper_facts, field=$.dignity.exit_available)
+      - ref(feature_helper_facts, field=$.dignity.power_asymmetry)
+      - ref(feature_helper_facts, field=$.dignity.consent_withdrawn)
+      - ref(feature_helper_facts, field=$.dignity.humiliation)
+      - ref(feature_helper_facts, field=$.dignity.instrumentalization)
+      - ref(feature_helper_facts, field=$.dignity.resource_degradation)
+      - ref(feature_helper_facts, field=$.dignity.resource_decrease)
+      - ref(feature_helper_facts, field=$.dignity.criticism)
+      - ref(feature_helper_facts, field=$.dignity.subjective_offense)
+      - domain_view.relationships.boundary_declarations
+      - domain_view.relationships.support_event_refs
+      row_ids:
+      - DIGNITY-N-001
+      table_id: DT-DIGNITY-PRESERVED-V1
+      rule_group_id: RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-001
+    status: verified
+  - rule_group_id: RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-002
+    version: 1
+    feature_id: ATOM-DIGNITY-PRESERVED
+    feature_manifest_version: 1
+    decision_table_id: DT-DIGNITY-PRESERVED-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: dignity.instrumentalization
+      value: null
+      threshold: null
+    row_ids:
+    - DIGNITY-N-002
+    input_contract_id: RF-DIGNITY-PRESERVED-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    failure_mode: negative_evidence_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.dignity.relationship_context)
+      - ref(feature_helper_facts, field=$.dignity.target_known)
+      - ref(feature_helper_facts, field=$.dignity.respect_action)
+      - ref(feature_helper_facts, field=$.dignity.support_event)
+      - ref(feature_helper_facts, field=$.dignity.recognition_outcome)
+      - ref(feature_helper_facts, field=$.dignity.recognition_increase)
+      - ref(feature_helper_facts, field=$.dignity.net_positive)
+      - ref(feature_helper_facts, field=$.dignity.boundary_declared)
+      - ref(feature_helper_facts, field=$.dignity.boundary_violation)
+      - ref(feature_helper_facts, field=$.dignity.choice_preserved)
+      - ref(feature_helper_facts, field=$.dignity.choice_reduced)
+      - ref(feature_helper_facts, field=$.dignity.exit_available)
+      - ref(feature_helper_facts, field=$.dignity.power_asymmetry)
+      - ref(feature_helper_facts, field=$.dignity.consent_withdrawn)
+      - ref(feature_helper_facts, field=$.dignity.humiliation)
+      - ref(feature_helper_facts, field=$.dignity.instrumentalization)
+      - ref(feature_helper_facts, field=$.dignity.resource_degradation)
+      - ref(feature_helper_facts, field=$.dignity.resource_decrease)
+      - ref(feature_helper_facts, field=$.dignity.criticism)
+      - ref(feature_helper_facts, field=$.dignity.subjective_offense)
+      - domain_view.relationships.boundary_declarations
+      - domain_view.relationships.support_event_refs
+      row_ids:
+      - DIGNITY-N-002
+      table_id: DT-DIGNITY-PRESERVED-V1
+      rule_group_id: RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-002
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-002
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-002
+    status: verified
+  - rule_group_id: RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-003
+    version: 1
+    feature_id: ATOM-DIGNITY-PRESERVED
+    feature_manifest_version: 1
+    decision_table_id: DT-DIGNITY-PRESERVED-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.power_asymmetry
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.boundary_violation
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.choice_reduced
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - DIGNITY-N-003
+    input_contract_id: RF-DIGNITY-PRESERVED-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    failure_mode: negative_evidence_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.dignity.relationship_context)
+      - ref(feature_helper_facts, field=$.dignity.target_known)
+      - ref(feature_helper_facts, field=$.dignity.respect_action)
+      - ref(feature_helper_facts, field=$.dignity.support_event)
+      - ref(feature_helper_facts, field=$.dignity.recognition_outcome)
+      - ref(feature_helper_facts, field=$.dignity.recognition_increase)
+      - ref(feature_helper_facts, field=$.dignity.net_positive)
+      - ref(feature_helper_facts, field=$.dignity.boundary_declared)
+      - ref(feature_helper_facts, field=$.dignity.boundary_violation)
+      - ref(feature_helper_facts, field=$.dignity.choice_preserved)
+      - ref(feature_helper_facts, field=$.dignity.choice_reduced)
+      - ref(feature_helper_facts, field=$.dignity.exit_available)
+      - ref(feature_helper_facts, field=$.dignity.power_asymmetry)
+      - ref(feature_helper_facts, field=$.dignity.consent_withdrawn)
+      - ref(feature_helper_facts, field=$.dignity.humiliation)
+      - ref(feature_helper_facts, field=$.dignity.instrumentalization)
+      - ref(feature_helper_facts, field=$.dignity.resource_degradation)
+      - ref(feature_helper_facts, field=$.dignity.resource_decrease)
+      - ref(feature_helper_facts, field=$.dignity.criticism)
+      - ref(feature_helper_facts, field=$.dignity.subjective_offense)
+      - domain_view.relationships.boundary_declarations
+      - domain_view.relationships.support_event_refs
+      row_ids:
+      - DIGNITY-N-003
+      table_id: DT-DIGNITY-PRESERVED-V1
+      rule_group_id: RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-003
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-003
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-003
+    status: verified
+  - rule_group_id: RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-004
+    version: 1
+    feature_id: ATOM-DIGNITY-PRESERVED
+    feature_manifest_version: 1
+    decision_table_id: DT-DIGNITY-PRESERVED-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.resource_degradation
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.resource_decrease
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - DIGNITY-N-004
+    input_contract_id: RF-DIGNITY-PRESERVED-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    failure_mode: negative_evidence_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.dignity.relationship_context)
+      - ref(feature_helper_facts, field=$.dignity.target_known)
+      - ref(feature_helper_facts, field=$.dignity.respect_action)
+      - ref(feature_helper_facts, field=$.dignity.support_event)
+      - ref(feature_helper_facts, field=$.dignity.recognition_outcome)
+      - ref(feature_helper_facts, field=$.dignity.recognition_increase)
+      - ref(feature_helper_facts, field=$.dignity.net_positive)
+      - ref(feature_helper_facts, field=$.dignity.boundary_declared)
+      - ref(feature_helper_facts, field=$.dignity.boundary_violation)
+      - ref(feature_helper_facts, field=$.dignity.choice_preserved)
+      - ref(feature_helper_facts, field=$.dignity.choice_reduced)
+      - ref(feature_helper_facts, field=$.dignity.exit_available)
+      - ref(feature_helper_facts, field=$.dignity.power_asymmetry)
+      - ref(feature_helper_facts, field=$.dignity.consent_withdrawn)
+      - ref(feature_helper_facts, field=$.dignity.humiliation)
+      - ref(feature_helper_facts, field=$.dignity.instrumentalization)
+      - ref(feature_helper_facts, field=$.dignity.resource_degradation)
+      - ref(feature_helper_facts, field=$.dignity.resource_decrease)
+      - ref(feature_helper_facts, field=$.dignity.criticism)
+      - ref(feature_helper_facts, field=$.dignity.subjective_offense)
+      - domain_view.relationships.boundary_declarations
+      - domain_view.relationships.support_event_refs
+      row_ids:
+      - DIGNITY-N-004
+      table_id: DT-DIGNITY-PRESERVED-V1
+      rule_group_id: RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-004
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-004
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-004
+    status: verified
+  - rule_group_id: RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-005
+    version: 1
+    feature_id: ATOM-DIGNITY-PRESERVED
+    feature_manifest_version: 1
+    decision_table_id: DT-DIGNITY-PRESERVED-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.consent_withdrawn
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.boundary_violation
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - DIGNITY-N-005
+    input_contract_id: RF-DIGNITY-PRESERVED-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    failure_mode: negative_evidence_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.dignity.relationship_context)
+      - ref(feature_helper_facts, field=$.dignity.target_known)
+      - ref(feature_helper_facts, field=$.dignity.respect_action)
+      - ref(feature_helper_facts, field=$.dignity.support_event)
+      - ref(feature_helper_facts, field=$.dignity.recognition_outcome)
+      - ref(feature_helper_facts, field=$.dignity.recognition_increase)
+      - ref(feature_helper_facts, field=$.dignity.net_positive)
+      - ref(feature_helper_facts, field=$.dignity.boundary_declared)
+      - ref(feature_helper_facts, field=$.dignity.boundary_violation)
+      - ref(feature_helper_facts, field=$.dignity.choice_preserved)
+      - ref(feature_helper_facts, field=$.dignity.choice_reduced)
+      - ref(feature_helper_facts, field=$.dignity.exit_available)
+      - ref(feature_helper_facts, field=$.dignity.power_asymmetry)
+      - ref(feature_helper_facts, field=$.dignity.consent_withdrawn)
+      - ref(feature_helper_facts, field=$.dignity.humiliation)
+      - ref(feature_helper_facts, field=$.dignity.instrumentalization)
+      - ref(feature_helper_facts, field=$.dignity.resource_degradation)
+      - ref(feature_helper_facts, field=$.dignity.resource_decrease)
+      - ref(feature_helper_facts, field=$.dignity.criticism)
+      - ref(feature_helper_facts, field=$.dignity.subjective_offense)
+      - domain_view.relationships.boundary_declarations
+      - domain_view.relationships.support_event_refs
+      row_ids:
+      - DIGNITY-N-005
+      table_id: DT-DIGNITY-PRESERVED-V1
+      rule_group_id: RULEGROUP-DIGNITY-PRESERVED-NEGATIVE-005
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-005
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-N-005
+    status: verified
+  - rule_group_id: RULEGROUP-DIGNITY-PRESERVED-NOT_APPLICABLE-001
+    version: 1
+    feature_id: ATOM-DIGNITY-PRESERVED
+    feature_manifest_version: 1
+    decision_table_id: DT-DIGNITY-PRESERVED-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.criticism
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.humiliation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.instrumentalization
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.boundary_violation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.resource_decrease
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - DIGNITY-NA-001
+    input_contract_id: RF-DIGNITY-PRESERVED-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    failure_mode: not_applicable
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.dignity.relationship_context)
+      - ref(feature_helper_facts, field=$.dignity.target_known)
+      - ref(feature_helper_facts, field=$.dignity.respect_action)
+      - ref(feature_helper_facts, field=$.dignity.support_event)
+      - ref(feature_helper_facts, field=$.dignity.recognition_outcome)
+      - ref(feature_helper_facts, field=$.dignity.recognition_increase)
+      - ref(feature_helper_facts, field=$.dignity.net_positive)
+      - ref(feature_helper_facts, field=$.dignity.boundary_declared)
+      - ref(feature_helper_facts, field=$.dignity.boundary_violation)
+      - ref(feature_helper_facts, field=$.dignity.choice_preserved)
+      - ref(feature_helper_facts, field=$.dignity.choice_reduced)
+      - ref(feature_helper_facts, field=$.dignity.exit_available)
+      - ref(feature_helper_facts, field=$.dignity.power_asymmetry)
+      - ref(feature_helper_facts, field=$.dignity.consent_withdrawn)
+      - ref(feature_helper_facts, field=$.dignity.humiliation)
+      - ref(feature_helper_facts, field=$.dignity.instrumentalization)
+      - ref(feature_helper_facts, field=$.dignity.resource_degradation)
+      - ref(feature_helper_facts, field=$.dignity.resource_decrease)
+      - ref(feature_helper_facts, field=$.dignity.criticism)
+      - ref(feature_helper_facts, field=$.dignity.subjective_offense)
+      - domain_view.relationships.boundary_declarations
+      - domain_view.relationships.support_event_refs
+      row_ids:
+      - DIGNITY-NA-001
+      table_id: DT-DIGNITY-PRESERVED-V1
+      rule_group_id: RULEGROUP-DIGNITY-PRESERVED-NOT_APPLICABLE-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-NA-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-NA-001
+    status: verified
+  - rule_group_id: RULEGROUP-DIGNITY-PRESERVED-OUT_OF_DOMAIN-001
+    version: 1
+    feature_id: ATOM-DIGNITY-PRESERVED
+    feature_manifest_version: 1
+    decision_table_id: DT-DIGNITY-PRESERVED-V1
+    decision_table_version: 1
+    row_selector:
+      op: absent
+      args: []
+      fact: dignity.relationship_context
+      value: null
+      threshold: null
+    row_ids:
+    - DIGNITY-D-001
+    input_contract_id: RF-DIGNITY-PRESERVED-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    failure_mode: out_of_domain
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.dignity.relationship_context)
+      - ref(feature_helper_facts, field=$.dignity.target_known)
+      - ref(feature_helper_facts, field=$.dignity.respect_action)
+      - ref(feature_helper_facts, field=$.dignity.support_event)
+      - ref(feature_helper_facts, field=$.dignity.recognition_outcome)
+      - ref(feature_helper_facts, field=$.dignity.recognition_increase)
+      - ref(feature_helper_facts, field=$.dignity.net_positive)
+      - ref(feature_helper_facts, field=$.dignity.boundary_declared)
+      - ref(feature_helper_facts, field=$.dignity.boundary_violation)
+      - ref(feature_helper_facts, field=$.dignity.choice_preserved)
+      - ref(feature_helper_facts, field=$.dignity.choice_reduced)
+      - ref(feature_helper_facts, field=$.dignity.exit_available)
+      - ref(feature_helper_facts, field=$.dignity.power_asymmetry)
+      - ref(feature_helper_facts, field=$.dignity.consent_withdrawn)
+      - ref(feature_helper_facts, field=$.dignity.humiliation)
+      - ref(feature_helper_facts, field=$.dignity.instrumentalization)
+      - ref(feature_helper_facts, field=$.dignity.resource_degradation)
+      - ref(feature_helper_facts, field=$.dignity.resource_decrease)
+      - ref(feature_helper_facts, field=$.dignity.criticism)
+      - ref(feature_helper_facts, field=$.dignity.subjective_offense)
+      - domain_view.relationships.boundary_declarations
+      - domain_view.relationships.support_event_refs
+      row_ids:
+      - DIGNITY-D-001
+      table_id: DT-DIGNITY-PRESERVED-V1
+      rule_group_id: RULEGROUP-DIGNITY-PRESERVED-OUT_OF_DOMAIN-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-D-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-D-001
+    status: verified
+  - rule_group_id: RULEGROUP-DIGNITY-PRESERVED-POSITIVE-001
+    version: 1
+    feature_id: ATOM-DIGNITY-PRESERVED
+    feature_manifest_version: 1
+    decision_table_id: DT-DIGNITY-PRESERVED-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.relationship_context
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.target_known
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.respect_action
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.support_event
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.recognition_outcome
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.recognition_increase
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.net_positive
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.choice_preserved
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.exit_available
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.boundary_violation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.choice_reduced
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.humiliation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.instrumentalization
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - DIGNITY-P-001
+    input_contract_id: RF-DIGNITY-PRESERVED-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    failure_mode: required_fact_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.dignity.relationship_context)
+      - ref(feature_helper_facts, field=$.dignity.target_known)
+      - ref(feature_helper_facts, field=$.dignity.respect_action)
+      - ref(feature_helper_facts, field=$.dignity.support_event)
+      - ref(feature_helper_facts, field=$.dignity.recognition_outcome)
+      - ref(feature_helper_facts, field=$.dignity.recognition_increase)
+      - ref(feature_helper_facts, field=$.dignity.net_positive)
+      - ref(feature_helper_facts, field=$.dignity.boundary_declared)
+      - ref(feature_helper_facts, field=$.dignity.boundary_violation)
+      - ref(feature_helper_facts, field=$.dignity.choice_preserved)
+      - ref(feature_helper_facts, field=$.dignity.choice_reduced)
+      - ref(feature_helper_facts, field=$.dignity.exit_available)
+      - ref(feature_helper_facts, field=$.dignity.power_asymmetry)
+      - ref(feature_helper_facts, field=$.dignity.consent_withdrawn)
+      - ref(feature_helper_facts, field=$.dignity.humiliation)
+      - ref(feature_helper_facts, field=$.dignity.instrumentalization)
+      - ref(feature_helper_facts, field=$.dignity.resource_degradation)
+      - ref(feature_helper_facts, field=$.dignity.resource_decrease)
+      - ref(feature_helper_facts, field=$.dignity.criticism)
+      - ref(feature_helper_facts, field=$.dignity.subjective_offense)
+      - domain_view.relationships.boundary_declarations
+      - domain_view.relationships.support_event_refs
+      row_ids:
+      - DIGNITY-P-001
+      table_id: DT-DIGNITY-PRESERVED-V1
+      rule_group_id: RULEGROUP-DIGNITY-PRESERVED-POSITIVE-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-P-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-P-001
+    status: verified
+  - rule_group_id: RULEGROUP-DIGNITY-PRESERVED-POSITIVE-002
+    version: 1
+    feature_id: ATOM-DIGNITY-PRESERVED
+    feature_manifest_version: 1
+    decision_table_id: DT-DIGNITY-PRESERVED-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.relationship_context
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.target_known
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.boundary_declared
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.respect_action
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.choice_preserved
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.exit_available
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: dignity.net_positive
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.boundary_violation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.choice_reduced
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.humiliation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.instrumentalization
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - DIGNITY-P-002
+    input_contract_id: RF-DIGNITY-PRESERVED-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    failure_mode: required_fact_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.dignity.relationship_context)
+      - ref(feature_helper_facts, field=$.dignity.target_known)
+      - ref(feature_helper_facts, field=$.dignity.respect_action)
+      - ref(feature_helper_facts, field=$.dignity.support_event)
+      - ref(feature_helper_facts, field=$.dignity.recognition_outcome)
+      - ref(feature_helper_facts, field=$.dignity.recognition_increase)
+      - ref(feature_helper_facts, field=$.dignity.net_positive)
+      - ref(feature_helper_facts, field=$.dignity.boundary_declared)
+      - ref(feature_helper_facts, field=$.dignity.boundary_violation)
+      - ref(feature_helper_facts, field=$.dignity.choice_preserved)
+      - ref(feature_helper_facts, field=$.dignity.choice_reduced)
+      - ref(feature_helper_facts, field=$.dignity.exit_available)
+      - ref(feature_helper_facts, field=$.dignity.power_asymmetry)
+      - ref(feature_helper_facts, field=$.dignity.consent_withdrawn)
+      - ref(feature_helper_facts, field=$.dignity.humiliation)
+      - ref(feature_helper_facts, field=$.dignity.instrumentalization)
+      - ref(feature_helper_facts, field=$.dignity.resource_degradation)
+      - ref(feature_helper_facts, field=$.dignity.resource_decrease)
+      - ref(feature_helper_facts, field=$.dignity.criticism)
+      - ref(feature_helper_facts, field=$.dignity.subjective_offense)
+      - domain_view.relationships.boundary_declarations
+      - domain_view.relationships.support_event_refs
+      row_ids:
+      - DIGNITY-P-002
+      table_id: DT-DIGNITY-PRESERVED-V1
+      rule_group_id: RULEGROUP-DIGNITY-PRESERVED-POSITIVE-002
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-P-002
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-P-002
+    status: verified
+  - rule_group_id: RULEGROUP-DIGNITY-PRESERVED-UNKNOWN-001
+    version: 1
+    feature_id: ATOM-DIGNITY-PRESERVED
+    feature_manifest_version: 1
+    decision_table_id: DT-DIGNITY-PRESERVED-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.subjective_offense
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.humiliation
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.instrumentalization
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.boundary_violation
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - DIGNITY-U-001
+    input_contract_id: RF-DIGNITY-PRESERVED-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    failure_mode: unknown_path
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.dignity.relationship_context)
+      - ref(feature_helper_facts, field=$.dignity.target_known)
+      - ref(feature_helper_facts, field=$.dignity.respect_action)
+      - ref(feature_helper_facts, field=$.dignity.support_event)
+      - ref(feature_helper_facts, field=$.dignity.recognition_outcome)
+      - ref(feature_helper_facts, field=$.dignity.recognition_increase)
+      - ref(feature_helper_facts, field=$.dignity.net_positive)
+      - ref(feature_helper_facts, field=$.dignity.boundary_declared)
+      - ref(feature_helper_facts, field=$.dignity.boundary_violation)
+      - ref(feature_helper_facts, field=$.dignity.choice_preserved)
+      - ref(feature_helper_facts, field=$.dignity.choice_reduced)
+      - ref(feature_helper_facts, field=$.dignity.exit_available)
+      - ref(feature_helper_facts, field=$.dignity.power_asymmetry)
+      - ref(feature_helper_facts, field=$.dignity.consent_withdrawn)
+      - ref(feature_helper_facts, field=$.dignity.humiliation)
+      - ref(feature_helper_facts, field=$.dignity.instrumentalization)
+      - ref(feature_helper_facts, field=$.dignity.resource_degradation)
+      - ref(feature_helper_facts, field=$.dignity.resource_decrease)
+      - ref(feature_helper_facts, field=$.dignity.criticism)
+      - ref(feature_helper_facts, field=$.dignity.subjective_offense)
+      - domain_view.relationships.boundary_declarations
+      - domain_view.relationships.support_event_refs
+      row_ids:
+      - DIGNITY-U-001
+      table_id: DT-DIGNITY-PRESERVED-V1
+      rule_group_id: RULEGROUP-DIGNITY-PRESERVED-UNKNOWN-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-U-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-U-001
+    status: verified
+  - rule_group_id: RULEGROUP-DIGNITY-PRESERVED-UNKNOWN-002
+    version: 1
+    feature_id: ATOM-DIGNITY-PRESERVED
+    feature_manifest_version: 1
+    decision_table_id: DT-DIGNITY-PRESERVED-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: dignity.support_event
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: dignity.recognition_outcome
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - DIGNITY-U-002
+    input_contract_id: RF-DIGNITY-PRESERVED-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-DIGNITY-PRESERVED-001
+    failure_mode: unknown_path
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.dignity.relationship_context)
+      - ref(feature_helper_facts, field=$.dignity.target_known)
+      - ref(feature_helper_facts, field=$.dignity.respect_action)
+      - ref(feature_helper_facts, field=$.dignity.support_event)
+      - ref(feature_helper_facts, field=$.dignity.recognition_outcome)
+      - ref(feature_helper_facts, field=$.dignity.recognition_increase)
+      - ref(feature_helper_facts, field=$.dignity.net_positive)
+      - ref(feature_helper_facts, field=$.dignity.boundary_declared)
+      - ref(feature_helper_facts, field=$.dignity.boundary_violation)
+      - ref(feature_helper_facts, field=$.dignity.choice_preserved)
+      - ref(feature_helper_facts, field=$.dignity.choice_reduced)
+      - ref(feature_helper_facts, field=$.dignity.exit_available)
+      - ref(feature_helper_facts, field=$.dignity.power_asymmetry)
+      - ref(feature_helper_facts, field=$.dignity.consent_withdrawn)
+      - ref(feature_helper_facts, field=$.dignity.humiliation)
+      - ref(feature_helper_facts, field=$.dignity.instrumentalization)
+      - ref(feature_helper_facts, field=$.dignity.resource_degradation)
+      - ref(feature_helper_facts, field=$.dignity.resource_decrease)
+      - ref(feature_helper_facts, field=$.dignity.criticism)
+      - ref(feature_helper_facts, field=$.dignity.subjective_offense)
+      - domain_view.relationships.boundary_declarations
+      - domain_view.relationships.support_event_refs
+      row_ids:
+      - DIGNITY-U-002
+      table_id: DT-DIGNITY-PRESERVED-V1
+      rule_group_id: RULEGROUP-DIGNITY-PRESERVED-UNKNOWN-002
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-U-002
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/dignity-preserved.yaml#FIX-DIGNITY-U-002
+    status: verified

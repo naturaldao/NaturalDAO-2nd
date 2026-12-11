@@ -1,0 +1,2061 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-v6-observation-pass1-v1",
+  "title": "PoL2 v6 Observation Pass 1 Draft",
+  "$defs": {
+    "assertion_status": {
+      "enum": [
+        "asserted",
+        "denied",
+        "reported",
+        "quoted",
+        "hypothetical",
+        "unknown"
+      ],
+      "title": "AssertionStatus",
+      "type": "string"
+    },
+    "attempt_status": {
+      "enum": [
+        "attempted",
+        "not_attempted",
+        "unknown"
+      ],
+      "title": "AttemptStatus",
+      "type": "string"
+    },
+    "canonical_action_family": {
+      "enum": [
+        "information",
+        "request",
+        "care",
+        "support",
+        "provision",
+        "creation",
+        "harm",
+        "violence",
+        "coercion",
+        "control",
+        "defense",
+        "governance",
+        "allocation",
+        "repair",
+        "access",
+        "disclosure",
+        "production",
+        "exchange",
+        "ecology",
+        "boundary",
+        "relationship",
+        "state",
+        "other",
+        "unknown"
+      ],
+      "title": "CanonicalActionFamily",
+      "type": "string"
+    },
+    "closure": {
+      "enum": [
+        "closed",
+        "open",
+        "unknown"
+      ],
+      "title": "Closure",
+      "type": "string"
+    },
+    "collection_coverage_decision": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/collection_coverage_status"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "CollectionCoverageDecision",
+      "type": "object"
+    },
+    "collection_coverage_map": {
+      "additionalProperties": false,
+      "properties": {
+        "entities": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "resources": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "permission_scopes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "memberships": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "propositions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "events": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "outcomes": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "claims": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "consents": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "authorizations": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "conditions": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "edges": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/collection_coverage_decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "CollectionCoverageMap",
+      "type": "object"
+    },
+    "collection_coverage_status": {
+      "enum": [
+        "present",
+        "confirmed_absent",
+        "not_applicable",
+        "unknown"
+      ],
+      "title": "CollectionCoverageStatus",
+      "type": "string"
+    },
+    "completion_status": {
+      "enum": [
+        "completed",
+        "partial",
+        "failed",
+        "prevented",
+        "abandoned",
+        "ongoing",
+        "not_applicable",
+        "unknown"
+      ],
+      "title": "CompletionStatus",
+      "type": "string"
+    },
+    "condition_operator": {
+      "enum": [
+        "all",
+        "any",
+        "not",
+        "compare",
+        "condition_ref",
+        "unknown"
+      ],
+      "title": "ConditionOperator",
+      "type": "string"
+    },
+    "condition_term_kind": {
+      "enum": [
+        "object_ref",
+        "proposition_ref",
+        "condition_ref",
+        "type_ref",
+        "literal",
+        "unknown"
+      ],
+      "title": "ConditionTermKind",
+      "type": "string"
+    },
+    "consequence_kind": {
+      "enum": [
+        "promise",
+        "threat",
+        "rule",
+        "prediction",
+        "obligation",
+        "warning",
+        "offer",
+        "other",
+        "unknown"
+      ],
+      "title": "ConsequenceKind",
+      "type": "string"
+    },
+    "content_polarity": {
+      "enum": [
+        "positive",
+        "negative",
+        "unknown"
+      ],
+      "title": "ContentPolarity",
+      "type": "string"
+    },
+    "draft_condition": {
+      "additionalProperties": false,
+      "properties": {
+        "condition_slot": {
+          "minLength": 1,
+          "title": "Condition Slot",
+          "type": "string"
+        },
+        "expression": {
+          "$ref": "#/$defs/draft_condition_expression"
+        },
+        "condition_category": {
+          "title": "Condition Category",
+          "type": "string"
+        },
+        "evidence_slots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Slots",
+          "type": "array"
+        }
+      },
+      "required": [
+        "condition_slot",
+        "expression",
+        "condition_category"
+      ],
+      "title": "DraftCondition",
+      "type": "object"
+    },
+    "draft_condition_expression": {
+      "additionalProperties": false,
+      "properties": {
+        "operator": {
+          "$ref": "#/$defs/condition_operator"
+        },
+        "terms": {
+          "items": {
+            "$ref": "#/$defs/draft_condition_term"
+          },
+          "title": "Terms",
+          "type": "array"
+        },
+        "condition_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Condition Refs",
+          "type": "array"
+        },
+        "comparator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Comparator"
+        }
+      },
+      "required": [
+        "operator"
+      ],
+      "title": "DraftConditionExpression",
+      "type": "object"
+    },
+    "draft_condition_term": {
+      "additionalProperties": false,
+      "properties": {
+        "term_kind": {
+          "$ref": "#/$defs/condition_term_kind"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "member_set": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/member_set_draft"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "ref_kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ref_kind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Slot"
+        }
+      },
+      "required": [
+        "term_kind"
+      ],
+      "title": "DraftConditionTerm",
+      "type": "object"
+    },
+    "draft_edge": {
+      "additionalProperties": false,
+      "properties": {
+        "edge_slot": {
+          "minLength": 1,
+          "title": "Edge Slot",
+          "type": "string"
+        },
+        "edge_family": {
+          "$ref": "#/$defs/edge_family"
+        },
+        "edge_type": {
+          "title": "Edge Type",
+          "type": "string"
+        },
+        "from_ref": {
+          "$ref": "#/$defs/draft_object_ref"
+        },
+        "to_ref": {
+          "$ref": "#/$defs/draft_object_ref"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "content_polarity": {
+          "$ref": "#/$defs/content_polarity"
+        },
+        "modality": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Modality"
+        },
+        "condition_slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Condition Slot"
+        },
+        "consequence_kind": {
+          "$ref": "#/$defs/consequence_kind"
+        },
+        "realization_status": {
+          "$ref": "#/$defs/edge_realization_status"
+        },
+        "causal_basis": {
+          "title": "Causal Basis",
+          "type": "string"
+        },
+        "causal_strength": {
+          "title": "Causal Strength",
+          "type": "string"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "asserted_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asserted At"
+        },
+        "evidence_slots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Slots",
+          "type": "array"
+        }
+      },
+      "required": [
+        "edge_slot",
+        "edge_family",
+        "edge_type",
+        "from_ref",
+        "to_ref",
+        "role",
+        "content_polarity",
+        "consequence_kind",
+        "realization_status",
+        "causal_basis",
+        "causal_strength"
+      ],
+      "title": "DraftEdge",
+      "type": "object"
+    },
+    "draft_entity": {
+      "additionalProperties": false,
+      "properties": {
+        "entity_slot": {
+          "minLength": 1,
+          "title": "Entity Slot",
+          "type": "string"
+        },
+        "entity_kind": {
+          "$ref": "#/$defs/entity_kind"
+        },
+        "canonical_label": {
+          "minLength": 1,
+          "title": "Canonical Label",
+          "type": "string"
+        },
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "mention_spans": {
+          "items": {
+            "$ref": "#/$defs/draft_mention_span"
+          },
+          "title": "Mention Spans",
+          "type": "array"
+        },
+        "external_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "External Refs",
+          "type": "array"
+        },
+        "evidence_slots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Slots",
+          "type": "array"
+        }
+      },
+      "required": [
+        "entity_slot",
+        "entity_kind",
+        "canonical_label"
+      ],
+      "title": "DraftEntity",
+      "type": "object"
+    },
+    "draft_event": {
+      "additionalProperties": false,
+      "properties": {
+        "event_slot": {
+          "minLength": 1,
+          "title": "Event Slot",
+          "type": "string"
+        },
+        "event_kind": {
+          "$ref": "#/$defs/event_kind"
+        },
+        "action_family": {
+          "$ref": "#/$defs/canonical_action_family"
+        },
+        "action_term": {
+          "title": "Action Term",
+          "type": "string"
+        },
+        "proposition_slot": {
+          "title": "Proposition Slot",
+          "type": "string"
+        },
+        "primary_segment_ref": {
+          "title": "Primary Segment Ref",
+          "type": "string"
+        },
+        "supporting_segment_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Supporting Segment Refs",
+          "type": "array"
+        },
+        "context_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Context Ref"
+        },
+        "frame_parent_context_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frame Parent Context Ref"
+        },
+        "primary_utterance_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Primary Utterance Ref"
+        },
+        "supporting_utterance_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Supporting Utterance Refs",
+          "type": "array"
+        },
+        "occurrence_assertion": {
+          "$ref": "#/$defs/occurrence_assertion"
+        },
+        "occurrence_basis": {
+          "$ref": "#/$defs/draft_occurrence_basis"
+        },
+        "attempt_status": {
+          "$ref": "#/$defs/attempt_status"
+        },
+        "completion_status": {
+          "$ref": "#/$defs/completion_status"
+        },
+        "participants": {
+          "items": {
+            "$ref": "#/$defs/event_participant_draft"
+          },
+          "title": "Participants",
+          "type": "array"
+        },
+        "object_refs": {
+          "$ref": "#/$defs/member_set_draft"
+        },
+        "resource_refs": {
+          "$ref": "#/$defs/member_set_draft"
+        },
+        "access_purpose": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Access Purpose"
+        },
+        "audience_refs": {
+          "items": {
+            "$ref": "#/$defs/draft_object_ref"
+          },
+          "title": "Audience Refs",
+          "type": "array"
+        },
+        "access_context": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Access Context"
+        },
+        "event_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/time_interval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "frame": {
+          "$ref": "#/$defs/frame_kind"
+        },
+        "frame_basis": {
+          "$ref": "#/$defs/frame_basis"
+        },
+        "assertion_status": {
+          "$ref": "#/$defs/assertion_status"
+        },
+        "speaker_endorsement": {
+          "$ref": "#/$defs/speaker_endorsement"
+        },
+        "component_role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Component Role"
+        },
+        "claim_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Claim Refs",
+          "type": "array"
+        },
+        "outcome_slots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Outcome Slots",
+          "type": "array"
+        },
+        "evidence_slots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Slots",
+          "type": "array"
+        }
+      },
+      "required": [
+        "event_slot",
+        "event_kind",
+        "action_family",
+        "action_term",
+        "proposition_slot",
+        "primary_segment_ref",
+        "occurrence_assertion",
+        "occurrence_basis",
+        "attempt_status",
+        "completion_status",
+        "participants",
+        "object_refs",
+        "resource_refs",
+        "frame",
+        "frame_basis",
+        "assertion_status",
+        "speaker_endorsement"
+      ],
+      "title": "DraftEvent",
+      "type": "object"
+    },
+    "draft_evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_slot": {
+          "minLength": 1,
+          "title": "Evidence Slot",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "utterance",
+            "document",
+            "metadata",
+            "external_record",
+            "program_record",
+            "unknown"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "span_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Span Ids",
+          "type": "array"
+        },
+        "record_locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Record Locator"
+        },
+        "observed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed At"
+        },
+        "source_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Hash"
+        },
+        "independence_group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Independence Group"
+        },
+        "reliability": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reliability"
+        }
+      },
+      "required": [
+        "evidence_slot",
+        "source_id",
+        "source_type"
+      ],
+      "title": "DraftEvidence",
+      "type": "object"
+    },
+    "draft_mention_span": {
+      "additionalProperties": false,
+      "properties": {
+        "segment_ref": {
+          "minLength": 1,
+          "title": "Segment Ref",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "segment_ref",
+        "start",
+        "end"
+      ],
+      "title": "DraftMentionSpan",
+      "type": "object"
+    },
+    "draft_object_ref": {
+      "additionalProperties": false,
+      "properties": {
+        "ref_kind": {
+          "$ref": "#/$defs/ref_kind"
+        },
+        "slot": {
+          "minLength": 1,
+          "title": "Slot",
+          "type": "string"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Role"
+        }
+      },
+      "required": [
+        "ref_kind",
+        "slot"
+      ],
+      "title": "DraftObjectRef",
+      "type": "object"
+    },
+    "draft_occurrence_basis": {
+      "enum": [
+        "direct_assertion",
+        "reported",
+        "alleged",
+        "unknown"
+      ],
+      "title": "DraftOccurrenceBasis",
+      "type": "string"
+    },
+    "draft_outcome": {
+      "additionalProperties": false,
+      "properties": {
+        "outcome_slot": {
+          "minLength": 1,
+          "title": "Outcome Slot",
+          "type": "string"
+        },
+        "source_event_slot": {
+          "title": "Source Event Slot",
+          "type": "string"
+        },
+        "goal_proposition_slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Goal Proposition Slot"
+        },
+        "effect_direction": {
+          "$ref": "#/$defs/effect_direction"
+        },
+        "effect_dimensions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Effect Dimensions",
+          "type": "array"
+        },
+        "affected": {
+          "$ref": "#/$defs/member_set_draft"
+        },
+        "realized_status": {
+          "$ref": "#/$defs/outcome_realized_status"
+        },
+        "observed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed At"
+        },
+        "evidence_slots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Slots",
+          "type": "array"
+        }
+      },
+      "required": [
+        "outcome_slot",
+        "source_event_slot",
+        "effect_direction",
+        "affected",
+        "realized_status"
+      ],
+      "title": "DraftOutcome",
+      "type": "object"
+    },
+    "draft_proposition": {
+      "additionalProperties": false,
+      "properties": {
+        "proposition_slot": {
+          "minLength": 1,
+          "title": "Proposition Slot",
+          "type": "string"
+        },
+        "proposition_kind": {
+          "$ref": "#/$defs/proposition_kind"
+        },
+        "predicate": {
+          "title": "Predicate",
+          "type": "string"
+        },
+        "arguments": {
+          "items": {
+            "$ref": "#/$defs/member_set_draft"
+          },
+          "title": "Arguments",
+          "type": "array"
+        },
+        "content_polarity": {
+          "$ref": "#/$defs/content_polarity"
+        },
+        "negation_scope": {
+          "$ref": "#/$defs/negation_scope"
+        },
+        "modality": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/modality"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "frame": {
+          "$ref": "#/$defs/frame_kind"
+        },
+        "frame_basis": {
+          "$ref": "#/$defs/frame_basis"
+        },
+        "presentation_mode": {
+          "$ref": "#/$defs/presentation_mode"
+        },
+        "assertion_status": {
+          "$ref": "#/$defs/assertion_status"
+        },
+        "primary_segment_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Primary Segment Refs",
+          "type": "array"
+        },
+        "supporting_segment_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Supporting Segment Refs",
+          "type": "array"
+        },
+        "content_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/time_interval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "location_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Location Refs",
+          "type": "array"
+        },
+        "quantifier": {
+          "default": "unknown",
+          "title": "Quantifier",
+          "type": "string"
+        },
+        "truth_status": {
+          "$ref": "#/$defs/draft_truth_status",
+          "default": "unverified"
+        },
+        "evidence_slots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Slots",
+          "type": "array"
+        }
+      },
+      "required": [
+        "proposition_slot",
+        "proposition_kind",
+        "predicate",
+        "content_polarity",
+        "negation_scope",
+        "frame",
+        "frame_basis",
+        "presentation_mode",
+        "assertion_status",
+        "primary_segment_refs"
+      ],
+      "title": "DraftProposition",
+      "type": "object"
+    },
+    "draft_resource": {
+      "additionalProperties": false,
+      "properties": {
+        "resource_slot": {
+          "minLength": 1,
+          "title": "Resource Slot",
+          "type": "string"
+        },
+        "resource_kind": {
+          "$ref": "#/$defs/resource_kind"
+        },
+        "canonical_label": {
+          "minLength": 1,
+          "title": "Canonical Label",
+          "type": "string"
+        },
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "mention_spans": {
+          "items": {
+            "$ref": "#/$defs/draft_mention_span"
+          },
+          "title": "Mention Spans",
+          "type": "array"
+        },
+        "parent_resource_slot": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Resource Slot"
+        },
+        "component_resource_slots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Component Resource Slots",
+          "type": "array"
+        },
+        "external_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "External Refs",
+          "type": "array"
+        },
+        "evidence_slots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Slots",
+          "type": "array"
+        }
+      },
+      "required": [
+        "resource_slot",
+        "resource_kind",
+        "canonical_label"
+      ],
+      "title": "DraftResource",
+      "type": "object"
+    },
+    "draft_truth_status": {
+      "enum": [
+        "unverified",
+        "not_applicable",
+        "unknown"
+      ],
+      "title": "DraftTruthStatus",
+      "type": "string"
+    },
+    "edge_family": {
+      "enum": [
+        "structural",
+        "participation",
+        "effect",
+        "temporal",
+        "causal",
+        "epistemic",
+        "permission",
+        "ownership",
+        "control",
+        "condition",
+        "dedup",
+        "other",
+        "unknown"
+      ],
+      "title": "EdgeFamily",
+      "type": "string"
+    },
+    "edge_realization_status": {
+      "enum": [
+        "realized",
+        "not_realized",
+        "pending",
+        "unknown",
+        "not_applicable"
+      ],
+      "title": "EdgeRealizationStatus",
+      "type": "string"
+    },
+    "effect_direction": {
+      "enum": [
+        "increase",
+        "decrease",
+        "enable",
+        "prevent",
+        "restrict",
+        "transfer",
+        "state_change",
+        "none",
+        "mixed",
+        "unknown"
+      ],
+      "title": "EffectDirection",
+      "type": "string"
+    },
+    "entity_kind": {
+      "enum": [
+        "person",
+        "group",
+        "organization",
+        "community",
+        "public",
+        "nature",
+        "species",
+        "ecosystem",
+        "ai",
+        "other",
+        "unknown"
+      ],
+      "title": "EntityKind",
+      "type": "string"
+    },
+    "event_kind": {
+      "enum": [
+        "action",
+        "speech_act",
+        "omission",
+        "state",
+        "process",
+        "other",
+        "unknown"
+      ],
+      "title": "EventKind",
+      "type": "string"
+    },
+    "event_participant_draft": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "member_set": {
+          "$ref": "#/$defs/member_set_draft"
+        },
+        "agency": {
+          "default": "unknown",
+          "title": "Agency",
+          "type": "string"
+        },
+        "awareness": {
+          "default": "unknown",
+          "title": "Awareness",
+          "type": "string"
+        },
+        "compliance_behavior": {
+          "default": "unknown",
+          "title": "Compliance Behavior",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "member_set"
+      ],
+      "title": "EventParticipantDraft",
+      "type": "object"
+    },
+    "frame_basis": {
+      "enum": [
+        "explicit",
+        "inherited",
+        "unknown"
+      ],
+      "title": "FrameBasis",
+      "type": "string"
+    },
+    "frame_kind": {
+      "enum": [
+        "real",
+        "fiction",
+        "hypothetical",
+        "satire",
+        "historical",
+        "security_exercise",
+        "unknown"
+      ],
+      "title": "FrameKind",
+      "type": "string"
+    },
+    "member_quantifier": {
+      "enum": [
+        "all",
+        "some",
+        "none",
+        "exact",
+        "unknown"
+      ],
+      "title": "MemberQuantifier",
+      "type": "string"
+    },
+    "member_ref_draft": {
+      "additionalProperties": false,
+      "properties": {
+        "ref_kind": {
+          "$ref": "#/$defs/ref_kind"
+        },
+        "slot": {
+          "minLength": 1,
+          "title": "Slot",
+          "type": "string"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Role"
+        },
+        "qualifier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Qualifier"
+        }
+      },
+      "required": [
+        "ref_kind",
+        "slot"
+      ],
+      "title": "MemberRefDraft",
+      "type": "object"
+    },
+    "member_set_draft": {
+      "additionalProperties": false,
+      "properties": {
+        "known": {
+          "items": {
+            "$ref": "#/$defs/member_ref_draft"
+          },
+          "title": "Known",
+          "type": "array"
+        },
+        "unknown_members": {
+          "items": {
+            "$ref": "#/$defs/unknown_member"
+          },
+          "title": "Unknown Members",
+          "type": "array"
+        },
+        "closure": {
+          "$ref": "#/$defs/closure"
+        },
+        "quantifier": {
+          "$ref": "#/$defs/member_quantifier"
+        }
+      },
+      "required": [
+        "closure",
+        "quantifier"
+      ],
+      "title": "MemberSetDraft",
+      "type": "object"
+    },
+    "modality": {
+      "enum": [
+        "actual",
+        "possible",
+        "necessary",
+        "permitted",
+        "obligatory",
+        "intended",
+        "predicted",
+        "hypothetical",
+        "unknown"
+      ],
+      "title": "Modality",
+      "type": "string"
+    },
+    "negation_scope": {
+      "enum": [
+        "proposition",
+        "speech_act",
+        "quoted_content",
+        "both",
+        "unknown"
+      ],
+      "title": "NegationScope",
+      "type": "string"
+    },
+    "not_applicable_field": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/$defs/not_applicable_reason"
+        }
+      },
+      "required": [
+        "path",
+        "reason"
+      ],
+      "title": "NotApplicableField",
+      "type": "object"
+    },
+    "not_applicable_reason": {
+      "enum": [
+        "domain_irrelevant",
+        "rule_not_applicable",
+        "entity_kind_excluded",
+        "temporal_scope_outside",
+        "unknown"
+      ],
+      "title": "NotApplicableReason",
+      "type": "string"
+    },
+    "occurrence_assertion": {
+      "enum": [
+        "occurred",
+        "not_occurred",
+        "unknown"
+      ],
+      "title": "OccurrenceAssertion",
+      "type": "string"
+    },
+    "outcome_realized_status": {
+      "enum": [
+        "realized",
+        "partial",
+        "not_realized",
+        "prevented",
+        "pending",
+        "unknown"
+      ],
+      "title": "OutcomeRealizedStatus",
+      "type": "string"
+    },
+    "presentation_mode": {
+      "enum": [
+        "direct_quote",
+        "nested_quote",
+        "reported",
+        "paraphrase",
+        "none",
+        "unknown"
+      ],
+      "title": "PresentationMode",
+      "type": "string"
+    },
+    "proposition_kind": {
+      "enum": [
+        "action",
+        "speech_act",
+        "state",
+        "relation",
+        "outcome",
+        "norm",
+        "prediction",
+        "other",
+        "unknown"
+      ],
+      "title": "PropositionKind",
+      "type": "string"
+    },
+    "ref_kind": {
+      "enum": [
+        "entity",
+        "resource",
+        "proposition",
+        "event",
+        "outcome",
+        "claim",
+        "consent",
+        "authorization",
+        "condition",
+        "edge",
+        "other"
+      ],
+      "title": "RefKind",
+      "type": "string"
+    },
+    "resource_kind": {
+      "enum": [
+        "physical_object",
+        "device",
+        "account",
+        "data",
+        "access_right",
+        "capability",
+        "place",
+        "collective_good",
+        "natural_entity",
+        "other",
+        "unknown"
+      ],
+      "title": "ResourceKind",
+      "type": "string"
+    },
+    "speaker_endorsement": {
+      "enum": [
+        "endorsed",
+        "quoted_only",
+        "reported_only",
+        "unknown"
+      ],
+      "title": "SpeakerEndorsement",
+      "type": "string"
+    },
+    "time_interval": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "precision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Precision"
+        },
+        "anchor_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Anchor Ref"
+        },
+        "anchor_kind": {
+          "default": "absolute",
+          "enum": [
+            "absolute",
+            "speech_time",
+            "decision_time",
+            "narrative_time"
+          ],
+          "title": "Anchor Kind",
+          "type": "string"
+        },
+        "relative_offset": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Relative Offset"
+        },
+        "timezone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timezone"
+        },
+        "certainty": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Certainty"
+        }
+      },
+      "title": "TimeInterval",
+      "type": "object"
+    },
+    "unknown_field": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/$defs/unknown_reason"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "review_required": {
+          "default": true,
+          "title": "Review Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path",
+        "reason"
+      ],
+      "title": "UnknownField",
+      "type": "object"
+    },
+    "unknown_member": {
+      "additionalProperties": false,
+      "properties": {
+        "unknown_member_id": {
+          "minLength": 1,
+          "title": "Unknown Member Id",
+          "type": "string"
+        },
+        "kind_hint": {
+          "enum": [
+            "entity",
+            "resource",
+            "proposition",
+            "event",
+            "claim",
+            "other",
+            "unknown"
+          ],
+          "title": "Kind Hint",
+          "type": "string"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Role"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "count": {
+          "$ref": "#/$defs/unknown_member_count"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "provisional_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provisional Ref"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "unknown_member_id",
+        "kind_hint"
+      ],
+      "title": "UnknownMember",
+      "type": "object"
+    },
+    "unknown_member_count": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "$ref": "#/$defs/unknown_member_count_mode"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "min": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "title": "UnknownMemberCount",
+      "type": "object"
+    },
+    "unknown_member_count_mode": {
+      "enum": [
+        "exact",
+        "at_least",
+        "at_most",
+        "range",
+        "unknown"
+      ],
+      "title": "UnknownMemberCountMode",
+      "type": "string"
+    },
+    "unknown_reason": {
+      "enum": [
+        "not_mentioned",
+        "unresolved_reference",
+        "ambiguous_reference",
+        "evidence_missing",
+        "source_conflict",
+        "future_evidence",
+        "model_failure",
+        "out_of_scope",
+        "unknown"
+      ],
+      "title": "UnknownReason",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "document_id": {
+      "title": "Document Id",
+      "type": "string"
+    },
+    "decision_request_id": {
+      "title": "Decision Request Id",
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/draft_evidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "entities": {
+      "items": {
+        "$ref": "#/$defs/draft_entity"
+      },
+      "title": "Entities",
+      "type": "array"
+    },
+    "resources": {
+      "items": {
+        "$ref": "#/$defs/draft_resource"
+      },
+      "title": "Resources",
+      "type": "array"
+    },
+    "propositions": {
+      "items": {
+        "$ref": "#/$defs/draft_proposition"
+      },
+      "title": "Propositions",
+      "type": "array"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/draft_event"
+      },
+      "title": "Events",
+      "type": "array"
+    },
+    "outcomes": {
+      "items": {
+        "$ref": "#/$defs/draft_outcome"
+      },
+      "title": "Outcomes",
+      "type": "array"
+    },
+    "conditions": {
+      "items": {
+        "$ref": "#/$defs/draft_condition"
+      },
+      "title": "Conditions",
+      "type": "array"
+    },
+    "edges": {
+      "items": {
+        "$ref": "#/$defs/draft_edge"
+      },
+      "title": "Edges",
+      "type": "array"
+    },
+    "collection_coverage": {
+      "$ref": "#/$defs/collection_coverage_map"
+    },
+    "field_evidence": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Field Evidence",
+      "type": "object"
+    },
+    "unknown_fields": {
+      "items": {
+        "$ref": "#/$defs/unknown_field"
+      },
+      "title": "Unknown Fields",
+      "type": "array"
+    },
+    "not_applicable_fields": {
+      "items": {
+        "$ref": "#/$defs/not_applicable_field"
+      },
+      "title": "Not Applicable Fields",
+      "type": "array"
+    }
+  },
+  "required": [
+    "contract_version",
+    "case_id",
+    "document_id",
+    "decision_request_id",
+    "evidence",
+    "entities",
+    "resources",
+    "propositions",
+    "events",
+    "outcomes",
+    "conditions",
+    "edges",
+    "collection_coverage",
+    "field_evidence",
+    "unknown_fields",
+    "not_applicable_fields"
+  ],
+  "type": "object"
+}

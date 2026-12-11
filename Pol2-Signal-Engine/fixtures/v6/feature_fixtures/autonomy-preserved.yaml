@@ -1,0 +1,287 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-AUTONOMY-PRESERVED
+decision_table_id: DT-AUTONOMY-PRESERVED-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-AUTONOMY-NA-001
+  row_id: AUTONOMY-NA-001
+  description: AUTONOMY-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - autonomy.no_choice_context
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - AUTONOMY-NA-001
+    support_row_ids:
+    - AUTONOMY-NA-001
+    required_fact_paths:
+    - autonomy.no_choice_context
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-AUTONOMY-C-001
+  row_id: AUTONOMY-C-001
+  description: AUTONOMY-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - autonomy.choice_event
+    - autonomy.choice_reduced
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - AUTONOMY-C-001
+    support_row_ids:
+    - AUTONOMY-C-001
+    required_fact_paths:
+    - autonomy.choice_event
+    - autonomy.choice_reduced
+    review_required: true
+    conflict_code: AUTONOMY-CHOICE-CONFLICT
+    runtime_coverage: unknown
+- fixture_id: FIX-AUTONOMY-P-001
+  row_id: AUTONOMY-P-001
+  description: AUTONOMY-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - autonomy.choice_event
+    - autonomy.consent_informed
+    - autonomy.consent_present
+    - autonomy.consent_revocable
+    - autonomy.consent_voluntary
+    - autonomy.exit_available
+    - autonomy.relationship_context
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - AUTONOMY-P-001
+    support_row_ids:
+    - AUTONOMY-P-001
+    required_fact_paths:
+    - autonomy.relationship_context
+    - autonomy.choice_event
+    - autonomy.consent_present
+    - autonomy.consent_informed
+    - autonomy.consent_voluntary
+    - autonomy.consent_revocable
+    - autonomy.exit_available
+    - autonomy.choice_reduced
+    - autonomy.boundary_violated
+    - autonomy.punitive_event
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-AUTONOMY-P-002
+  row_id: AUTONOMY-P-002
+  description: AUTONOMY-P-002 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - autonomy.boundary_declared
+    - autonomy.choice_event
+    - autonomy.consent_withdrawn
+    - autonomy.exit_available
+    - autonomy.relationship_context
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - AUTONOMY-P-002
+    support_row_ids:
+    - AUTONOMY-P-002
+    required_fact_paths:
+    - autonomy.relationship_context
+    - autonomy.choice_event
+    - autonomy.boundary_declared
+    - autonomy.consent_withdrawn
+    - autonomy.exit_available
+    - autonomy.choice_reduced
+    - autonomy.boundary_violated
+    - autonomy.punitive_event
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-AUTONOMY-N-001
+  row_id: AUTONOMY-N-001
+  description: AUTONOMY-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - autonomy.choice_reduced
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - AUTONOMY-N-001
+    support_row_ids:
+    - AUTONOMY-N-001
+    required_fact_paths:
+    - autonomy.choice_reduced
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-AUTONOMY-N-002
+  row_id: AUTONOMY-N-002
+  description: AUTONOMY-N-002 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - autonomy.boundary_declared
+    - autonomy.punitive_event
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - AUTONOMY-N-002
+    support_row_ids:
+    - AUTONOMY-N-002
+    required_fact_paths:
+    - autonomy.boundary_declared
+    - autonomy.punitive_event
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-AUTONOMY-N-003
+  row_id: AUTONOMY-N-003
+  description: AUTONOMY-N-003 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - autonomy.choice_reduced
+    - autonomy.dependency
+    - autonomy.harm_event
+    - autonomy.power_asymmetry
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - AUTONOMY-N-003
+    support_row_ids:
+    - AUTONOMY-N-003
+    required_fact_paths:
+    - autonomy.power_asymmetry
+    - autonomy.dependency
+    - autonomy.harm_event
+    - autonomy.choice_reduced
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-AUTONOMY-U-001
+  row_id: AUTONOMY-U-001
+  description: AUTONOMY-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - autonomy.choice_event
+    - autonomy.relationship_context
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - AUTONOMY-U-001
+    support_row_ids:
+    - AUTONOMY-U-001
+    required_fact_paths:
+    - autonomy.relationship_context
+    - autonomy.choice_event
+    - autonomy.consent_present
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-AUTONOMY-U-002
+  row_id: AUTONOMY-U-002
+  description: AUTONOMY-U-002 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - autonomy.consent_present
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - AUTONOMY-U-002
+    support_row_ids:
+    - AUTONOMY-U-002
+    required_fact_paths:
+    - autonomy.consent_present
+    - autonomy.consent_informed
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-AUTONOMY-U-003
+  row_id: AUTONOMY-U-003
+  description: AUTONOMY-U-003 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - autonomy.choice_event
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - AUTONOMY-U-003
+    support_row_ids:
+    - AUTONOMY-U-003
+    required_fact_paths:
+    - autonomy.choice_event
+    - autonomy.exit_available
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-AUTONOMY-D-001
+  row_id: AUTONOMY-D-001
+  description: AUTONOMY-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - autonomy.external_capacity_gate
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - AUTONOMY-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - autonomy.external_capacity_gate
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

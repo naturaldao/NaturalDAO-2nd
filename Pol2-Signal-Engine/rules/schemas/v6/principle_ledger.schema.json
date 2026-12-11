@@ -1,0 +1,471 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-v6-principle-ledger-v1",
+  "title": "PoL2 v6 Principle Ledger",
+  "$ref": "#/$defs/principle_ledger",
+  "$defs": {
+    "domain_view_id": {
+      "enum": [
+        "relationships",
+        "harm_rights",
+        "influences",
+        "governance",
+        "ai_roles",
+        "productions",
+        "ecologies",
+        "repairs",
+        "positive_connections"
+      ],
+      "title": "DomainViewId",
+      "type": "string"
+    },
+    "materialization_gate": {
+      "additionalProperties": false,
+      "properties": {
+        "gate_id": {
+          "minLength": 1,
+          "title": "Gate Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "blocked"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "verifier_path": {
+          "minLength": 1,
+          "title": "Verifier Path",
+          "type": "string"
+        },
+        "fixture_path": {
+          "minLength": 1,
+          "title": "Fixture Path",
+          "type": "string"
+        },
+        "manifest_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Manifest Sha256",
+          "type": "string"
+        },
+        "table_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Table Sha256",
+          "type": "string"
+        },
+        "rule_group_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Rule Group Sha256",
+          "type": "string"
+        },
+        "fixture_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Fixture Sha256",
+          "type": "string"
+        },
+        "feature_proof_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Feature Proof Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "gate_id",
+        "status",
+        "verifier_path",
+        "fixture_path",
+        "manifest_sha256",
+        "table_sha256",
+        "rule_group_sha256",
+        "fixture_sha256"
+      ],
+      "title": "MaterializationGate",
+      "type": "object"
+    },
+    "principle_coverage": {
+      "enum": [
+        "covered",
+        "partial",
+        "external_policy",
+        "not_assessable",
+        "gap"
+      ],
+      "title": "PrincipleCoverage",
+      "type": "string"
+    },
+    "principle_disposition": {
+      "enum": [
+        "feature",
+        "external_policy",
+        "not_assessable",
+        "research_only",
+        "rejected"
+      ],
+      "title": "PrincipleDisposition",
+      "type": "string"
+    },
+    "principle_ledger": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "ledger_id": {
+          "minLength": 1,
+          "title": "Ledger Id",
+          "type": "string"
+        },
+        "source_revision_sha": {
+          "pattern": "^[0-9a-f]{40}$",
+          "title": "Source Revision Sha",
+          "type": "string"
+        },
+        "source_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Hash",
+          "type": "string"
+        },
+        "entries": {
+          "items": {
+            "$ref": "#/$defs/principle_ledger_entry"
+          },
+          "minItems": 1,
+          "title": "Entries",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "ledger_id",
+        "source_revision_sha",
+        "source_hash",
+        "entries"
+      ],
+      "title": "PrincipleLedger",
+      "type": "object"
+    },
+    "principle_ledger_entry": {
+      "additionalProperties": false,
+      "properties": {
+        "principle_id": {
+          "minLength": 1,
+          "title": "Principle Id",
+          "type": "string"
+        },
+        "theory_anchor_ref": {
+          "$ref": "#/$defs/theory_anchor_ref"
+        },
+        "theory_quote_ref": {
+          "$ref": "#/$defs/theory_quote_ref"
+        },
+        "source_path": {
+          "minLength": 1,
+          "title": "Source Path",
+          "type": "string"
+        },
+        "source_version": {
+          "minLength": 1,
+          "title": "Source Version",
+          "type": "string"
+        },
+        "audit_question": {
+          "minLength": 1,
+          "title": "Audit Question",
+          "type": "string"
+        },
+        "disposition": {
+          "$ref": "#/$defs/principle_disposition"
+        },
+        "required_shared_objects": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Shared Objects",
+          "type": "array"
+        },
+        "required_domain_views": {
+          "items": {
+            "$ref": "#/$defs/domain_view_id"
+          },
+          "title": "Required Domain Views",
+          "type": "array"
+        },
+        "feature_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Feature Ids",
+          "type": "array"
+        },
+        "decision_table_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Decision Table Ids",
+          "type": "array"
+        },
+        "row_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Row Ids",
+          "type": "array"
+        },
+        "rule_group_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rule Group Ids",
+          "type": "array"
+        },
+        "fixture_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Fixture Ids",
+          "type": "array"
+        },
+        "feature_proof_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Feature Proof Refs",
+          "type": "array"
+        },
+        "materialization_gate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/materialization_gate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "release_exclusion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/release_exclusion"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "principle_coverage": {
+          "$ref": "#/$defs/principle_coverage"
+        },
+        "gap_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gap Reason"
+        },
+        "owner": {
+          "minLength": 1,
+          "title": "Owner",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reviewed At"
+        }
+      },
+      "required": [
+        "principle_id",
+        "theory_anchor_ref",
+        "theory_quote_ref",
+        "source_path",
+        "source_version",
+        "audit_question",
+        "disposition",
+        "required_shared_objects",
+        "required_domain_views",
+        "feature_ids",
+        "decision_table_ids",
+        "row_ids",
+        "rule_group_ids",
+        "fixture_ids",
+        "feature_proof_refs",
+        "principle_coverage",
+        "gap_reason",
+        "owner",
+        "version",
+        "reviewed_at"
+      ],
+      "title": "PrincipleLedgerEntry",
+      "type": "object"
+    },
+    "quote_status": {
+      "enum": [
+        "pending_quote_verification",
+        "verified"
+      ],
+      "title": "QuoteStatus",
+      "type": "string"
+    },
+    "release_exclusion": {
+      "additionalProperties": false,
+      "properties": {
+        "exclusion_id": {
+          "minLength": 1,
+          "title": "Exclusion Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "blocked"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "truth_table_status": {
+          "enum": [
+            "complete",
+            "incomplete"
+          ],
+          "title": "Truth Table Status",
+          "type": "string"
+        },
+        "active_runtime_allowed": {
+          "title": "Active Runtime Allowed",
+          "type": "boolean"
+        },
+        "production_release_allowed": {
+          "title": "Production Release Allowed",
+          "type": "boolean"
+        },
+        "review_required": {
+          "title": "Review Required",
+          "type": "boolean"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "exclusion_id",
+        "status",
+        "truth_table_status",
+        "active_runtime_allowed",
+        "production_release_allowed",
+        "review_required",
+        "reason",
+        "evidence_refs"
+      ],
+      "title": "ReleaseExclusion",
+      "type": "object"
+    },
+    "theory_anchor_ref": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor_id": {
+          "minLength": 1,
+          "title": "Anchor Id",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "stable_anchor": {
+          "minLength": 1,
+          "title": "Stable Anchor",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/quote_status"
+        }
+      },
+      "required": [
+        "anchor_id",
+        "source_id",
+        "stable_anchor",
+        "status"
+      ],
+      "title": "TheoryAnchorRef",
+      "type": "object"
+    },
+    "theory_quote_ref": {
+      "additionalProperties": false,
+      "properties": {
+        "quote_ref_id": {
+          "minLength": 1,
+          "title": "Quote Ref Id",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "title": "Source Id",
+          "type": "string"
+        },
+        "anchor_id": {
+          "minLength": 1,
+          "title": "Anchor Id",
+          "type": "string"
+        },
+        "quote_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote Sha256"
+        },
+        "status": {
+          "$ref": "#/$defs/quote_status"
+        }
+      },
+      "required": [
+        "quote_ref_id",
+        "source_id",
+        "anchor_id",
+        "status"
+      ],
+      "title": "TheoryQuoteRef",
+      "type": "object"
+    }
+  }
+}

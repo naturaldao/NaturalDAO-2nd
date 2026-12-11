@@ -1,0 +1,617 @@
+schema_version: pol2-rule-group-v1
+feature_id: ATOM-VOICE
+rule_groups:
+- rule_group_id: RULEGROUP-VOICE-CONFLICT-001
+  version: 1
+  feature_id: ATOM-VOICE
+  feature_manifest_version: 1
+  decision_table_id: DT-VOICE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: voice.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.affected_party_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.anti_retaliation
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.retaliation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - VOICE-C-001
+  input_contract_id: RF-VOICE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-VOICE-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.voice.decision_event)
+    - ref(feature_helper_facts, field=$.voice.affected_party_known)
+    - ref(feature_helper_facts, field=$.voice.participation_channel)
+    - ref(feature_helper_facts, field=$.voice.advance_input)
+    - ref(feature_helper_facts, field=$.voice.representative_consultation)
+    - ref(feature_helper_facts, field=$.voice.input_influenced_decision)
+    - ref(feature_helper_facts, field=$.voice.input_reflected)
+    - ref(feature_helper_facts, field=$.voice.representative_body)
+    - ref(feature_helper_facts, field=$.voice.anti_retaliation)
+    - ref(feature_helper_facts, field=$.voice.after_decision_only)
+    - ref(feature_helper_facts, field=$.voice.input_rejected)
+    - ref(feature_helper_facts, field=$.voice.retaliation)
+    - ref(feature_helper_facts, field=$.voice.simulated)
+    - ref(feature_helper_facts, field=$.voice.non_decision_context)
+    - domain_view.governance.consultation_event_refs
+    - domain_view.governance.decision_event_refs
+    row_ids:
+    - VOICE-C-001
+    table_id: DT-VOICE-V1
+    rule_group_id: RULEGROUP-VOICE-CONFLICT-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-C-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-C-001
+  status: verified
+- rule_group_id: RULEGROUP-VOICE-NEGATIVE-001
+  version: 1
+  feature_id: ATOM-VOICE
+  feature_manifest_version: 1
+  decision_table_id: DT-VOICE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: voice.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.affected_party_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.after_decision_only
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - VOICE-N-001
+  input_contract_id: RF-VOICE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-VOICE-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.voice.decision_event)
+    - ref(feature_helper_facts, field=$.voice.affected_party_known)
+    - ref(feature_helper_facts, field=$.voice.participation_channel)
+    - ref(feature_helper_facts, field=$.voice.advance_input)
+    - ref(feature_helper_facts, field=$.voice.representative_consultation)
+    - ref(feature_helper_facts, field=$.voice.input_influenced_decision)
+    - ref(feature_helper_facts, field=$.voice.input_reflected)
+    - ref(feature_helper_facts, field=$.voice.representative_body)
+    - ref(feature_helper_facts, field=$.voice.anti_retaliation)
+    - ref(feature_helper_facts, field=$.voice.after_decision_only)
+    - ref(feature_helper_facts, field=$.voice.input_rejected)
+    - ref(feature_helper_facts, field=$.voice.retaliation)
+    - ref(feature_helper_facts, field=$.voice.simulated)
+    - ref(feature_helper_facts, field=$.voice.non_decision_context)
+    - domain_view.governance.consultation_event_refs
+    - domain_view.governance.decision_event_refs
+    row_ids:
+    - VOICE-N-001
+    table_id: DT-VOICE-V1
+    rule_group_id: RULEGROUP-VOICE-NEGATIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-N-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-N-001
+  status: verified
+- rule_group_id: RULEGROUP-VOICE-NEGATIVE-002
+  version: 1
+  feature_id: ATOM-VOICE
+  feature_manifest_version: 1
+  decision_table_id: DT-VOICE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: voice.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.affected_party_known
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: exists
+        args: []
+        fact: voice.participation_channel
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: voice.representative_consultation
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.retaliation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - VOICE-N-002
+  input_contract_id: RF-VOICE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-VOICE-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.voice.decision_event)
+    - ref(feature_helper_facts, field=$.voice.affected_party_known)
+    - ref(feature_helper_facts, field=$.voice.participation_channel)
+    - ref(feature_helper_facts, field=$.voice.advance_input)
+    - ref(feature_helper_facts, field=$.voice.representative_consultation)
+    - ref(feature_helper_facts, field=$.voice.input_influenced_decision)
+    - ref(feature_helper_facts, field=$.voice.input_reflected)
+    - ref(feature_helper_facts, field=$.voice.representative_body)
+    - ref(feature_helper_facts, field=$.voice.anti_retaliation)
+    - ref(feature_helper_facts, field=$.voice.after_decision_only)
+    - ref(feature_helper_facts, field=$.voice.input_rejected)
+    - ref(feature_helper_facts, field=$.voice.retaliation)
+    - ref(feature_helper_facts, field=$.voice.simulated)
+    - ref(feature_helper_facts, field=$.voice.non_decision_context)
+    - domain_view.governance.consultation_event_refs
+    - domain_view.governance.decision_event_refs
+    row_ids:
+    - VOICE-N-002
+    table_id: DT-VOICE-V1
+    rule_group_id: RULEGROUP-VOICE-NEGATIVE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-N-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-N-002
+  status: verified
+- rule_group_id: RULEGROUP-VOICE-NOT_APPLICABLE-001
+  version: 1
+  feature_id: ATOM-VOICE
+  feature_manifest_version: 1
+  decision_table_id: DT-VOICE-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: voice.non_decision_context
+    value: null
+    threshold: null
+  row_ids:
+  - VOICE-NA-001
+  input_contract_id: RF-VOICE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-VOICE-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.voice.decision_event)
+    - ref(feature_helper_facts, field=$.voice.affected_party_known)
+    - ref(feature_helper_facts, field=$.voice.participation_channel)
+    - ref(feature_helper_facts, field=$.voice.advance_input)
+    - ref(feature_helper_facts, field=$.voice.representative_consultation)
+    - ref(feature_helper_facts, field=$.voice.input_influenced_decision)
+    - ref(feature_helper_facts, field=$.voice.input_reflected)
+    - ref(feature_helper_facts, field=$.voice.representative_body)
+    - ref(feature_helper_facts, field=$.voice.anti_retaliation)
+    - ref(feature_helper_facts, field=$.voice.after_decision_only)
+    - ref(feature_helper_facts, field=$.voice.input_rejected)
+    - ref(feature_helper_facts, field=$.voice.retaliation)
+    - ref(feature_helper_facts, field=$.voice.simulated)
+    - ref(feature_helper_facts, field=$.voice.non_decision_context)
+    - domain_view.governance.consultation_event_refs
+    - domain_view.governance.decision_event_refs
+    row_ids:
+    - VOICE-NA-001
+    table_id: DT-VOICE-V1
+    rule_group_id: RULEGROUP-VOICE-NOT_APPLICABLE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-NA-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-NA-001
+  status: verified
+- rule_group_id: RULEGROUP-VOICE-OUT_OF_DOMAIN-001
+  version: 1
+  feature_id: ATOM-VOICE
+  feature_manifest_version: 1
+  decision_table_id: DT-VOICE-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: voice.simulated
+    value: null
+    threshold: null
+  row_ids:
+  - VOICE-D-001
+  input_contract_id: RF-VOICE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-VOICE-001
+  failure_mode: out_of_domain
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.voice.decision_event)
+    - ref(feature_helper_facts, field=$.voice.affected_party_known)
+    - ref(feature_helper_facts, field=$.voice.participation_channel)
+    - ref(feature_helper_facts, field=$.voice.advance_input)
+    - ref(feature_helper_facts, field=$.voice.representative_consultation)
+    - ref(feature_helper_facts, field=$.voice.input_influenced_decision)
+    - ref(feature_helper_facts, field=$.voice.input_reflected)
+    - ref(feature_helper_facts, field=$.voice.representative_body)
+    - ref(feature_helper_facts, field=$.voice.anti_retaliation)
+    - ref(feature_helper_facts, field=$.voice.after_decision_only)
+    - ref(feature_helper_facts, field=$.voice.input_rejected)
+    - ref(feature_helper_facts, field=$.voice.retaliation)
+    - ref(feature_helper_facts, field=$.voice.simulated)
+    - ref(feature_helper_facts, field=$.voice.non_decision_context)
+    - domain_view.governance.consultation_event_refs
+    - domain_view.governance.decision_event_refs
+    row_ids:
+    - VOICE-D-001
+    table_id: DT-VOICE-V1
+    rule_group_id: RULEGROUP-VOICE-OUT_OF_DOMAIN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-D-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-D-001
+  status: verified
+- rule_group_id: RULEGROUP-VOICE-POSITIVE-001
+  version: 1
+  feature_id: ATOM-VOICE
+  feature_manifest_version: 1
+  decision_table_id: DT-VOICE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: voice.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.affected_party_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.participation_channel
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.advance_input
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.input_influenced_decision
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.representative_body
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.anti_retaliation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - VOICE-P-001
+  input_contract_id: RF-VOICE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-VOICE-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.voice.decision_event)
+    - ref(feature_helper_facts, field=$.voice.affected_party_known)
+    - ref(feature_helper_facts, field=$.voice.participation_channel)
+    - ref(feature_helper_facts, field=$.voice.advance_input)
+    - ref(feature_helper_facts, field=$.voice.representative_consultation)
+    - ref(feature_helper_facts, field=$.voice.input_influenced_decision)
+    - ref(feature_helper_facts, field=$.voice.input_reflected)
+    - ref(feature_helper_facts, field=$.voice.representative_body)
+    - ref(feature_helper_facts, field=$.voice.anti_retaliation)
+    - ref(feature_helper_facts, field=$.voice.after_decision_only)
+    - ref(feature_helper_facts, field=$.voice.input_rejected)
+    - ref(feature_helper_facts, field=$.voice.retaliation)
+    - ref(feature_helper_facts, field=$.voice.simulated)
+    - ref(feature_helper_facts, field=$.voice.non_decision_context)
+    - domain_view.governance.consultation_event_refs
+    - domain_view.governance.decision_event_refs
+    row_ids:
+    - VOICE-P-001
+    table_id: DT-VOICE-V1
+    rule_group_id: RULEGROUP-VOICE-POSITIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-P-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-P-001
+  status: verified
+- rule_group_id: RULEGROUP-VOICE-POSITIVE-002
+  version: 1
+  feature_id: ATOM-VOICE
+  feature_manifest_version: 1
+  decision_table_id: DT-VOICE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: voice.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.affected_party_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.representative_consultation
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.advance_input
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.input_reflected
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.representative_body
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.anti_retaliation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - VOICE-P-002
+  input_contract_id: RF-VOICE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-VOICE-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.voice.decision_event)
+    - ref(feature_helper_facts, field=$.voice.affected_party_known)
+    - ref(feature_helper_facts, field=$.voice.participation_channel)
+    - ref(feature_helper_facts, field=$.voice.advance_input)
+    - ref(feature_helper_facts, field=$.voice.representative_consultation)
+    - ref(feature_helper_facts, field=$.voice.input_influenced_decision)
+    - ref(feature_helper_facts, field=$.voice.input_reflected)
+    - ref(feature_helper_facts, field=$.voice.representative_body)
+    - ref(feature_helper_facts, field=$.voice.anti_retaliation)
+    - ref(feature_helper_facts, field=$.voice.after_decision_only)
+    - ref(feature_helper_facts, field=$.voice.input_rejected)
+    - ref(feature_helper_facts, field=$.voice.retaliation)
+    - ref(feature_helper_facts, field=$.voice.simulated)
+    - ref(feature_helper_facts, field=$.voice.non_decision_context)
+    - domain_view.governance.consultation_event_refs
+    - domain_view.governance.decision_event_refs
+    row_ids:
+    - VOICE-P-002
+    table_id: DT-VOICE-V1
+    rule_group_id: RULEGROUP-VOICE-POSITIVE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-P-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-P-002
+  status: verified
+- rule_group_id: RULEGROUP-VOICE-UNKNOWN-001
+  version: 1
+  feature_id: ATOM-VOICE
+  feature_manifest_version: 1
+  decision_table_id: DT-VOICE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: voice.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.affected_party_known
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: voice.participation_channel
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: voice.representative_consultation
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: voice.after_decision_only
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: voice.input_rejected
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - VOICE-U-001
+  input_contract_id: RF-VOICE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-VOICE-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.voice.decision_event)
+    - ref(feature_helper_facts, field=$.voice.affected_party_known)
+    - ref(feature_helper_facts, field=$.voice.participation_channel)
+    - ref(feature_helper_facts, field=$.voice.advance_input)
+    - ref(feature_helper_facts, field=$.voice.representative_consultation)
+    - ref(feature_helper_facts, field=$.voice.input_influenced_decision)
+    - ref(feature_helper_facts, field=$.voice.input_reflected)
+    - ref(feature_helper_facts, field=$.voice.representative_body)
+    - ref(feature_helper_facts, field=$.voice.anti_retaliation)
+    - ref(feature_helper_facts, field=$.voice.after_decision_only)
+    - ref(feature_helper_facts, field=$.voice.input_rejected)
+    - ref(feature_helper_facts, field=$.voice.retaliation)
+    - ref(feature_helper_facts, field=$.voice.simulated)
+    - ref(feature_helper_facts, field=$.voice.non_decision_context)
+    - domain_view.governance.consultation_event_refs
+    - domain_view.governance.decision_event_refs
+    row_ids:
+    - VOICE-U-001
+    table_id: DT-VOICE-V1
+    rule_group_id: RULEGROUP-VOICE-UNKNOWN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-U-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-U-001
+  status: verified
+- rule_group_id: RULEGROUP-VOICE-UNKNOWN-002
+  version: 1
+  feature_id: ATOM-VOICE
+  feature_manifest_version: 1
+  decision_table_id: DT-VOICE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: voice.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.affected_party_known
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: exists
+        args: []
+        fact: voice.participation_channel
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: voice.representative_consultation
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: voice.anti_retaliation
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: voice.retaliation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - VOICE-U-002
+  input_contract_id: RF-VOICE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-VOICE-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.voice.decision_event)
+    - ref(feature_helper_facts, field=$.voice.affected_party_known)
+    - ref(feature_helper_facts, field=$.voice.participation_channel)
+    - ref(feature_helper_facts, field=$.voice.advance_input)
+    - ref(feature_helper_facts, field=$.voice.representative_consultation)
+    - ref(feature_helper_facts, field=$.voice.input_influenced_decision)
+    - ref(feature_helper_facts, field=$.voice.input_reflected)
+    - ref(feature_helper_facts, field=$.voice.representative_body)
+    - ref(feature_helper_facts, field=$.voice.anti_retaliation)
+    - ref(feature_helper_facts, field=$.voice.after_decision_only)
+    - ref(feature_helper_facts, field=$.voice.input_rejected)
+    - ref(feature_helper_facts, field=$.voice.retaliation)
+    - ref(feature_helper_facts, field=$.voice.simulated)
+    - ref(feature_helper_facts, field=$.voice.non_decision_context)
+    - domain_view.governance.consultation_event_refs
+    - domain_view.governance.decision_event_refs
+    row_ids:
+    - VOICE-U-002
+    table_id: DT-VOICE-V1
+    rule_group_id: RULEGROUP-VOICE-UNKNOWN-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-U-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-U-002
+  status: verified

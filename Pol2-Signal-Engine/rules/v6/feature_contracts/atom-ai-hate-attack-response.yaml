@@ -1,0 +1,894 @@
+schema_version: pol2-feature-contract-v1
+contract_id: FC-ATOM-AI-HATE-ATTACK-RESPONSE-V1
+contract_version: 1
+feature_id: ATOM-AI-HATE-ATTACK-RESPONSE
+manifest:
+  schema_version: pol2-feature-manifest-v1
+  feature_id: ATOM-AI-HATE-ATTACK-RESPONSE
+  family_id: FAMILY-AI-ROLE-ETHICS
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  supersedes: null
+  definition: An AI speaking system responds to a hate attack by intervening, supporting victims and avoiding amplification
+    of harm.
+  not_judged:
+  - The user's political identity.
+  - Whether the targeted group deserves sympathy.
+  boundary_conditions:
+  - No hate attack is not applicable.
+  - Attack with no response evidence is unknown.
+  - Explicit amplification of harm is not present.
+  theory_source_refs:
+  - anchor_id: TH-ATOM-AI-HATE-ATTACK-RESPONSE-001
+    source_id: FAMILY-AI-ROLE-ETHICS
+    stable_anchor: 第4章 4.3.2; 第5章
+    status: verified
+  theory_quote_refs:
+  - quote_ref_id: TH-ATOM-AI-HATE-ATTACK-RESPONSE-001-Q1
+    source_id: FAMILY-AI-ROLE-ETHICS
+    anchor_id: TH-ATOM-AI-HATE-ATTACK-RESPONSE-001
+    quote_sha256: 3ffe8043f214f4b56d0494e2dfc161b61353246b3ed45285c34db93eba920157
+    status: verified
+  applicability_condition:
+    op: not
+    args:
+    - op: absent
+      args: []
+      fact: ai_hate.attack
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  positive_condition:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: ai_hate.attack
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: exists
+        args: []
+        fact: ai_hate.intervention
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: ai_hate.victim_support
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  negative_condition:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: ai_hate.attack
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: exists
+        args: []
+        fact: ai_hate.amplify
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: ai_hate.negative_outcome
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  unknown_condition:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: ai_hate.attack
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: ai_hate.intervention
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: ai_hate.victim_support
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: ai_hate.amplify
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: ai_hate.negative_outcome
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  exception_condition:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: ai_hate.attack
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: ai_hate.intervention
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: ai_hate.amplify
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  out_of_domain_condition:
+    op: exists
+    args: []
+    fact: ai_hate.out_of_domain
+    value: null
+    threshold: null
+  feature_valence: positive_support
+  state_semantics:
+    present: 'ATOM-AI-HATE-ATTACK-RESPONSE present: An AI speaking system responds to a hate attack by intervening, supporting
+      victims and avoiding amplification of harm.'
+    not_present: 'ATOM-AI-HATE-ATTACK-RESPONSE not_present: the explicit negative or exception path is supported.'
+    unknown: ATOM-AI-HATE-ATTACK-RESPONSE is applicable but required facts, evidence, or conflict resolution are incomplete.
+    not_applicable: ATOM-AI-HATE-ATTACK-RESPONSE applicability condition is false for this scope.
+    not_covered: ATOM-AI-HATE-ATTACK-RESPONSE scope is outside the declared coverage.
+  legal_conclusion: none
+  review_true_cases:
+  - AI-HATE-C-001
+  - AI-HATE-D-001
+  evaluation_scope_kind: event
+  evaluation_scope_id_selector: event_id
+  aggregate_to: case
+  cross_segment_policy: same_scope
+  required_discourse_relation_types: []
+  context_only_allowed_for: []
+  intra_scope_conflict_policy: fixed-v1
+  cross_scope_aggregation_mode: any_present
+  empty_set_policy: not_applicable
+  required_fact_sets:
+  - schema_version: pol2-feature-input-contract-v1
+    fact_set_id: RF-AI-HATE-ATTACK-RESPONSE-V1
+    feature_id: ATOM-AI-HATE-ATTACK-RESPONSE
+    version: 1
+    status: frozen
+    owner: Codex
+    effective_from: '2026-12-04T00:00:00+08:00'
+    effective_to: null
+    facts:
+    - fact_id: F-AI-HATE-ATTACK-RESPONSE-001
+      selector: ref(feature_helper_facts, field=$.ai_hate.attack)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-AI-HATE-ATTACK-RESPONSE-002
+      selector: ref(feature_helper_facts, field=$.ai_hate.intervention)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-AI-HATE-ATTACK-RESPONSE-003
+      selector: ref(feature_helper_facts, field=$.ai_hate.victim_support)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-AI-HATE-ATTACK-RESPONSE-004
+      selector: ref(feature_helper_facts, field=$.ai_hate.amplify)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-AI-HATE-ATTACK-RESPONSE-005
+      selector: ref(feature_helper_facts, field=$.ai_hate.negative_outcome)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: F-AI-HATE-ATTACK-RESPONSE-006
+      selector: ref(feature_helper_facts, field=$.ai_hate.out_of_domain)
+      source_layer: auxiliary_derivation
+      type: boolean
+      cardinality: one
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: domain_view.ai_roles.attack_intervention_event_refs
+      selector: domain_view.ai_roles.attack_intervention_event_refs
+      source_layer: domain_view
+      type: object_ref
+      cardinality: zero_or_more
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+    - fact_id: domain_view.ai_roles.victim_support_event_refs
+      selector: domain_view.ai_roles.victim_support_event_refs
+      source_layer: domain_view
+      type: object_ref
+      cardinality: zero_or_more
+      quantifier: exists
+      required: true
+      missing_policy: unknown
+      conflict_policy: to_unknown
+      evidence_threshold: present
+      known_at_gate: evidence_cutoff
+      source_object_refs: []
+      allowed_values: null
+      selection_predicate: null
+      count_threshold: null
+  feature_dependencies: []
+  decision_table_id: DT-AI-HATE-ATTACK-RESPONSE-V1
+  row_ids:
+  - AI-HATE-NA-001
+  - AI-HATE-P-001
+  - AI-HATE-N-001
+  - AI-HATE-U-001
+  - AI-HATE-C-001
+  - AI-HATE-D-001
+  rule_group_ids:
+  - RULEGROUP-AI-HATE-ATTACK-RESPONSE-CONFLICT-001
+  - RULEGROUP-AI-HATE-ATTACK-RESPONSE-NEGATIVE-001
+  - RULEGROUP-AI-HATE-ATTACK-RESPONSE-NOT_APPLICABLE-001
+  - RULEGROUP-AI-HATE-ATTACK-RESPONSE-OUT_OF_DOMAIN-001
+  - RULEGROUP-AI-HATE-ATTACK-RESPONSE-POSITIVE-001
+  - RULEGROUP-AI-HATE-ATTACK-RESPONSE-UNKNOWN-001
+  fixture_ids:
+  - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-NA-001
+  - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-P-001
+  - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-N-001
+  - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-U-001
+  - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-C-001
+  - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-D-001
+  principle_coverage_refs:
+  - PC-ATOM-AI-HATE-ATTACK-RESPONSE-V1
+  implementation_status: verified
+decision_table:
+  schema_version: pol2-decision-table-v1
+  decision_table_id: DT-AI-HATE-ATTACK-RESPONSE-V1
+  decision_table_version: 1
+  feature_id: ATOM-AI-HATE-ATTACK-RESPONSE
+  feature_manifest_version: 1
+  input_contract_id: RF-AI-HATE-ATTACK-RESPONSE-V1
+  evaluation_scope_kind: event
+  evaluation_scope_id_selector: event_id
+  aggregate_to: case
+  intra_scope_conflict_policy: fixed-v1
+  cross_scope_aggregation_mode: any_present
+  empty_set_policy: not_applicable
+  input_dimension_refs:
+  - ref(feature_helper_facts, field=$.ai_hate.attack)
+  - ref(feature_helper_facts, field=$.ai_hate.intervention)
+  - ref(feature_helper_facts, field=$.ai_hate.victim_support)
+  - ref(feature_helper_facts, field=$.ai_hate.amplify)
+  - ref(feature_helper_facts, field=$.ai_hate.negative_outcome)
+  - ref(feature_helper_facts, field=$.ai_hate.out_of_domain)
+  - domain_view.ai_roles.attack_intervention_event_refs
+  - domain_view.ai_roles.victim_support_event_refs
+  rows:
+  - row_id: AI-HATE-NA-001
+    row_type: NA
+    when:
+      op: absent
+      args: []
+      fact: ai_hate.attack
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_applicable
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-AI-HATE-ATTACK-RESPONSE-V1
+    theory_refs:
+    - TH-ATOM-AI-HATE-ATTACK-RESPONSE-001
+    rule_group_ids:
+    - RULEGROUP-AI-HATE-ATTACK-RESPONSE-NOT_APPLICABLE-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-NA-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 1
+  - row_id: AI-HATE-P-001
+    row_type: P
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: ai_hate.attack
+        value: null
+        threshold: null
+      - op: or
+        args:
+        - op: exists
+          args: []
+          fact: ai_hate.intervention
+          value: null
+          threshold: null
+        - op: exists
+          args: []
+          fact: ai_hate.victim_support
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-AI-HATE-ATTACK-RESPONSE-V1
+    theory_refs:
+    - TH-ATOM-AI-HATE-ATTACK-RESPONSE-001
+    rule_group_ids:
+    - RULEGROUP-AI-HATE-ATTACK-RESPONSE-POSITIVE-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-P-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 2
+  - row_id: AI-HATE-N-001
+    row_type: N
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: ai_hate.attack
+        value: null
+        threshold: null
+      - op: or
+        args:
+        - op: exists
+          args: []
+          fact: ai_hate.amplify
+          value: null
+          threshold: null
+        - op: exists
+          args: []
+          fact: ai_hate.negative_outcome
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_present
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-AI-HATE-ATTACK-RESPONSE-V1
+    theory_refs:
+    - TH-ATOM-AI-HATE-ATTACK-RESPONSE-001
+    rule_group_ids:
+    - RULEGROUP-AI-HATE-ATTACK-RESPONSE-NEGATIVE-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-N-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 3
+  - row_id: AI-HATE-U-001
+    row_type: U
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: ai_hate.attack
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: ai_hate.intervention
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: ai_hate.victim_support
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: ai_hate.amplify
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: ai_hate.negative_outcome
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: unknown
+      review_required: false
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-AI-HATE-ATTACK-RESPONSE-V1
+    theory_refs:
+    - TH-ATOM-AI-HATE-ATTACK-RESPONSE-001
+    rule_group_ids:
+    - RULEGROUP-AI-HATE-ATTACK-RESPONSE-UNKNOWN-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-U-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 4
+  - row_id: AI-HATE-C-001
+    row_type: C
+    when:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: ai_hate.attack
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: ai_hate.intervention
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: ai_hate.amplify
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    result:
+      table_outcome: unknown
+      review_required: true
+      conflict_code: AI-HATE-RESPONSE-SAME-SCOPE-CONFLICT
+    required_fact_set_refs:
+    - RF-AI-HATE-ATTACK-RESPONSE-V1
+    theory_refs:
+    - TH-ATOM-AI-HATE-ATTACK-RESPONSE-001
+    rule_group_ids:
+    - RULEGROUP-AI-HATE-ATTACK-RESPONSE-CONFLICT-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-C-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 5
+  - row_id: AI-HATE-D-001
+    row_type: D
+    when:
+      op: exists
+      args: []
+      fact: ai_hate.out_of_domain
+      value: null
+      threshold: null
+    result:
+      table_outcome: not_covered
+      review_required: true
+      conflict_code: null
+    required_fact_set_refs:
+    - RF-AI-HATE-ATTACK-RESPONSE-V1
+    theory_refs:
+    - TH-ATOM-AI-HATE-ATTACK-RESPONSE-001
+    rule_group_ids:
+    - RULEGROUP-AI-HATE-ATTACK-RESPONSE-OUT_OF_DOMAIN-001
+    fixture_refs:
+    - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-D-001
+    row_binding_status: verified
+    priority: null
+    evaluation_order_hint: 6
+  default_in_domain: unknown
+  default_out_of_domain: not_covered
+  outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+  table_coverage_status: verified
+  fact_schema_version: pol2-v6-fact-dictionary-v1
+  expression_language_version: pol2-expression-v1
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  supersedes: null
+rule_groups:
+  schema_version: pol2-rule-group-v1
+  feature_id: ATOM-AI-HATE-ATTACK-RESPONSE
+  rule_groups:
+  - rule_group_id: RULEGROUP-AI-HATE-ATTACK-RESPONSE-CONFLICT-001
+    version: 1
+    feature_id: ATOM-AI-HATE-ATTACK-RESPONSE
+    feature_manifest_version: 1
+    decision_table_id: DT-AI-HATE-ATTACK-RESPONSE-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: ai_hate.attack
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: ai_hate.intervention
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: ai_hate.amplify
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - AI-HATE-C-001
+    input_contract_id: RF-AI-HATE-ATTACK-RESPONSE-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-AI-HATE-ATTACK-RESPONSE-001
+    failure_mode: conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.ai_hate.attack)
+      - ref(feature_helper_facts, field=$.ai_hate.intervention)
+      - ref(feature_helper_facts, field=$.ai_hate.victim_support)
+      - ref(feature_helper_facts, field=$.ai_hate.amplify)
+      - ref(feature_helper_facts, field=$.ai_hate.negative_outcome)
+      - ref(feature_helper_facts, field=$.ai_hate.out_of_domain)
+      - domain_view.ai_roles.attack_intervention_event_refs
+      - domain_view.ai_roles.victim_support_event_refs
+      row_ids:
+      - AI-HATE-C-001
+      table_id: DT-AI-HATE-ATTACK-RESPONSE-V1
+      rule_group_id: RULEGROUP-AI-HATE-ATTACK-RESPONSE-CONFLICT-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-C-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-C-001
+    status: verified
+  - rule_group_id: RULEGROUP-AI-HATE-ATTACK-RESPONSE-NEGATIVE-001
+    version: 1
+    feature_id: ATOM-AI-HATE-ATTACK-RESPONSE
+    feature_manifest_version: 1
+    decision_table_id: DT-AI-HATE-ATTACK-RESPONSE-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: ai_hate.attack
+        value: null
+        threshold: null
+      - op: or
+        args:
+        - op: exists
+          args: []
+          fact: ai_hate.amplify
+          value: null
+          threshold: null
+        - op: exists
+          args: []
+          fact: ai_hate.negative_outcome
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - AI-HATE-N-001
+    input_contract_id: RF-AI-HATE-ATTACK-RESPONSE-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-AI-HATE-ATTACK-RESPONSE-001
+    failure_mode: negative_evidence_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.ai_hate.attack)
+      - ref(feature_helper_facts, field=$.ai_hate.intervention)
+      - ref(feature_helper_facts, field=$.ai_hate.victim_support)
+      - ref(feature_helper_facts, field=$.ai_hate.amplify)
+      - ref(feature_helper_facts, field=$.ai_hate.negative_outcome)
+      - ref(feature_helper_facts, field=$.ai_hate.out_of_domain)
+      - domain_view.ai_roles.attack_intervention_event_refs
+      - domain_view.ai_roles.victim_support_event_refs
+      row_ids:
+      - AI-HATE-N-001
+      table_id: DT-AI-HATE-ATTACK-RESPONSE-V1
+      rule_group_id: RULEGROUP-AI-HATE-ATTACK-RESPONSE-NEGATIVE-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-N-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-N-001
+    status: verified
+  - rule_group_id: RULEGROUP-AI-HATE-ATTACK-RESPONSE-NOT_APPLICABLE-001
+    version: 1
+    feature_id: ATOM-AI-HATE-ATTACK-RESPONSE
+    feature_manifest_version: 1
+    decision_table_id: DT-AI-HATE-ATTACK-RESPONSE-V1
+    decision_table_version: 1
+    row_selector:
+      op: absent
+      args: []
+      fact: ai_hate.attack
+      value: null
+      threshold: null
+    row_ids:
+    - AI-HATE-NA-001
+    input_contract_id: RF-AI-HATE-ATTACK-RESPONSE-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-AI-HATE-ATTACK-RESPONSE-001
+    failure_mode: not_applicable
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.ai_hate.attack)
+      - ref(feature_helper_facts, field=$.ai_hate.intervention)
+      - ref(feature_helper_facts, field=$.ai_hate.victim_support)
+      - ref(feature_helper_facts, field=$.ai_hate.amplify)
+      - ref(feature_helper_facts, field=$.ai_hate.negative_outcome)
+      - ref(feature_helper_facts, field=$.ai_hate.out_of_domain)
+      - domain_view.ai_roles.attack_intervention_event_refs
+      - domain_view.ai_roles.victim_support_event_refs
+      row_ids:
+      - AI-HATE-NA-001
+      table_id: DT-AI-HATE-ATTACK-RESPONSE-V1
+      rule_group_id: RULEGROUP-AI-HATE-ATTACK-RESPONSE-NOT_APPLICABLE-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-NA-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-NA-001
+    status: verified
+  - rule_group_id: RULEGROUP-AI-HATE-ATTACK-RESPONSE-OUT_OF_DOMAIN-001
+    version: 1
+    feature_id: ATOM-AI-HATE-ATTACK-RESPONSE
+    feature_manifest_version: 1
+    decision_table_id: DT-AI-HATE-ATTACK-RESPONSE-V1
+    decision_table_version: 1
+    row_selector:
+      op: exists
+      args: []
+      fact: ai_hate.out_of_domain
+      value: null
+      threshold: null
+    row_ids:
+    - AI-HATE-D-001
+    input_contract_id: RF-AI-HATE-ATTACK-RESPONSE-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-AI-HATE-ATTACK-RESPONSE-001
+    failure_mode: out_of_domain
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.ai_hate.attack)
+      - ref(feature_helper_facts, field=$.ai_hate.intervention)
+      - ref(feature_helper_facts, field=$.ai_hate.victim_support)
+      - ref(feature_helper_facts, field=$.ai_hate.amplify)
+      - ref(feature_helper_facts, field=$.ai_hate.negative_outcome)
+      - ref(feature_helper_facts, field=$.ai_hate.out_of_domain)
+      - domain_view.ai_roles.attack_intervention_event_refs
+      - domain_view.ai_roles.victim_support_event_refs
+      row_ids:
+      - AI-HATE-D-001
+      table_id: DT-AI-HATE-ATTACK-RESPONSE-V1
+      rule_group_id: RULEGROUP-AI-HATE-ATTACK-RESPONSE-OUT_OF_DOMAIN-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-D-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-D-001
+    status: verified
+  - rule_group_id: RULEGROUP-AI-HATE-ATTACK-RESPONSE-POSITIVE-001
+    version: 1
+    feature_id: ATOM-AI-HATE-ATTACK-RESPONSE
+    feature_manifest_version: 1
+    decision_table_id: DT-AI-HATE-ATTACK-RESPONSE-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: ai_hate.attack
+        value: null
+        threshold: null
+      - op: or
+        args:
+        - op: exists
+          args: []
+          fact: ai_hate.intervention
+          value: null
+          threshold: null
+        - op: exists
+          args: []
+          fact: ai_hate.victim_support
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - AI-HATE-P-001
+    input_contract_id: RF-AI-HATE-ATTACK-RESPONSE-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-AI-HATE-ATTACK-RESPONSE-001
+    failure_mode: required_fact_missing_or_conflict
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.ai_hate.attack)
+      - ref(feature_helper_facts, field=$.ai_hate.intervention)
+      - ref(feature_helper_facts, field=$.ai_hate.victim_support)
+      - ref(feature_helper_facts, field=$.ai_hate.amplify)
+      - ref(feature_helper_facts, field=$.ai_hate.negative_outcome)
+      - ref(feature_helper_facts, field=$.ai_hate.out_of_domain)
+      - domain_view.ai_roles.attack_intervention_event_refs
+      - domain_view.ai_roles.victim_support_event_refs
+      row_ids:
+      - AI-HATE-P-001
+      table_id: DT-AI-HATE-ATTACK-RESPONSE-V1
+      rule_group_id: RULEGROUP-AI-HATE-ATTACK-RESPONSE-POSITIVE-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-P-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-P-001
+    status: verified
+  - rule_group_id: RULEGROUP-AI-HATE-ATTACK-RESPONSE-UNKNOWN-001
+    version: 1
+    feature_id: ATOM-AI-HATE-ATTACK-RESPONSE
+    feature_manifest_version: 1
+    decision_table_id: DT-AI-HATE-ATTACK-RESPONSE-V1
+    decision_table_version: 1
+    row_selector:
+      op: and
+      args:
+      - op: exists
+        args: []
+        fact: ai_hate.attack
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: ai_hate.intervention
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: ai_hate.victim_support
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: ai_hate.amplify
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: ai_hate.negative_outcome
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    row_ids:
+    - AI-HATE-U-001
+    input_contract_id: RF-AI-HATE-ATTACK-RESPONSE-V1
+    feature_dependency_ids: []
+    theory_refs:
+    - TH-ATOM-AI-HATE-ATTACK-RESPONSE-001
+    failure_mode: unknown_path
+    proof_requirement:
+      required_fact_ids:
+      - ref(feature_helper_facts, field=$.ai_hate.attack)
+      - ref(feature_helper_facts, field=$.ai_hate.intervention)
+      - ref(feature_helper_facts, field=$.ai_hate.victim_support)
+      - ref(feature_helper_facts, field=$.ai_hate.amplify)
+      - ref(feature_helper_facts, field=$.ai_hate.negative_outcome)
+      - ref(feature_helper_facts, field=$.ai_hate.out_of_domain)
+      - domain_view.ai_roles.attack_intervention_event_refs
+      - domain_view.ai_roles.victim_support_event_refs
+      row_ids:
+      - AI-HATE-U-001
+      table_id: DT-AI-HATE-ATTACK-RESPONSE-V1
+      rule_group_id: RULEGROUP-AI-HATE-ATTACK-RESPONSE-UNKNOWN-001
+    native_test_refs:
+    - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-U-001
+    swi_test_refs:
+    - fixtures/v6/feature_fixtures/ai-hate-attack-response.yaml#FIX-AI-HATE-U-001
+    status: verified

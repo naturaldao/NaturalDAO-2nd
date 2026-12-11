@@ -1,0 +1,351 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-COMPASSION
+decision_table_id: DT-COMPASSION-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-COMPASSION-NA-001
+  row_id: COMPASSION-NA-001
+  description: COMPASSION-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - compassion.participant_known
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - COMPASSION-NA-001
+    support_row_ids:
+    - COMPASSION-NA-001
+    required_fact_paths:
+    - compassion.distress_or_need
+    - compassion.welfare_increase
+    - compassion.participant_known
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-COMPASSION-C-001
+  row_id: COMPASSION-C-001
+  description: COMPASSION-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - compassion.harm_outcome
+    - compassion.welfare_increase
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - COMPASSION-C-001
+    support_row_ids:
+    - COMPASSION-C-001
+    required_fact_paths:
+    - compassion.welfare_increase
+    - compassion.harm_outcome
+    review_required: true
+    conflict_code: COMPASSION-MIXED-OUTCOME
+    runtime_coverage: unknown
+- fixture_id: FIX-COMPASSION-P-001
+  row_id: COMPASSION-P-001
+  description: COMPASSION-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - compassion.acknowledgement
+    - compassion.causal_link
+    - compassion.choice_preserved
+    - compassion.distress_or_need
+    - compassion.empathetic_response
+    - compassion.net_positive
+    - compassion.real_event
+    - compassion.support_event
+    - compassion.target_known
+    - compassion.welfare_dimension
+    - compassion.welfare_increase
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - COMPASSION-P-001
+    support_row_ids:
+    - COMPASSION-P-001
+    required_fact_paths:
+    - compassion.real_event
+    - compassion.distress_or_need
+    - compassion.target_known
+    - compassion.acknowledgement
+    - compassion.empathetic_response
+    - compassion.support_event
+    - compassion.welfare_dimension
+    - compassion.welfare_increase
+    - compassion.causal_link
+    - compassion.net_positive
+    - compassion.choice_preserved
+    - compassion.bodily_comfort
+    - compassion.exploit_distress
+    - compassion.choice_reduced
+    - compassion.boundary_violation
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-COMPASSION-P-002
+  row_id: COMPASSION-P-002
+  description: COMPASSION-P-002 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - compassion.acknowledgement
+    - compassion.bodily_comfort
+    - compassion.causal_link
+    - compassion.choice_preserved
+    - compassion.consent_informed
+    - compassion.consent_voluntary
+    - compassion.distress_or_need
+    - compassion.empathetic_response
+    - compassion.net_positive
+    - compassion.real_event
+    - compassion.support_event
+    - compassion.target_known
+    - compassion.welfare_dimension
+    - compassion.welfare_increase
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - COMPASSION-P-002
+    support_row_ids:
+    - COMPASSION-P-002
+    required_fact_paths:
+    - compassion.real_event
+    - compassion.distress_or_need
+    - compassion.target_known
+    - compassion.acknowledgement
+    - compassion.empathetic_response
+    - compassion.support_event
+    - compassion.welfare_dimension
+    - compassion.welfare_increase
+    - compassion.causal_link
+    - compassion.net_positive
+    - compassion.choice_preserved
+    - compassion.bodily_comfort
+    - compassion.consent_informed
+    - compassion.consent_voluntary
+    - compassion.exploit_distress
+    - compassion.choice_reduced
+    - compassion.boundary_violation
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-COMPASSION-P-003
+  row_id: COMPASSION-P-003
+  description: COMPASSION-P-003 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - compassion.distress_or_need
+    - compassion.empathetic_response
+    - compassion.real_event
+    - compassion.target_known
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - COMPASSION-P-003
+    support_row_ids:
+    - COMPASSION-P-003
+    required_fact_paths:
+    - compassion.real_event
+    - compassion.distress_or_need
+    - compassion.target_known
+    - compassion.empathetic_response
+    - compassion.exploit_distress
+    - compassion.choice_reduced
+    - compassion.boundary_violation
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-COMPASSION-N-001
+  row_id: COMPASSION-N-001
+  description: COMPASSION-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - compassion.exploit_distress
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - COMPASSION-N-001
+    support_row_ids:
+    - COMPASSION-N-001
+    required_fact_paths:
+    - compassion.exploit_distress
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-COMPASSION-N-002
+  row_id: COMPASSION-N-002
+  description: COMPASSION-N-002 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - compassion.harm_outcome
+    - compassion.support_event
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - COMPASSION-N-002
+    support_row_ids:
+    - COMPASSION-N-002
+    required_fact_paths:
+    - compassion.support_event
+    - compassion.harm_outcome
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-COMPASSION-N-003
+  row_id: COMPASSION-N-003
+  description: COMPASSION-N-003 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - compassion.choice_reduced
+    - compassion.support_event
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - COMPASSION-N-003
+    support_row_ids:
+    - COMPASSION-N-003
+    required_fact_paths:
+    - compassion.support_event
+    - compassion.choice_reduced
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-COMPASSION-U-001
+  row_id: COMPASSION-U-001
+  description: COMPASSION-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - compassion.distress_claim
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - COMPASSION-U-001
+    support_row_ids:
+    - COMPASSION-U-001
+    required_fact_paths:
+    - compassion.distress_claim
+    - compassion.acknowledgement
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-COMPASSION-U-002
+  row_id: COMPASSION-U-002
+  description: COMPASSION-U-002 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - compassion.acknowledgement
+    - compassion.distress_or_need
+    - compassion.support_event
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - COMPASSION-U-002
+    support_row_ids:
+    - COMPASSION-U-002
+    required_fact_paths:
+    - compassion.distress_or_need
+    - compassion.acknowledgement
+    - compassion.support_event
+    - compassion.target_known
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-COMPASSION-U-003
+  row_id: COMPASSION-U-003
+  description: COMPASSION-U-003 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - compassion.acknowledgement
+    - compassion.distress_or_need
+    - compassion.welfare_dimension
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - COMPASSION-U-003
+    support_row_ids:
+    - COMPASSION-U-003
+    required_fact_paths:
+    - compassion.distress_or_need
+    - compassion.acknowledgement
+    - compassion.welfare_dimension
+    - compassion.causal_link
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-COMPASSION-D-001
+  row_id: COMPASSION-D-001
+  description: COMPASSION-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts: []
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - COMPASSION-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - compassion.participant_known
+    - compassion.target_known
+    - compassion.distress_or_need
+    - compassion.distress_claim
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

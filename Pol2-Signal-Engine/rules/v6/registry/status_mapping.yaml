@@ -1,0 +1,223 @@
+schema_version: pol2-v6-status-mapping-v1
+contract_version: 6.0.0
+status: frozen
+
+dimensions:
+  support_state:
+    values: [present, not_present, unknown, not_applicable]
+    note: Row-level support never uses not_covered.
+  table_outcome:
+    values: [present, not_present, unknown, not_applicable, not_covered]
+  feature_state:
+    values: [present, not_present, unknown, not_applicable]
+  runtime_coverage:
+    values: [covered, partially_covered, not_covered, not_applicable, unknown]
+  review_required:
+    type: boolean
+    note: A separate gate, not a fifth state.
+
+table_outcome_mapping:
+  present:
+    support_state: present
+    support_generated: true
+    feature_state: present
+    review_required: false
+    review_policy_id: null
+    runtime_coverage: covered
+  not_present:
+    support_state: not_present
+    support_generated: true
+    feature_state: not_present
+    review_required: false
+    review_policy_id: null
+    runtime_coverage: covered
+  unknown:
+    support_state: unknown
+    support_generated: true
+    feature_state: unknown
+    review_required: null
+    review_policy_id: null
+    review_reason_policy_id: unknown_review_v1
+    runtime_coverage: unknown
+  not_applicable:
+    support_state: not_applicable
+    support_generated: true
+    feature_state: not_applicable
+    review_required: false
+    review_policy_id: null
+    runtime_coverage: not_applicable
+  not_covered:
+    support_state: null
+    support_generated: false
+    feature_state: unknown
+    review_required: false
+    review_policy_id: not_covered_default_policy
+    runtime_coverage: not_covered
+
+same_scope_conflict:
+  policy_id: fixed-v1
+  evaluation: all_matching_rows_are_evaluated
+  priority_affects_semantics: false
+  rules:
+    - condition: only_not_applicable
+      action: output_state
+      state: not_applicable
+      review_required: false
+      review_policy_id: null
+    - condition: single_non_conflicting_state
+      action: passthrough_state
+      state: null
+      review_required: false
+      review_policy_id: null
+    - condition: present_and_not_present
+      action: output_state
+      state: unknown
+      review_required: true
+      review_policy_id: conflict_requires_review
+    - condition: present_and_unknown
+      action: output_state
+      state: unknown
+      review_required: true
+      review_policy_id: conflict_requires_review
+    - condition: not_present_and_unknown
+      action: output_state
+      state: unknown
+      review_required: true
+      review_policy_id: conflict_requires_review
+    - condition: not_applicable_and_other_state
+      action: output_state
+      state: unknown
+      review_required: true
+      review_policy_id: conflict_requires_review
+    - condition: multiple_rows_same_state
+      action: passthrough_state
+      state: null
+      review_required: false
+      review_policy_id: null
+      preserve_all_row_ids: true
+    - condition: multiple_rows_different_states
+      action: output_state
+      state: unknown
+      review_required: true
+      review_policy_id: conflict_requires_review
+    - condition: no_support_in_domain
+      action: output_state
+      state: unknown
+      review_required: true
+      review_policy_id: missing_support_requires_review
+    - condition: out_of_domain
+      action: output_state
+      state: not_covered
+      review_required: false
+      review_policy_id: not_covered_default_policy
+      create_support: false
+
+review_policies:
+  conflict_requires_review:
+    review_required: true
+    blocking: true
+  missing_support_requires_review:
+    review_required: true
+    blocking: true
+  not_covered_default_policy:
+    review_required: false
+    blocking: false
+
+unknown_review:
+  policy_id: unknown_review_v1
+  default_reason: non_decisive_unknown
+  decisions:
+    missing_required_fact:
+      review_required: true
+      blocking: true
+      runtime_coverage: partially_covered
+    conflict:
+      review_required: true
+      blocking: true
+      runtime_coverage: unknown
+    schema_or_reference_failure:
+      review_required: true
+      blocking: true
+      runtime_coverage: unknown
+    non_decisive_unknown:
+      review_required: false
+      blocking: false
+      runtime_coverage: partially_covered
+    optional_source_missing:
+      review_required: false
+      blocking: false
+      runtime_coverage: partially_covered
+
+cross_scope_aggregation:
+  filter_order:
+    - remove_not_applicable_scopes
+    - exclude_not_covered_scopes_from_truth_aggregation
+    - aggregate_applicable_scope_outcomes
+  modes:
+    any_present:
+      precedence: [present, unknown, not_present]
+      empty_set: not_applicable
+    all_present:
+      precedence: [not_present, unknown, present]
+      empty_set: not_applicable
+    any_violation:
+      valence: negative_violation
+      precedence: [present, unknown, not_present]
+      empty_set: not_applicable
+    explicit_custom:
+      requires_complete_truth_table: true
+      requires_empty_set_rule: true
+
+empty_set_policy:
+  allowed_values: [not_applicable, unknown, explicit_custom]
+  default: not_applicable
+
+view_status:
+  values: [complete, partial, not_applicable, unknown, failed]
+  severity_order: [failed, unknown, partial, complete, not_applicable]
+  fact_to_support:
+    complete: usable
+    partial: usable_when_consumed_fields_complete
+    not_applicable: does_not_change_feature_to_not_present
+    unknown: dependent_support_unknown
+    failed: dependent_support_review
+
+coverage_names:
+  table_coverage:
+    values: [draft, partial, full, verified, blocked]
+    scope: decision_table_implementation
+  runtime_coverage:
+    values: [covered, partially_covered, not_covered, not_applicable, unknown]
+    scope: single_feature_evaluation
+  principle_coverage:
+    values: [covered, partial, external_policy, not_assessable, gap]
+    scope: theory_principle_ledger
+
+time_gate:
+  required_relationship: evidence_cutoff <= decision_time
+  visible_fact_rule: known_at <= evidence_cutoff
+  truth_rule: truth_known_at <= evidence_cutoff <= decision_time
+  truth_evaluation_rule: truth_evaluated_at <= decision_time when supported or contradicted is used
+  ordering: truth_known_at <= evidence_cutoff <= decision_time
+  on_violation:
+    support_state: unknown
+    review_required: true
+    runtime_coverage: unknown
+    record: excluded_future_refs
+
+missing_fact:
+  required_fact:
+    default_state: unknown
+    may_use_not_present: false
+    review_required: true
+  optional_fact:
+    default_state: partial_context
+    may_use_not_present: false
+    review_required: false
+
+forbidden_shortcuts:
+  - field_absence_to_not_present
+  - rule_order_to_state_choice
+  - terminal_row_short_circuit
+  - not_covered_as_not_present
+  - any_present_as_negative_feature_evidence

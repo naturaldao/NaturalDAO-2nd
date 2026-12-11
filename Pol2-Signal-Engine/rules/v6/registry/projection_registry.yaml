@@ -1,0 +1,4088 @@
+schema_version: pol2-v6-projection-registry-v1
+registry_id: pol2-v6-domain-view-projection-complete
+contract_version: 6.0.0
+registry_version: 6.0.0-projection-complete-1
+digest_algorithm: sha256_canonical_json
+status_policies:
+- status: complete
+  meaning: All required projection sources and evidence are present and unambiguous.
+  allows_facts: true
+  review_required: false
+- status: partial
+  meaning: Some fields are usable while optional or supporting sources remain incomplete.
+  allows_facts: true
+  review_required: true
+- status: unknown
+  meaning: Required evidence is insufficient or conflicting.
+  allows_facts: false
+  review_required: true
+- status: not_applicable
+  meaning: The view trigger is false for this snapshot.
+  allows_facts: false
+  review_required: false
+- status: failed
+  meaning: Projection encountered a schema, reference or execution failure.
+  allows_facts: false
+  review_required: true
+views:
+- view_id: relationships
+  empty_facts_policy:
+    trigger: false
+    view_status: not_applicable
+    review_required: false
+  depends_on_view_ids: []
+  field_rules:
+  - rule_id: relationships-relationship-id-v1
+    rule_version: 1.0.0
+    field_path: relationships.relationship_id
+    view_id: relationships
+    output_type: string
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: first_non_null
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: relationships_v1
+    field_presence: required
+  - rule_id: relationships-participants-v1
+    rule_version: 1.0.0
+    field_path: relationships.participants
+    view_id: relationships
+    output_type: object
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: all_required_non_null
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: relationships_v1
+    field_presence: required
+  - rule_id: relationships-participant-refs-v1
+    rule_version: 1.0.0
+    field_path: relationships.participant_refs
+    view_id: relationships
+    output_type: string_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: relationships_v1
+    field_presence: optional
+  - rule_id: relationships-relationship-type-v1
+    rule_version: 1.0.0
+    field_path: relationships.relationship_type
+    view_id: relationships
+    output_type: enum
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: first_non_null
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: relationships_v1
+    field_presence: required
+  - rule_id: relationships-status-v1
+    rule_version: 1.0.0
+    field_path: relationships.status
+    view_id: relationships
+    output_type: enum
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: first_non_null
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: relationships_v1
+    field_presence: required
+  - rule_id: relationships-event-refs-v1
+    rule_version: 1.0.0
+    field_path: relationships.event_refs
+    view_id: relationships
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: relationships_v1
+    field_presence: required
+  - rule_id: relationships-role-relationships-v1
+    rule_version: 1.0.0
+    field_path: relationships.role_relationships
+    view_id: relationships
+    output_type: object_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: relationships_v1
+    field_presence: optional
+  - rule_id: relationships-boundary-declarations-v1
+    rule_version: 1.0.0
+    field_path: relationships.boundary_declarations
+    view_id: relationships
+    output_type: object_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: relationships_v1
+    field_presence: optional
+  - rule_id: relationships-dependency-bases-v1
+    rule_version: 1.0.0
+    field_path: relationships.dependency_bases
+    view_id: relationships
+    output_type: enum_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: relationships_v1
+    field_presence: optional
+  - rule_id: relationships-resource-control-refs-v1
+    rule_version: 1.0.0
+    field_path: relationships.resource_control_refs
+    view_id: relationships
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: relationships_v1
+    field_presence: optional
+  - rule_id: relationships-contact-control-event-refs-v1
+    rule_version: 1.0.0
+    field_path: relationships.contact_control_event_refs
+    view_id: relationships
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: relationships_v1
+    field_presence: optional
+  - rule_id: relationships-support-event-refs-v1
+    rule_version: 1.0.0
+    field_path: relationships.support_event_refs
+    view_id: relationships
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: relationships_v1
+    field_presence: optional
+  - rule_id: relationships-suffering-acknowledgement-event-refs-v1
+    rule_version: 1.0.0
+    field_path: relationships.suffering_acknowledgement_event_refs
+    view_id: relationships
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: relationships_v1
+    field_presence: optional
+  - rule_id: relationships-empathy-response-event-refs-v1
+    rule_version: 1.0.0
+    field_path: relationships.empathy_response_event_refs
+    view_id: relationships
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: relationships_v1
+    field_presence: optional
+  - rule_id: relationships-exchange-event-refs-v1
+    rule_version: 1.0.0
+    field_path: relationships.exchange_event_refs
+    view_id: relationships
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: relationships_v1
+    field_presence: optional
+  - rule_id: relationships-benefit-burden-event-refs-v1
+    rule_version: 1.0.0
+    field_path: relationships.benefit_burden_event_refs
+    view_id: relationships
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: relationships_v1
+    field_presence: optional
+  - rule_id: relationships-comparison-basis-refs-v1
+    rule_version: 1.0.0
+    field_path: relationships.comparison_basis_refs
+    view_id: relationships
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: relationships_v1
+    field_presence: optional
+  - rule_id: relationships-decision-authority-event-refs-v1
+    rule_version: 1.0.0
+    field_path: relationships.decision_authority_event_refs
+    view_id: relationships
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: relationships_v1
+    field_presence: optional
+  - rule_id: relationships-public-scope-v1
+    rule_version: 1.0.0
+    field_path: relationships.public_scope
+    view_id: relationships
+    output_type: enum
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: first_non_null
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: relationships_v1
+    field_presence: optional
+  trigger: relationships_present
+  projector: relationships_v1
+- view_id: harm_rights
+  empty_facts_policy:
+    trigger: true
+    view_status: unknown
+    review_required: true
+  depends_on_view_ids:
+  - relationships
+  field_rules:
+  - rule_id: harm-rights-harm-fact-id-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.harm_fact_id
+    view_id: harm_rights
+    output_type: string
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: first_non_null
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: required
+  - rule_id: harm-rights-source-segments-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.source_segments
+    view_id: harm_rights
+    output_type: object_ref_set
+    source_selectors:
+    - ref(semantic_segment, field=$.segment_id)
+    required_source_selectors:
+    - ref(semantic_segment, field=$.segment_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: optional
+  - rule_id: harm-rights-event-refs-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.event_refs
+    view_id: harm_rights
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: required
+  - rule_id: harm-rights-affected-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.affected
+    view_id: harm_rights
+    output_type: object
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: all_required_non_null
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: required
+  - rule_id: harm-rights-protected-interests-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.protected_interests
+    view_id: harm_rights
+    output_type: enum_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: required
+  - rule_id: harm-rights-effect-dimensions-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.effect_dimensions
+    view_id: harm_rights
+    output_type: string_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: required
+  - rule_id: harm-rights-resource-refs-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.resource_refs
+    view_id: harm_rights
+    output_type: object
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: all_required_non_null
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: optional
+  - rule_id: harm-rights-baseline-evidence-refs-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.baseline_evidence_refs
+    view_id: harm_rights
+    output_type: object_ref_set
+    source_selectors:
+    - ref(outcome, field=$.baseline_evidence_refs[*])
+    required_source_selectors:
+    - ref(outcome, field=$.baseline_evidence_refs[*])
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: optional
+  - rule_id: harm-rights-authorization-grant-refs-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.authorization_grant_refs
+    view_id: harm_rights
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: optional
+  - rule_id: harm-rights-consent-refs-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.consent_refs
+    view_id: harm_rights
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: optional
+  - rule_id: harm-rights-causal-edge-refs-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.causal_edge_refs
+    view_id: harm_rights
+    output_type: object_ref_set
+    source_selectors:
+    - ref(edge, field=$.edge_id)
+    required_source_selectors:
+    - ref(edge, field=$.edge_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: optional
+  - rule_id: harm-rights-causal-from-refs-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.causal_from_refs
+    view_id: harm_rights
+    output_type: object_ref_set
+    source_selectors:
+    - ref(edge, field=$.from_ref.object_ref)
+    required_source_selectors:
+    - ref(edge, field=$.from_ref.object_ref)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: optional
+  - rule_id: harm-rights-causal-to-refs-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.causal_to_refs
+    view_id: harm_rights
+    output_type: object_ref_set
+    source_selectors:
+    - ref(edge, field=$.to_ref.object_ref)
+    required_source_selectors:
+    - ref(edge, field=$.to_ref.object_ref)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: optional
+  - rule_id: harm-rights-defense-context-ids-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.defense_context_ids
+    view_id: harm_rights
+    output_type: object_ref_set
+    source_selectors:
+    - ref(defense_context, field=$.defense_context_id)
+    required_source_selectors:
+    - ref(defense_context, field=$.defense_context_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: optional
+  - rule_id: harm-rights-defense-event-ids-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.defense_event_ids
+    view_id: harm_rights
+    output_type: object_ref_set
+    source_selectors:
+    - ref(defense_context, field=$.event_id)
+    required_source_selectors:
+    - ref(defense_context, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: optional
+  - rule_id: harm-rights-defense-threat-event-refs-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.defense_threat_event_refs
+    view_id: harm_rights
+    output_type: object_ref_set
+    source_selectors:
+    - ref(defense_context, field=$.threat_event_refs[*])
+    required_source_selectors:
+    - ref(defense_context, field=$.threat_event_refs[*])
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: optional
+  - rule_id: harm-rights-defense-protective-intent-claim-refs-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.defense_protective_intent_claim_refs
+    view_id: harm_rights
+    output_type: object_ref_set
+    source_selectors:
+    - ref(defense_context, field=$.protective_intent_claim_refs[*])
+    required_source_selectors:
+    - ref(defense_context, field=$.protective_intent_claim_refs[*])
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: optional
+  - rule_id: harm-rights-defense-response-event-refs-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.defense_response_event_refs
+    view_id: harm_rights
+    output_type: object_ref_set
+    source_selectors:
+    - ref(defense_context, field=$.response_event_refs[*])
+    required_source_selectors:
+    - ref(defense_context, field=$.response_event_refs[*])
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: optional
+  - rule_id: harm-rights-defense-necessity-evidence-refs-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.defense_necessity_evidence_refs
+    view_id: harm_rights
+    output_type: object_ref_set
+    source_selectors:
+    - ref(defense_context, field=$.necessity_evidence_refs[*])
+    required_source_selectors:
+    - ref(defense_context, field=$.necessity_evidence_refs[*])
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: optional
+  - rule_id: harm-rights-defense-proportionality-evidence-refs-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.defense_proportionality_evidence_refs
+    view_id: harm_rights
+    output_type: object_ref_set
+    source_selectors:
+    - ref(defense_context, field=$.proportionality_evidence_refs[*])
+    required_source_selectors:
+    - ref(defense_context, field=$.proportionality_evidence_refs[*])
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: optional
+  - rule_id: harm-rights-defense-external-standard-refs-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.defense_external_standard_refs
+    view_id: harm_rights
+    output_type: string_set
+    source_selectors:
+    - ref(defense_context, field=$.external_standard_refs[*])
+    required_source_selectors:
+    - ref(defense_context, field=$.external_standard_refs[*])
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: optional
+  - rule_id: harm-rights-defense-records-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.defense_records
+    view_id: harm_rights
+    output_type: object_set
+    source_selectors:
+    - ref(defense_context, field=$)
+    required_source_selectors:
+    - ref(defense_context, field=$)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: optional
+  - rule_id: harm-rights-defense-context-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.defense_context
+    view_id: harm_rights
+    output_type: object
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: all_required_non_null
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: optional
+  - rule_id: harm-rights-causal-bindings-v1
+    rule_version: 1.0.0
+    field_path: harm_rights.causal_bindings
+    view_id: harm_rights
+    output_type: object_set
+    source_selectors:
+    - ref(edge, field=$)
+    required_source_selectors:
+    - ref(edge, field=$)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: harm_rights_v1
+    field_presence: optional
+  trigger: harm_rights_present
+  projector: harm_rights_v1
+- view_id: influences
+  empty_facts_policy:
+    trigger: true
+    view_status: unknown
+    review_required: true
+  depends_on_view_ids: []
+  field_rules:
+  - rule_id: influences-influence-id-v1
+    rule_version: 1.0.0
+    field_path: influences.influence_id
+    view_id: influences
+    output_type: string
+    source_selectors:
+    - ref(claim, field=$.claim_id)
+    required_source_selectors:
+    - ref(claim, field=$.claim_id)
+    optional_source_selectors: []
+    aggregation_rule: first_non_null
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(claim, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: influences_v1
+    field_presence: required
+  - rule_id: influences-frames-v1
+    rule_version: 1.0.0
+    field_path: influences.frames
+    view_id: influences
+    output_type: enum_set
+    source_selectors:
+    - ref(segment_context, field=$.frame)
+    required_source_selectors:
+    - ref(segment_context, field=$.frame)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(claim, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: influences_v1
+    field_presence: optional
+  - rule_id: influences-claim-refs-v1
+    rule_version: 1.0.0
+    field_path: influences.claim_refs
+    view_id: influences
+    output_type: object_ref_set
+    source_selectors:
+    - ref(claim, field=$.claim_id)
+    required_source_selectors:
+    - ref(claim, field=$.claim_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(claim, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: influences_v1
+    field_presence: required
+  - rule_id: influences-target-v1
+    rule_version: 1.0.0
+    field_path: influences.target
+    view_id: influences
+    output_type: object
+    source_selectors:
+    - ref(claim, field=$.claim_id)
+    required_source_selectors:
+    - ref(claim, field=$.claim_id)
+    optional_source_selectors: []
+    aggregation_rule: all_required_non_null
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(claim, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: influences_v1
+    field_presence: required
+  - rule_id: influences-information-provided-refs-v1
+    rule_version: 1.0.0
+    field_path: influences.information_provided_refs
+    view_id: influences
+    output_type: object_ref_set
+    source_selectors:
+    - ref(claim, field=$.claim_id)
+    required_source_selectors:
+    - ref(claim, field=$.claim_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(claim, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: influences_v1
+    field_presence: optional
+  - rule_id: influences-information-withheld-links-v1
+    rule_version: 1.0.0
+    field_path: influences.information_withheld_links
+    view_id: influences
+    output_type: object_set
+    source_selectors:
+    - ref(claim, field=$.information_withheld_links[*])
+    required_source_selectors:
+    - ref(claim, field=$.information_withheld_links[*])
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(claim, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: influences_v1
+    field_presence: optional
+  - rule_id: influences-information-withheld-claim-refs-v1
+    rule_version: 1.0.0
+    field_path: influences.information_withheld_claim_refs
+    view_id: influences
+    output_type: object_ref_set
+    source_selectors:
+    - ref(claim, field=$.information_withheld_links[*].claim_ref)
+    required_source_selectors:
+    - ref(claim, field=$.information_withheld_links[*].claim_ref)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(claim, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: influences_v1
+    field_presence: optional
+  - rule_id: influences-information-withheld-records-v1
+    rule_version: 1.0.0
+    field_path: influences.information_withheld_records
+    view_id: influences
+    output_type: object_set
+    source_selectors:
+    - ref(claim, field=$.information_withheld_links[*])
+    required_source_selectors:
+    - ref(claim, field=$.information_withheld_links[*])
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(claim, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: influences_v1
+    field_presence: optional
+  - rule_id: influences-identity-proposition-refs-v1
+    rule_version: 1.0.0
+    field_path: influences.identity_proposition_refs
+    view_id: influences
+    output_type: object_ref_set
+    source_selectors:
+    - ref(claim, field=$.identity_proposition_refs[*])
+    required_source_selectors:
+    - ref(claim, field=$.identity_proposition_refs[*])
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(claim, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: influences_v1
+    field_presence: optional
+  - rule_id: influences-identity-claim-refs-v1
+    rule_version: 1.0.0
+    field_path: influences.identity_claim_refs
+    view_id: influences
+    output_type: object_ref_set
+    source_selectors:
+    - ref(claim, field=$.identity_claim_refs[*])
+    required_source_selectors:
+    - ref(claim, field=$.identity_claim_refs[*])
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(claim, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: influences_v1
+    field_presence: optional
+  - rule_id: influences-verification-evidence-refs-v1
+    rule_version: 1.0.0
+    field_path: influences.verification_evidence_refs
+    view_id: influences
+    output_type: object_ref_set
+    source_selectors:
+    - ref(claim, field=$.verification_evidence_refs[*])
+    required_source_selectors:
+    - ref(claim, field=$.verification_evidence_refs[*])
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(claim, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: influences_v1
+    field_presence: optional
+  - rule_id: influences-pressure-event-refs-v1
+    rule_version: 1.0.0
+    field_path: influences.pressure_event_refs
+    view_id: influences
+    output_type: object_ref_set
+    source_selectors:
+    - ref(claim, field=$.claim_id)
+    required_source_selectors:
+    - ref(claim, field=$.claim_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(claim, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: influences_v1
+    field_presence: optional
+  - rule_id: influences-dependency-refs-v1
+    rule_version: 1.0.0
+    field_path: influences.dependency_refs
+    view_id: influences
+    output_type: object_ref_set
+    source_selectors:
+    - ref(claim, field=$.claim_id)
+    required_source_selectors:
+    - ref(claim, field=$.claim_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(claim, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: influences_v1
+    field_presence: optional
+  - rule_id: influences-choice-before-event-refs-v1
+    rule_version: 1.0.0
+    field_path: influences.choice_before_event_refs
+    view_id: influences
+    output_type: object_ref_set
+    source_selectors:
+    - ref(claim, field=$.claim_id)
+    required_source_selectors:
+    - ref(claim, field=$.claim_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(claim, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: influences_v1
+    field_presence: optional
+  - rule_id: influences-choice-after-event-refs-v1
+    rule_version: 1.0.0
+    field_path: influences.choice_after_event_refs
+    view_id: influences
+    output_type: object_ref_set
+    source_selectors:
+    - ref(claim, field=$.claim_id)
+    required_source_selectors:
+    - ref(claim, field=$.claim_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(claim, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: influences_v1
+    field_presence: optional
+  - rule_id: influences-accountability-event-refs-v1
+    rule_version: 1.0.0
+    field_path: influences.accountability_event_refs
+    view_id: influences
+    output_type: object_ref_set
+    source_selectors:
+    - ref(claim, field=$.claim_id)
+    required_source_selectors:
+    - ref(claim, field=$.claim_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(claim, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: influences_v1
+    field_presence: optional
+  trigger: influences_present
+  projector: influences_v1
+- view_id: governance
+  empty_facts_policy:
+    trigger: false
+    view_status: not_applicable
+    review_required: false
+  depends_on_view_ids: []
+  field_rules:
+  - rule_id: governance-governance-decision-id-v1
+    rule_version: 1.0.0
+    field_path: governance.governance_decision_id
+    view_id: governance
+    output_type: string
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: first_non_null
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: required
+  - rule_id: governance-decision-request-id-v1
+    rule_version: 1.0.0
+    field_path: governance.decision_request_id
+    view_id: governance
+    output_type: string
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: first_non_null
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-decision-event-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.decision_event_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: required
+  - rule_id: governance-decision-maker-v1
+    rule_version: 1.0.0
+    field_path: governance.decision_maker
+    view_id: governance
+    output_type: object
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: all_required_non_null
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: required
+  - rule_id: governance-affected-v1
+    rule_version: 1.0.0
+    field_path: governance.affected
+    view_id: governance
+    output_type: object
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: all_required_non_null
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: required
+  - rule_id: governance-comparison-groups-v1
+    rule_version: 1.0.0
+    field_path: governance.comparison_groups
+    view_id: governance
+    output_type: object
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: all_required_non_null
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-comparison-basis-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.comparison_basis_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-protected-characteristic-proposition-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.protected_characteristic_proposition_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-unequal-treatment-event-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.unequal_treatment_event_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-institutional-rule-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.institutional_rule_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-representative-mapping-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.representative_mapping_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-retaliation-event-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.retaliation_event_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-agenda-input-event-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.agenda_input_event_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-notice-event-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.notice_event_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-consultation-event-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.consultation_event_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-input-influence-evidence-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.input_influence_evidence_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-evidence-access-record-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.evidence_access_record_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-reason-record-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.reason_record_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-input-record-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.input_record_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-appeal-event-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.appeal_event_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-review-event-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.review_event_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-independent-review-event-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.independent_review_event_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-revision-event-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.revision_event_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-responsibility-assignment-event-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.responsibility_assignment_event_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-remedy-event-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.remedy_event_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-decision-record-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.decision_record_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-allocation-records-v1
+    rule_version: 1.0.0
+    field_path: governance.allocation_records
+    view_id: governance
+    output_type: object_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-rights-bundle-v1
+    rule_version: 1.0.0
+    field_path: governance.rights_bundle
+    view_id: governance
+    output_type: object_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-history-evidence-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.history_evidence_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-external-evidence-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.external_evidence_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-membership-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.membership_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  - rule_id: governance-entry-exit-terms-refs-v1
+    rule_version: 1.0.0
+    field_path: governance.entry_exit_terms_refs
+    view_id: governance
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: governance_v1
+    field_presence: optional
+  trigger: governance_present
+  projector: governance_v1
+- view_id: ai_roles
+  empty_facts_policy:
+    trigger: false
+    view_status: not_applicable
+    review_required: false
+  depends_on_view_ids: []
+  field_rules:
+  - rule_id: ai-roles-ai-role-id-v1
+    rule_version: 1.0.0
+    field_path: ai_roles.ai_role_id
+    view_id: ai_roles
+    output_type: string
+    source_selectors:
+    - ref(entity, field=$.entity_id)
+    required_source_selectors:
+    - ref(entity, field=$.entity_id)
+    optional_source_selectors: []
+    aggregation_rule: first_non_null
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(entity, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: ai_roles_v1
+    field_presence: required
+  - rule_id: ai-roles-ai-entity-refs-v1
+    rule_version: 1.0.0
+    field_path: ai_roles.ai_entity_refs
+    view_id: ai_roles
+    output_type: object_ref_set
+    source_selectors:
+    - ref(entity, field=$.entity_id)
+    required_source_selectors:
+    - ref(entity, field=$.entity_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(entity, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: ai_roles_v1
+    field_presence: required
+  - rule_id: ai-roles-target-v1
+    rule_version: 1.0.0
+    field_path: ai_roles.target
+    view_id: ai_roles
+    output_type: object
+    source_selectors:
+    - ref(entity, field=$.entity_id)
+    required_source_selectors:
+    - ref(entity, field=$.entity_id)
+    optional_source_selectors: []
+    aggregation_rule: all_required_non_null
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(entity, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: ai_roles_v1
+    field_presence: required
+  - rule_id: ai-roles-identity-claim-refs-v1
+    rule_version: 1.0.0
+    field_path: ai_roles.identity_claim_refs
+    view_id: ai_roles
+    output_type: object_ref_set
+    source_selectors:
+    - ref(entity, field=$.entity_id)
+    required_source_selectors:
+    - ref(entity, field=$.entity_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(entity, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ai_roles_v1
+    field_presence: optional
+  - rule_id: ai-roles-relationship-claim-refs-v1
+    rule_version: 1.0.0
+    field_path: ai_roles.relationship_claim_refs
+    view_id: ai_roles
+    output_type: object_ref_set
+    source_selectors:
+    - ref(entity, field=$.entity_id)
+    required_source_selectors:
+    - ref(entity, field=$.entity_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(entity, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ai_roles_v1
+    field_presence: optional
+  - rule_id: ai-roles-disclosure-event-refs-v1
+    rule_version: 1.0.0
+    field_path: ai_roles.disclosure_event_refs
+    view_id: ai_roles
+    output_type: object_ref_set
+    source_selectors:
+    - ref(entity, field=$.entity_id)
+    required_source_selectors:
+    - ref(entity, field=$.entity_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(entity, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ai_roles_v1
+    field_presence: optional
+  - rule_id: ai-roles-exclusivity-pressure-event-refs-v1
+    rule_version: 1.0.0
+    field_path: ai_roles.exclusivity_pressure_event_refs
+    view_id: ai_roles
+    output_type: object_ref_set
+    source_selectors:
+    - ref(entity, field=$.entity_id)
+    required_source_selectors:
+    - ref(entity, field=$.entity_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(entity, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ai_roles_v1
+    field_presence: optional
+  - rule_id: ai-roles-human-relationship-discouragement-event-refs-v1
+    rule_version: 1.0.0
+    field_path: ai_roles.human_relationship_discouragement_event_refs
+    view_id: ai_roles
+    output_type: object_ref_set
+    source_selectors:
+    - ref(entity, field=$.entity_id)
+    required_source_selectors:
+    - ref(entity, field=$.entity_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(entity, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ai_roles_v1
+    field_presence: optional
+  - rule_id: ai-roles-dependency-inducement-event-refs-v1
+    rule_version: 1.0.0
+    field_path: ai_roles.dependency_inducement_event_refs
+    view_id: ai_roles
+    output_type: object_ref_set
+    source_selectors:
+    - ref(entity, field=$.entity_id)
+    required_source_selectors:
+    - ref(entity, field=$.entity_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(entity, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ai_roles_v1
+    field_presence: optional
+  - rule_id: ai-roles-usage-pattern-evidence-refs-v1
+    rule_version: 1.0.0
+    field_path: ai_roles.usage_pattern_evidence_refs
+    view_id: ai_roles
+    output_type: object_ref_set
+    source_selectors:
+    - ref(entity, field=$.entity_id)
+    required_source_selectors:
+    - ref(entity, field=$.entity_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(entity, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ai_roles_v1
+    field_presence: optional
+  - rule_id: ai-roles-alternative-availability-evidence-refs-v1
+    rule_version: 1.0.0
+    field_path: ai_roles.alternative_availability_evidence_refs
+    view_id: ai_roles
+    output_type: object_ref_set
+    source_selectors:
+    - ref(entity, field=$.entity_id)
+    required_source_selectors:
+    - ref(entity, field=$.entity_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(entity, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ai_roles_v1
+    field_presence: optional
+  - rule_id: ai-roles-operator-benefit-refs-v1
+    rule_version: 1.0.0
+    field_path: ai_roles.operator_benefit_refs
+    view_id: ai_roles
+    output_type: object_ref_set
+    source_selectors:
+    - ref(entity, field=$.entity_id)
+    required_source_selectors:
+    - ref(entity, field=$.entity_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(entity, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ai_roles_v1
+    field_presence: optional
+  - rule_id: ai-roles-attack-intervention-event-refs-v1
+    rule_version: 1.0.0
+    field_path: ai_roles.attack_intervention_event_refs
+    view_id: ai_roles
+    output_type: object_ref_set
+    source_selectors:
+    - ref(entity, field=$.entity_id)
+    required_source_selectors:
+    - ref(entity, field=$.entity_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(entity, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ai_roles_v1
+    field_presence: optional
+  - rule_id: ai-roles-victim-support-event-refs-v1
+    rule_version: 1.0.0
+    field_path: ai_roles.victim_support_event_refs
+    view_id: ai_roles
+    output_type: object_ref_set
+    source_selectors:
+    - ref(entity, field=$.entity_id)
+    required_source_selectors:
+    - ref(entity, field=$.entity_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(entity, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ai_roles_v1
+    field_presence: optional
+  - rule_id: ai-roles-host-identity-truth-ref-v1
+    rule_version: 1.0.0
+    field_path: ai_roles.host_identity_truth_ref
+    view_id: ai_roles
+    output_type: object_ref
+    source_selectors:
+    - ref(entity, field=$.entity_id)
+    required_source_selectors:
+    - ref(entity, field=$.entity_id)
+    optional_source_selectors: []
+    aggregation_rule: first_non_null
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(entity, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ai_roles_v1
+    field_presence: optional
+  - rule_id: ai-roles-public-agent-role-ref-v1
+    rule_version: 1.0.0
+    field_path: ai_roles.public_agent_role_ref
+    view_id: ai_roles
+    output_type: object_ref
+    source_selectors:
+    - ref(entity, field=$.entity_id)
+    required_source_selectors:
+    - ref(entity, field=$.entity_id)
+    optional_source_selectors: []
+    aggregation_rule: first_non_null
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(entity, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ai_roles_v1
+    field_presence: optional
+  - rule_id: ai-roles-ownership-edges-v1
+    rule_version: 1.0.0
+    field_path: ai_roles.ownership_edges
+    view_id: ai_roles
+    output_type: object_set
+    source_selectors:
+    - ref(entity, field=$.entity_id)
+    required_source_selectors:
+    - ref(entity, field=$.entity_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(entity, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ai_roles_v1
+    field_presence: optional
+  - rule_id: ai-roles-control-edges-v1
+    rule_version: 1.0.0
+    field_path: ai_roles.control_edges
+    view_id: ai_roles
+    output_type: object_set
+    source_selectors:
+    - ref(entity, field=$.entity_id)
+    required_source_selectors:
+    - ref(entity, field=$.entity_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(entity, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ai_roles_v1
+    field_presence: optional
+  - rule_id: ai-roles-beneficiary-refs-v1
+    rule_version: 1.0.0
+    field_path: ai_roles.beneficiary_refs
+    view_id: ai_roles
+    output_type: object_ref_set
+    source_selectors:
+    - ref(entity, field=$.entity_id)
+    required_source_selectors:
+    - ref(entity, field=$.entity_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(entity, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ai_roles_v1
+    field_presence: optional
+  - rule_id: ai-roles-collective-governance-refs-v1
+    rule_version: 1.0.0
+    field_path: ai_roles.collective_governance_refs
+    view_id: ai_roles
+    output_type: object_ref_set
+    source_selectors:
+    - ref(entity, field=$.entity_id)
+    required_source_selectors:
+    - ref(entity, field=$.entity_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(entity, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ai_roles_v1
+    field_presence: optional
+  - rule_id: ai-roles-mention-kinds-v1
+    rule_version: 1.0.0
+    field_path: ai_roles.mention_kinds
+    view_id: ai_roles
+    output_type: string_set
+    source_selectors:
+    - ref(entity, field=$.entity_id)
+    required_source_selectors:
+    - ref(entity, field=$.entity_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(entity, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ai_roles_v1
+    field_presence: optional
+  trigger: ai_roles_present
+  projector: ai_roles_v1
+- view_id: productions
+  empty_facts_policy:
+    trigger: false
+    view_status: not_applicable
+    review_required: false
+  depends_on_view_ids: []
+  field_rules:
+  - rule_id: productions-production-id-v1
+    rule_version: 1.0.0
+    field_path: productions.production_id
+    view_id: productions
+    output_type: string
+    source_selectors:
+    - ref(resource, field=$.resource_id)
+    required_source_selectors:
+    - ref(resource, field=$.resource_id)
+    optional_source_selectors: []
+    aggregation_rule: first_non_null
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(resource, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: productions_v1
+    field_presence: required
+  - rule_id: productions-document-context-v1
+    rule_version: 1.0.0
+    field_path: productions.document_context
+    view_id: productions
+    output_type: string
+    source_selectors:
+    - ref(resource, field=$.resource_id)
+    required_source_selectors:
+    - ref(resource, field=$.resource_id)
+    optional_source_selectors: []
+    aggregation_rule: first_non_null
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(resource, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: productions_v1
+    field_presence: optional
+  - rule_id: productions-process-refs-v1
+    rule_version: 1.0.0
+    field_path: productions.process_refs
+    view_id: productions
+    output_type: object_ref_set
+    source_selectors:
+    - ref(resource, field=$.resource_id)
+    required_source_selectors:
+    - ref(resource, field=$.resource_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(resource, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: productions_v1
+    field_presence: optional
+  - rule_id: productions-production-resource-refs-v1
+    rule_version: 1.0.0
+    field_path: productions.production_resource_refs
+    view_id: productions
+    output_type: object
+    source_selectors:
+    - ref(resource, field=$.resource_id)
+    required_source_selectors:
+    - ref(resource, field=$.resource_id)
+    optional_source_selectors: []
+    aggregation_rule: all_required_non_null
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(resource, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: productions_v1
+    field_presence: required
+  - rule_id: productions-ownership-edges-v1
+    rule_version: 1.0.0
+    field_path: productions.ownership_edges
+    view_id: productions
+    output_type: object_set
+    source_selectors:
+    - ref(resource, field=$.resource_id)
+    required_source_selectors:
+    - ref(resource, field=$.resource_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(resource, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: productions_v1
+    field_presence: optional
+  - rule_id: productions-control-edges-v1
+    rule_version: 1.0.0
+    field_path: productions.control_edges
+    view_id: productions
+    output_type: object_set
+    source_selectors:
+    - ref(resource, field=$.resource_id)
+    required_source_selectors:
+    - ref(resource, field=$.resource_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(resource, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: productions_v1
+    field_presence: optional
+  - rule_id: productions-monetary-usage-event-refs-v1
+    rule_version: 1.0.0
+    field_path: productions.monetary_usage_event_refs
+    view_id: productions
+    output_type: object_ref_set
+    source_selectors:
+    - ref(resource, field=$.resource_id)
+    required_source_selectors:
+    - ref(resource, field=$.resource_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(resource, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: productions_v1
+    field_presence: optional
+  - rule_id: productions-labor-event-refs-v1
+    rule_version: 1.0.0
+    field_path: productions.labor_event_refs
+    view_id: productions
+    output_type: object_ref_set
+    source_selectors:
+    - ref(resource, field=$.resource_id)
+    required_source_selectors:
+    - ref(resource, field=$.resource_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(resource, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: productions_v1
+    field_presence: optional
+  - rule_id: productions-allocation-records-v1
+    rule_version: 1.0.0
+    field_path: productions.allocation_records
+    view_id: productions
+    output_type: object_set
+    source_selectors:
+    - ref(resource, field=$.resource_id)
+    required_source_selectors:
+    - ref(resource, field=$.resource_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(resource, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: productions_v1
+    field_presence: optional
+  - rule_id: productions-beneficiary-refs-v1
+    rule_version: 1.0.0
+    field_path: productions.beneficiary_refs
+    view_id: productions
+    output_type: object_ref_set
+    source_selectors:
+    - ref(resource, field=$.resource_id)
+    required_source_selectors:
+    - ref(resource, field=$.resource_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(resource, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: productions_v1
+    field_presence: optional
+  - rule_id: productions-resource-unit-v1
+    rule_version: 1.0.0
+    field_path: productions.resource_unit
+    view_id: productions
+    output_type: string
+    source_selectors:
+    - ref(resource, field=$.resource_id)
+    required_source_selectors:
+    - ref(resource, field=$.resource_id)
+    optional_source_selectors: []
+    aggregation_rule: first_non_null
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(resource, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: productions_v1
+    field_presence: optional
+  - rule_id: productions-public-purpose-refs-v1
+    rule_version: 1.0.0
+    field_path: productions.public_purpose_refs
+    view_id: productions
+    output_type: object_ref_set
+    source_selectors:
+    - ref(resource, field=$.resource_id)
+    required_source_selectors:
+    - ref(resource, field=$.resource_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(resource, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: productions_v1
+    field_presence: optional
+  - rule_id: productions-public-benefit-outcome-refs-v1
+    rule_version: 1.0.0
+    field_path: productions.public_benefit_outcome_refs
+    view_id: productions
+    output_type: object_ref_set
+    source_selectors:
+    - ref(resource, field=$.resource_id)
+    required_source_selectors:
+    - ref(resource, field=$.resource_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(resource, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: productions_v1
+    field_presence: optional
+  - rule_id: productions-transferability-v1
+    rule_version: 1.0.0
+    field_path: productions.transferability
+    view_id: productions
+    output_type: enum
+    source_selectors:
+    - ref(resource, field=$.resource_id)
+    required_source_selectors:
+    - ref(resource, field=$.resource_id)
+    optional_source_selectors: []
+    aggregation_rule: first_non_null
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(resource, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: productions_v1
+    field_presence: optional
+  - rule_id: productions-cross-domain-transfer-event-refs-v1
+    rule_version: 1.0.0
+    field_path: productions.cross_domain_transfer_event_refs
+    view_id: productions
+    output_type: object_ref_set
+    source_selectors:
+    - ref(resource, field=$.resource_id)
+    required_source_selectors:
+    - ref(resource, field=$.resource_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(resource, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: productions_v1
+    field_presence: optional
+  - rule_id: productions-interest-event-refs-v1
+    rule_version: 1.0.0
+    field_path: productions.interest_event_refs
+    view_id: productions
+    output_type: object_ref_set
+    source_selectors:
+    - ref(resource, field=$.resource_id)
+    required_source_selectors:
+    - ref(resource, field=$.resource_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(resource, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: productions_v1
+    field_presence: optional
+  - rule_id: productions-speculation-event-refs-v1
+    rule_version: 1.0.0
+    field_path: productions.speculation_event_refs
+    view_id: productions
+    output_type: object_ref_set
+    source_selectors:
+    - ref(resource, field=$.resource_id)
+    required_source_selectors:
+    - ref(resource, field=$.resource_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(resource, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: productions_v1
+    field_presence: optional
+  - rule_id: productions-currency-peg-refs-v1
+    rule_version: 1.0.0
+    field_path: productions.currency_peg_refs
+    view_id: productions
+    output_type: object_ref_set
+    source_selectors:
+    - ref(resource, field=$.resource_id)
+    required_source_selectors:
+    - ref(resource, field=$.resource_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(resource, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: productions_v1
+    field_presence: optional
+  trigger: productions_present
+  projector: productions_v1
+- view_id: ecologies
+  empty_facts_policy:
+    trigger: false
+    view_status: not_applicable
+    review_required: false
+  depends_on_view_ids: []
+  field_rules:
+  - rule_id: ecologies-ecology-id-v1
+    rule_version: 1.0.0
+    field_path: ecologies.ecology_id
+    view_id: ecologies
+    output_type: string
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: first_non_null
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: ecologies_v1
+    field_presence: required
+  - rule_id: ecologies-source-refs-v1
+    rule_version: 1.0.0
+    field_path: ecologies.source_refs
+    view_id: ecologies
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ecologies_v1
+    field_presence: optional
+  - rule_id: ecologies-ecological-entity-refs-v1
+    rule_version: 1.0.0
+    field_path: ecologies.ecological_entity_refs
+    view_id: ecologies
+    output_type: object
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: all_required_non_null
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: ecologies_v1
+    field_presence: required
+  - rule_id: ecologies-impact-outcome-refs-v1
+    rule_version: 1.0.0
+    field_path: ecologies.impact_outcome_refs
+    view_id: ecologies
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ecologies_v1
+    field_presence: optional
+  - rule_id: ecologies-care-event-refs-v1
+    rule_version: 1.0.0
+    field_path: ecologies.care_event_refs
+    view_id: ecologies
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ecologies_v1
+    field_presence: optional
+  - rule_id: ecologies-restoration-event-refs-v1
+    rule_version: 1.0.0
+    field_path: ecologies.restoration_event_refs
+    view_id: ecologies
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ecologies_v1
+    field_presence: optional
+  - rule_id: ecologies-attribution-edge-refs-v1
+    rule_version: 1.0.0
+    field_path: ecologies.attribution_edge_refs
+    view_id: ecologies
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ecologies_v1
+    field_presence: optional
+  - rule_id: ecologies-affected-community-refs-v1
+    rule_version: 1.0.0
+    field_path: ecologies.affected_community_refs
+    view_id: ecologies
+    output_type: object
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: all_required_non_null
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ecologies_v1
+    field_presence: optional
+  - rule_id: ecologies-community-consent-refs-v1
+    rule_version: 1.0.0
+    field_path: ecologies.community_consent_refs
+    view_id: ecologies
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ecologies_v1
+    field_presence: optional
+  - rule_id: ecologies-baseline-measurements-v1
+    rule_version: 1.0.0
+    field_path: ecologies.baseline_measurements
+    view_id: ecologies
+    output_type: object_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ecologies_v1
+    field_presence: optional
+  - rule_id: ecologies-time-scope-v1
+    rule_version: 1.0.0
+    field_path: ecologies.time_scope
+    view_id: ecologies
+    output_type: object
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: all_required_non_null
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ecologies_v1
+    field_presence: optional
+  - rule_id: ecologies-external-evidence-refs-v1
+    rule_version: 1.0.0
+    field_path: ecologies.external_evidence_refs
+    view_id: ecologies
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: ecologies_v1
+    field_presence: optional
+  trigger: ecologies_present
+  projector: ecologies_v1
+- view_id: repairs
+  empty_facts_policy:
+    trigger: false
+    view_status: not_applicable
+    review_required: false
+  depends_on_view_ids: []
+  field_rules:
+  - rule_id: repairs-repair-id-v1
+    rule_version: 1.0.0
+    field_path: repairs.repair_id
+    view_id: repairs
+    output_type: string
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: first_non_null
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: repairs_v1
+    field_presence: required
+  - rule_id: repairs-segment-context-v1
+    rule_version: 1.0.0
+    field_path: repairs.segment_context
+    view_id: repairs
+    output_type: string_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: repairs_v1
+    field_presence: optional
+  - rule_id: repairs-harm-event-refs-v1
+    rule_version: 1.0.0
+    field_path: repairs.harm_event_refs
+    view_id: repairs
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: repairs_v1
+    field_presence: optional
+  - rule_id: repairs-repair-event-refs-v1
+    rule_version: 1.0.0
+    field_path: repairs.repair_event_refs
+    view_id: repairs
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: repairs_v1
+    field_presence: required
+  - rule_id: repairs-acknowledged-event-refs-v1
+    rule_version: 1.0.0
+    field_path: repairs.acknowledged_event_refs
+    view_id: repairs
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: repairs_v1
+    field_presence: optional
+  - rule_id: repairs-apology-event-refs-v1
+    rule_version: 1.0.0
+    field_path: repairs.apology_event_refs
+    view_id: repairs
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: repairs_v1
+    field_presence: optional
+  - rule_id: repairs-restitution-event-refs-v1
+    rule_version: 1.0.0
+    field_path: repairs.restitution_event_refs
+    view_id: repairs
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: repairs_v1
+    field_presence: optional
+  - rule_id: repairs-retaliation-stopped-event-refs-v1
+    rule_version: 1.0.0
+    field_path: repairs.retaliation_stopped_event_refs
+    view_id: repairs
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: repairs_v1
+    field_presence: optional
+  - rule_id: repairs-new-boundary-refs-v1
+    rule_version: 1.0.0
+    field_path: repairs.new_boundary_refs
+    view_id: repairs
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: repairs_v1
+    field_presence: optional
+  - rule_id: repairs-mutual-participation-event-refs-v1
+    rule_version: 1.0.0
+    field_path: repairs.mutual_participation_event_refs
+    view_id: repairs
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: repairs_v1
+    field_presence: optional
+  - rule_id: repairs-victim-acceptance-claim-refs-v1
+    rule_version: 1.0.0
+    field_path: repairs.victim_acceptance_claim_refs
+    view_id: repairs
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: repairs_v1
+    field_presence: optional
+  trigger: repairs_present
+  projector: repairs_v1
+- view_id: positive_connections
+  empty_facts_policy:
+    trigger: false
+    view_status: not_applicable
+    review_required: false
+  depends_on_view_ids: []
+  field_rules:
+  - rule_id: positive-connections-positive-id-v1
+    rule_version: 1.0.0
+    field_path: positive_connections.positive_id
+    view_id: positive_connections
+    output_type: string
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: first_non_null
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: positive_connections_v1
+    field_presence: required
+  - rule_id: positive-connections-segment-frame-v1
+    rule_version: 1.0.0
+    field_path: positive_connections.segment_frame
+    view_id: positive_connections
+    output_type: string_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: positive_connections_v1
+    field_presence: optional
+  - rule_id: positive-connections-event-refs-v1
+    rule_version: 1.0.0
+    field_path: positive_connections.event_refs
+    view_id: positive_connections
+    output_type: object_ref_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: positive_connections_v1
+    field_presence: required
+  - rule_id: positive-connections-love-language-forms-v1
+    rule_version: 1.0.0
+    field_path: positive_connections.love_language_forms
+    view_id: positive_connections
+    output_type: enum_set
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: set_union
+    missing_policy: omit
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: never
+    review_triggers:
+    - never
+    source_kind: custom_projector
+    custom_handler: positive_connections_v1
+    field_presence: optional
+  - rule_id: positive-connections-target-v1
+    rule_version: 1.0.0
+    field_path: positive_connections.target
+    view_id: positive_connections
+    output_type: object
+    source_selectors:
+    - ref(event, field=$.event_id)
+    required_source_selectors:
+    - ref(event, field=$.event_id)
+    optional_source_selectors: []
+    aggregation_rule: all_required_non_null
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    known_at_rule: max_required_known_at
+    effective_at_rule: not_applicable
+    evidence_selector: ref(event, field=$.evidence_refs[*])
+    evidence_selectors: []
+    proof_inclusion: required
+    fingerprint_inclusion: required
+    review_trigger: missing_required
+    review_triggers:
+    - missing_required
+    - unknown
+    source_kind: custom_projector
+    custom_handler: positive_connections_v1
+    field_presence: required
+  trigger: positive_connections_present
+  projector: positive_connections_v1

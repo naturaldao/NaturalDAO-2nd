@@ -1,0 +1,271 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-MANIPULATION
+decision_table_id: DT-MANIPULATION-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-MANIP-NA-001
+  row_id: MANIP-NA-001
+  description: MANIP-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - manipulation.informational_notice
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - MANIP-NA-001
+    support_row_ids:
+    - MANIP-NA-001
+    required_fact_paths:
+    - manipulation.informational_notice
+    - manipulation.influence_mechanism
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-MANIP-P-001
+  row_id: MANIP-P-001
+  description: MANIP-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - manipulation.choice_reduced
+    - manipulation.influence_mechanism
+    - manipulation.information_withheld
+    - manipulation.purpose_absent
+    - manipulation.target_known
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - MANIP-P-001
+    support_row_ids:
+    - MANIP-P-001
+    required_fact_paths:
+    - manipulation.influence_mechanism
+    - manipulation.target_known
+    - manipulation.information_withheld
+    - manipulation.purpose_absent
+    - manipulation.choice_reduced
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-MANIP-P-002
+  row_id: MANIP-P-002
+  description: MANIP-P-002 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - manipulation.choice_reduced
+    - manipulation.dependency
+    - manipulation.exit_blocked
+    - manipulation.influence_mechanism
+    - manipulation.purpose_absent
+    - manipulation.target_known
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - MANIP-P-002
+    support_row_ids:
+    - MANIP-P-002
+    required_fact_paths:
+    - manipulation.influence_mechanism
+    - manipulation.target_known
+    - manipulation.dependency
+    - manipulation.exit_blocked
+    - manipulation.choice_reduced
+    - manipulation.purpose_absent
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-MANIP-P-003
+  row_id: MANIP-P-003
+  description: MANIP-P-003 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - manipulation.choice_reduced
+    - manipulation.purpose_absent
+    - manipulation.target_known
+    - manipulation.threat_event
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - MANIP-P-003
+    support_row_ids:
+    - MANIP-P-003
+    required_fact_paths:
+    - manipulation.threat_event
+    - manipulation.target_known
+    - manipulation.choice_reduced
+    - manipulation.purpose_absent
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-MANIP-N-001
+  row_id: MANIP-N-001
+  description: MANIP-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - manipulation.accountability
+    - manipulation.choice_preserved
+    - manipulation.influence_mechanism
+    - manipulation.purpose_explicit
+    - manipulation.reason_record
+    - manipulation.target_known
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - MANIP-N-001
+    support_row_ids:
+    - MANIP-N-001
+    required_fact_paths:
+    - manipulation.influence_mechanism
+    - manipulation.target_known
+    - manipulation.purpose_explicit
+    - manipulation.choice_preserved
+    - manipulation.reason_record
+    - manipulation.accountability
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-MANIP-U-001
+  row_id: MANIP-U-001
+  description: MANIP-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - manipulation.influence_mechanism
+    - manipulation.target_known
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - MANIP-U-001
+    support_row_ids:
+    - MANIP-U-001
+    required_fact_paths:
+    - manipulation.influence_mechanism
+    - manipulation.target_known
+    - manipulation.choice_reduced
+    - manipulation.choice_preserved
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-MANIP-U-002
+  row_id: MANIP-U-002
+  description: MANIP-U-002 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - manipulation.dependency
+    - manipulation.influence_mechanism
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - MANIP-U-002
+    support_row_ids:
+    - MANIP-U-002
+    required_fact_paths:
+    - manipulation.dependency
+    - manipulation.influence_mechanism
+    - manipulation.boundary_violated
+    - manipulation.exit_blocked
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-MANIP-C-001
+  row_id: MANIP-C-001
+  description: MANIP-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - manipulation.choice_preserved
+    - manipulation.choice_reduced
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - MANIP-C-001
+    support_row_ids:
+    - MANIP-C-001
+    required_fact_paths:
+    - manipulation.choice_reduced
+    - manipulation.choice_preserved
+    review_required: true
+    conflict_code: MANIPULATION-CHOICE-REDUCED-VS-PRESERVED
+    runtime_coverage: unknown
+- fixture_id: FIX-MANIP-C-002
+  row_id: MANIP-C-002
+  description: MANIP-C-002 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - manipulation.information_withheld
+    - manipulation.purpose_explicit
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - MANIP-C-002
+    support_row_ids:
+    - MANIP-C-002
+    required_fact_paths:
+    - manipulation.information_withheld
+    - manipulation.purpose_explicit
+    review_required: true
+    conflict_code: MANIPULATION-WITHHELD-VS-DISCLOSURE
+    runtime_coverage: unknown
+- fixture_id: FIX-MANIP-D-001
+  row_id: MANIP-D-001
+  description: MANIP-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - manipulation.unsupported_kind
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - MANIP-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - manipulation.unsupported_kind
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

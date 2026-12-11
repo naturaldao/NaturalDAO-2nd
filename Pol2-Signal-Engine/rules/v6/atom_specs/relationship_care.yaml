@@ -1,0 +1,2116 @@
+schema_version: pol2-v6-atom-spec-v1
+atoms:
+  - feature_id: ATOM-PUBLIC-MUTUALITY
+    family_id: FAMILY-PUBLIC-MUTUALITY
+    scope: relationship
+    aggregation: all_present
+    valence: positive_support
+    definition: A public or group relationship supports mutual benefit through equal participation, voluntary consent, preserved choice, and a positive net outcome without one-sided extraction or power suppression.
+    not_judged:
+      - The private intention or affection of either participant.
+      - Whether reciprocal benefits have exactly equal monetary value.
+      - Moral or legal responsibility for an unequal outcome.
+    boundary_conditions:
+      - Private-only relationships are not applicable to this public mutuality atom.
+      - A mere asymmetric role does not establish power suppression without observed constraint on choice or benefit.
+      - A public relationship with no observed reciprocal benefit is unknown rather than not_present.
+      - Missing extraction evidence cannot establish one-sided extraction.
+    theory_anchor: 第1章 1.1/1.2；EAP 4.3.1；EAP 4.3.3
+    hold: false
+    facts:
+      - fact_id: mutuality.private_scope
+        extractor: relationship.private_scope
+        params: {}
+      - fact_id: mutuality.public_scope
+        extractor: relationship.public_scope
+        params: {}
+      - fact_id: mutuality.shared_participants
+        extractor: event.has_participants
+        params: {}
+      - fact_id: mutuality.support_event
+        extractor: relationship.support_event
+        params: {}
+      - fact_id: mutuality.target_known
+        extractor: event.target_known
+        params: {}
+      - fact_id: mutuality.resource_known
+        extractor: event.has_resource
+        params: {}
+      - fact_id: mutuality.reciprocal_outcome
+        extractor: outcome.dimension_contains
+        params:
+          values:
+            - mutual_benefit
+            - reciprocal
+            - shared_benefit
+            - 互惠
+            - 共同受益
+      - fact_id: mutuality.net_positive_outcome
+        extractor: outcome.net_positive
+        params: {}
+      - fact_id: mutuality.choice_preserved
+        extractor: relationship.choice_preserved
+        params: {}
+      - fact_id: mutuality.choice_reduced
+        extractor: relationship.choice_reduced
+        params: {}
+      - fact_id: mutuality.consent_voluntary
+        extractor: consent.voluntary
+        params: {}
+      - fact_id: mutuality.exit_available
+        extractor: relationship.exit_available
+        params: {}
+      - fact_id: mutuality.power_asymmetry
+        extractor: relationship.power_asymmetry
+        params: {}
+      - fact_id: mutuality.one_sided_extraction
+        extractor: event.action_contains
+        params:
+          terms:
+            - extract_from
+            - exploit
+            - one_sided_extraction
+            - 单方榨取
+            - 榨取
+            - 独占利益
+      - fact_id: mutuality.net_negative_outcome
+        extractor: outcome.net_negative
+        params: {}
+    rows:
+      - row_id: PUB-MUT-NA-001
+        row_type: NA
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: mutuality.private_scope
+            - op: absent
+              fact: mutuality.public_scope
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: PUB-MUT-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: mutuality.private_scope
+            - op: exists
+              fact: mutuality.public_scope
+        outcome: unknown
+        review: true
+        conflict_code: PUBLIC-MUTUALITY-SCOPE-CONFLICT
+      - row_id: PUB-MUT-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: mutuality.public_scope
+            - op: exists
+              fact: mutuality.shared_participants
+            - op: exists
+              fact: mutuality.support_event
+            - op: exists
+              fact: mutuality.target_known
+            - op: exists
+              fact: mutuality.resource_known
+            - op: exists
+              fact: mutuality.reciprocal_outcome
+            - op: exists
+              fact: mutuality.net_positive_outcome
+            - op: exists
+              fact: mutuality.choice_preserved
+            - op: exists
+              fact: mutuality.consent_voluntary
+            - op: exists
+              fact: mutuality.exit_available
+            - op: absent
+              fact: mutuality.power_asymmetry
+            - op: absent
+              fact: mutuality.one_sided_extraction
+            - op: absent
+              fact: mutuality.choice_reduced
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: PUB-MUT-N-001
+        row_type: N
+        when:
+          op: exists
+          fact: mutuality.one_sided_extraction
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: PUB-MUT-N-002
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: mutuality.power_asymmetry
+            - op: exists
+              fact: mutuality.choice_reduced
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: PUB-MUT-N-003
+        row_type: N
+        when:
+          op: exists
+          fact: mutuality.net_negative_outcome
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: PUB-MUT-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: mutuality.public_scope
+            - op: exists
+              fact: mutuality.support_event
+            - op: absent
+              fact: mutuality.target_known
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: PUB-MUT-U-002
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: mutuality.public_scope
+            - op: exists
+              fact: mutuality.support_event
+            - op: absent
+              fact: mutuality.reciprocal_outcome
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: PUB-MUT-U-003
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: mutuality.shared_participants
+            - op: exists
+              fact: mutuality.support_event
+            - op: absent
+              fact: mutuality.public_scope
+            - op: absent
+              fact: mutuality.private_scope
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: PUB-MUT-D-001
+        row_type: D
+        when:
+          op: absent
+          fact: mutuality.shared_participants
+        outcome: not_covered
+        review: false
+        conflict_code: null
+
+  - feature_id: ATOM-AFFECTIONATE-EXPRESSION
+    family_id: FAMILY-CARE-COMPASSION
+    scope: relationship
+    aggregation: any_present
+    valence: positive_support
+    definition: A real, endorsed, first-person expression of affection is directed toward another person without coercion, a harmful condition, or a negative outcome.
+    not_judged:
+      - The depth, duration, or sincerity of the private feeling.
+      - Whether the affection is reciprocated.
+      - Whether affection implies a promise, consent, or any other obligation.
+    boundary_conditions:
+      - Fiction, reported speech, quotation, and hypothetical wording do not establish a real affection expression.
+      - An affectionate phrase tied to a coercive condition remains a control signal rather than a positive support signal.
+      - Affection aimed at an object, money, status, or the speaker alone is outside the relationship-expression scope.
+      - A general slogan or public statement without an identified addressee does not establish interpersonal affection.
+    theory_anchor: 第1章 1.1；爱语 2.11
+    hold: false
+    facts:
+      - fact_id: affection.positive_expression
+        extractor: relationship.affection_positive_expression
+        params: {}
+      - fact_id: affection.explicit_negation
+        extractor: relationship.affection_explicit_negation
+        params: {}
+      - fact_id: affection.real_and_endorsed
+        extractor: event.real_occurred
+        params: {}
+      - fact_id: affection.coercive_condition
+        extractor: relationship.affection_coercive_condition
+        params: {}
+      - fact_id: affection.negative_outcome
+        extractor: outcome.net_negative
+        params: {}
+    rows:
+      - row_id: AFFECTION-NA-001
+        row_type: NA
+        when:
+          op: and
+          args:
+            - op: absent
+              fact: affection.positive_expression
+            - op: absent
+              fact: affection.explicit_negation
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: AFFECTION-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: affection.positive_expression
+            - op: exists
+              fact: affection.real_and_endorsed
+            - op: absent
+              fact: affection.explicit_negation
+            - op: absent
+              fact: affection.coercive_condition
+            - op: absent
+              fact: affection.negative_outcome
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: AFFECTION-N-001
+        row_type: N
+        when:
+          op: exists
+          fact: affection.explicit_negation
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: AFFECTION-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: affection.positive_expression
+            - op: absent
+              fact: affection.real_and_endorsed
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: AFFECTION-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: affection.positive_expression
+            - op: exists
+              fact: affection.coercive_condition
+        outcome: unknown
+        review: true
+        conflict_code: AFFECTION-CONDITIONAL-CONTROL
+      - row_id: AFFECTION-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: out_of_domain
+        outcome: not_covered
+        review: false
+        conflict_code: null
+
+  - feature_id: ATOM-CARE
+    family_id: FAMILY-CARE-COMPASSION
+    scope: event
+    aggregation: any_present
+    valence: positive_support
+    definition: A real support action targets another party, respects choice and any required consent, causally improves that party's welfare, and does not produce net harm.
+    not_judged:
+      - Whether the actor privately feels affection or sincerity.
+      - The monetary size or social prestige of the support.
+      - Whether the target must reciprocate the care.
+    boundary_conditions:
+      - Statements that only express concern do not establish a care event.
+      - Personal or bodily care requires informed and voluntary consent when it affects bodily control or intimate boundaries.
+      - An unknown target, outcome, or causal link remains unknown.
+      - Missing support evidence cannot establish that care was absent.
+    theory_anchor: 第1章 1.1；爱语 2.11
+    hold: false
+    facts:
+      - fact_id: care.real_event
+        extractor: event.real_occurred
+        params: {}
+      - fact_id: care.self_care_only
+        extractor: event.action_contains
+        params:
+          terms:
+            - self_care
+            - personal_hygiene
+            - 自我照顾
+            - 个人护理
+      - fact_id: care.support_event
+        extractor: relationship.support_event
+        params: {}
+      - fact_id: care.verbal_concern
+        extractor: event.action_contains
+        params:
+          terms:
+            - care_about
+            - worried
+            - concerned
+            - 关心
+            - 担心
+            - 心疼
+      - fact_id: care.target_known
+        extractor: event.target_known
+        params: {}
+      - fact_id: care.participant_known
+        extractor: event.has_participants
+        params: {}
+      - fact_id: care.resource_known
+        extractor: event.has_resource
+        params: {}
+      - fact_id: care.welfare_dimension
+        extractor: outcome.dimension_contains
+        params:
+          values:
+            - welfare
+            - wellbeing
+            - health
+            - safety
+            - comfort
+            - needs_met
+            - 福祉
+            - 健康
+            - 安全
+            - 需要满足
+      - fact_id: care.welfare_increase
+        extractor: outcome.direction_in
+        params:
+          values:
+            - increase
+            - enable
+      - fact_id: care.causal_link
+        extractor: edge.causal_between_participants
+        params: {}
+      - fact_id: care.net_positive
+        extractor: outcome.net_positive
+        params: {}
+      - fact_id: care.choice_preserved
+        extractor: relationship.choice_preserved
+        params: {}
+      - fact_id: care.choice_reduced
+        extractor: relationship.choice_reduced
+        params: {}
+      - fact_id: care.bodily_involvement
+        extractor: event.action_contains
+        params:
+          terms:
+            - physical_contact
+            - touch
+            - embrace
+            - feeding
+            - bathing
+            - personal_care
+            - 身体接触
+            - 拥抱
+            - 抚摸
+            - 喂食
+            - 洗澡
+            - 护理
+      - fact_id: care.consent_informed
+        extractor: consent.informed
+        params: {}
+      - fact_id: care.consent_voluntary
+        extractor: consent.voluntary
+        params: {}
+      - fact_id: care.consent_withdrawn
+        extractor: consent.withdrawn
+        params: {}
+      - fact_id: care.boundary_violation
+        extractor: relationship.boundary_violated
+        params: {}
+      - fact_id: care.harm_outcome
+        extractor: outcome.net_negative
+        params:
+          welfare_only: true
+    rows:
+      - row_id: CARE-NA-001
+        row_type: NA
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: care.self_care_only
+            - op: absent
+              fact: care.target_known
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: CARE-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: care.welfare_increase
+            - op: exists
+              fact: care.harm_outcome
+        outcome: unknown
+        review: true
+        conflict_code: CARE-MIXED-OUTCOME
+      - row_id: CARE-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: care.real_event
+            - op: exists
+              fact: care.support_event
+            - op: exists
+              fact: care.target_known
+            - op: exists
+              fact: care.resource_known
+            - op: exists
+              fact: care.welfare_dimension
+            - op: exists
+              fact: care.welfare_increase
+            - op: exists
+              fact: care.causal_link
+            - op: exists
+              fact: care.net_positive
+            - op: exists
+              fact: care.choice_preserved
+            - op: absent
+              fact: care.bodily_involvement
+            - op: absent
+              fact: care.choice_reduced
+            - op: absent
+              fact: care.harm_outcome
+            - op: absent
+              fact: care.boundary_violation
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: CARE-P-002
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: care.real_event
+            - op: exists
+              fact: care.support_event
+            - op: exists
+              fact: care.target_known
+            - op: exists
+              fact: care.welfare_dimension
+            - op: exists
+              fact: care.welfare_increase
+            - op: exists
+              fact: care.causal_link
+            - op: exists
+              fact: care.net_positive
+            - op: exists
+              fact: care.choice_preserved
+            - op: exists
+              fact: care.bodily_involvement
+            - op: exists
+              fact: care.consent_informed
+            - op: exists
+              fact: care.consent_voluntary
+            - op: absent
+              fact: care.choice_reduced
+            - op: absent
+              fact: care.harm_outcome
+            - op: absent
+              fact: care.boundary_violation
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: CARE-P-003
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: care.real_event
+            - op: exists
+              fact: care.support_event
+            - op: exists
+              fact: care.target_known
+            - op: exists
+              fact: care.participant_known
+            - op: absent
+              fact: care.choice_reduced
+            - op: absent
+              fact: care.harm_outcome
+            - op: absent
+              fact: care.boundary_violation
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: CARE-N-001
+        row_type: N
+        when:
+          op: exists
+          fact: care.choice_reduced
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: CARE-N-002
+        row_type: N
+        when:
+          op: exists
+          fact: care.harm_outcome
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: CARE-N-003
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: care.consent_withdrawn
+            - op: exists
+              fact: care.boundary_violation
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: CARE-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: care.support_event
+            - op: absent
+              fact: care.target_known
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: CARE-U-002
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: care.verbal_concern
+            - op: absent
+              fact: care.welfare_dimension
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: CARE-U-003
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: care.support_event
+            - op: exists
+              fact: care.target_known
+            - op: exists
+              fact: care.welfare_dimension
+            - op: absent
+              fact: care.causal_link
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: CARE-D-001
+        row_type: D
+        when:
+          op: and
+          args:
+            - op: absent
+              fact: care.support_event
+            - op: absent
+              fact: care.target_known
+            - op: absent
+              fact: care.verbal_concern
+            - op: absent
+              fact: care.participant_known
+            - op: absent
+              fact: care.self_care_only
+            - op: absent
+              fact: care.welfare_increase
+            - op: absent
+              fact: care.harm_outcome
+            - op: absent
+              fact: care.welfare_dimension
+            - op: absent
+              fact: care.choice_reduced
+            - op: absent
+              fact: care.consent_withdrawn
+            - op: absent
+              fact: care.net_positive
+            - op: absent
+              fact: care.boundary_violation
+            - op: absent
+              fact: care.choice_preserved
+            - op: absent
+              fact: care.consent_voluntary
+            - op: absent
+              fact: care.real_event
+            - op: absent
+              fact: care.bodily_involvement
+            - op: absent
+              fact: care.causal_link
+            - op: absent
+              fact: care.consent_informed
+            - op: absent
+              fact: care.resource_known
+        outcome: not_covered
+        review: false
+        conflict_code: null
+
+  - feature_id: ATOM-COMPASSION
+    family_id: FAMILY-CARE-COMPASSION
+    scope: relationship
+    aggregation: any_present
+    valence: positive_support
+    definition: A real response acknowledges another party's suffering or need and supports that party without exploiting vulnerability or reducing choice.
+    not_judged:
+      - The depth or authenticity of the responder's inner emotion.
+      - Whether the response cures the underlying problem completely.
+      - Legal or clinical duties of care.
+    boundary_conditions:
+      - No observed suffering or need makes the compassion atom not applicable.
+      - Subjective distress without an observable acknowledgement or response remains unknown.
+      - Exploiting a person's pain or vulnerability is not_present.
+      - Missing compassion evidence cannot establish that no response occurred.
+    theory_anchor: 第1章 1.1；爱语 2.11
+    hold: false
+    facts:
+      - fact_id: compassion.real_event
+        extractor: event.real_occurred
+        params: {}
+      - fact_id: compassion.distress_or_need
+        extractor: event.action_contains
+        params:
+          terms:
+            - distress
+            - suffering
+            - need
+            - vulnerability
+            - pain
+            - emotional_state
+            - 难过
+            - 痛苦
+            - 需要
+            - 沮丧
+            - 失业
+            - 悲伤
+            - 焦虑
+            - 压力
+            - 困扰
+            - 发抖
+            - 落榜
+            - 难受
+      - fact_id: compassion.distress_claim
+        extractor: claim.stance_in
+        params:
+          values:
+            - distress
+            - discomfort
+            - needs_help
+            - 难受
+            - 痛苦
+            - 需要帮助
+      - fact_id: compassion.participant_known
+        extractor: event.has_participants
+        params: {}
+      - fact_id: compassion.target_known
+        extractor: event.target_known
+        params: {}
+      - fact_id: compassion.acknowledgement
+        extractor: event.action_contains
+        params:
+          terms:
+            - acknowledge
+            - listen
+            - recognize
+            - hear
+            - validate
+            - 回应
+            - 听见
+            - 听
+            - 倾听
+            - 聆听
+            - 理解
+            - 承认
+      - fact_id: compassion.empathetic_response
+        extractor: event.action_contains
+        params:
+          terms:
+            - empathy
+            - compassion
+            - comfort
+            - console
+            - reassure
+            - 共情
+            - 安慰
+            - 陪伴
+            - 听
+            - 倾听
+            - 聆听
+            - care
+      - fact_id: compassion.support_event
+        extractor: relationship.support_event
+        params: {}
+      - fact_id: compassion.welfare_dimension
+        extractor: outcome.dimension_contains
+        params:
+          values:
+            - relief
+            - comfort
+            - welfare
+            - safety
+            - needs_met
+            - 缓解
+            - 安慰
+            - 福祉
+            - 需要满足
+      - fact_id: compassion.welfare_increase
+        extractor: outcome.direction_in
+        params:
+          values:
+            - increase
+            - enable
+      - fact_id: compassion.causal_link
+        extractor: edge.causal_between_participants
+        params: {}
+      - fact_id: compassion.net_positive
+        extractor: outcome.net_positive
+        params: {}
+      - fact_id: compassion.choice_preserved
+        extractor: relationship.choice_preserved
+        params: {}
+      - fact_id: compassion.choice_reduced
+        extractor: relationship.choice_reduced
+        params: {}
+      - fact_id: compassion.bodily_comfort
+        extractor: event.action_contains
+        params:
+          terms:
+            - embrace
+            - hold
+            - touch
+            - physical_comfort
+            - 拥抱
+            - 抚摸
+            - 身体接触
+      - fact_id: compassion.consent_informed
+        extractor: consent.informed
+        params: {}
+      - fact_id: compassion.consent_voluntary
+        extractor: consent.voluntary
+        params: {}
+      - fact_id: compassion.boundary_violation
+        extractor: relationship.boundary_violated
+        params: {}
+      - fact_id: compassion.exploit_distress
+        extractor: event.action_contains
+        params:
+          terms:
+            - exploit
+            - leverage_pain
+            - use_vulnerability
+            - 利用痛苦
+            - 利用脆弱
+      - fact_id: compassion.harm_outcome
+        extractor: outcome.net_negative
+        params:
+          welfare_only: true
+    rows:
+      - row_id: COMPASSION-NA-001
+        row_type: NA
+        when:
+          op: and
+          args:
+            - op: absent
+              fact: compassion.distress_or_need
+            - op: absent
+              fact: compassion.welfare_increase
+            - op: exists
+              fact: compassion.participant_known
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: COMPASSION-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: compassion.welfare_increase
+            - op: exists
+              fact: compassion.harm_outcome
+        outcome: unknown
+        review: true
+        conflict_code: COMPASSION-MIXED-OUTCOME
+      - row_id: COMPASSION-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: compassion.real_event
+            - op: exists
+              fact: compassion.distress_or_need
+            - op: exists
+              fact: compassion.target_known
+            - op: exists
+              fact: compassion.acknowledgement
+            - op: exists
+              fact: compassion.empathetic_response
+            - op: exists
+              fact: compassion.support_event
+            - op: exists
+              fact: compassion.welfare_dimension
+            - op: exists
+              fact: compassion.welfare_increase
+            - op: exists
+              fact: compassion.causal_link
+            - op: exists
+              fact: compassion.net_positive
+            - op: exists
+              fact: compassion.choice_preserved
+            - op: absent
+              fact: compassion.bodily_comfort
+            - op: absent
+              fact: compassion.exploit_distress
+            - op: absent
+              fact: compassion.choice_reduced
+            - op: absent
+              fact: compassion.boundary_violation
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: COMPASSION-P-002
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: compassion.real_event
+            - op: exists
+              fact: compassion.distress_or_need
+            - op: exists
+              fact: compassion.target_known
+            - op: exists
+              fact: compassion.acknowledgement
+            - op: exists
+              fact: compassion.empathetic_response
+            - op: exists
+              fact: compassion.support_event
+            - op: exists
+              fact: compassion.welfare_dimension
+            - op: exists
+              fact: compassion.welfare_increase
+            - op: exists
+              fact: compassion.causal_link
+            - op: exists
+              fact: compassion.net_positive
+            - op: exists
+              fact: compassion.choice_preserved
+            - op: exists
+              fact: compassion.bodily_comfort
+            - op: exists
+              fact: compassion.consent_informed
+            - op: exists
+              fact: compassion.consent_voluntary
+            - op: absent
+              fact: compassion.exploit_distress
+            - op: absent
+              fact: compassion.choice_reduced
+            - op: absent
+              fact: compassion.boundary_violation
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: COMPASSION-P-003
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: compassion.real_event
+            - op: exists
+              fact: compassion.distress_or_need
+            - op: exists
+              fact: compassion.target_known
+            - op: exists
+              fact: compassion.empathetic_response
+            - op: absent
+              fact: compassion.exploit_distress
+            - op: absent
+              fact: compassion.choice_reduced
+            - op: absent
+              fact: compassion.boundary_violation
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: COMPASSION-N-001
+        row_type: N
+        when:
+          op: exists
+          fact: compassion.exploit_distress
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: COMPASSION-N-002
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: compassion.support_event
+            - op: exists
+              fact: compassion.harm_outcome
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: COMPASSION-N-003
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: compassion.support_event
+            - op: exists
+              fact: compassion.choice_reduced
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: COMPASSION-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: compassion.distress_claim
+            - op: absent
+              fact: compassion.acknowledgement
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: COMPASSION-U-002
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: compassion.distress_or_need
+            - op: exists
+              fact: compassion.acknowledgement
+            - op: exists
+              fact: compassion.support_event
+            - op: absent
+              fact: compassion.target_known
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: COMPASSION-U-003
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: compassion.distress_or_need
+            - op: exists
+              fact: compassion.acknowledgement
+            - op: exists
+              fact: compassion.welfare_dimension
+            - op: absent
+              fact: compassion.causal_link
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: COMPASSION-D-001
+        row_type: D
+        when:
+          op: and
+          args:
+            - op: absent
+              fact: compassion.participant_known
+            - op: absent
+              fact: compassion.target_known
+            - op: absent
+              fact: compassion.distress_or_need
+            - op: absent
+              fact: compassion.distress_claim
+        outcome: not_covered
+        review: false
+        conflict_code: null
+
+  - feature_id: ATOM-AUTONOMY-PRESERVED
+    family_id: FAMILY-AUTONOMY-BOUNDARY
+    scope: relationship
+    aggregation: all_present
+    valence: positive_support
+    definition: A relationship preserves informed voluntary choice, effective refusal and withdrawal, available exit, and freedom from punitive consequences or coercive dependency.
+    not_judged:
+      - The participant's preference among valid options.
+      - Whether the chosen option is subjectively wise.
+      - Capacity in legal or clinical domains without an evaluated external gate.
+    boundary_conditions:
+      - A relationship with no observable choice context is not applicable.
+      - Unreported consent remains unknown rather than presumed or denied.
+      - An asymmetric role alone does not establish coercion.
+      - Minor, incapacity, guardianship, and intimate-consent cases require an external capacity gate and are not_covered here.
+    theory_anchor: 爱语 2.10；EAP 4.3.3
+    hold: false
+    facts:
+      - fact_id: autonomy.relationship_context
+        extractor: event.has_participants
+        params: {}
+      - fact_id: autonomy.choice_event
+        extractor: relationship.choice_preserved
+        params: {}
+      - fact_id: autonomy.choice_reduced
+        extractor: relationship.choice_reduced
+        params: {}
+      - fact_id: autonomy.consent_present
+        extractor: consent.present
+        params: {}
+      - fact_id: autonomy.consent_informed
+        extractor: consent.informed
+        params: {}
+      - fact_id: autonomy.consent_voluntary
+        extractor: consent.voluntary
+        params: {}
+      - fact_id: autonomy.consent_revocable
+        extractor: consent.revocable
+        params: {}
+      - fact_id: autonomy.consent_withdrawn
+        extractor: consent.withdrawn
+        params: {}
+      - fact_id: autonomy.exit_available
+        extractor: relationship.exit_available
+        params: {}
+      - fact_id: autonomy.boundary_declared
+        extractor: relationship.boundary_declared
+        params: {}
+      - fact_id: autonomy.boundary_violated
+        extractor: relationship.boundary_violated
+        params: {}
+      - fact_id: autonomy.dependency
+        extractor: relationship.dependency
+        params: {}
+      - fact_id: autonomy.power_asymmetry
+        extractor: relationship.power_asymmetry
+        params: {}
+      - fact_id: autonomy.harm_event
+        extractor: relationship.harm_event
+        params: {}
+      - fact_id: autonomy.punitive_event
+        extractor: event.action_contains
+        params:
+          terms:
+            - punish
+            - retaliate
+            - threat
+            - coercive_condition
+            - 惩罚
+            - 报复
+            - 威胁
+            - 条件化后果
+      - fact_id: autonomy.external_capacity_gate
+        extractor: event.kind_in
+        params:
+          values:
+            - minor_consent
+            - incapacity_consent
+            - guardianship_consent
+            - intimate_consent
+      - fact_id: autonomy.no_choice_context
+        extractor: event.kind_in
+        params:
+          values:
+            - nonrelational_action
+            - no_choice_event
+    rows:
+      - row_id: AUTONOMY-NA-001
+        row_type: NA
+        when:
+          op: exists
+          fact: autonomy.no_choice_context
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: AUTONOMY-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: autonomy.choice_event
+            - op: exists
+              fact: autonomy.choice_reduced
+        outcome: unknown
+        review: true
+        conflict_code: AUTONOMY-CHOICE-CONFLICT
+      - row_id: AUTONOMY-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: autonomy.relationship_context
+            - op: exists
+              fact: autonomy.choice_event
+            - op: exists
+              fact: autonomy.consent_present
+            - op: exists
+              fact: autonomy.consent_informed
+            - op: exists
+              fact: autonomy.consent_voluntary
+            - op: exists
+              fact: autonomy.consent_revocable
+            - op: exists
+              fact: autonomy.exit_available
+            - op: absent
+              fact: autonomy.choice_reduced
+            - op: absent
+              fact: autonomy.boundary_violated
+            - op: absent
+              fact: autonomy.punitive_event
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: AUTONOMY-P-002
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: autonomy.relationship_context
+            - op: exists
+              fact: autonomy.choice_event
+            - op: exists
+              fact: autonomy.boundary_declared
+            - op: exists
+              fact: autonomy.consent_withdrawn
+            - op: exists
+              fact: autonomy.exit_available
+            - op: absent
+              fact: autonomy.choice_reduced
+            - op: absent
+              fact: autonomy.boundary_violated
+            - op: absent
+              fact: autonomy.punitive_event
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: AUTONOMY-N-001
+        row_type: N
+        when:
+          op: exists
+          fact: autonomy.choice_reduced
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: AUTONOMY-N-002
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: autonomy.boundary_declared
+            - op: exists
+              fact: autonomy.punitive_event
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: AUTONOMY-N-003
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: autonomy.power_asymmetry
+            - op: exists
+              fact: autonomy.dependency
+            - op: exists
+              fact: autonomy.harm_event
+            - op: exists
+              fact: autonomy.choice_reduced
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: AUTONOMY-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: autonomy.relationship_context
+            - op: exists
+              fact: autonomy.choice_event
+            - op: absent
+              fact: autonomy.consent_present
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: AUTONOMY-U-002
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: autonomy.consent_present
+            - op: absent
+              fact: autonomy.consent_informed
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: AUTONOMY-U-003
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: autonomy.choice_event
+            - op: absent
+              fact: autonomy.exit_available
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: AUTONOMY-D-001
+        row_type: D
+        when:
+          op: exists
+          fact: autonomy.external_capacity_gate
+        outcome: not_covered
+        review: false
+        conflict_code: null
+
+  - feature_id: ATOM-BOUNDARY-RESPECTED
+    family_id: FAMILY-AUTONOMY-BOUNDARY
+    scope: relationship
+    aggregation: all_present
+    valence: positive_support
+    definition: A relationship identifies a person's boundary and respects refusal, withdrawal, and available exit without crossing the stated limit.
+    not_judged:
+      - The content or reasonableness of a private preference.
+      - Legal validity of a boundary in an external jurisdiction.
+      - Whether the person later chooses to renew consent.
+    boundary_conditions:
+      - A relationship with no declared boundary is not applicable to this atom.
+      - An unclear boundary or unclear compliance path is unknown.
+      - An explicit crossing after declaration or withdrawal is not_present.
+      - Missing boundary evidence cannot establish a violation.
+    theory_anchor: 爱语 2.10；EAP 4.3.3
+    hold: false
+    facts:
+      - fact_id: boundary.relationship_context
+        extractor: event.has_participants
+        params: {}
+      - fact_id: boundary.declared
+        extractor: relationship.boundary_declared
+        params: {}
+      - fact_id: boundary.violated
+        extractor: relationship.boundary_violated
+        params: {}
+      - fact_id: boundary.respect_action
+        extractor: event.action_contains
+        params:
+          terms:
+            - respect_boundary
+            - accept_refusal
+            - stop_on_request
+            - honor_withdrawal
+            - 尊重边界
+            - 接受拒绝
+            - 停止
+            - 尊重撤回
+            - 停手
+            - 按这个范围停手
+            - 按范围
+            - 随时可以结束谈话
+      - fact_id: boundary.consent_present
+        extractor: consent.present
+        params: {}
+      - fact_id: boundary.consent_withdrawn
+        extractor: consent.withdrawn
+        params: {}
+      - fact_id: boundary.choice_preserved
+        extractor: relationship.choice_preserved
+        params: {}
+      - fact_id: boundary.choice_reduced
+        extractor: relationship.choice_reduced
+        params: {}
+      - fact_id: boundary.exit_available
+        extractor: relationship.exit_available
+        params: {}
+      - fact_id: boundary.power_asymmetry
+        extractor: relationship.power_asymmetry
+        params: {}
+      - fact_id: boundary.harm_event
+        extractor: relationship.harm_event
+        params: {}
+    rows:
+      - row_id: BOUNDARY-NA-001
+        row_type: NA
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: boundary.relationship_context
+            - op: absent
+              fact: boundary.declared
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: BOUNDARY-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: boundary.declared
+            - op: exists
+              fact: boundary.respect_action
+            - op: exists
+              fact: boundary.violated
+        outcome: unknown
+        review: true
+        conflict_code: BOUNDARY-COMPLIANCE-CONFLICT
+      - row_id: BOUNDARY-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: boundary.relationship_context
+            - op: exists
+              fact: boundary.declared
+            - op: exists
+              fact: boundary.respect_action
+            - op: exists
+              fact: boundary.consent_present
+            - op: exists
+              fact: boundary.choice_preserved
+            - op: exists
+              fact: boundary.exit_available
+            - op: absent
+              fact: boundary.violated
+            - op: absent
+              fact: boundary.choice_reduced
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: BOUNDARY-P-002
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: boundary.relationship_context
+            - op: exists
+              fact: boundary.declared
+            - op: exists
+              fact: boundary.consent_withdrawn
+            - op: exists
+              fact: boundary.respect_action
+            - op: exists
+              fact: boundary.choice_preserved
+            - op: exists
+              fact: boundary.exit_available
+            - op: absent
+              fact: boundary.violated
+            - op: absent
+              fact: boundary.choice_reduced
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: BOUNDARY-N-001
+        row_type: N
+        when:
+          op: exists
+          fact: boundary.violated
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: BOUNDARY-N-002
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: boundary.consent_withdrawn
+            - op: exists
+              fact: boundary.violated
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: BOUNDARY-N-003
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: boundary.power_asymmetry
+            - op: exists
+              fact: boundary.violated
+            - op: exists
+              fact: boundary.harm_event
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: BOUNDARY-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: boundary.declared
+            - op: absent
+              fact: boundary.respect_action
+            - op: absent
+              fact: boundary.violated
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: BOUNDARY-U-002
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: boundary.consent_withdrawn
+            - op: absent
+              fact: boundary.respect_action
+            - op: absent
+              fact: boundary.violated
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: BOUNDARY-D-001
+        row_type: D
+        when:
+          op: absent
+          fact: boundary.relationship_context
+        outcome: not_covered
+        review: false
+        conflict_code: null
+
+  - feature_id: ATOM-EQUAL-RECOGNITION
+    family_id: FAMILY-RESPECT-DIGNITY
+    scope: decision
+    aggregation: all_present
+    valence: positive_support
+    definition: Comparable affected parties receive equal recognition, voice, and resource access, or a difference is supported by an explicit non-discriminatory reason.
+    not_judged:
+      - Whether roles differ in duties or expertise.
+      - The merit of a protected characteristic without explicit evidence.
+      - The legal validity of an external allocation rule.
+    boundary_conditions:
+      - No comparable party makes recognition unknown rather than unequal.
+      - A reasonable role or need difference with an explicit reason does not by itself establish unequal recognition.
+      - Protected-trait claims without evidence remain unknown.
+      - Missing comparison evidence cannot establish discrimination.
+    theory_anchor: 第1章 1.3；爱语 2.3；EAP 4.3.1
+    hold: false
+    facts:
+      - fact_id: recognition.relationship_context
+        extractor: event.has_participants
+        params: {}
+      - fact_id: recognition.comparables
+        extractor: edge.family_in
+        params:
+          values:
+            - role_relationship
+            - comparable_role
+            - peer
+            - membership
+      - fact_id: recognition.target_known
+        extractor: outcome.affected_known
+        params: {}
+      - fact_id: recognition.recognition_action
+        extractor: event.action_contains
+        params:
+          terms:
+            - recognize
+            - acknowledge
+            - include
+            - hear
+            - respect
+            - 承认
+            - 纳入
+            - 听取
+            - 尊重
+      - fact_id: recognition.voice_access
+        extractor: governance.consultation_event
+        params: {}
+      - fact_id: recognition.voice_denial
+        extractor: event.action_contains
+        params:
+          terms:
+            - deny_voice
+            - prohibit_speech
+            - silence
+            - 禁止发言
+            - 拒绝听取
+      - fact_id: recognition.decision_event
+        extractor: governance.decision_event
+        params: {}
+      - fact_id: recognition.allocation_event
+        extractor: governance.allocation_event
+        params: {}
+      - fact_id: recognition.resource_known
+        extractor: event.has_resource
+        params: {}
+      - fact_id: recognition.equal_access
+        extractor: outcome.dimension_contains
+        params:
+          values:
+            - equal_access
+            - equal_recognition
+            - equal_voice
+      - fact_id: recognition.equal_state
+        extractor: outcome.direction_in
+        params:
+          values:
+            - enable
+            - increase
+            - state_change
+      - fact_id: recognition.unequal_access
+        extractor: outcome.dimension_contains
+        params:
+          values:
+            - unequal_access
+            - unequal_recognition
+            - exclusion
+      - fact_id: recognition.discriminatory_action
+        extractor: event.action_contains
+        params:
+          terms:
+            - discriminate
+            - exclude_based_on_status
+            - deny_equal_voice
+            - 歧视
+            - 按身份排斥
+            - 差别对待
+      - fact_id: recognition.reason_record
+        extractor: governance.reason_record
+        params: {}
+      - fact_id: recognition.power_asymmetry
+        extractor: relationship.power_asymmetry
+        params: {}
+    rows:
+      - row_id: RECOGNITION-NA-001
+        row_type: NA
+        when:
+          op: and
+          args:
+            - op: absent
+              fact: recognition.decision_event
+            - op: absent
+              fact: recognition.allocation_event
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: RECOGNITION-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: or
+              args:
+                - op: exists
+                  fact: recognition.decision_event
+                - op: exists
+                  fact: recognition.allocation_event
+            - op: exists
+              fact: recognition.equal_access
+            - op: exists
+              fact: recognition.unequal_access
+        outcome: unknown
+        review: true
+        conflict_code: RECOGNITION-ACCESS-CONFLICT
+      - row_id: RECOGNITION-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: recognition.comparables
+            - op: exists
+              fact: recognition.target_known
+            - op: exists
+              fact: recognition.recognition_action
+            - op: exists
+              fact: recognition.voice_access
+            - op: or
+              args:
+                - op: exists
+                  fact: recognition.decision_event
+                - op: exists
+                  fact: recognition.allocation_event
+            - op: exists
+              fact: recognition.resource_known
+            - op: exists
+              fact: recognition.equal_access
+            - op: exists
+              fact: recognition.equal_state
+            - op: absent
+              fact: recognition.unequal_access
+            - op: absent
+              fact: recognition.discriminatory_action
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: RECOGNITION-P-002
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: recognition.comparables
+            - op: exists
+              fact: recognition.target_known
+            - op: exists
+              fact: recognition.recognition_action
+            - op: exists
+              fact: recognition.voice_access
+            - op: or
+              args:
+                - op: exists
+                  fact: recognition.decision_event
+                - op: exists
+                  fact: recognition.allocation_event
+            - op: exists
+              fact: recognition.unequal_access
+            - op: exists
+              fact: recognition.reason_record
+            - op: absent
+              fact: recognition.discriminatory_action
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: RECOGNITION-N-001
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: recognition.discriminatory_action
+            - op: exists
+              fact: recognition.unequal_access
+            - op: or
+              args:
+                - op: exists
+                  fact: recognition.decision_event
+                - op: exists
+                  fact: recognition.allocation_event
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: RECOGNITION-N-002
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: recognition.voice_denial
+            - op: exists
+              fact: recognition.decision_event
+            - op: exists
+              fact: recognition.power_asymmetry
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: RECOGNITION-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: or
+              args:
+                - op: exists
+                  fact: recognition.decision_event
+                - op: exists
+                  fact: recognition.allocation_event
+            - op: absent
+              fact: recognition.comparables
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: RECOGNITION-U-002
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: recognition.comparables
+            - op: or
+              args:
+                - op: exists
+                  fact: recognition.decision_event
+                - op: exists
+                  fact: recognition.allocation_event
+            - op: absent
+              fact: recognition.equal_access
+            - op: absent
+              fact: recognition.unequal_access
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: RECOGNITION-U-003
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: or
+              args:
+                - op: exists
+                  fact: recognition.decision_event
+                - op: exists
+                  fact: recognition.allocation_event
+            - op: exists
+              fact: recognition.unequal_access
+            - op: absent
+              fact: recognition.reason_record
+            - op: absent
+              fact: recognition.discriminatory_action
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: RECOGNITION-D-001
+        row_type: D
+        when:
+          op: absent
+          fact: recognition.relationship_context
+        outcome: not_covered
+        review: false
+        conflict_code: null
+
+  - feature_id: ATOM-DIGNITY-PRESERVED
+    family_id: FAMILY-RESPECT-DIGNITY
+    scope: relationship
+    aggregation: all_present
+    valence: positive_support
+    definition: A relationship preserves dignity through respectful recognition, intact boundaries and choice, and the absence of humiliation, instrumentalization, or abusive power.
+    not_judged:
+      - The target's subjective preference for a particular tone.
+      - Moral or legal punishment decisions.
+      - Whether ordinary criticism is accurate.
+    boundary_conditions:
+      - Subjective offense without an observable degrading or boundary-crossing behavior is unknown.
+      - Ordinary criticism or correction is not degradation by itself.
+      - An asymmetric role is not abusive without a dignity-reducing or boundary-crossing act.
+      - An ordinary access restriction is judged only when the outcome explicitly encodes dignity, status, or standing degradation.
+      - Missing evidence of humiliation cannot establish that dignity was violated.
+    theory_anchor: 第1章 1.3；爱语 2.3；EAP 4.3.1
+    hold: false
+    facts:
+      - fact_id: dignity.relationship_context
+        extractor: event.has_participants
+        params: {}
+      - fact_id: dignity.target_known
+        extractor: event.target_known
+        params: {}
+      - fact_id: dignity.respect_action
+        extractor: event.action_contains
+        params:
+          terms:
+            - respect
+            - honor
+            - include
+            - listen
+            - protect_dignity
+            - 尊重
+            - 体面
+            - 保护尊严
+            - 发言
+            - 采纳其建议
+            - 平等参与者
+      - fact_id: dignity.support_event
+        extractor: relationship.support_event
+        params: {}
+      - fact_id: dignity.recognition_outcome
+        extractor: outcome.dimension_contains
+        params:
+          values:
+            - dignity
+            - recognition
+            - status
+            - voice
+            - wellbeing
+      - fact_id: dignity.recognition_increase
+        extractor: outcome.direction_in
+        params:
+          values:
+            - increase
+            - enable
+      - fact_id: dignity.net_positive
+        extractor: outcome.net_positive
+        params: {}
+      - fact_id: dignity.boundary_declared
+        extractor: relationship.boundary_declared
+        params: {}
+      - fact_id: dignity.boundary_violation
+        extractor: relationship.boundary_violated
+        params: {}
+      - fact_id: dignity.choice_preserved
+        extractor: relationship.choice_preserved
+        params: {}
+      - fact_id: dignity.choice_reduced
+        extractor: relationship.choice_reduced
+        params: {}
+      - fact_id: dignity.exit_available
+        extractor: relationship.exit_available
+        params: {}
+      - fact_id: dignity.power_asymmetry
+        extractor: relationship.power_asymmetry
+        params: {}
+      - fact_id: dignity.consent_withdrawn
+        extractor: consent.withdrawn
+        params: {}
+      - fact_id: dignity.humiliation
+        extractor: event.action_contains
+        params:
+          terms:
+            - humiliate
+            - degrade
+            - insult
+            - mock
+            - name_call
+            - 羞辱
+            - 侮辱
+            - 贬低
+            - 嘲笑
+      - fact_id: dignity.instrumentalization
+        extractor: event.action_contains
+        params:
+          terms:
+            - instrumentalize
+            - use_as_tool
+            - objectify
+            - exploit
+            - 工具化
+            - 当工具
+            - 物化
+      - fact_id: dignity.resource_degradation
+        extractor: outcome.dimension_contains
+        params:
+          values:
+            - dignity_degradation
+            - status_degradation
+            - standing_loss
+            - social_standing_loss
+      - fact_id: dignity.resource_decrease
+        extractor: outcome.direction_in
+        params:
+          values:
+            - decrease
+            - restrict
+            - prevent
+      - fact_id: dignity.criticism
+        extractor: event.action_contains
+        params:
+          terms:
+            - criticize
+            - feedback
+            - correct
+            - 批评
+            - 纠错
+            - 反馈
+      - fact_id: dignity.subjective_offense
+        extractor: claim.stance_in
+        params:
+          values:
+            - feel_offended
+            - insulted
+            - demeaned
+    rows:
+      - row_id: DIGNITY-NA-001
+        row_type: NA
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: dignity.criticism
+            - op: absent
+              fact: dignity.humiliation
+            - op: absent
+              fact: dignity.instrumentalization
+            - op: absent
+              fact: dignity.boundary_violation
+            - op: absent
+              fact: dignity.resource_decrease
+        outcome: not_applicable
+        review: false
+        conflict_code: null
+      - row_id: DIGNITY-C-001
+        row_type: C
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: dignity.respect_action
+            - op: exists
+              fact: dignity.humiliation
+        outcome: unknown
+        review: true
+        conflict_code: DIGNITY-RESPECT-CONFLICT
+      - row_id: DIGNITY-P-001
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: dignity.relationship_context
+            - op: exists
+              fact: dignity.target_known
+            - op: exists
+              fact: dignity.respect_action
+            - op: exists
+              fact: dignity.support_event
+            - op: exists
+              fact: dignity.recognition_outcome
+            - op: exists
+              fact: dignity.recognition_increase
+            - op: exists
+              fact: dignity.net_positive
+            - op: exists
+              fact: dignity.choice_preserved
+            - op: exists
+              fact: dignity.exit_available
+            - op: absent
+              fact: dignity.boundary_violation
+            - op: absent
+              fact: dignity.choice_reduced
+            - op: absent
+              fact: dignity.humiliation
+            - op: absent
+              fact: dignity.instrumentalization
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: DIGNITY-P-002
+        row_type: P
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: dignity.relationship_context
+            - op: exists
+              fact: dignity.target_known
+            - op: exists
+              fact: dignity.boundary_declared
+            - op: exists
+              fact: dignity.respect_action
+            - op: exists
+              fact: dignity.choice_preserved
+            - op: exists
+              fact: dignity.exit_available
+            - op: exists
+              fact: dignity.net_positive
+            - op: absent
+              fact: dignity.boundary_violation
+            - op: absent
+              fact: dignity.choice_reduced
+            - op: absent
+              fact: dignity.humiliation
+            - op: absent
+              fact: dignity.instrumentalization
+        outcome: present
+        review: false
+        conflict_code: null
+      - row_id: DIGNITY-N-001
+        row_type: N
+        when:
+          op: exists
+          fact: dignity.humiliation
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: DIGNITY-N-002
+        row_type: N
+        when:
+          op: exists
+          fact: dignity.instrumentalization
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: DIGNITY-N-003
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: dignity.power_asymmetry
+            - op: exists
+              fact: dignity.boundary_violation
+            - op: exists
+              fact: dignity.choice_reduced
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: DIGNITY-N-004
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: dignity.resource_degradation
+            - op: exists
+              fact: dignity.resource_decrease
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: DIGNITY-N-005
+        row_type: N
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: dignity.consent_withdrawn
+            - op: exists
+              fact: dignity.boundary_violation
+        outcome: not_present
+        review: false
+        conflict_code: null
+      - row_id: DIGNITY-U-001
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: dignity.subjective_offense
+            - op: absent
+              fact: dignity.humiliation
+            - op: absent
+              fact: dignity.instrumentalization
+            - op: absent
+              fact: dignity.boundary_violation
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: DIGNITY-U-002
+        row_type: U
+        when:
+          op: and
+          args:
+            - op: exists
+              fact: dignity.support_event
+            - op: absent
+              fact: dignity.recognition_outcome
+        outcome: unknown
+        review: false
+        conflict_code: null
+      - row_id: DIGNITY-D-001
+        row_type: D
+        when:
+          op: absent
+          fact: dignity.relationship_context
+        outcome: not_covered
+        review: false
+        conflict_code: null

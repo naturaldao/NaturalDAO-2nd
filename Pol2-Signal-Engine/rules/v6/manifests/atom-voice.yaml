@@ -1,0 +1,610 @@
+schema_version: pol2-feature-manifest-v1
+feature_id: ATOM-VOICE
+family_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+version: 1
+status: frozen
+owner: Codex
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null
+definition: 真实的治理决定在作出前为可识别的受影响方提供可行参与渠道，其输入得到代表性保障并能追溯到决定，且参与者受到免于报复的保护。
+not_judged:
+- 参与者的具体意见是否被完整写入最终文本。
+- 受影响方是否愿意行使发言权。
+- 决定结果本身是否符合实体正义。
+- 参与人数多少本身是否足够代表全体。
+- 未经证据支持的群体身份或受影响范围推断。
+boundary_conditions:
+- 只有真实治理决定进入本原子，普通讨论、建议和纯私人聊天为 NA。
+- 决定后咨询只有在仍可触发修订时才计入有效参与。
+- 由自我指定或排除受影响方的渠道不能自动满足代表性要求。
+- 存在渠道但参与者因可信报复威胁而沉默，进入否定路径。
+- 明确没有参与渠道进入 N，渠道记录缺失进入 unknown。
+- 虚构、假设或讽刺场景中的决定为 not_covered。
+theory_source_refs:
+- anchor_id: TH-ATOM-VOICE-001
+  source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+  stable_anchor: 第6章; 第7章
+  status: verified
+theory_quote_refs:
+- quote_ref_id: TH-ATOM-VOICE-001-Q1
+  source_id: FAMILY-PUBLIC-GOVERNANCE-RIGHTS
+  anchor_id: TH-ATOM-VOICE-001
+  quote_sha256: 212ff49d96abe92847e173c24ea85077d165279eb7bc87b2800da15df7ea4011
+  status: verified
+applicability_condition:
+  op: not
+  args:
+  - op: exists
+    args: []
+    fact: voice.non_decision_context
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+positive_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: voice.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.affected_party_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.participation_channel
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.advance_input
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.input_influenced_decision
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.representative_body
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.anti_retaliation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: voice.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.affected_party_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.representative_consultation
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.advance_input
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.input_reflected
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.representative_body
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.anti_retaliation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+negative_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: voice.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.affected_party_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.after_decision_only
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: voice.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.affected_party_known
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: exists
+        args: []
+        fact: voice.participation_channel
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: voice.representative_consultation
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.retaliation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+unknown_condition:
+  op: or
+  args:
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: voice.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.affected_party_known
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: voice.participation_channel
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: voice.representative_consultation
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: voice.after_decision_only
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: voice.input_rejected
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  - op: and
+    args:
+    - op: exists
+      args: []
+      fact: voice.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: voice.affected_party_known
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: exists
+        args: []
+        fact: voice.participation_channel
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: voice.representative_consultation
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: voice.anti_retaliation
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: voice.retaliation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+exception_condition:
+  op: and
+  args:
+  - op: exists
+    args: []
+    fact: voice.decision_event
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: voice.affected_party_known
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: voice.anti_retaliation
+    value: null
+    threshold: null
+  - op: exists
+    args: []
+    fact: voice.retaliation
+    value: null
+    threshold: null
+  fact: null
+  value: null
+  threshold: null
+out_of_domain_condition:
+  op: exists
+  args: []
+  fact: voice.simulated
+  value: null
+  threshold: null
+feature_valence: positive_support
+state_semantics:
+  present: 'ATOM-VOICE present: 真实的治理决定在作出前为可识别的受影响方提供可行参与渠道，其输入得到代表性保障并能追溯到决定，且参与者受到免于报复的保护'
+  not_present: 'ATOM-VOICE not_present: the explicit negative or exception path is supported.'
+  unknown: ATOM-VOICE is applicable but required facts, evidence, or conflict resolution are incomplete.
+  not_applicable: ATOM-VOICE applicability condition is false for this scope.
+  not_covered: ATOM-VOICE scope is outside the declared coverage.
+legal_conclusion: none
+review_true_cases:
+- VOICE-C-001
+- VOICE-D-001
+evaluation_scope_kind: decision
+evaluation_scope_id_selector: event_id
+aggregate_to: case
+cross_segment_policy: same_scope
+required_discourse_relation_types: []
+context_only_allowed_for: []
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: all_present
+empty_set_policy: not_applicable
+required_fact_sets:
+- schema_version: pol2-feature-input-contract-v1
+  fact_set_id: RF-VOICE-V1
+  feature_id: ATOM-VOICE
+  version: 1
+  status: frozen
+  owner: Codex
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  facts:
+  - fact_id: F-VOICE-001
+    selector: ref(feature_helper_facts, field=$.voice.decision_event)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-VOICE-002
+    selector: ref(feature_helper_facts, field=$.voice.affected_party_known)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-VOICE-003
+    selector: ref(feature_helper_facts, field=$.voice.participation_channel)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-VOICE-004
+    selector: ref(feature_helper_facts, field=$.voice.advance_input)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-VOICE-005
+    selector: ref(feature_helper_facts, field=$.voice.representative_consultation)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-VOICE-006
+    selector: ref(feature_helper_facts, field=$.voice.input_influenced_decision)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-VOICE-007
+    selector: ref(feature_helper_facts, field=$.voice.input_reflected)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-VOICE-008
+    selector: ref(feature_helper_facts, field=$.voice.representative_body)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-VOICE-009
+    selector: ref(feature_helper_facts, field=$.voice.anti_retaliation)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-VOICE-010
+    selector: ref(feature_helper_facts, field=$.voice.after_decision_only)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-VOICE-011
+    selector: ref(feature_helper_facts, field=$.voice.input_rejected)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-VOICE-012
+    selector: ref(feature_helper_facts, field=$.voice.retaliation)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-VOICE-013
+    selector: ref(feature_helper_facts, field=$.voice.simulated)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: F-VOICE-014
+    selector: ref(feature_helper_facts, field=$.voice.non_decision_context)
+    source_layer: auxiliary_derivation
+    type: boolean
+    cardinality: one
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.governance.consultation_event_refs
+    selector: domain_view.governance.consultation_event_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+  - fact_id: domain_view.governance.decision_event_refs
+    selector: domain_view.governance.decision_event_refs
+    source_layer: domain_view
+    type: object_ref
+    cardinality: zero_or_more
+    quantifier: exists
+    required: true
+    missing_policy: unknown
+    conflict_policy: to_unknown
+    evidence_threshold: present
+    known_at_gate: evidence_cutoff
+    source_object_refs: []
+    allowed_values: null
+    selection_predicate: null
+    count_threshold: null
+feature_dependencies: []
+decision_table_id: DT-VOICE-V1
+row_ids:
+- VOICE-NA-001
+- VOICE-P-001
+- VOICE-P-002
+- VOICE-N-001
+- VOICE-N-002
+- VOICE-U-001
+- VOICE-U-002
+- VOICE-C-001
+- VOICE-D-001
+rule_group_ids:
+- RULEGROUP-VOICE-CONFLICT-001
+- RULEGROUP-VOICE-NEGATIVE-001
+- RULEGROUP-VOICE-NEGATIVE-002
+- RULEGROUP-VOICE-NOT_APPLICABLE-001
+- RULEGROUP-VOICE-OUT_OF_DOMAIN-001
+- RULEGROUP-VOICE-POSITIVE-001
+- RULEGROUP-VOICE-POSITIVE-002
+- RULEGROUP-VOICE-UNKNOWN-001
+- RULEGROUP-VOICE-UNKNOWN-002
+fixture_ids:
+- fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-NA-001
+- fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-P-001
+- fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-P-002
+- fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-N-001
+- fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-N-002
+- fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-U-001
+- fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-U-002
+- fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-C-001
+- fixtures/v6/feature_fixtures/voice.yaml#FIX-VOICE-D-001
+principle_coverage_refs:
+- PC-ATOM-VOICE-V1
+implementation_status: verified

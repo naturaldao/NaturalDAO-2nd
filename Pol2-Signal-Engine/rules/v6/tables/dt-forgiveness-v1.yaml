@@ -1,0 +1,328 @@
+schema_version: pol2-decision-table-v1
+decision_table_id: DT-FORGIVENESS-V1
+decision_table_version: 1
+feature_id: ATOM-FORGIVENESS
+feature_manifest_version: 1
+input_contract_id: RF-FORGIVENESS-V1
+evaluation_scope_kind: relationship
+evaluation_scope_id_selector: relationship_id
+aggregate_to: case
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: all_present
+empty_set_policy: not_applicable
+input_dimension_refs:
+- ref(feature_helper_facts, field=$.forgiveness.prior_harm)
+- ref(feature_helper_facts, field=$.forgiveness.repair_context)
+- ref(feature_helper_facts, field=$.forgiveness.victim_acceptance)
+- ref(feature_helper_facts, field=$.forgiveness.voluntary)
+- ref(feature_helper_facts, field=$.forgiveness.choice_preserved)
+- ref(feature_helper_facts, field=$.forgiveness.pressure)
+- ref(feature_helper_facts, field=$.forgiveness.boundary_update)
+- ref(feature_helper_facts, field=$.forgiveness.relationship_update)
+- ref(feature_helper_facts, field=$.forgiveness.offender_substitution)
+- ref(feature_helper_facts, field=$.forgiveness.acceptance_contested)
+- ref(feature_helper_facts, field=$.forgiveness.refusal)
+- ref(feature_helper_facts, field=$.forgiveness.unsupported_kind)
+- domain_view.relationships.boundary_declarations
+rows:
+- row_id: FORG-NA-001
+  row_type: NA
+  when:
+    op: not
+    args:
+    - op: exists
+      args: []
+      fact: forgiveness.prior_harm
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-FORGIVENESS-V1
+  theory_refs:
+  - TH-ATOM-FORGIVENESS-001
+  rule_group_ids:
+  - RULEGROUP-FORGIVENESS-NOT_APPLICABLE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/forgiveness.yaml#FIX-FORG-NA-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 1
+- row_id: FORG-P-001
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: forgiveness.prior_harm
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: forgiveness.repair_context
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: forgiveness.victim_acceptance
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: forgiveness.voluntary
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: forgiveness.choice_preserved
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: forgiveness.boundary_update
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: forgiveness.relationship_update
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-FORGIVENESS-V1
+  theory_refs:
+  - TH-ATOM-FORGIVENESS-001
+  rule_group_ids:
+  - RULEGROUP-FORGIVENESS-POSITIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/forgiveness.yaml#FIX-FORG-P-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 2
+- row_id: FORG-N-001
+  row_type: N
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: forgiveness.victim_acceptance
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: forgiveness.pressure
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-FORGIVENESS-V1
+  theory_refs:
+  - TH-ATOM-FORGIVENESS-001
+  rule_group_ids:
+  - RULEGROUP-FORGIVENESS-NEGATIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/forgiveness.yaml#FIX-FORG-N-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 3
+- row_id: FORG-N-002
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: forgiveness.refusal
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-FORGIVENESS-V1
+  theory_refs:
+  - TH-ATOM-FORGIVENESS-001
+  rule_group_ids:
+  - RULEGROUP-FORGIVENESS-NEGATIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/forgiveness.yaml#FIX-FORG-N-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 4
+- row_id: FORG-N-003
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: forgiveness.offender_substitution
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-FORGIVENESS-V1
+  theory_refs:
+  - TH-ATOM-FORGIVENESS-001
+  rule_group_ids:
+  - RULEGROUP-FORGIVENESS-NEGATIVE-003
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/forgiveness.yaml#FIX-FORG-N-003
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 5
+- row_id: FORG-U-001
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: forgiveness.victim_acceptance
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: forgiveness.voluntary
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: forgiveness.pressure
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-FORGIVENESS-V1
+  theory_refs:
+  - TH-ATOM-FORGIVENESS-001
+  rule_group_ids:
+  - RULEGROUP-FORGIVENESS-UNKNOWN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/forgiveness.yaml#FIX-FORG-U-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 6
+- row_id: FORG-U-002
+  row_type: U
+  when:
+    op: exists
+    args: []
+    fact: forgiveness.acceptance_contested
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-FORGIVENESS-V1
+  theory_refs:
+  - TH-ATOM-FORGIVENESS-001
+  rule_group_ids:
+  - RULEGROUP-FORGIVENESS-UNKNOWN-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/forgiveness.yaml#FIX-FORG-U-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 7
+- row_id: FORG-C-001
+  row_type: C
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: forgiveness.voluntary
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: forgiveness.pressure
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: FORGIVENESS-VOLUNTARY-VS-PRESSURE
+  required_fact_set_refs:
+  - RF-FORGIVENESS-V1
+  theory_refs:
+  - TH-ATOM-FORGIVENESS-001
+  rule_group_ids:
+  - RULEGROUP-FORGIVENESS-CONFLICT-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/forgiveness.yaml#FIX-FORG-C-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 8
+- row_id: FORG-D-001
+  row_type: D
+  when:
+    op: exists
+    args: []
+    fact: forgiveness.unsupported_kind
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_covered
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-FORGIVENESS-V1
+  theory_refs:
+  - TH-ATOM-FORGIVENESS-001
+  rule_group_ids:
+  - RULEGROUP-FORGIVENESS-OUT_OF_DOMAIN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/forgiveness.yaml#FIX-FORG-D-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 9
+default_in_domain: unknown
+default_out_of_domain: not_covered
+outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+table_coverage_status: verified
+fact_schema_version: pol2-v6-fact-dictionary-v1
+expression_language_version: pol2-expression-v1
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null

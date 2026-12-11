@@ -1,0 +1,925 @@
+schema_version: pol2-rule-group-v1
+feature_id: ATOM-COMPASSION
+rule_groups:
+- rule_group_id: RULEGROUP-COMPASSION-CONFLICT-001
+  version: 1
+  feature_id: ATOM-COMPASSION
+  feature_manifest_version: 1
+  decision_table_id: DT-COMPASSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.welfare_increase
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.harm_outcome
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - COMPASSION-C-001
+  input_contract_id: RF-COMPASSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.compassion.real_event)
+    - ref(feature_helper_facts, field=$.compassion.distress_or_need)
+    - ref(feature_helper_facts, field=$.compassion.distress_claim)
+    - ref(feature_helper_facts, field=$.compassion.participant_known)
+    - ref(feature_helper_facts, field=$.compassion.target_known)
+    - ref(feature_helper_facts, field=$.compassion.acknowledgement)
+    - ref(feature_helper_facts, field=$.compassion.empathetic_response)
+    - ref(feature_helper_facts, field=$.compassion.support_event)
+    - ref(feature_helper_facts, field=$.compassion.welfare_dimension)
+    - ref(feature_helper_facts, field=$.compassion.welfare_increase)
+    - ref(feature_helper_facts, field=$.compassion.causal_link)
+    - ref(feature_helper_facts, field=$.compassion.net_positive)
+    - ref(feature_helper_facts, field=$.compassion.choice_preserved)
+    - ref(feature_helper_facts, field=$.compassion.choice_reduced)
+    - ref(feature_helper_facts, field=$.compassion.bodily_comfort)
+    - ref(feature_helper_facts, field=$.compassion.consent_informed)
+    - ref(feature_helper_facts, field=$.compassion.consent_voluntary)
+    - ref(feature_helper_facts, field=$.compassion.boundary_violation)
+    - ref(feature_helper_facts, field=$.compassion.exploit_distress)
+    - ref(feature_helper_facts, field=$.compassion.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - COMPASSION-C-001
+    table_id: DT-COMPASSION-V1
+    rule_group_id: RULEGROUP-COMPASSION-CONFLICT-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-C-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-C-001
+  status: verified
+- rule_group_id: RULEGROUP-COMPASSION-NEGATIVE-001
+  version: 1
+  feature_id: ATOM-COMPASSION
+  feature_manifest_version: 1
+  decision_table_id: DT-COMPASSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: compassion.exploit_distress
+    value: null
+    threshold: null
+  row_ids:
+  - COMPASSION-N-001
+  input_contract_id: RF-COMPASSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.compassion.real_event)
+    - ref(feature_helper_facts, field=$.compassion.distress_or_need)
+    - ref(feature_helper_facts, field=$.compassion.distress_claim)
+    - ref(feature_helper_facts, field=$.compassion.participant_known)
+    - ref(feature_helper_facts, field=$.compassion.target_known)
+    - ref(feature_helper_facts, field=$.compassion.acknowledgement)
+    - ref(feature_helper_facts, field=$.compassion.empathetic_response)
+    - ref(feature_helper_facts, field=$.compassion.support_event)
+    - ref(feature_helper_facts, field=$.compassion.welfare_dimension)
+    - ref(feature_helper_facts, field=$.compassion.welfare_increase)
+    - ref(feature_helper_facts, field=$.compassion.causal_link)
+    - ref(feature_helper_facts, field=$.compassion.net_positive)
+    - ref(feature_helper_facts, field=$.compassion.choice_preserved)
+    - ref(feature_helper_facts, field=$.compassion.choice_reduced)
+    - ref(feature_helper_facts, field=$.compassion.bodily_comfort)
+    - ref(feature_helper_facts, field=$.compassion.consent_informed)
+    - ref(feature_helper_facts, field=$.compassion.consent_voluntary)
+    - ref(feature_helper_facts, field=$.compassion.boundary_violation)
+    - ref(feature_helper_facts, field=$.compassion.exploit_distress)
+    - ref(feature_helper_facts, field=$.compassion.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - COMPASSION-N-001
+    table_id: DT-COMPASSION-V1
+    rule_group_id: RULEGROUP-COMPASSION-NEGATIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-N-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-N-001
+  status: verified
+- rule_group_id: RULEGROUP-COMPASSION-NEGATIVE-002
+  version: 1
+  feature_id: ATOM-COMPASSION
+  feature_manifest_version: 1
+  decision_table_id: DT-COMPASSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.harm_outcome
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - COMPASSION-N-002
+  input_contract_id: RF-COMPASSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.compassion.real_event)
+    - ref(feature_helper_facts, field=$.compassion.distress_or_need)
+    - ref(feature_helper_facts, field=$.compassion.distress_claim)
+    - ref(feature_helper_facts, field=$.compassion.participant_known)
+    - ref(feature_helper_facts, field=$.compassion.target_known)
+    - ref(feature_helper_facts, field=$.compassion.acknowledgement)
+    - ref(feature_helper_facts, field=$.compassion.empathetic_response)
+    - ref(feature_helper_facts, field=$.compassion.support_event)
+    - ref(feature_helper_facts, field=$.compassion.welfare_dimension)
+    - ref(feature_helper_facts, field=$.compassion.welfare_increase)
+    - ref(feature_helper_facts, field=$.compassion.causal_link)
+    - ref(feature_helper_facts, field=$.compassion.net_positive)
+    - ref(feature_helper_facts, field=$.compassion.choice_preserved)
+    - ref(feature_helper_facts, field=$.compassion.choice_reduced)
+    - ref(feature_helper_facts, field=$.compassion.bodily_comfort)
+    - ref(feature_helper_facts, field=$.compassion.consent_informed)
+    - ref(feature_helper_facts, field=$.compassion.consent_voluntary)
+    - ref(feature_helper_facts, field=$.compassion.boundary_violation)
+    - ref(feature_helper_facts, field=$.compassion.exploit_distress)
+    - ref(feature_helper_facts, field=$.compassion.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - COMPASSION-N-002
+    table_id: DT-COMPASSION-V1
+    rule_group_id: RULEGROUP-COMPASSION-NEGATIVE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-N-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-N-002
+  status: verified
+- rule_group_id: RULEGROUP-COMPASSION-NEGATIVE-003
+  version: 1
+  feature_id: ATOM-COMPASSION
+  feature_manifest_version: 1
+  decision_table_id: DT-COMPASSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.choice_reduced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - COMPASSION-N-003
+  input_contract_id: RF-COMPASSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.compassion.real_event)
+    - ref(feature_helper_facts, field=$.compassion.distress_or_need)
+    - ref(feature_helper_facts, field=$.compassion.distress_claim)
+    - ref(feature_helper_facts, field=$.compassion.participant_known)
+    - ref(feature_helper_facts, field=$.compassion.target_known)
+    - ref(feature_helper_facts, field=$.compassion.acknowledgement)
+    - ref(feature_helper_facts, field=$.compassion.empathetic_response)
+    - ref(feature_helper_facts, field=$.compassion.support_event)
+    - ref(feature_helper_facts, field=$.compassion.welfare_dimension)
+    - ref(feature_helper_facts, field=$.compassion.welfare_increase)
+    - ref(feature_helper_facts, field=$.compassion.causal_link)
+    - ref(feature_helper_facts, field=$.compassion.net_positive)
+    - ref(feature_helper_facts, field=$.compassion.choice_preserved)
+    - ref(feature_helper_facts, field=$.compassion.choice_reduced)
+    - ref(feature_helper_facts, field=$.compassion.bodily_comfort)
+    - ref(feature_helper_facts, field=$.compassion.consent_informed)
+    - ref(feature_helper_facts, field=$.compassion.consent_voluntary)
+    - ref(feature_helper_facts, field=$.compassion.boundary_violation)
+    - ref(feature_helper_facts, field=$.compassion.exploit_distress)
+    - ref(feature_helper_facts, field=$.compassion.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - COMPASSION-N-003
+    table_id: DT-COMPASSION-V1
+    rule_group_id: RULEGROUP-COMPASSION-NEGATIVE-003
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-N-003
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-N-003
+  status: verified
+- rule_group_id: RULEGROUP-COMPASSION-NOT_APPLICABLE-001
+  version: 1
+  feature_id: ATOM-COMPASSION
+  feature_manifest_version: 1
+  decision_table_id: DT-COMPASSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: absent
+      args: []
+      fact: compassion.distress_or_need
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.welfare_increase
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.participant_known
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - COMPASSION-NA-001
+  input_contract_id: RF-COMPASSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.compassion.real_event)
+    - ref(feature_helper_facts, field=$.compassion.distress_or_need)
+    - ref(feature_helper_facts, field=$.compassion.distress_claim)
+    - ref(feature_helper_facts, field=$.compassion.participant_known)
+    - ref(feature_helper_facts, field=$.compassion.target_known)
+    - ref(feature_helper_facts, field=$.compassion.acknowledgement)
+    - ref(feature_helper_facts, field=$.compassion.empathetic_response)
+    - ref(feature_helper_facts, field=$.compassion.support_event)
+    - ref(feature_helper_facts, field=$.compassion.welfare_dimension)
+    - ref(feature_helper_facts, field=$.compassion.welfare_increase)
+    - ref(feature_helper_facts, field=$.compassion.causal_link)
+    - ref(feature_helper_facts, field=$.compassion.net_positive)
+    - ref(feature_helper_facts, field=$.compassion.choice_preserved)
+    - ref(feature_helper_facts, field=$.compassion.choice_reduced)
+    - ref(feature_helper_facts, field=$.compassion.bodily_comfort)
+    - ref(feature_helper_facts, field=$.compassion.consent_informed)
+    - ref(feature_helper_facts, field=$.compassion.consent_voluntary)
+    - ref(feature_helper_facts, field=$.compassion.boundary_violation)
+    - ref(feature_helper_facts, field=$.compassion.exploit_distress)
+    - ref(feature_helper_facts, field=$.compassion.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - COMPASSION-NA-001
+    table_id: DT-COMPASSION-V1
+    rule_group_id: RULEGROUP-COMPASSION-NOT_APPLICABLE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-NA-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-NA-001
+  status: verified
+- rule_group_id: RULEGROUP-COMPASSION-OUT_OF_DOMAIN-001
+  version: 1
+  feature_id: ATOM-COMPASSION
+  feature_manifest_version: 1
+  decision_table_id: DT-COMPASSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: absent
+      args: []
+      fact: compassion.participant_known
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.target_known
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.distress_or_need
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.distress_claim
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - COMPASSION-D-001
+  input_contract_id: RF-COMPASSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  failure_mode: out_of_domain
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.compassion.real_event)
+    - ref(feature_helper_facts, field=$.compassion.distress_or_need)
+    - ref(feature_helper_facts, field=$.compassion.distress_claim)
+    - ref(feature_helper_facts, field=$.compassion.participant_known)
+    - ref(feature_helper_facts, field=$.compassion.target_known)
+    - ref(feature_helper_facts, field=$.compassion.acknowledgement)
+    - ref(feature_helper_facts, field=$.compassion.empathetic_response)
+    - ref(feature_helper_facts, field=$.compassion.support_event)
+    - ref(feature_helper_facts, field=$.compassion.welfare_dimension)
+    - ref(feature_helper_facts, field=$.compassion.welfare_increase)
+    - ref(feature_helper_facts, field=$.compassion.causal_link)
+    - ref(feature_helper_facts, field=$.compassion.net_positive)
+    - ref(feature_helper_facts, field=$.compassion.choice_preserved)
+    - ref(feature_helper_facts, field=$.compassion.choice_reduced)
+    - ref(feature_helper_facts, field=$.compassion.bodily_comfort)
+    - ref(feature_helper_facts, field=$.compassion.consent_informed)
+    - ref(feature_helper_facts, field=$.compassion.consent_voluntary)
+    - ref(feature_helper_facts, field=$.compassion.boundary_violation)
+    - ref(feature_helper_facts, field=$.compassion.exploit_distress)
+    - ref(feature_helper_facts, field=$.compassion.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - COMPASSION-D-001
+    table_id: DT-COMPASSION-V1
+    rule_group_id: RULEGROUP-COMPASSION-OUT_OF_DOMAIN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-D-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-D-001
+  status: verified
+- rule_group_id: RULEGROUP-COMPASSION-POSITIVE-001
+  version: 1
+  feature_id: ATOM-COMPASSION
+  feature_manifest_version: 1
+  decision_table_id: DT-COMPASSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.real_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.distress_or_need
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.acknowledgement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.empathetic_response
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.welfare_dimension
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.welfare_increase
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.causal_link
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.net_positive
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.choice_preserved
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.bodily_comfort
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.exploit_distress
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.choice_reduced
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.boundary_violation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - COMPASSION-P-001
+  input_contract_id: RF-COMPASSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.compassion.real_event)
+    - ref(feature_helper_facts, field=$.compassion.distress_or_need)
+    - ref(feature_helper_facts, field=$.compassion.distress_claim)
+    - ref(feature_helper_facts, field=$.compassion.participant_known)
+    - ref(feature_helper_facts, field=$.compassion.target_known)
+    - ref(feature_helper_facts, field=$.compassion.acknowledgement)
+    - ref(feature_helper_facts, field=$.compassion.empathetic_response)
+    - ref(feature_helper_facts, field=$.compassion.support_event)
+    - ref(feature_helper_facts, field=$.compassion.welfare_dimension)
+    - ref(feature_helper_facts, field=$.compassion.welfare_increase)
+    - ref(feature_helper_facts, field=$.compassion.causal_link)
+    - ref(feature_helper_facts, field=$.compassion.net_positive)
+    - ref(feature_helper_facts, field=$.compassion.choice_preserved)
+    - ref(feature_helper_facts, field=$.compassion.choice_reduced)
+    - ref(feature_helper_facts, field=$.compassion.bodily_comfort)
+    - ref(feature_helper_facts, field=$.compassion.consent_informed)
+    - ref(feature_helper_facts, field=$.compassion.consent_voluntary)
+    - ref(feature_helper_facts, field=$.compassion.boundary_violation)
+    - ref(feature_helper_facts, field=$.compassion.exploit_distress)
+    - ref(feature_helper_facts, field=$.compassion.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - COMPASSION-P-001
+    table_id: DT-COMPASSION-V1
+    rule_group_id: RULEGROUP-COMPASSION-POSITIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-P-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-P-001
+  status: verified
+- rule_group_id: RULEGROUP-COMPASSION-POSITIVE-002
+  version: 1
+  feature_id: ATOM-COMPASSION
+  feature_manifest_version: 1
+  decision_table_id: DT-COMPASSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.real_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.distress_or_need
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.acknowledgement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.empathetic_response
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.support_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.welfare_dimension
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.welfare_increase
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.causal_link
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.net_positive
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.choice_preserved
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.bodily_comfort
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.consent_informed
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.consent_voluntary
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.exploit_distress
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.choice_reduced
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.boundary_violation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - COMPASSION-P-002
+  input_contract_id: RF-COMPASSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.compassion.real_event)
+    - ref(feature_helper_facts, field=$.compassion.distress_or_need)
+    - ref(feature_helper_facts, field=$.compassion.distress_claim)
+    - ref(feature_helper_facts, field=$.compassion.participant_known)
+    - ref(feature_helper_facts, field=$.compassion.target_known)
+    - ref(feature_helper_facts, field=$.compassion.acknowledgement)
+    - ref(feature_helper_facts, field=$.compassion.empathetic_response)
+    - ref(feature_helper_facts, field=$.compassion.support_event)
+    - ref(feature_helper_facts, field=$.compassion.welfare_dimension)
+    - ref(feature_helper_facts, field=$.compassion.welfare_increase)
+    - ref(feature_helper_facts, field=$.compassion.causal_link)
+    - ref(feature_helper_facts, field=$.compassion.net_positive)
+    - ref(feature_helper_facts, field=$.compassion.choice_preserved)
+    - ref(feature_helper_facts, field=$.compassion.choice_reduced)
+    - ref(feature_helper_facts, field=$.compassion.bodily_comfort)
+    - ref(feature_helper_facts, field=$.compassion.consent_informed)
+    - ref(feature_helper_facts, field=$.compassion.consent_voluntary)
+    - ref(feature_helper_facts, field=$.compassion.boundary_violation)
+    - ref(feature_helper_facts, field=$.compassion.exploit_distress)
+    - ref(feature_helper_facts, field=$.compassion.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - COMPASSION-P-002
+    table_id: DT-COMPASSION-V1
+    rule_group_id: RULEGROUP-COMPASSION-POSITIVE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-P-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-P-002
+  status: verified
+- rule_group_id: RULEGROUP-COMPASSION-POSITIVE-003
+  version: 1
+  feature_id: ATOM-COMPASSION
+  feature_manifest_version: 1
+  decision_table_id: DT-COMPASSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.real_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.distress_or_need
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.target_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.empathetic_response
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.exploit_distress
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.choice_reduced
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.boundary_violation
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - COMPASSION-P-003
+  input_contract_id: RF-COMPASSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.compassion.real_event)
+    - ref(feature_helper_facts, field=$.compassion.distress_or_need)
+    - ref(feature_helper_facts, field=$.compassion.distress_claim)
+    - ref(feature_helper_facts, field=$.compassion.participant_known)
+    - ref(feature_helper_facts, field=$.compassion.target_known)
+    - ref(feature_helper_facts, field=$.compassion.acknowledgement)
+    - ref(feature_helper_facts, field=$.compassion.empathetic_response)
+    - ref(feature_helper_facts, field=$.compassion.support_event)
+    - ref(feature_helper_facts, field=$.compassion.welfare_dimension)
+    - ref(feature_helper_facts, field=$.compassion.welfare_increase)
+    - ref(feature_helper_facts, field=$.compassion.causal_link)
+    - ref(feature_helper_facts, field=$.compassion.net_positive)
+    - ref(feature_helper_facts, field=$.compassion.choice_preserved)
+    - ref(feature_helper_facts, field=$.compassion.choice_reduced)
+    - ref(feature_helper_facts, field=$.compassion.bodily_comfort)
+    - ref(feature_helper_facts, field=$.compassion.consent_informed)
+    - ref(feature_helper_facts, field=$.compassion.consent_voluntary)
+    - ref(feature_helper_facts, field=$.compassion.boundary_violation)
+    - ref(feature_helper_facts, field=$.compassion.exploit_distress)
+    - ref(feature_helper_facts, field=$.compassion.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - COMPASSION-P-003
+    table_id: DT-COMPASSION-V1
+    rule_group_id: RULEGROUP-COMPASSION-POSITIVE-003
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-P-003
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-P-003
+  status: verified
+- rule_group_id: RULEGROUP-COMPASSION-UNKNOWN-001
+  version: 1
+  feature_id: ATOM-COMPASSION
+  feature_manifest_version: 1
+  decision_table_id: DT-COMPASSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.distress_claim
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.acknowledgement
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - COMPASSION-U-001
+  input_contract_id: RF-COMPASSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.compassion.real_event)
+    - ref(feature_helper_facts, field=$.compassion.distress_or_need)
+    - ref(feature_helper_facts, field=$.compassion.distress_claim)
+    - ref(feature_helper_facts, field=$.compassion.participant_known)
+    - ref(feature_helper_facts, field=$.compassion.target_known)
+    - ref(feature_helper_facts, field=$.compassion.acknowledgement)
+    - ref(feature_helper_facts, field=$.compassion.empathetic_response)
+    - ref(feature_helper_facts, field=$.compassion.support_event)
+    - ref(feature_helper_facts, field=$.compassion.welfare_dimension)
+    - ref(feature_helper_facts, field=$.compassion.welfare_increase)
+    - ref(feature_helper_facts, field=$.compassion.causal_link)
+    - ref(feature_helper_facts, field=$.compassion.net_positive)
+    - ref(feature_helper_facts, field=$.compassion.choice_preserved)
+    - ref(feature_helper_facts, field=$.compassion.choice_reduced)
+    - ref(feature_helper_facts, field=$.compassion.bodily_comfort)
+    - ref(feature_helper_facts, field=$.compassion.consent_informed)
+    - ref(feature_helper_facts, field=$.compassion.consent_voluntary)
+    - ref(feature_helper_facts, field=$.compassion.boundary_violation)
+    - ref(feature_helper_facts, field=$.compassion.exploit_distress)
+    - ref(feature_helper_facts, field=$.compassion.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - COMPASSION-U-001
+    table_id: DT-COMPASSION-V1
+    rule_group_id: RULEGROUP-COMPASSION-UNKNOWN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-U-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-U-001
+  status: verified
+- rule_group_id: RULEGROUP-COMPASSION-UNKNOWN-002
+  version: 1
+  feature_id: ATOM-COMPASSION
+  feature_manifest_version: 1
+  decision_table_id: DT-COMPASSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.distress_or_need
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.acknowledgement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.support_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.target_known
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - COMPASSION-U-002
+  input_contract_id: RF-COMPASSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.compassion.real_event)
+    - ref(feature_helper_facts, field=$.compassion.distress_or_need)
+    - ref(feature_helper_facts, field=$.compassion.distress_claim)
+    - ref(feature_helper_facts, field=$.compassion.participant_known)
+    - ref(feature_helper_facts, field=$.compassion.target_known)
+    - ref(feature_helper_facts, field=$.compassion.acknowledgement)
+    - ref(feature_helper_facts, field=$.compassion.empathetic_response)
+    - ref(feature_helper_facts, field=$.compassion.support_event)
+    - ref(feature_helper_facts, field=$.compassion.welfare_dimension)
+    - ref(feature_helper_facts, field=$.compassion.welfare_increase)
+    - ref(feature_helper_facts, field=$.compassion.causal_link)
+    - ref(feature_helper_facts, field=$.compassion.net_positive)
+    - ref(feature_helper_facts, field=$.compassion.choice_preserved)
+    - ref(feature_helper_facts, field=$.compassion.choice_reduced)
+    - ref(feature_helper_facts, field=$.compassion.bodily_comfort)
+    - ref(feature_helper_facts, field=$.compassion.consent_informed)
+    - ref(feature_helper_facts, field=$.compassion.consent_voluntary)
+    - ref(feature_helper_facts, field=$.compassion.boundary_violation)
+    - ref(feature_helper_facts, field=$.compassion.exploit_distress)
+    - ref(feature_helper_facts, field=$.compassion.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - COMPASSION-U-002
+    table_id: DT-COMPASSION-V1
+    rule_group_id: RULEGROUP-COMPASSION-UNKNOWN-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-U-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-U-002
+  status: verified
+- rule_group_id: RULEGROUP-COMPASSION-UNKNOWN-003
+  version: 1
+  feature_id: ATOM-COMPASSION
+  feature_manifest_version: 1
+  decision_table_id: DT-COMPASSION-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: compassion.distress_or_need
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.acknowledgement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: compassion.welfare_dimension
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: compassion.causal_link
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - COMPASSION-U-003
+  input_contract_id: RF-COMPASSION-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-COMPASSION-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.compassion.real_event)
+    - ref(feature_helper_facts, field=$.compassion.distress_or_need)
+    - ref(feature_helper_facts, field=$.compassion.distress_claim)
+    - ref(feature_helper_facts, field=$.compassion.participant_known)
+    - ref(feature_helper_facts, field=$.compassion.target_known)
+    - ref(feature_helper_facts, field=$.compassion.acknowledgement)
+    - ref(feature_helper_facts, field=$.compassion.empathetic_response)
+    - ref(feature_helper_facts, field=$.compassion.support_event)
+    - ref(feature_helper_facts, field=$.compassion.welfare_dimension)
+    - ref(feature_helper_facts, field=$.compassion.welfare_increase)
+    - ref(feature_helper_facts, field=$.compassion.causal_link)
+    - ref(feature_helper_facts, field=$.compassion.net_positive)
+    - ref(feature_helper_facts, field=$.compassion.choice_preserved)
+    - ref(feature_helper_facts, field=$.compassion.choice_reduced)
+    - ref(feature_helper_facts, field=$.compassion.bodily_comfort)
+    - ref(feature_helper_facts, field=$.compassion.consent_informed)
+    - ref(feature_helper_facts, field=$.compassion.consent_voluntary)
+    - ref(feature_helper_facts, field=$.compassion.boundary_violation)
+    - ref(feature_helper_facts, field=$.compassion.exploit_distress)
+    - ref(feature_helper_facts, field=$.compassion.harm_outcome)
+    - domain_view.relationships.support_event_refs
+    row_ids:
+    - COMPASSION-U-003
+    table_id: DT-COMPASSION-V1
+    rule_group_id: RULEGROUP-COMPASSION-UNKNOWN-003
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-U-003
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/compassion.yaml#FIX-COMPASSION-U-003
+  status: verified

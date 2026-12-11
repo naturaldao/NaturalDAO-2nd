@@ -1,0 +1,63 @@
+schema_version: pol2-v6-membership-derivation-v1
+derivation_version: pol2-v6-membership-derivation-v1
+group_entity_kinds:
+  - group
+  - organization
+  - community
+  - public
+member_roles:
+  - member
+  - actor
+  - target
+  - recipient
+  - affected
+  - beneficiary
+group_roles:
+  - group
+  - community
+  - organization
+  - public
+  - member
+  - affected
+membership_terms:
+  - member
+  - membership
+  - admit
+  - entry
+  - join
+  - exit
+  - leave
+  - remove
+  - exclude
+  - suspend
+  - 成员
+  - 准入
+  - 加入
+  - 入会
+  - 退出
+  - 离会
+  - 离开
+  - 移除
+  - 排除
+  - 暂停
+terms_markers:
+  - terms
+  - charter
+  - agreement
+  - policy
+  - 条款
+  - 章程
+  - 协议
+  - 规则
+status_rules:
+  - status: active
+    terms: [admit, entry, join, admitted, admitted_member, 准入, 加入, 入会, 接纳]
+  - status: pending
+    terms: [pending, waitlist, application, 待审核, 申请中, 候补]
+  - status: suspended
+    terms: [suspend, suspended, suspension, 暂停, 停权]
+  - status: exited
+    terms: [exit, leave, left, withdrawal, resigned, 退出, 离会, 离开, 辞去]
+  - status: expelled
+    terms: [remove, removed, exclude, excluded, expel, expelled, 移除, 排除, 开除]
+conflict_policy: unknown_review

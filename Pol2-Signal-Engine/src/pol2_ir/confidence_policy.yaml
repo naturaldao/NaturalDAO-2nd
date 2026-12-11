@@ -1,0 +1,4 @@
+version: confidence-policy-v0.2
+critical_fact_min_confidence: 0.80
+relation_presence_min_confidence: 0.70
+

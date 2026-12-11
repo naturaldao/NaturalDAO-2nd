@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-v6-feature-case-proof-v1",
+  "$defs": {
+    "FeatureState": {
+      "enum": [
+        "present",
+        "not_present",
+        "unknown",
+        "not_applicable"
+      ],
+      "title": "FeatureState",
+      "type": "string"
+    },
+    "RuntimeCoverage": {
+      "enum": [
+        "covered",
+        "partially_covered",
+        "not_covered",
+        "not_applicable",
+        "unknown"
+      ],
+      "title": "RuntimeCoverage",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "proof_id": {
+      "minLength": 1,
+      "title": "Proof Id",
+      "type": "string"
+    },
+    "eval_id": {
+      "minLength": 1,
+      "title": "Eval Id",
+      "type": "string"
+    },
+    "case_id": {
+      "minLength": 1,
+      "title": "Case Id",
+      "type": "string"
+    },
+    "decision_request_id": {
+      "minLength": 1,
+      "title": "Decision Request Id",
+      "type": "string"
+    },
+    "feature_id": {
+      "minLength": 1,
+      "title": "Feature Id",
+      "type": "string"
+    },
+    "feature_manifest_version": {
+      "minimum": 1,
+      "title": "Feature Manifest Version",
+      "type": "integer"
+    },
+    "decision_time": {
+      "format": "date-time",
+      "title": "Decision Time",
+      "type": "string"
+    },
+    "evidence_cutoff": {
+      "format": "date-time",
+      "title": "Evidence Cutoff",
+      "type": "string"
+    },
+    "observation_snapshot_id": {
+      "minLength": 1,
+      "title": "Observation Snapshot Id",
+      "type": "string"
+    },
+    "segmentation_id": {
+      "minLength": 1,
+      "title": "Segmentation Id",
+      "type": "string"
+    },
+    "scope_proof_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Scope Proof Ids",
+      "type": "array"
+    },
+    "aggregation_mode": {
+      "minLength": 1,
+      "title": "Aggregation Mode",
+      "type": "string"
+    },
+    "scope_outcome_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Scope Outcome Ids",
+      "type": "array"
+    },
+    "feature_state": {
+      "$ref": "#/$defs/FeatureState"
+    },
+    "review_required": {
+      "title": "Review Required",
+      "type": "boolean"
+    },
+    "runtime_coverage": {
+      "$ref": "#/$defs/RuntimeCoverage"
+    },
+    "excluded_future_refs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Excluded Future Refs",
+      "type": "array"
+    },
+    "principle_coverage_refs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Principle Coverage Refs",
+      "type": "array"
+    },
+    "engine_version": {
+      "minLength": 1,
+      "title": "Engine Version",
+      "type": "string"
+    },
+    "proof_fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Proof Fingerprint",
+      "type": "string"
+    }
+  },
+  "required": [
+    "proof_id",
+    "eval_id",
+    "case_id",
+    "decision_request_id",
+    "feature_id",
+    "feature_manifest_version",
+    "decision_time",
+    "evidence_cutoff",
+    "observation_snapshot_id",
+    "segmentation_id",
+    "scope_proof_ids",
+    "aggregation_mode",
+    "scope_outcome_ids",
+    "feature_state",
+    "review_required",
+    "runtime_coverage",
+    "excluded_future_refs",
+    "principle_coverage_refs",
+    "engine_version",
+    "proof_fingerprint"
+  ],
+  "title": "FeatureCaseProof",
+  "type": "object"
+}

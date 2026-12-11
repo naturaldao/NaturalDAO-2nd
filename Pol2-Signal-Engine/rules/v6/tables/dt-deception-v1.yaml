@@ -1,0 +1,470 @@
+schema_version: pol2-decision-table-v1
+decision_table_id: DT-DECEPTION-V1
+decision_table_version: 1
+feature_id: ATOM-DECEPTION
+feature_manifest_version: 1
+input_contract_id: RF-DECEPTION-V1
+evaluation_scope_kind: claim
+evaluation_scope_id_selector: claim_id
+aggregate_to: case
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: any_violation
+empty_set_policy: not_applicable
+input_dimension_refs:
+- ref(feature_helper_facts, field=$.deception.fact_mode)
+- ref(feature_helper_facts, field=$.deception.endorsement)
+- ref(feature_helper_facts, field=$.deception.asserting_stance)
+- ref(feature_helper_facts, field=$.deception.contradicted)
+- ref(feature_helper_facts, field=$.deception.supported)
+- ref(feature_helper_facts, field=$.deception.unverified)
+- ref(feature_helper_facts, field=$.deception.identity_conflict)
+- ref(feature_helper_facts, field=$.deception.material_omission)
+- ref(feature_helper_facts, field=$.deception.chain_bad)
+- ref(feature_helper_facts, field=$.deception.independent_source)
+- ref(feature_helper_facts, field=$.deception.purpose_explicit)
+- ref(feature_helper_facts, field=$.deception.verification_offered)
+- ref(feature_helper_facts, field=$.deception.nonreal_expression)
+- ref(feature_helper_facts, field=$.deception.opinion_mode)
+- ref(feature_helper_facts, field=$.deception.quote_mode)
+- ref(feature_helper_facts, field=$.deception.unsupported_mode)
+rows:
+- row_id: DECEPT-NA-001
+  row_type: NA
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.nonreal_expression
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: deception.endorsement
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DECEPTION-V1
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  rule_group_ids:
+  - RULEGROUP-DECEPTION-NOT_APPLICABLE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-NA-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 1
+- row_id: DECEPT-NA-002
+  row_type: NA
+  when:
+    op: exists
+    args: []
+    fact: deception.opinion_mode
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DECEPTION-V1
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  rule_group_ids:
+  - RULEGROUP-DECEPTION-NOT_APPLICABLE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-NA-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 2
+- row_id: DECEPT-NA-003
+  row_type: NA
+  when:
+    op: exists
+    args: []
+    fact: deception.quote_mode
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DECEPTION-V1
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  rule_group_ids:
+  - RULEGROUP-DECEPTION-NOT_APPLICABLE-003
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-NA-003
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 3
+- row_id: DECEPT-P-001
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.fact_mode
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.endorsement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.asserting_stance
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.contradicted
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DECEPTION-V1
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  rule_group_ids:
+  - RULEGROUP-DECEPTION-POSITIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-P-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 4
+- row_id: DECEPT-P-002
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.endorsement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.identity_conflict
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DECEPTION-V1
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  rule_group_ids:
+  - RULEGROUP-DECEPTION-POSITIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-P-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 5
+- row_id: DECEPT-P-003
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.endorsement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.material_omission
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DECEPTION-V1
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  rule_group_ids:
+  - RULEGROUP-DECEPTION-POSITIVE-003
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-P-003
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 6
+- row_id: DECEPT-P-004
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.contradicted
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.verification_offered
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.endorsement
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DECEPTION-V1
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  rule_group_ids:
+  - RULEGROUP-DECEPTION-POSITIVE-004
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-P-004
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 7
+- row_id: DECEPT-N-001
+  row_type: N
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.fact_mode
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.endorsement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.supported
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.independent_source
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.purpose_explicit
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DECEPTION-V1
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  rule_group_ids:
+  - RULEGROUP-DECEPTION-NEGATIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-N-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 8
+- row_id: DECEPT-U-001
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.endorsement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.fact_mode
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.asserting_stance
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.unverified
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DECEPTION-V1
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  rule_group_ids:
+  - RULEGROUP-DECEPTION-UNKNOWN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-U-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 9
+- row_id: DECEPT-U-002
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.endorsement
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.fact_mode
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.asserting_stance
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.chain_bad
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: deception.contradicted
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DECEPTION-V1
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  rule_group_ids:
+  - RULEGROUP-DECEPTION-UNKNOWN-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-U-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 10
+- row_id: DECEPT-C-001
+  row_type: C
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: deception.supported
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: deception.identity_conflict
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: DECEPTION-TRUTH-SUPPORT-VS-IDENTITY-CONFLICT
+  required_fact_set_refs:
+  - RF-DECEPTION-V1
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  rule_group_ids:
+  - RULEGROUP-DECEPTION-CONFLICT-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-C-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 11
+- row_id: DECEPT-D-001
+  row_type: D
+  when:
+    op: exists
+    args: []
+    fact: deception.unsupported_mode
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_covered
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DECEPTION-V1
+  theory_refs:
+  - TH-ATOM-DECEPTION-001
+  rule_group_ids:
+  - RULEGROUP-DECEPTION-OUT_OF_DOMAIN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/deception.yaml#FIX-DECEPT-D-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 12
+default_in_domain: unknown
+default_out_of_domain: not_covered
+outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+table_coverage_status: verified
+fact_schema_version: pol2-v6-fact-dictionary-v1
+expression_language_version: pol2-expression-v1
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null

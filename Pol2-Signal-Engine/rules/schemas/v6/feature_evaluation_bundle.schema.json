@@ -1,0 +1,1917 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-v6-feature-evaluation-bundle-v1",
+  "$defs": {
+    "CoverageConflictKind": {
+      "enum": [
+        "same_scope",
+        "source",
+        "schema",
+        "reference",
+        "execution",
+        "view"
+      ],
+      "title": "CoverageConflictKind",
+      "type": "string"
+    },
+    "CoverageConflictRef": {
+      "additionalProperties": false,
+      "properties": {
+        "conflict_code": {
+          "minLength": 1,
+          "title": "Conflict Code",
+          "type": "string"
+        },
+        "conflict_kind": {
+          "$ref": "#/$defs/CoverageConflictKind",
+          "default": "same_scope"
+        },
+        "subject_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Subject Refs",
+          "type": "array"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "conflict_code",
+        "subject_refs"
+      ],
+      "title": "CoverageConflictRef",
+      "type": "object"
+    },
+    "CoverageInput": {
+      "additionalProperties": false,
+      "properties": {
+        "feature_input_contract_id": {
+          "minLength": 1,
+          "title": "Feature Input Contract Id",
+          "type": "string"
+        },
+        "contract_version": {
+          "minLength": 1,
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "eval_id": {
+          "minLength": 1,
+          "title": "Eval Id",
+          "type": "string"
+        },
+        "case_id": {
+          "minLength": 1,
+          "title": "Case Id",
+          "type": "string"
+        },
+        "feature_id": {
+          "minLength": 1,
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "decision_time": {
+          "format": "date-time",
+          "title": "Decision Time",
+          "type": "string"
+        },
+        "evidence_cutoff": {
+          "format": "date-time",
+          "title": "Evidence Cutoff",
+          "type": "string"
+        },
+        "observation_snapshot_id": {
+          "minLength": 1,
+          "title": "Observation Snapshot Id",
+          "type": "string"
+        },
+        "segmentation_id": {
+          "minLength": 1,
+          "title": "Segmentation Id",
+          "type": "string"
+        },
+        "fact_graph_fingerprint": {
+          "minLength": 1,
+          "title": "Fact Graph Fingerprint",
+          "type": "string"
+        },
+        "projection_registry_digest": {
+          "minLength": 1,
+          "title": "Projection Registry Digest",
+          "type": "string"
+        },
+        "evaluation_scope_kind": {
+          "minLength": 1,
+          "title": "Evaluation Scope Kind",
+          "type": "string"
+        },
+        "evaluation_scope_id": {
+          "minLength": 1,
+          "title": "Evaluation Scope Id",
+          "type": "string"
+        },
+        "scope_evidence_manifest_id": {
+          "minLength": 1,
+          "title": "Scope Evidence Manifest Id",
+          "type": "string"
+        },
+        "required_fact_set_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Fact Set Refs",
+          "type": "array"
+        },
+        "source_states": {
+          "items": {
+            "$ref": "#/$defs/SourceFactStateRecord"
+          },
+          "title": "Source States",
+          "type": "array"
+        },
+        "view_fact_states": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "View Fact States",
+          "type": "array"
+        },
+        "conflicts": {
+          "items": {
+            "$ref": "#/$defs/CoverageConflictRef"
+          },
+          "title": "Conflicts",
+          "type": "array"
+        },
+        "table_row_status": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Table Row Status",
+          "type": "array"
+        },
+        "support_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Support Refs",
+          "type": "array"
+        },
+        "coverage_witness_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Coverage Witness Refs",
+          "type": "array"
+        },
+        "coverage_input_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coverage Input Id"
+        },
+        "coverage_input_fingerprint": {
+          "default": "",
+          "title": "Coverage Input Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "feature_input_contract_id",
+        "contract_version",
+        "eval_id",
+        "case_id",
+        "feature_id",
+        "decision_time",
+        "evidence_cutoff",
+        "observation_snapshot_id",
+        "segmentation_id",
+        "fact_graph_fingerprint",
+        "projection_registry_digest",
+        "evaluation_scope_kind",
+        "evaluation_scope_id",
+        "scope_evidence_manifest_id"
+      ],
+      "title": "CoverageInput",
+      "type": "object"
+    },
+    "CoverageResult": {
+      "additionalProperties": false,
+      "properties": {
+        "eval_id": {
+          "minLength": 1,
+          "title": "Eval Id",
+          "type": "string"
+        },
+        "feature_id": {
+          "minLength": 1,
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "runtime_coverage": {
+          "$ref": "#/$defs/RuntimeCoverage"
+        },
+        "missing_required": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Required",
+          "type": "array"
+        },
+        "failed_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Failed Refs",
+          "type": "array"
+        },
+        "conflict_refs": {
+          "items": {
+            "$ref": "#/$defs/CoverageConflictRef"
+          },
+          "title": "Conflict Refs",
+          "type": "array"
+        },
+        "review_item_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Review Item Ids",
+          "type": "array"
+        },
+        "coverage_input_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coverage Input Id"
+        },
+        "coverage_input_fingerprint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coverage Input Fingerprint"
+        },
+        "fact_graph_fingerprint": {
+          "minLength": 1,
+          "title": "Fact Graph Fingerprint",
+          "type": "string"
+        },
+        "projection_registry_digest": {
+          "minLength": 1,
+          "title": "Projection Registry Digest",
+          "type": "string"
+        },
+        "derivation_version": {
+          "minLength": 1,
+          "title": "Derivation Version",
+          "type": "string"
+        },
+        "derivation_basis": {
+          "minLength": 1,
+          "title": "Derivation Basis",
+          "type": "string"
+        },
+        "coverage_result_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coverage Result Id"
+        },
+        "coverage_result_fingerprint": {
+          "default": "",
+          "title": "Coverage Result Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "eval_id",
+        "feature_id",
+        "runtime_coverage",
+        "fact_graph_fingerprint",
+        "projection_registry_digest",
+        "derivation_version",
+        "derivation_basis"
+      ],
+      "title": "CoverageResult",
+      "type": "object"
+    },
+    "DomainViewId": {
+      "enum": [
+        "relationships",
+        "harm_rights",
+        "influences",
+        "governance",
+        "ai_roles",
+        "productions",
+        "ecologies",
+        "repairs",
+        "positive_connections"
+      ],
+      "title": "DomainViewId",
+      "type": "string"
+    },
+    "EvaluationScopeKind": {
+      "enum": [
+        "claim",
+        "event",
+        "relationship",
+        "decision",
+        "entity",
+        "production",
+        "ecology",
+        "case",
+        "document",
+        "document_set"
+      ],
+      "title": "EvaluationScopeKind",
+      "type": "string"
+    },
+    "FactNamespace": {
+      "enum": [
+        "shared",
+        "segmentation",
+        "derived",
+        "domain_view",
+        "feature_support",
+        "feature_outcome",
+        "proof",
+        "evidence"
+      ],
+      "title": "FactNamespace",
+      "type": "string"
+    },
+    "FactRef": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_namespace": {
+          "$ref": "#/$defs/FactNamespace"
+        },
+        "fact_id": {
+          "minLength": 1,
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "object_ref": {
+          "minLength": 1,
+          "title": "Object Ref",
+          "type": "string"
+        },
+        "schema_version": {
+          "minLength": 1,
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fact_namespace",
+        "fact_id",
+        "object_ref",
+        "schema_version"
+      ],
+      "title": "FactRef",
+      "type": "object"
+    },
+    "FeatureCaseOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "feature_case_outcome_id": {
+          "minLength": 1,
+          "title": "Feature Case Outcome Id",
+          "type": "string"
+        },
+        "eval_id": {
+          "minLength": 1,
+          "title": "Eval Id",
+          "type": "string"
+        },
+        "case_id": {
+          "minLength": 1,
+          "title": "Case Id",
+          "type": "string"
+        },
+        "feature_id": {
+          "minLength": 1,
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "feature_state": {
+          "$ref": "#/$defs/FeatureState"
+        },
+        "review_required": {
+          "title": "Review Required",
+          "type": "boolean"
+        },
+        "aggregation_mode": {
+          "minLength": 1,
+          "title": "Aggregation Mode",
+          "type": "string"
+        },
+        "scope_outcome_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Scope Outcome Ids",
+          "type": "array"
+        },
+        "runtime_coverage": {
+          "$ref": "#/$defs/RuntimeCoverage"
+        },
+        "excluded_future_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Excluded Future Refs",
+          "type": "array"
+        },
+        "proof_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Proof Id"
+        },
+        "known_at": {
+          "format": "date-time",
+          "title": "Known At",
+          "type": "string"
+        },
+        "outcome_fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Outcome Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "feature_case_outcome_id",
+        "eval_id",
+        "case_id",
+        "feature_id",
+        "feature_state",
+        "review_required",
+        "aggregation_mode",
+        "scope_outcome_ids",
+        "runtime_coverage",
+        "excluded_future_refs",
+        "proof_id",
+        "known_at",
+        "outcome_fingerprint"
+      ],
+      "title": "FeatureCaseOutcome",
+      "type": "object"
+    },
+    "FeatureCaseProof": {
+      "additionalProperties": false,
+      "properties": {
+        "proof_id": {
+          "minLength": 1,
+          "title": "Proof Id",
+          "type": "string"
+        },
+        "eval_id": {
+          "minLength": 1,
+          "title": "Eval Id",
+          "type": "string"
+        },
+        "case_id": {
+          "minLength": 1,
+          "title": "Case Id",
+          "type": "string"
+        },
+        "decision_request_id": {
+          "minLength": 1,
+          "title": "Decision Request Id",
+          "type": "string"
+        },
+        "feature_id": {
+          "minLength": 1,
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "feature_manifest_version": {
+          "minimum": 1,
+          "title": "Feature Manifest Version",
+          "type": "integer"
+        },
+        "decision_time": {
+          "format": "date-time",
+          "title": "Decision Time",
+          "type": "string"
+        },
+        "evidence_cutoff": {
+          "format": "date-time",
+          "title": "Evidence Cutoff",
+          "type": "string"
+        },
+        "observation_snapshot_id": {
+          "minLength": 1,
+          "title": "Observation Snapshot Id",
+          "type": "string"
+        },
+        "segmentation_id": {
+          "minLength": 1,
+          "title": "Segmentation Id",
+          "type": "string"
+        },
+        "scope_proof_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Scope Proof Ids",
+          "type": "array"
+        },
+        "aggregation_mode": {
+          "minLength": 1,
+          "title": "Aggregation Mode",
+          "type": "string"
+        },
+        "scope_outcome_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Scope Outcome Ids",
+          "type": "array"
+        },
+        "feature_state": {
+          "$ref": "#/$defs/FeatureState"
+        },
+        "review_required": {
+          "title": "Review Required",
+          "type": "boolean"
+        },
+        "runtime_coverage": {
+          "$ref": "#/$defs/RuntimeCoverage"
+        },
+        "excluded_future_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Excluded Future Refs",
+          "type": "array"
+        },
+        "principle_coverage_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Principle Coverage Refs",
+          "type": "array"
+        },
+        "engine_version": {
+          "minLength": 1,
+          "title": "Engine Version",
+          "type": "string"
+        },
+        "proof_fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Proof Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proof_id",
+        "eval_id",
+        "case_id",
+        "decision_request_id",
+        "feature_id",
+        "feature_manifest_version",
+        "decision_time",
+        "evidence_cutoff",
+        "observation_snapshot_id",
+        "segmentation_id",
+        "scope_proof_ids",
+        "aggregation_mode",
+        "scope_outcome_ids",
+        "feature_state",
+        "review_required",
+        "runtime_coverage",
+        "excluded_future_refs",
+        "principle_coverage_refs",
+        "engine_version",
+        "proof_fingerprint"
+      ],
+      "title": "FeatureCaseProof",
+      "type": "object"
+    },
+    "FeatureProof": {
+      "additionalProperties": false,
+      "properties": {
+        "proof_id": {
+          "minLength": 1,
+          "title": "Proof Id",
+          "type": "string"
+        },
+        "eval_id": {
+          "minLength": 1,
+          "title": "Eval Id",
+          "type": "string"
+        },
+        "case_id": {
+          "minLength": 1,
+          "title": "Case Id",
+          "type": "string"
+        },
+        "decision_request_id": {
+          "minLength": 1,
+          "title": "Decision Request Id",
+          "type": "string"
+        },
+        "feature_id": {
+          "minLength": 1,
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "feature_manifest_version": {
+          "minimum": 1,
+          "title": "Feature Manifest Version",
+          "type": "integer"
+        },
+        "evaluation_scope_kind": {
+          "$ref": "#/$defs/EvaluationScopeKind"
+        },
+        "evaluation_scope_id": {
+          "minLength": 1,
+          "title": "Evaluation Scope Id",
+          "type": "string"
+        },
+        "decision_time": {
+          "format": "date-time",
+          "title": "Decision Time",
+          "type": "string"
+        },
+        "evidence_cutoff": {
+          "format": "date-time",
+          "title": "Evidence Cutoff",
+          "type": "string"
+        },
+        "observation_snapshot_id": {
+          "minLength": 1,
+          "title": "Observation Snapshot Id",
+          "type": "string"
+        },
+        "segmentation_id": {
+          "minLength": 1,
+          "title": "Segmentation Id",
+          "type": "string"
+        },
+        "segmentation_fingerprint": {
+          "minLength": 1,
+          "title": "Segmentation Fingerprint",
+          "type": "string"
+        },
+        "scope_evidence_manifest_id": {
+          "minLength": 1,
+          "title": "Scope Evidence Manifest Id",
+          "type": "string"
+        },
+        "scope_evidence_manifest_fingerprint": {
+          "minLength": 1,
+          "title": "Scope Evidence Manifest Fingerprint",
+          "type": "string"
+        },
+        "segment_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Segment Ids",
+          "type": "array"
+        },
+        "discourse_relation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Discourse Relation Ids",
+          "type": "array"
+        },
+        "fact_graph_fingerprint": {
+          "minLength": 1,
+          "title": "Fact Graph Fingerprint",
+          "type": "string"
+        },
+        "view_projection_fingerprints": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "View Projection Fingerprints",
+          "type": "object"
+        },
+        "decision_table_id": {
+          "minLength": 1,
+          "title": "Decision Table Id",
+          "type": "string"
+        },
+        "decision_table_version": {
+          "minimum": 1,
+          "title": "Decision Table Version",
+          "type": "integer"
+        },
+        "row_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Row Ids",
+          "type": "array"
+        },
+        "rule_group_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rule Group Ids",
+          "type": "array"
+        },
+        "rule_versions": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Rule Versions",
+          "type": "array"
+        },
+        "fact_refs": {
+          "items": {
+            "$ref": "#/$defs/FactRef"
+          },
+          "title": "Fact Refs",
+          "type": "array"
+        },
+        "view_fact_refs": {
+          "items": {
+            "$ref": "#/$defs/FactRef"
+          },
+          "title": "View Fact Refs",
+          "type": "array"
+        },
+        "shared_fact_refs": {
+          "items": {
+            "$ref": "#/$defs/FactRef"
+          },
+          "title": "Shared Fact Refs",
+          "type": "array"
+        },
+        "field_refs": {
+          "items": {
+            "$ref": "#/$defs/FeatureProofFieldRef"
+          },
+          "title": "Field Refs",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "required_fact_set_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Required Fact Set Hash",
+          "type": "string"
+        },
+        "support_state": {
+          "$ref": "#/$defs/SupportState"
+        },
+        "table_outcome": {
+          "$ref": "#/$defs/TableOutcome"
+        },
+        "feature_state": {
+          "$ref": "#/$defs/FeatureState"
+        },
+        "review_required": {
+          "title": "Review Required",
+          "type": "boolean"
+        },
+        "conflict_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Conflict Code"
+        },
+        "runtime_coverage": {
+          "$ref": "#/$defs/RuntimeCoverage"
+        },
+        "excluded_future_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Excluded Future Refs",
+          "type": "array"
+        },
+        "principle_coverage_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Principle Coverage Refs",
+          "type": "array"
+        },
+        "engine_version": {
+          "minLength": 1,
+          "title": "Engine Version",
+          "type": "string"
+        },
+        "proof_fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Proof Fingerprint",
+          "type": "string"
+        },
+        "coverage_result_id": {
+          "minLength": 1,
+          "title": "Coverage Result Id",
+          "type": "string"
+        },
+        "review_item_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Review Item Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "proof_id",
+        "eval_id",
+        "case_id",
+        "decision_request_id",
+        "feature_id",
+        "feature_manifest_version",
+        "evaluation_scope_kind",
+        "evaluation_scope_id",
+        "decision_time",
+        "evidence_cutoff",
+        "observation_snapshot_id",
+        "segmentation_id",
+        "segmentation_fingerprint",
+        "scope_evidence_manifest_id",
+        "scope_evidence_manifest_fingerprint",
+        "segment_ids",
+        "discourse_relation_ids",
+        "fact_graph_fingerprint",
+        "view_projection_fingerprints",
+        "decision_table_id",
+        "decision_table_version",
+        "row_ids",
+        "rule_group_ids",
+        "rule_versions",
+        "fact_refs",
+        "evidence_ids",
+        "required_fact_set_hash",
+        "support_state",
+        "table_outcome",
+        "feature_state",
+        "review_required",
+        "conflict_code",
+        "runtime_coverage",
+        "excluded_future_refs",
+        "principle_coverage_refs",
+        "engine_version",
+        "proof_fingerprint",
+        "coverage_result_id"
+      ],
+      "title": "FeatureProof",
+      "type": "object"
+    },
+    "FeatureProofFieldRef": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_ref": {
+          "$ref": "#/$defs/FactRef"
+        },
+        "fact_source": {
+          "enum": [
+            "shared",
+            "derived",
+            "view"
+          ],
+          "title": "Fact Source",
+          "type": "string"
+        },
+        "view_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DomainViewId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "field_paths": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Field Paths",
+          "type": "array"
+        },
+        "field_evidence_paths": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Field Evidence Paths",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "fact_ref",
+        "fact_source",
+        "field_paths"
+      ],
+      "title": "FeatureProofFieldRef",
+      "type": "object"
+    },
+    "FeatureScopeOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "scope_outcome_id": {
+          "minLength": 1,
+          "title": "Scope Outcome Id",
+          "type": "string"
+        },
+        "eval_id": {
+          "minLength": 1,
+          "title": "Eval Id",
+          "type": "string"
+        },
+        "feature_id": {
+          "minLength": 1,
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "evaluation_scope_kind": {
+          "$ref": "#/$defs/EvaluationScopeKind"
+        },
+        "evaluation_scope_id": {
+          "minLength": 1,
+          "title": "Evaluation Scope Id",
+          "type": "string"
+        },
+        "decision_table_id": {
+          "minLength": 1,
+          "title": "Decision Table Id",
+          "type": "string"
+        },
+        "decision_table_version": {
+          "minimum": 1,
+          "title": "Decision Table Version",
+          "type": "integer"
+        },
+        "table_outcome": {
+          "$ref": "#/$defs/TableOutcome"
+        },
+        "feature_state": {
+          "$ref": "#/$defs/FeatureState"
+        },
+        "review_required": {
+          "title": "Review Required",
+          "type": "boolean"
+        },
+        "conflict_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Conflict Code"
+        },
+        "support_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Support Ids",
+          "type": "array"
+        },
+        "row_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Row Ids",
+          "type": "array"
+        },
+        "runtime_coverage": {
+          "$ref": "#/$defs/RuntimeCoverage"
+        },
+        "excluded_future_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Excluded Future Refs",
+          "type": "array"
+        },
+        "scope_manifest_id": {
+          "minLength": 1,
+          "title": "Scope Manifest Id",
+          "type": "string"
+        },
+        "proof_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Proof Id"
+        },
+        "known_at": {
+          "format": "date-time",
+          "title": "Known At",
+          "type": "string"
+        },
+        "outcome_fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Outcome Fingerprint",
+          "type": "string"
+        },
+        "coverage_input_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coverage Input Id"
+        },
+        "coverage_result_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coverage Result Id"
+        },
+        "review_item_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Review Item Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "scope_outcome_id",
+        "eval_id",
+        "feature_id",
+        "evaluation_scope_kind",
+        "evaluation_scope_id",
+        "decision_table_id",
+        "decision_table_version",
+        "table_outcome",
+        "feature_state",
+        "review_required",
+        "conflict_code",
+        "support_ids",
+        "row_ids",
+        "runtime_coverage",
+        "excluded_future_refs",
+        "scope_manifest_id",
+        "proof_id",
+        "known_at",
+        "outcome_fingerprint"
+      ],
+      "title": "FeatureScopeOutcome",
+      "type": "object"
+    },
+    "FeatureState": {
+      "enum": [
+        "present",
+        "not_present",
+        "unknown",
+        "not_applicable"
+      ],
+      "title": "FeatureState",
+      "type": "string"
+    },
+    "FeatureSupport": {
+      "additionalProperties": false,
+      "properties": {
+        "support_id": {
+          "minLength": 1,
+          "title": "Support Id",
+          "type": "string"
+        },
+        "eval_id": {
+          "minLength": 1,
+          "title": "Eval Id",
+          "type": "string"
+        },
+        "feature_id": {
+          "minLength": 1,
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "evaluation_scope_kind": {
+          "$ref": "#/$defs/EvaluationScopeKind"
+        },
+        "evaluation_scope_id": {
+          "minLength": 1,
+          "title": "Evaluation Scope Id",
+          "type": "string"
+        },
+        "decision_table_id": {
+          "minLength": 1,
+          "title": "Decision Table Id",
+          "type": "string"
+        },
+        "decision_table_version": {
+          "minimum": 1,
+          "title": "Decision Table Version",
+          "type": "integer"
+        },
+        "support_state": {
+          "$ref": "#/$defs/SupportState"
+        },
+        "table_outcome": {
+          "$ref": "#/$defs/TableOutcome"
+        },
+        "row_id": {
+          "minLength": 1,
+          "title": "Row Id",
+          "type": "string"
+        },
+        "rule_group_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Rule Group Ids",
+          "type": "array"
+        },
+        "rule_version": {
+          "minimum": 1,
+          "title": "Rule Version",
+          "type": "integer"
+        },
+        "fact_refs": {
+          "items": {
+            "$ref": "#/$defs/FactRef"
+          },
+          "title": "Fact Refs",
+          "type": "array"
+        },
+        "helper_fact_refs": {
+          "items": {
+            "$ref": "#/$defs/FactRef"
+          },
+          "title": "Helper Fact Refs",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "referenced_fact_paths": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Referenced Fact Paths",
+          "type": "array"
+        },
+        "missing_fact_paths": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Fact Paths",
+          "type": "array"
+        },
+        "known_at": {
+          "format": "date-time",
+          "title": "Known At",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "support_id",
+        "eval_id",
+        "feature_id",
+        "evaluation_scope_kind",
+        "evaluation_scope_id",
+        "decision_table_id",
+        "decision_table_version",
+        "support_state",
+        "table_outcome",
+        "row_id",
+        "rule_group_ids",
+        "rule_version",
+        "fact_refs",
+        "helper_fact_refs",
+        "evidence_ids",
+        "referenced_fact_paths",
+        "missing_fact_paths",
+        "known_at",
+        "confidence",
+        "fingerprint"
+      ],
+      "title": "FeatureSupport",
+      "type": "object"
+    },
+    "ManifestStatus": {
+      "enum": [
+        "complete",
+        "partial",
+        "unknown",
+        "failed",
+        "not_applicable",
+        "not_covered"
+      ],
+      "title": "ManifestStatus",
+      "type": "string"
+    },
+    "ReviewGateState": {
+      "enum": [
+        "clear",
+        "open",
+        "blocked",
+        "recompute_required"
+      ],
+      "title": "ReviewGateState",
+      "type": "string"
+    },
+    "ReviewGateSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "$ref": "#/$defs/ReviewGateState",
+          "default": "clear"
+        },
+        "review_required": {
+          "default": false,
+          "title": "Review Required",
+          "type": "boolean"
+        },
+        "blocking": {
+          "default": false,
+          "title": "Blocking",
+          "type": "boolean"
+        },
+        "open_review_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Open Review Ids",
+          "type": "array"
+        },
+        "blocking_review_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blocking Review Ids",
+          "type": "array"
+        },
+        "recompute_required_review_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Recompute Required Review Ids",
+          "type": "array"
+        },
+        "resolved_review_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Resolved Review Ids",
+          "type": "array"
+        },
+        "missing_required_review_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Required Review Ids",
+          "type": "array"
+        },
+        "dangling_superseded_review_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dangling Superseded Review Ids",
+          "type": "array"
+        }
+      },
+      "title": "ReviewGateSummary",
+      "type": "object"
+    },
+    "ReviewItem": {
+      "additionalProperties": false,
+      "properties": {
+        "review_id": {
+          "minLength": 1,
+          "title": "Review Id",
+          "type": "string"
+        },
+        "review_reason": {
+          "minLength": 1,
+          "title": "Review Reason",
+          "type": "string"
+        },
+        "subject_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Subject Refs",
+          "type": "array"
+        },
+        "stage": {
+          "$ref": "#/$defs/ReviewStage"
+        },
+        "severity": {
+          "$ref": "#/$defs/ReviewSeverity"
+        },
+        "blocking_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Blocking Refs",
+          "type": "array"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "candidate_values": {
+          "items": {},
+          "title": "Candidate Values",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/ReviewStatus",
+          "default": "open"
+        },
+        "recompute_required": {
+          "title": "Recompute Required",
+          "type": "boolean"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "resolved_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolved At"
+        },
+        "transition_history": {
+          "items": {
+            "$ref": "#/$defs/ReviewTransition"
+          },
+          "title": "Transition History",
+          "type": "array"
+        }
+      },
+      "required": [
+        "review_id",
+        "review_reason",
+        "subject_refs",
+        "stage",
+        "severity",
+        "recompute_required",
+        "created_at"
+      ],
+      "title": "ReviewItem",
+      "type": "object"
+    },
+    "ReviewSeverity": {
+      "enum": [
+        "info",
+        "warning",
+        "error",
+        "blocking"
+      ],
+      "title": "ReviewSeverity",
+      "type": "string"
+    },
+    "ReviewStage": {
+      "enum": [
+        "segmentation",
+        "pass1",
+        "normalization",
+        "pass2",
+        "projection",
+        "feature_evaluation"
+      ],
+      "title": "ReviewStage",
+      "type": "string"
+    },
+    "ReviewStatus": {
+      "enum": [
+        "open",
+        "blocked",
+        "resolved",
+        "recomputed",
+        "rejected",
+        "superseded"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    },
+    "ReviewTransition": {
+      "additionalProperties": false,
+      "properties": {
+        "from_status": {
+          "$ref": "#/$defs/ReviewStatus"
+        },
+        "to_status": {
+          "$ref": "#/$defs/ReviewStatus"
+        },
+        "transitioned_at": {
+          "format": "date-time",
+          "title": "Transitioned At",
+          "type": "string"
+        },
+        "actor": {
+          "minLength": 1,
+          "title": "Actor",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "recompute_result_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Recompute Result Refs",
+          "type": "array"
+        },
+        "successor_review_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Successor Review Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "from_status",
+        "to_status",
+        "transitioned_at",
+        "actor",
+        "reason"
+      ],
+      "title": "ReviewTransition",
+      "type": "object"
+    },
+    "RuntimeCoverage": {
+      "enum": [
+        "covered",
+        "partially_covered",
+        "not_covered",
+        "not_applicable",
+        "unknown"
+      ],
+      "title": "RuntimeCoverage",
+      "type": "string"
+    },
+    "ScopeEvidenceManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "manifest_id": {
+          "minLength": 1,
+          "title": "Manifest Id",
+          "type": "string"
+        },
+        "eval_id": {
+          "minLength": 1,
+          "title": "Eval Id",
+          "type": "string"
+        },
+        "feature_id": {
+          "minLength": 1,
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "evaluation_scope_kind": {
+          "$ref": "#/$defs/EvaluationScopeKind"
+        },
+        "evaluation_scope_id": {
+          "minLength": 1,
+          "title": "Evaluation Scope Id",
+          "type": "string"
+        },
+        "observation_snapshot_id": {
+          "minLength": 1,
+          "title": "Observation Snapshot Id",
+          "type": "string"
+        },
+        "segmentation_id": {
+          "minLength": 1,
+          "title": "Segmentation Id",
+          "type": "string"
+        },
+        "segment_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Segment Ids",
+          "type": "array"
+        },
+        "discourse_relation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Discourse Relation Ids",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "fact_graph_fingerprint": {
+          "minLength": 1,
+          "title": "Fact Graph Fingerprint",
+          "type": "string"
+        },
+        "manifest_fingerprint": {
+          "default": "",
+          "title": "Manifest Fingerprint",
+          "type": "string"
+        },
+        "primary_segment_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Primary Segment Ids",
+          "type": "array"
+        },
+        "support_segment_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Support Segment Ids",
+          "type": "array"
+        },
+        "context_only_segment_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Context Only Segment Ids",
+          "type": "array"
+        },
+        "fact_refs": {
+          "items": {
+            "$ref": "#/$defs/FactRef"
+          },
+          "title": "Fact Refs",
+          "type": "array"
+        },
+        "decision_time": {
+          "format": "date-time",
+          "title": "Decision Time",
+          "type": "string"
+        },
+        "evidence_cutoff": {
+          "format": "date-time",
+          "title": "Evidence Cutoff",
+          "type": "string"
+        },
+        "manifest_status": {
+          "$ref": "#/$defs/ManifestStatus",
+          "default": "complete"
+        },
+        "excluded_future_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Excluded Future Refs",
+          "type": "array"
+        },
+        "first_visible_at": {
+          "format": "date-time",
+          "title": "First Visible At",
+          "type": "string"
+        },
+        "closed_at": {
+          "format": "date-time",
+          "title": "Closed At",
+          "type": "string"
+        },
+        "known_at": {
+          "format": "date-time",
+          "title": "Known At",
+          "type": "string"
+        },
+        "version": {
+          "default": "pol2-v6-scope-evidence-manifest-v1",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "manifest_id",
+        "eval_id",
+        "feature_id",
+        "evaluation_scope_kind",
+        "evaluation_scope_id",
+        "observation_snapshot_id",
+        "segmentation_id",
+        "segment_ids",
+        "discourse_relation_ids",
+        "evidence_ids",
+        "fact_graph_fingerprint",
+        "decision_time",
+        "evidence_cutoff",
+        "first_visible_at",
+        "closed_at",
+        "known_at"
+      ],
+      "title": "ScopeEvidenceManifest",
+      "type": "object"
+    },
+    "SourceFactState": {
+      "enum": [
+        "present",
+        "missing",
+        "unknown",
+        "conflict"
+      ],
+      "title": "SourceFactState",
+      "type": "string"
+    },
+    "SourceFactStateRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_id": {
+          "minLength": 1,
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "selector": {
+          "minLength": 1,
+          "title": "Selector",
+          "type": "string"
+        },
+        "object_ref": {
+          "minLength": 1,
+          "title": "Object Ref",
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/SourceFactState"
+        },
+        "fact_fingerprint": {
+          "default": "",
+          "title": "Fact Fingerprint",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fact_id",
+        "selector",
+        "object_ref",
+        "source",
+        "state"
+      ],
+      "title": "SourceFactStateRecord",
+      "type": "object"
+    },
+    "SupportState": {
+      "enum": [
+        "present",
+        "not_present",
+        "unknown",
+        "not_applicable"
+      ],
+      "title": "SupportState",
+      "type": "string"
+    },
+    "TableOutcome": {
+      "enum": [
+        "present",
+        "not_present",
+        "unknown",
+        "not_applicable",
+        "not_covered"
+      ],
+      "title": "TableOutcome",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "bundle_id": {
+      "minLength": 1,
+      "title": "Bundle Id",
+      "type": "string"
+    },
+    "observation_snapshot_id": {
+      "minLength": 1,
+      "title": "Observation Snapshot Id",
+      "type": "string"
+    },
+    "segmentation_id": {
+      "minLength": 1,
+      "title": "Segmentation Id",
+      "type": "string"
+    },
+    "decision_request_id": {
+      "minLength": 1,
+      "title": "Decision Request Id",
+      "type": "string"
+    },
+    "decision_time": {
+      "format": "date-time",
+      "title": "Decision Time",
+      "type": "string"
+    },
+    "evidence_cutoff": {
+      "format": "date-time",
+      "title": "Evidence Cutoff",
+      "type": "string"
+    },
+    "scope_evidence_manifests": {
+      "items": {
+        "$ref": "#/$defs/ScopeEvidenceManifest"
+      },
+      "title": "Scope Evidence Manifests",
+      "type": "array"
+    },
+    "feature_supports": {
+      "items": {
+        "$ref": "#/$defs/FeatureSupport"
+      },
+      "title": "Feature Supports",
+      "type": "array"
+    },
+    "feature_scope_outcomes": {
+      "items": {
+        "$ref": "#/$defs/FeatureScopeOutcome"
+      },
+      "title": "Feature Scope Outcomes",
+      "type": "array"
+    },
+    "feature_case_outcomes": {
+      "items": {
+        "$ref": "#/$defs/FeatureCaseOutcome"
+      },
+      "title": "Feature Case Outcomes",
+      "type": "array"
+    },
+    "feature_proofs": {
+      "items": {
+        "$ref": "#/$defs/FeatureProof"
+      },
+      "title": "Feature Proofs",
+      "type": "array"
+    },
+    "feature_case_proofs": {
+      "items": {
+        "$ref": "#/$defs/FeatureCaseProof"
+      },
+      "title": "Feature Case Proofs",
+      "type": "array"
+    },
+    "versions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Versions",
+      "type": "object"
+    },
+    "bundle_fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Bundle Fingerprint",
+      "type": "string"
+    },
+    "coverage_inputs": {
+      "items": {
+        "$ref": "#/$defs/CoverageInput"
+      },
+      "title": "Coverage Inputs",
+      "type": "array"
+    },
+    "coverage_results": {
+      "items": {
+        "$ref": "#/$defs/CoverageResult"
+      },
+      "title": "Coverage Results",
+      "type": "array"
+    },
+    "review_items": {
+      "items": {
+        "$ref": "#/$defs/ReviewItem"
+      },
+      "title": "Review Items",
+      "type": "array"
+    },
+    "review_gate": {
+      "$ref": "#/$defs/ReviewGateSummary"
+    }
+  },
+  "required": [
+    "bundle_id",
+    "observation_snapshot_id",
+    "segmentation_id",
+    "decision_request_id",
+    "decision_time",
+    "evidence_cutoff",
+    "scope_evidence_manifests",
+    "feature_supports",
+    "feature_scope_outcomes",
+    "feature_case_outcomes",
+    "feature_proofs",
+    "feature_case_proofs",
+    "versions",
+    "bundle_fingerprint"
+  ],
+  "title": "FeatureEvaluationBundle",
+  "type": "object"
+}

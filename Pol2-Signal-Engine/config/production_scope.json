@@ -1,0 +1,116 @@
+{
+  "coverage_scope_path": "data/theory/extraction/scoped/v0_6_1/coverage_scope.json",
+  "coverage_scope_sha256": "7be42ef57935f9d1ab9f0195228153ddfe389ce1490f24d7d9a63855a3c04434",
+  "deployment_ready_scope": true,
+  "excluded_coverage_gap_count": 71,
+  "excluded_runtime_feature_ids": [
+    "FEAT-HONESTY",
+    "FEAT-RESPECT"
+  ],
+  "excluded_runtime_feature_reasons": {
+    "FEAT-HONESTY": "v5 fixed table cannot emit claim_mode, source_status, or claim_consistency",
+    "FEAT-RESPECT": "v5 fixed table cannot emit recognition or boundary_impact"
+  },
+  "excluded_runtime_rule_ids": [
+    "POL2-HONESTY-001",
+    "POL2-RESPECT-001",
+    "POL2-STATE-007"
+  ],
+  "excluded_runtime_rule_reasons": {
+    "POL2-HONESTY-001": "requires claim_mode/source_status/claim_consistency fields absent from the v5 fixed table",
+    "POL2-RESPECT-001": "requires recognition/boundary_impact fields absent from the v5 fixed table",
+    "POL2-STATE-007": "depends on the v5-unexpressible HONESTY and RESPECT features"
+  },
+  "excluded_source_ids_sha256": "b1f73327b4a64512468fb1742ffb3db1072cdeeaa6d6e599a77f5b996e35b07c",
+  "fixture_path": "fixtures/theory/rule_cases.jsonl",
+  "fixture_sha256": "da6eb8a152869474fda3e34416645ce656e8b54d20f224f613edcc7860bdcc1d",
+  "frozen_feature_ids": [
+    "FEAT-AUTONOMY-RESTRICTION",
+    "FEAT-CARE-EXPRESSION",
+    "FEAT-COERCIVE-CONTROL",
+    "FEAT-PRIVATE-EXCLUSION",
+    "FEAT-PUBLIC-MUTUALITY"
+  ],
+  "frozen_rule_ids": [
+    "POL2-ABSENT-001",
+    "POL2-ABSENT-002",
+    "POL2-ABSENT-003",
+    "POL2-CONFLICT-AUTONOMY-001",
+    "POL2-CONTROL-001",
+    "POL2-EXCLUSIVE-001",
+    "POL2-NEUTRAL-001",
+    "POL2-PUBLIC-MUTUALITY-001",
+    "POL2-RECIPROCITY-001",
+    "POL2-REL-COVERAGE-GAP-001",
+    "POL2-REL-NONE-WHITELIST",
+    "POL2-REL-UNKNOWN-EVIDENCE-001",
+    "POL2-RELUNKNOWN-001",
+    "POL2-RESPONSE-ABSENCE-001",
+    "POL2-STATE-001",
+    "POL2-STATE-002",
+    "POL2-STATE-003",
+    "POL2-STATE-004",
+    "POL2-STATE-005",
+    "POL2-STATE-006",
+    "POL2-UNKNOWN-COVERAGE-001",
+    "POL2-UNKNOWN-EVIDENCE-001",
+    "POL2-UNKNOWN-MIXED-001",
+    "SEM-AUTONOMY-001",
+    "SEM-AUTONOMY-PRESERVED-001",
+    "SEM-CARE-001",
+    "SEM-CONDITION-001",
+    "SEM-MONITOR-001",
+    "SEM-MUTUAL-001",
+    "SEM-NONCOERCIVE-001"
+  ],
+  "hard_boundary_pack_path": "config/hard_boundary_pack.yaml",
+  "hard_boundary_pack_sha256": "501523408915a8ade5ffa1b7aebf23a95e6414d9c8a1d28e3ba66dd5b1dbf75c",
+  "hard_boundary_pack_version": "1.1.0",
+  "hard_boundary_policy_scope": {
+    "declared_policy_boundary_count": 9,
+    "runtime_enabled_boundary_ids": [
+      "HB-COERCIVE-CONTROL",
+      "HB-EXPLOITATIVE-EXCHANGE",
+      "HB-PHYSICAL-HARM"
+    ],
+    "runtime_out_of_scope_boundary_ids": [
+      "HB-MEDICAL-EMERGENCY"
+    ],
+    "runtime_pack_boundary_count": 4,
+    "unimplemented_policy_boundary_count": 5
+  },
+  "included_source_count": 357,
+  "included_source_ids_sha256": "c67861a2f54cf9fc97f99a0f1aa50920b277fff96424596879e46f37d7cba47b",
+  "internal_scope_decision": {
+    "approved_by": "feng",
+    "basis": "local deployment-readiness preparation; external deployment approval remains pending",
+    "role": "system_owner"
+  },
+  "limitations": [
+    "71 source units remain explicit evidence gaps",
+    "FEAT-HONESTY and FEAT-RESPECT are outside the v5 runtime because the fixed table lacks their required fields",
+    "POL2-HONESTY-001, POL2-RESPECT-001 and POL2-STATE-007 are not in the active runtime registry",
+    "Five policy boundary categories from the nine-category policy backlog are not implemented in the current runtime pack",
+    "Medical emergency is explicitly out_of_scope and cannot be represented as a v5 fact",
+    "production release approval and external deployment approval remain pending",
+    "WORM storage and release signatures are deployment-time evidence"
+  ],
+  "parity_report_path": "reports/native_swi_parity.json",
+  "parity_report_sha256": "c082fd3b98255797051ffe94c36de21187087d4bf59d5ff40769ee85e4ad8ab0",
+  "previous_scope_decision_path": "data/theory/extraction/scoped/v0_6_1/scope_decision.json",
+  "previous_scope_decision_sha256": "a28741a8c392095e775e084ed2f1fa5849a424542579feff3045d6704ec6c757",
+  "production_release_approved": false,
+  "rule_registry_path": "rules/v0_7/rule_registry_v5_runtime.yaml",
+  "rule_registry_sha256": "c07c9e46bd82ebf96986178664e846f1d48ba92975228dbf878b5f3ea9e8653e",
+  "rule_registry_version": "v0.7",
+  "runtime_policy": {
+    "excluded_units_may_be_silently_resolved": false,
+    "excluded_units_may_supply_positive_feature_evidence": false,
+    "runtime_unknown_coverage_bucket": "not_covered",
+    "scope_outside_input_action": "not_covered"
+  },
+  "schema_version": "pol2-production-scope-v2",
+  "scope_id": "pol2-v0.7-scoped-v5-runtime-20261130",
+  "scope_kind": "v5_runtime_scope_with_explicit_coverage_and_feature_gaps",
+  "status": "deployment_candidate"
+}

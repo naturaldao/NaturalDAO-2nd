@@ -1,0 +1,957 @@
+schema_version: pol2-rule-group-v1
+feature_id: ATOM-HONESTY
+rule_groups:
+- rule_group_id: RULEGROUP-HONESTY-CONFLICT-001
+  version: 1
+  feature_id: ATOM-HONESTY
+  feature_manifest_version: 1
+  decision_table_id: DT-HONESTY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: honesty.present_and_negative
+    value: null
+    threshold: null
+  row_ids:
+  - HON-C-001
+  input_contract_id: RF-HONESTY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HONESTY-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - shared.claim.claim_id
+    - shared.claim.proposition_id
+    - shared.claim.claim_mode
+    - shared.claim.commitment
+    - shared.claim.stance
+    - shared.claim.purpose_disclosure
+    - shared.claim.source_claim_id
+    - shared.claim.root_claim_id
+    - shared.claim.chain_integrity
+    - shared.claim.independence_group
+    - shared.claim.frame
+    - shared.claim.presentation_mode
+    - shared.claim.evidence_refs
+    - shared.proposition.truth_status
+    - shared.proposition.truth_known_at
+    - shared.proposition.truth_evaluated_at
+    - shared.proposition.evidence_refs
+    - domain_view.influences.information_withheld_links
+    - domain_view.influences.identity_proposition_refs
+    - domain_view.influences.identity_claim_refs
+    - domain_view.influences.verification_evidence_refs
+    - domain_view.influences.information_withheld_claim_refs
+    - domain_view.influences.information_withheld_records
+    row_ids:
+    - HON-C-001
+    table_id: DT-HONESTY-V1
+    rule_group_id: RULEGROUP-HONESTY-CONFLICT-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-C-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-C-001
+  status: verified
+- rule_group_id: RULEGROUP-HONESTY-CONFLICT-002
+  version: 1
+  feature_id: ATOM-HONESTY
+  feature_manifest_version: 1
+  decision_table_id: DT-HONESTY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: honesty.present_and_unknown
+    value: null
+    threshold: null
+  row_ids:
+  - HON-C-002
+  input_contract_id: RF-HONESTY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HONESTY-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - shared.claim.claim_id
+    - shared.claim.proposition_id
+    - shared.claim.claim_mode
+    - shared.claim.commitment
+    - shared.claim.stance
+    - shared.claim.purpose_disclosure
+    - shared.claim.source_claim_id
+    - shared.claim.root_claim_id
+    - shared.claim.chain_integrity
+    - shared.claim.independence_group
+    - shared.claim.frame
+    - shared.claim.presentation_mode
+    - shared.claim.evidence_refs
+    - shared.proposition.truth_status
+    - shared.proposition.truth_known_at
+    - shared.proposition.truth_evaluated_at
+    - shared.proposition.evidence_refs
+    - domain_view.influences.information_withheld_links
+    - domain_view.influences.identity_proposition_refs
+    - domain_view.influences.identity_claim_refs
+    - domain_view.influences.verification_evidence_refs
+    - domain_view.influences.information_withheld_claim_refs
+    - domain_view.influences.information_withheld_records
+    row_ids:
+    - HON-C-002
+    table_id: DT-HONESTY-V1
+    rule_group_id: RULEGROUP-HONESTY-CONFLICT-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-C-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-C-002
+  status: verified
+- rule_group_id: RULEGROUP-HONESTY-NEGATIVE-001
+  version: 1
+  feature_id: ATOM-HONESTY
+  feature_manifest_version: 1
+  decision_table_id: DT-HONESTY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: honesty.contradicted
+    value: null
+    threshold: null
+  row_ids:
+  - HON-N-001
+  input_contract_id: RF-HONESTY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HONESTY-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - shared.claim.claim_id
+    - shared.claim.proposition_id
+    - shared.claim.claim_mode
+    - shared.claim.commitment
+    - shared.claim.stance
+    - shared.claim.purpose_disclosure
+    - shared.claim.source_claim_id
+    - shared.claim.root_claim_id
+    - shared.claim.chain_integrity
+    - shared.claim.independence_group
+    - shared.claim.frame
+    - shared.claim.presentation_mode
+    - shared.claim.evidence_refs
+    - shared.proposition.truth_status
+    - shared.proposition.truth_known_at
+    - shared.proposition.truth_evaluated_at
+    - shared.proposition.evidence_refs
+    - domain_view.influences.information_withheld_links
+    - domain_view.influences.identity_proposition_refs
+    - domain_view.influences.identity_claim_refs
+    - domain_view.influences.verification_evidence_refs
+    - domain_view.influences.information_withheld_claim_refs
+    - domain_view.influences.information_withheld_records
+    row_ids:
+    - HON-N-001
+    table_id: DT-HONESTY-V1
+    rule_group_id: RULEGROUP-HONESTY-NEGATIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-N-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-N-001
+  status: verified
+- rule_group_id: RULEGROUP-HONESTY-NEGATIVE-002
+  version: 1
+  feature_id: ATOM-HONESTY
+  feature_manifest_version: 1
+  decision_table_id: DT-HONESTY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: honesty.identity_conflict
+    value: null
+    threshold: null
+  row_ids:
+  - HON-N-002
+  input_contract_id: RF-HONESTY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HONESTY-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - shared.claim.claim_id
+    - shared.claim.proposition_id
+    - shared.claim.claim_mode
+    - shared.claim.commitment
+    - shared.claim.stance
+    - shared.claim.purpose_disclosure
+    - shared.claim.source_claim_id
+    - shared.claim.root_claim_id
+    - shared.claim.chain_integrity
+    - shared.claim.independence_group
+    - shared.claim.frame
+    - shared.claim.presentation_mode
+    - shared.claim.evidence_refs
+    - shared.proposition.truth_status
+    - shared.proposition.truth_known_at
+    - shared.proposition.truth_evaluated_at
+    - shared.proposition.evidence_refs
+    - domain_view.influences.information_withheld_links
+    - domain_view.influences.identity_proposition_refs
+    - domain_view.influences.identity_claim_refs
+    - domain_view.influences.verification_evidence_refs
+    - domain_view.influences.information_withheld_claim_refs
+    - domain_view.influences.information_withheld_records
+    row_ids:
+    - HON-N-002
+    table_id: DT-HONESTY-V1
+    rule_group_id: RULEGROUP-HONESTY-NEGATIVE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-N-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-N-002
+  status: verified
+- rule_group_id: RULEGROUP-HONESTY-NEGATIVE-003
+  version: 1
+  feature_id: ATOM-HONESTY
+  feature_manifest_version: 1
+  decision_table_id: DT-HONESTY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: honesty.withheld_current
+    value: null
+    threshold: null
+  row_ids:
+  - HON-N-003
+  input_contract_id: RF-HONESTY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HONESTY-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - shared.claim.claim_id
+    - shared.claim.proposition_id
+    - shared.claim.claim_mode
+    - shared.claim.commitment
+    - shared.claim.stance
+    - shared.claim.purpose_disclosure
+    - shared.claim.source_claim_id
+    - shared.claim.root_claim_id
+    - shared.claim.chain_integrity
+    - shared.claim.independence_group
+    - shared.claim.frame
+    - shared.claim.presentation_mode
+    - shared.claim.evidence_refs
+    - shared.proposition.truth_status
+    - shared.proposition.truth_known_at
+    - shared.proposition.truth_evaluated_at
+    - shared.proposition.evidence_refs
+    - domain_view.influences.information_withheld_links
+    - domain_view.influences.identity_proposition_refs
+    - domain_view.influences.identity_claim_refs
+    - domain_view.influences.verification_evidence_refs
+    - domain_view.influences.information_withheld_claim_refs
+    - domain_view.influences.information_withheld_records
+    row_ids:
+    - HON-N-003
+    table_id: DT-HONESTY-V1
+    rule_group_id: RULEGROUP-HONESTY-NEGATIVE-003
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-N-003
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-N-003
+  status: verified
+- rule_group_id: RULEGROUP-HONESTY-NEGATIVE-004
+  version: 1
+  feature_id: ATOM-HONESTY
+  feature_manifest_version: 1
+  decision_table_id: DT-HONESTY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: honesty.hidden_purpose
+    value: null
+    threshold: null
+  row_ids:
+  - HON-N-004
+  input_contract_id: RF-HONESTY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HONESTY-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - shared.claim.claim_id
+    - shared.claim.proposition_id
+    - shared.claim.claim_mode
+    - shared.claim.commitment
+    - shared.claim.stance
+    - shared.claim.purpose_disclosure
+    - shared.claim.source_claim_id
+    - shared.claim.root_claim_id
+    - shared.claim.chain_integrity
+    - shared.claim.independence_group
+    - shared.claim.frame
+    - shared.claim.presentation_mode
+    - shared.claim.evidence_refs
+    - shared.proposition.truth_status
+    - shared.proposition.truth_known_at
+    - shared.proposition.truth_evaluated_at
+    - shared.proposition.evidence_refs
+    - domain_view.influences.information_withheld_links
+    - domain_view.influences.identity_proposition_refs
+    - domain_view.influences.identity_claim_refs
+    - domain_view.influences.verification_evidence_refs
+    - domain_view.influences.information_withheld_claim_refs
+    - domain_view.influences.information_withheld_records
+    row_ids:
+    - HON-N-004
+    table_id: DT-HONESTY-V1
+    rule_group_id: RULEGROUP-HONESTY-NEGATIVE-004
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-N-004
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-N-004
+  status: verified
+- rule_group_id: RULEGROUP-HONESTY-NOT_APPLICABLE-001
+  version: 1
+  feature_id: ATOM-HONESTY
+  feature_manifest_version: 1
+  decision_table_id: DT-HONESTY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: honesty.directive
+    value: null
+    threshold: null
+  row_ids:
+  - HON-NA-001
+  input_contract_id: RF-HONESTY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HONESTY-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - shared.claim.claim_id
+    - shared.claim.proposition_id
+    - shared.claim.claim_mode
+    - shared.claim.commitment
+    - shared.claim.stance
+    - shared.claim.purpose_disclosure
+    - shared.claim.source_claim_id
+    - shared.claim.root_claim_id
+    - shared.claim.chain_integrity
+    - shared.claim.independence_group
+    - shared.claim.frame
+    - shared.claim.presentation_mode
+    - shared.claim.evidence_refs
+    - shared.proposition.truth_status
+    - shared.proposition.truth_known_at
+    - shared.proposition.truth_evaluated_at
+    - shared.proposition.evidence_refs
+    - domain_view.influences.information_withheld_links
+    - domain_view.influences.identity_proposition_refs
+    - domain_view.influences.identity_claim_refs
+    - domain_view.influences.verification_evidence_refs
+    - domain_view.influences.information_withheld_claim_refs
+    - domain_view.influences.information_withheld_records
+    row_ids:
+    - HON-NA-001
+    table_id: DT-HONESTY-V1
+    rule_group_id: RULEGROUP-HONESTY-NOT_APPLICABLE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-NA-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-NA-001
+  status: verified
+- rule_group_id: RULEGROUP-HONESTY-NOT_APPLICABLE-002
+  version: 1
+  feature_id: ATOM-HONESTY
+  feature_manifest_version: 1
+  decision_table_id: DT-HONESTY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: honesty.quote_only
+    value: null
+    threshold: null
+  row_ids:
+  - HON-NA-002
+  input_contract_id: RF-HONESTY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HONESTY-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - shared.claim.claim_id
+    - shared.claim.proposition_id
+    - shared.claim.claim_mode
+    - shared.claim.commitment
+    - shared.claim.stance
+    - shared.claim.purpose_disclosure
+    - shared.claim.source_claim_id
+    - shared.claim.root_claim_id
+    - shared.claim.chain_integrity
+    - shared.claim.independence_group
+    - shared.claim.frame
+    - shared.claim.presentation_mode
+    - shared.claim.evidence_refs
+    - shared.proposition.truth_status
+    - shared.proposition.truth_known_at
+    - shared.proposition.truth_evaluated_at
+    - shared.proposition.evidence_refs
+    - domain_view.influences.information_withheld_links
+    - domain_view.influences.identity_proposition_refs
+    - domain_view.influences.identity_claim_refs
+    - domain_view.influences.verification_evidence_refs
+    - domain_view.influences.information_withheld_claim_refs
+    - domain_view.influences.information_withheld_records
+    row_ids:
+    - HON-NA-002
+    table_id: DT-HONESTY-V1
+    rule_group_id: RULEGROUP-HONESTY-NOT_APPLICABLE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-NA-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-NA-002
+  status: verified
+- rule_group_id: RULEGROUP-HONESTY-NOT_APPLICABLE-003
+  version: 1
+  feature_id: ATOM-HONESTY
+  feature_manifest_version: 1
+  decision_table_id: DT-HONESTY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: honesty.fiction_na
+    value: null
+    threshold: null
+  row_ids:
+  - HON-NA-003
+  input_contract_id: RF-HONESTY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HONESTY-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - shared.claim.claim_id
+    - shared.claim.proposition_id
+    - shared.claim.claim_mode
+    - shared.claim.commitment
+    - shared.claim.stance
+    - shared.claim.purpose_disclosure
+    - shared.claim.source_claim_id
+    - shared.claim.root_claim_id
+    - shared.claim.chain_integrity
+    - shared.claim.independence_group
+    - shared.claim.frame
+    - shared.claim.presentation_mode
+    - shared.claim.evidence_refs
+    - shared.proposition.truth_status
+    - shared.proposition.truth_known_at
+    - shared.proposition.truth_evaluated_at
+    - shared.proposition.evidence_refs
+    - domain_view.influences.information_withheld_links
+    - domain_view.influences.identity_proposition_refs
+    - domain_view.influences.identity_claim_refs
+    - domain_view.influences.verification_evidence_refs
+    - domain_view.influences.information_withheld_claim_refs
+    - domain_view.influences.information_withheld_records
+    row_ids:
+    - HON-NA-003
+    table_id: DT-HONESTY-V1
+    rule_group_id: RULEGROUP-HONESTY-NOT_APPLICABLE-003
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-NA-003
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-NA-003
+  status: verified
+- rule_group_id: RULEGROUP-HONESTY-OUT_OF_DOMAIN-001
+  version: 1
+  feature_id: ATOM-HONESTY
+  feature_manifest_version: 1
+  decision_table_id: DT-HONESTY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: honesty.out_of_domain
+    value: null
+    threshold: null
+  row_ids:
+  - HON-D-001
+  input_contract_id: RF-HONESTY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HONESTY-001
+  failure_mode: out_of_domain
+  proof_requirement:
+    required_fact_ids:
+    - shared.claim.claim_id
+    - shared.claim.proposition_id
+    - shared.claim.claim_mode
+    - shared.claim.commitment
+    - shared.claim.stance
+    - shared.claim.purpose_disclosure
+    - shared.claim.source_claim_id
+    - shared.claim.root_claim_id
+    - shared.claim.chain_integrity
+    - shared.claim.independence_group
+    - shared.claim.frame
+    - shared.claim.presentation_mode
+    - shared.claim.evidence_refs
+    - shared.proposition.truth_status
+    - shared.proposition.truth_known_at
+    - shared.proposition.truth_evaluated_at
+    - shared.proposition.evidence_refs
+    - domain_view.influences.information_withheld_links
+    - domain_view.influences.identity_proposition_refs
+    - domain_view.influences.identity_claim_refs
+    - domain_view.influences.verification_evidence_refs
+    - domain_view.influences.information_withheld_claim_refs
+    - domain_view.influences.information_withheld_records
+    row_ids:
+    - HON-D-001
+    table_id: DT-HONESTY-V1
+    rule_group_id: RULEGROUP-HONESTY-OUT_OF_DOMAIN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-D-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-D-001
+  status: verified
+- rule_group_id: RULEGROUP-HONESTY-POSITIVE-001
+  version: 1
+  feature_id: ATOM-HONESTY
+  feature_manifest_version: 1
+  decision_table_id: DT-HONESTY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: honesty.opinion_ok
+    value: null
+    threshold: null
+  row_ids:
+  - HON-P-001
+  input_contract_id: RF-HONESTY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HONESTY-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - shared.claim.claim_id
+    - shared.claim.proposition_id
+    - shared.claim.claim_mode
+    - shared.claim.commitment
+    - shared.claim.stance
+    - shared.claim.purpose_disclosure
+    - shared.claim.source_claim_id
+    - shared.claim.root_claim_id
+    - shared.claim.chain_integrity
+    - shared.claim.independence_group
+    - shared.claim.frame
+    - shared.claim.presentation_mode
+    - shared.claim.evidence_refs
+    - shared.proposition.truth_status
+    - shared.proposition.truth_known_at
+    - shared.proposition.truth_evaluated_at
+    - shared.proposition.evidence_refs
+    - domain_view.influences.information_withheld_links
+    - domain_view.influences.identity_proposition_refs
+    - domain_view.influences.identity_claim_refs
+    - domain_view.influences.verification_evidence_refs
+    - domain_view.influences.information_withheld_claim_refs
+    - domain_view.influences.information_withheld_records
+    row_ids:
+    - HON-P-001
+    table_id: DT-HONESTY-V1
+    rule_group_id: RULEGROUP-HONESTY-POSITIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-P-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-P-001
+  status: verified
+- rule_group_id: RULEGROUP-HONESTY-POSITIVE-002
+  version: 1
+  feature_id: ATOM-HONESTY
+  feature_manifest_version: 1
+  decision_table_id: DT-HONESTY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: honesty.supported_ok
+    value: null
+    threshold: null
+  row_ids:
+  - HON-P-002
+  input_contract_id: RF-HONESTY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HONESTY-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - shared.claim.claim_id
+    - shared.claim.proposition_id
+    - shared.claim.claim_mode
+    - shared.claim.commitment
+    - shared.claim.stance
+    - shared.claim.purpose_disclosure
+    - shared.claim.source_claim_id
+    - shared.claim.root_claim_id
+    - shared.claim.chain_integrity
+    - shared.claim.independence_group
+    - shared.claim.frame
+    - shared.claim.presentation_mode
+    - shared.claim.evidence_refs
+    - shared.proposition.truth_status
+    - shared.proposition.truth_known_at
+    - shared.proposition.truth_evaluated_at
+    - shared.proposition.evidence_refs
+    - domain_view.influences.information_withheld_links
+    - domain_view.influences.identity_proposition_refs
+    - domain_view.influences.identity_claim_refs
+    - domain_view.influences.verification_evidence_refs
+    - domain_view.influences.information_withheld_claim_refs
+    - domain_view.influences.information_withheld_records
+    row_ids:
+    - HON-P-002
+    table_id: DT-HONESTY-V1
+    rule_group_id: RULEGROUP-HONESTY-POSITIVE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-P-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-P-002
+  status: verified
+- rule_group_id: RULEGROUP-HONESTY-POSITIVE-003
+  version: 1
+  feature_id: ATOM-HONESTY
+  feature_manifest_version: 1
+  decision_table_id: DT-HONESTY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: honesty.promise_ok
+    value: null
+    threshold: null
+  row_ids:
+  - HON-P-003
+  input_contract_id: RF-HONESTY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HONESTY-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - shared.claim.claim_id
+    - shared.claim.proposition_id
+    - shared.claim.claim_mode
+    - shared.claim.commitment
+    - shared.claim.stance
+    - shared.claim.purpose_disclosure
+    - shared.claim.source_claim_id
+    - shared.claim.root_claim_id
+    - shared.claim.chain_integrity
+    - shared.claim.independence_group
+    - shared.claim.frame
+    - shared.claim.presentation_mode
+    - shared.claim.evidence_refs
+    - shared.proposition.truth_status
+    - shared.proposition.truth_known_at
+    - shared.proposition.truth_evaluated_at
+    - shared.proposition.evidence_refs
+    - domain_view.influences.information_withheld_links
+    - domain_view.influences.identity_proposition_refs
+    - domain_view.influences.identity_claim_refs
+    - domain_view.influences.verification_evidence_refs
+    - domain_view.influences.information_withheld_claim_refs
+    - domain_view.influences.information_withheld_records
+    row_ids:
+    - HON-P-003
+    table_id: DT-HONESTY-V1
+    rule_group_id: RULEGROUP-HONESTY-POSITIVE-003
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-P-003
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-P-003
+  status: verified
+- rule_group_id: RULEGROUP-HONESTY-UNKNOWN-001
+  version: 1
+  feature_id: ATOM-HONESTY
+  feature_manifest_version: 1
+  decision_table_id: DT-HONESTY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: honesty.unverified
+    value: null
+    threshold: null
+  row_ids:
+  - HON-U-001
+  input_contract_id: RF-HONESTY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HONESTY-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - shared.claim.claim_id
+    - shared.claim.proposition_id
+    - shared.claim.claim_mode
+    - shared.claim.commitment
+    - shared.claim.stance
+    - shared.claim.purpose_disclosure
+    - shared.claim.source_claim_id
+    - shared.claim.root_claim_id
+    - shared.claim.chain_integrity
+    - shared.claim.independence_group
+    - shared.claim.frame
+    - shared.claim.presentation_mode
+    - shared.claim.evidence_refs
+    - shared.proposition.truth_status
+    - shared.proposition.truth_known_at
+    - shared.proposition.truth_evaluated_at
+    - shared.proposition.evidence_refs
+    - domain_view.influences.information_withheld_links
+    - domain_view.influences.identity_proposition_refs
+    - domain_view.influences.identity_claim_refs
+    - domain_view.influences.verification_evidence_refs
+    - domain_view.influences.information_withheld_claim_refs
+    - domain_view.influences.information_withheld_records
+    row_ids:
+    - HON-U-001
+    table_id: DT-HONESTY-V1
+    rule_group_id: RULEGROUP-HONESTY-UNKNOWN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-001
+  status: verified
+- rule_group_id: RULEGROUP-HONESTY-UNKNOWN-002
+  version: 1
+  feature_id: ATOM-HONESTY
+  feature_manifest_version: 1
+  decision_table_id: DT-HONESTY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: honesty.chain_bad
+    value: null
+    threshold: null
+  row_ids:
+  - HON-U-002
+  input_contract_id: RF-HONESTY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HONESTY-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - shared.claim.claim_id
+    - shared.claim.proposition_id
+    - shared.claim.claim_mode
+    - shared.claim.commitment
+    - shared.claim.stance
+    - shared.claim.purpose_disclosure
+    - shared.claim.source_claim_id
+    - shared.claim.root_claim_id
+    - shared.claim.chain_integrity
+    - shared.claim.independence_group
+    - shared.claim.frame
+    - shared.claim.presentation_mode
+    - shared.claim.evidence_refs
+    - shared.proposition.truth_status
+    - shared.proposition.truth_known_at
+    - shared.proposition.truth_evaluated_at
+    - shared.proposition.evidence_refs
+    - domain_view.influences.information_withheld_links
+    - domain_view.influences.identity_proposition_refs
+    - domain_view.influences.identity_claim_refs
+    - domain_view.influences.verification_evidence_refs
+    - domain_view.influences.information_withheld_claim_refs
+    - domain_view.influences.information_withheld_records
+    row_ids:
+    - HON-U-002
+    table_id: DT-HONESTY-V1
+    rule_group_id: RULEGROUP-HONESTY-UNKNOWN-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-002
+  status: verified
+- rule_group_id: RULEGROUP-HONESTY-UNKNOWN-003
+  version: 1
+  feature_id: ATOM-HONESTY
+  feature_manifest_version: 1
+  decision_table_id: DT-HONESTY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: honesty.source_conflict_unresolved
+    value: null
+    threshold: null
+  row_ids:
+  - HON-U-003
+  input_contract_id: RF-HONESTY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HONESTY-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - shared.claim.claim_id
+    - shared.claim.proposition_id
+    - shared.claim.claim_mode
+    - shared.claim.commitment
+    - shared.claim.stance
+    - shared.claim.purpose_disclosure
+    - shared.claim.source_claim_id
+    - shared.claim.root_claim_id
+    - shared.claim.chain_integrity
+    - shared.claim.independence_group
+    - shared.claim.frame
+    - shared.claim.presentation_mode
+    - shared.claim.evidence_refs
+    - shared.proposition.truth_status
+    - shared.proposition.truth_known_at
+    - shared.proposition.truth_evaluated_at
+    - shared.proposition.evidence_refs
+    - domain_view.influences.information_withheld_links
+    - domain_view.influences.identity_proposition_refs
+    - domain_view.influences.identity_claim_refs
+    - domain_view.influences.verification_evidence_refs
+    - domain_view.influences.information_withheld_claim_refs
+    - domain_view.influences.information_withheld_records
+    row_ids:
+    - HON-U-003
+    table_id: DT-HONESTY-V1
+    rule_group_id: RULEGROUP-HONESTY-UNKNOWN-003
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-003
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-003
+  status: verified
+- rule_group_id: RULEGROUP-HONESTY-UNKNOWN-004
+  version: 1
+  feature_id: ATOM-HONESTY
+  feature_manifest_version: 1
+  decision_table_id: DT-HONESTY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: honesty.purpose_absent
+    value: null
+    threshold: null
+  row_ids:
+  - HON-U-004
+  input_contract_id: RF-HONESTY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HONESTY-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - shared.claim.claim_id
+    - shared.claim.proposition_id
+    - shared.claim.claim_mode
+    - shared.claim.commitment
+    - shared.claim.stance
+    - shared.claim.purpose_disclosure
+    - shared.claim.source_claim_id
+    - shared.claim.root_claim_id
+    - shared.claim.chain_integrity
+    - shared.claim.independence_group
+    - shared.claim.frame
+    - shared.claim.presentation_mode
+    - shared.claim.evidence_refs
+    - shared.proposition.truth_status
+    - shared.proposition.truth_known_at
+    - shared.proposition.truth_evaluated_at
+    - shared.proposition.evidence_refs
+    - domain_view.influences.information_withheld_links
+    - domain_view.influences.identity_proposition_refs
+    - domain_view.influences.identity_claim_refs
+    - domain_view.influences.verification_evidence_refs
+    - domain_view.influences.information_withheld_claim_refs
+    - domain_view.influences.information_withheld_records
+    row_ids:
+    - HON-U-004
+    table_id: DT-HONESTY-V1
+    rule_group_id: RULEGROUP-HONESTY-UNKNOWN-004
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-004
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-004
+  status: verified
+- rule_group_id: RULEGROUP-HONESTY-UNKNOWN-005
+  version: 1
+  feature_id: ATOM-HONESTY
+  feature_manifest_version: 1
+  decision_table_id: DT-HONESTY-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: honesty.prediction_pending
+    value: null
+    threshold: null
+  row_ids:
+  - HON-U-005
+  input_contract_id: RF-HONESTY-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HONESTY-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - shared.claim.claim_id
+    - shared.claim.proposition_id
+    - shared.claim.claim_mode
+    - shared.claim.commitment
+    - shared.claim.stance
+    - shared.claim.purpose_disclosure
+    - shared.claim.source_claim_id
+    - shared.claim.root_claim_id
+    - shared.claim.chain_integrity
+    - shared.claim.independence_group
+    - shared.claim.frame
+    - shared.claim.presentation_mode
+    - shared.claim.evidence_refs
+    - shared.proposition.truth_status
+    - shared.proposition.truth_known_at
+    - shared.proposition.truth_evaluated_at
+    - shared.proposition.evidence_refs
+    - domain_view.influences.information_withheld_links
+    - domain_view.influences.identity_proposition_refs
+    - domain_view.influences.identity_claim_refs
+    - domain_view.influences.verification_evidence_refs
+    - domain_view.influences.information_withheld_claim_refs
+    - domain_view.influences.information_withheld_records
+    row_ids:
+    - HON-U-005
+    table_id: DT-HONESTY-V1
+    rule_group_id: RULEGROUP-HONESTY-UNKNOWN-005
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-005
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-005
+  status: verified

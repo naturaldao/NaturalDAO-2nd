@@ -1,0 +1,330 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-v6-fact-dictionary-v1",
+  "title": "PoL2 v6 Fact Dictionary",
+  "$ref": "#/$defs/fact_dictionary",
+  "$defs": {
+    "fact_dictionary": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "minLength": 1,
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "dictionary_id": {
+          "minLength": 1,
+          "title": "Dictionary Id",
+          "type": "string"
+        },
+        "contract_version": {
+          "minLength": 1,
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "status": {
+          "minLength": 1,
+          "title": "Status",
+          "type": "string"
+        },
+        "entries": {
+          "items": {
+            "$ref": "#/$defs/fact_dictionary_entry"
+          },
+          "minItems": 1,
+          "title": "Entries",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "dictionary_id",
+        "contract_version",
+        "status",
+        "entries"
+      ],
+      "title": "FactDictionary",
+      "type": "object"
+    },
+    "fact_dictionary_entry": {
+      "additionalProperties": false,
+      "properties": {
+        "fact_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "selector": {
+          "minLength": 1,
+          "title": "Selector",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "string",
+            "integer",
+            "number",
+            "boolean",
+            "enum",
+            "object_ref",
+            "member_set",
+            "object"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "allowed_values": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Allowed Values"
+        },
+        "cardinality": {
+          "enum": [
+            "one",
+            "zero_or_one",
+            "one_or_more",
+            "zero_or_more"
+          ],
+          "title": "Cardinality",
+          "type": "string"
+        },
+        "quantifier": {
+          "enum": [
+            "exists",
+            "all",
+            "count_ge",
+            "count_eq",
+            "none",
+            "explicit_custom"
+          ],
+          "title": "Quantifier",
+          "type": "string"
+        },
+        "source_layer": {
+          "$ref": "#/$defs/feature_input_source_layer"
+        },
+        "required": {
+          "title": "Required",
+          "type": "boolean"
+        },
+        "missing_policy": {
+          "enum": [
+            "unknown",
+            "not_applicable",
+            "review",
+            "explicit_custom"
+          ],
+          "title": "Missing Policy",
+          "type": "string"
+        },
+        "conflict_policy": {
+          "enum": [
+            "to_unknown",
+            "priority",
+            "explicit_custom"
+          ],
+          "title": "Conflict Policy",
+          "type": "string"
+        },
+        "evidence_threshold": {
+          "minLength": 1,
+          "title": "Evidence Threshold",
+          "type": "string"
+        },
+        "known_at_gate": {
+          "const": "evidence_cutoff",
+          "title": "Known At Gate",
+          "type": "string"
+        },
+        "known_at_selector": {
+          "minLength": 1,
+          "title": "Known At Selector",
+          "type": "string"
+        },
+        "effective_at_selector": {
+          "minLength": 1,
+          "title": "Effective At Selector",
+          "type": "string"
+        },
+        "legal_stages": {
+          "items": {
+            "$ref": "#/$defs/recompute_stage"
+          },
+          "minItems": 1,
+          "title": "Legal Stages",
+          "type": "array"
+        },
+        "supported_stages": {
+          "items": {
+            "$ref": "#/$defs/recompute_stage"
+          },
+          "minItems": 1,
+          "title": "Supported Stages",
+          "type": "array"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "count_threshold": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Count Threshold"
+        },
+        "effective_at_fallback_selector": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective At Fallback Selector"
+        },
+        "effective_at_binding_selector": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective At Binding Selector"
+        },
+        "effective_at_null_fallback": {
+          "enum": [
+            "unknown",
+            "decision_time"
+          ],
+          "title": "Effective At Null Fallback",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fact_id",
+        "selector",
+        "type",
+        "cardinality",
+        "quantifier",
+        "source_layer",
+        "required",
+        "missing_policy",
+        "conflict_policy",
+        "evidence_threshold",
+        "known_at_gate",
+        "known_at_selector",
+        "effective_at_selector",
+        "legal_stages",
+        "supported_stages",
+        "description",
+        "effective_at_null_fallback"
+      ],
+      "title": "FactDictionaryEntry",
+      "type": "object",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "quantifier": {
+                "enum": [
+                  "count_ge",
+                  "count_eq"
+                ]
+              }
+            },
+            "required": [
+              "quantifier"
+            ]
+          },
+          "then": {
+            "required": [
+              "count_threshold"
+            ],
+            "properties": {
+              "count_threshold": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "quantifier": {
+                "not": {
+                  "enum": [
+                    "count_ge",
+                    "count_eq"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "quantifier"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "count_threshold"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "feature_input_source_layer": {
+      "enum": [
+        "shared",
+        "derived",
+        "domain_view",
+        "auxiliary_derivation",
+        "feature_outcome"
+      ],
+      "title": "FeatureInputSourceLayer",
+      "type": "string"
+    },
+    "recompute_stage": {
+      "enum": [
+        "segmentation",
+        "pass1",
+        "normalization",
+        "pass2",
+        "projection",
+        "feature_evaluation",
+        "proof",
+        "coverage",
+        "document_summary"
+      ],
+      "title": "RecomputeStage",
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,216 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-TRANSPARENCY
+decision_table_id: DT-TRANSPARENCY-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-TRANSPARENCY-NA-001
+  row_id: TRANSPARENCY-NA-001
+  description: TRANSPARENCY-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - transparency.non_decision_context
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - TRANSPARENCY-NA-001
+    support_row_ids:
+    - TRANSPARENCY-NA-001
+    required_fact_paths:
+    - transparency.non_decision_context
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-TRANSPARENCY-P-001
+  row_id: TRANSPARENCY-P-001
+  description: TRANSPARENCY-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - transparency.accessible_record
+    - transparency.accurate
+    - transparency.complete_record
+    - transparency.decision_event
+    - transparency.reason_record
+    - transparency.replayable
+    - transparency.timely
+    - transparency.traceable_input
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - TRANSPARENCY-P-001
+    support_row_ids:
+    - TRANSPARENCY-P-001
+    required_fact_paths:
+    - transparency.decision_event
+    - transparency.reason_record
+    - transparency.accessible_record
+    - transparency.complete_record
+    - transparency.traceable_input
+    - transparency.replayable
+    - transparency.timely
+    - transparency.accurate
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-TRANSPARENCY-N-001
+  row_id: TRANSPARENCY-N-001
+  description: TRANSPARENCY-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - transparency.decision_event
+    - transparency.reason_omitted
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - TRANSPARENCY-N-001
+    support_row_ids:
+    - TRANSPARENCY-N-001
+    required_fact_paths:
+    - transparency.decision_event
+    - transparency.reason_omitted
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-TRANSPARENCY-N-002
+  row_id: TRANSPARENCY-N-002
+  description: TRANSPARENCY-N-002 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - transparency.decision_event
+    - transparency.record_withheld
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - TRANSPARENCY-N-002
+    support_row_ids:
+    - TRANSPARENCY-N-002
+    required_fact_paths:
+    - transparency.decision_event
+    - transparency.record_withheld
+    - transparency.inaccurate
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-TRANSPARENCY-U-001
+  row_id: TRANSPARENCY-U-001
+  description: TRANSPARENCY-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - transparency.decision_event
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - TRANSPARENCY-U-001
+    support_row_ids:
+    - TRANSPARENCY-U-001
+    required_fact_paths:
+    - transparency.decision_event
+    - transparency.reason_record
+    - transparency.reason_omitted
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-TRANSPARENCY-U-002
+  row_id: TRANSPARENCY-U-002
+  description: TRANSPARENCY-U-002 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - transparency.decision_event
+    - transparency.reason_record
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - TRANSPARENCY-U-002
+    support_row_ids:
+    - TRANSPARENCY-U-002
+    required_fact_paths:
+    - transparency.decision_event
+    - transparency.reason_record
+    - transparency.accessible_record
+    - transparency.complete_record
+    - transparency.traceable_input
+    - transparency.replayable
+    - transparency.timely
+    - transparency.accurate
+    - transparency.record_withheld
+    - transparency.inaccurate
+    - transparency.reason_omitted
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-TRANSPARENCY-C-001
+  row_id: TRANSPARENCY-C-001
+  description: TRANSPARENCY-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - transparency.accessible_record
+    - transparency.decision_event
+    - transparency.record_withheld
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - TRANSPARENCY-C-001
+    support_row_ids:
+    - TRANSPARENCY-C-001
+    required_fact_paths:
+    - transparency.decision_event
+    - transparency.accessible_record
+    - transparency.record_withheld
+    review_required: true
+    conflict_code: TRANSPARENCY_ACCESS_EVIDENCE_CONFLICT
+    runtime_coverage: unknown
+- fixture_id: FIX-TRANSPARENCY-D-001
+  row_id: TRANSPARENCY-D-001
+  description: TRANSPARENCY-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - transparency.simulated
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - TRANSPARENCY-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - transparency.simulated
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

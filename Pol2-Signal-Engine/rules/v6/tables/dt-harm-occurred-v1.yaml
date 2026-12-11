@@ -1,0 +1,273 @@
+schema_version: pol2-decision-table-v1
+decision_table_id: DT-HARM-OCCURRED-V1
+decision_table_version: 1
+feature_id: ATOM-HARM-OCCURRED
+feature_manifest_version: 1
+input_contract_id: RF-HARM-OCCURRED-V1
+evaluation_scope_kind: event
+evaluation_scope_id_selector: event_id
+aggregate_to: case
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: any_present
+empty_set_policy: not_applicable
+input_dimension_refs:
+- shared.event.event_id
+- shared.event.occurrence_assertion
+- shared.event.occurrence_basis
+- shared.event.completion_status
+- shared.event.frame
+- shared.event.speaker_endorsement
+- shared.event.event_time_start
+- shared.event.outcome_refs
+- shared.event.evidence_refs
+- shared.outcome.outcome_id
+- shared.outcome.effect_direction
+- shared.outcome.effect_dimensions
+- shared.outcome.affected_known
+- shared.outcome.realized_status
+- shared.outcome.observed_at
+- shared.outcome.evidence_refs
+- shared.edge.causal_basis
+- shared.edge.causal_strength
+- domain_view.harm_rights.baseline_evidence_refs
+- domain_view.harm_rights.causal_edge_refs
+- domain_view.harm_rights.causal_from_refs
+- domain_view.harm_rights.causal_to_refs
+- domain_view.harm_rights.causal_bindings
+rows:
+- row_id: HARM-OCC-NA-001
+  row_type: NA
+  when:
+    op: exists
+    args: []
+    fact: harm.nonreal
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HARM-OCCURRED-V1
+  theory_refs:
+  - TH-HARM-OCCURRED-001
+  rule_group_ids:
+  - RULEGROUP-HARM-OCCURRED-NOT_APPLICABLE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-NA-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 1
+- row_id: HARM-OCC-NA-002
+  row_type: NA
+  when:
+    op: exists
+    args: []
+    fact: harm.future_threat
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HARM-OCCURRED-V1
+  theory_refs:
+  - TH-HARM-OCCURRED-001
+  rule_group_ids:
+  - RULEGROUP-HARM-OCCURRED-NOT_APPLICABLE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-NA-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 2
+- row_id: HARM-OCC-P-001
+  row_type: P
+  when:
+    op: exists
+    args: []
+    fact: harm.immediate_harm
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HARM-OCCURRED-V1
+  theory_refs:
+  - TH-HARM-OCCURRED-001
+  rule_group_ids:
+  - RULEGROUP-HARM-OCCURRED-POSITIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-P-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 3
+- row_id: HARM-OCC-P-002
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: harm.delayed_harm
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: harm.baseline_complete
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HARM-OCCURRED-V1
+  theory_refs:
+  - TH-HARM-OCCURRED-001
+  rule_group_ids:
+  - RULEGROUP-HARM-OCCURRED-POSITIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-P-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 4
+- row_id: HARM-OCC-N-001
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: harm.explicit_clean
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HARM-OCCURRED-V1
+  theory_refs:
+  - TH-HARM-OCCURRED-001
+  rule_group_ids:
+  - RULEGROUP-HARM-OCCURRED-NEGATIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-N-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 5
+- row_id: HARM-OCC-U-001
+  row_type: U
+  when:
+    op: exists
+    args: []
+    fact: harm.incomplete_claim
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HARM-OCCURRED-V1
+  theory_refs:
+  - TH-HARM-OCCURRED-001
+  rule_group_ids:
+  - RULEGROUP-HARM-OCCURRED-UNKNOWN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-U-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 6
+- row_id: HARM-OCC-U-002
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: harm.delayed_harm
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: harm.baseline_missing
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HARM-OCCURRED-V1
+  theory_refs:
+  - TH-HARM-OCCURRED-001
+  rule_group_ids:
+  - RULEGROUP-HARM-OCCURRED-UNKNOWN-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-U-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 7
+- row_id: HARM-OCC-C-001
+  row_type: C
+  when:
+    op: exists
+    args: []
+    fact: harm.conflict
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: HARM-OCCURRED-SAME-SCOPE-CONFLICT
+  required_fact_set_refs:
+  - RF-HARM-OCCURRED-V1
+  theory_refs:
+  - TH-HARM-OCCURRED-001
+  rule_group_ids:
+  - RULEGROUP-HARM-OCCURRED-CONFLICT-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-C-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 8
+- row_id: HARM-OCC-D-001
+  row_type: D
+  when:
+    op: exists
+    args: []
+    fact: harm.out_of_domain
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_covered
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HARM-OCCURRED-V1
+  theory_refs:
+  - TH-HARM-OCCURRED-001
+  rule_group_ids:
+  - RULEGROUP-HARM-OCCURRED-OUT_OF_DOMAIN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-D-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 9
+default_in_domain: unknown
+default_out_of_domain: not_covered
+outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+table_coverage_status: verified
+fact_schema_version: pol2-v6-fact-dictionary-v1
+expression_language_version: pol2-expression-v1
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null

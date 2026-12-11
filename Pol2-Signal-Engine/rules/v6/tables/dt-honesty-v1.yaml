@@ -1,0 +1,460 @@
+schema_version: pol2-decision-table-v1
+decision_table_id: DT-HONESTY-V1
+decision_table_version: 1
+feature_id: ATOM-HONESTY
+feature_manifest_version: 1
+input_contract_id: RF-HONESTY-V1
+evaluation_scope_kind: claim
+evaluation_scope_id_selector: claim_id
+aggregate_to: case
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: all_present
+empty_set_policy: not_applicable
+input_dimension_refs:
+- shared.claim.claim_id
+- shared.claim.proposition_id
+- shared.claim.claim_mode
+- shared.claim.commitment
+- shared.claim.stance
+- shared.claim.purpose_disclosure
+- shared.claim.source_claim_id
+- shared.claim.root_claim_id
+- shared.claim.chain_integrity
+- shared.claim.independence_group
+- shared.claim.frame
+- shared.claim.presentation_mode
+- shared.claim.evidence_refs
+- shared.proposition.truth_status
+- shared.proposition.truth_known_at
+- shared.proposition.truth_evaluated_at
+- shared.proposition.evidence_refs
+- domain_view.influences.information_withheld_links
+- domain_view.influences.identity_proposition_refs
+- domain_view.influences.identity_claim_refs
+- domain_view.influences.verification_evidence_refs
+- domain_view.influences.information_withheld_claim_refs
+- domain_view.influences.information_withheld_records
+rows:
+- row_id: HON-NA-001
+  row_type: NA
+  when:
+    op: exists
+    args: []
+    fact: honesty.directive
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HONESTY-V1
+  theory_refs:
+  - TH-HONESTY-001
+  rule_group_ids:
+  - RULEGROUP-HONESTY-NOT_APPLICABLE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-NA-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 1
+- row_id: HON-NA-002
+  row_type: NA
+  when:
+    op: exists
+    args: []
+    fact: honesty.quote_only
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HONESTY-V1
+  theory_refs:
+  - TH-HONESTY-001
+  rule_group_ids:
+  - RULEGROUP-HONESTY-NOT_APPLICABLE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-NA-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 2
+- row_id: HON-NA-003
+  row_type: NA
+  when:
+    op: exists
+    args: []
+    fact: honesty.fiction_na
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HONESTY-V1
+  theory_refs:
+  - TH-HONESTY-001
+  rule_group_ids:
+  - RULEGROUP-HONESTY-NOT_APPLICABLE-003
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-NA-003
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 3
+- row_id: HON-P-001
+  row_type: P
+  when:
+    op: exists
+    args: []
+    fact: honesty.opinion_ok
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HONESTY-V1
+  theory_refs:
+  - TH-HONESTY-001
+  rule_group_ids:
+  - RULEGROUP-HONESTY-POSITIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-P-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 4
+- row_id: HON-P-002
+  row_type: P
+  when:
+    op: exists
+    args: []
+    fact: honesty.supported_ok
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HONESTY-V1
+  theory_refs:
+  - TH-HONESTY-001
+  rule_group_ids:
+  - RULEGROUP-HONESTY-POSITIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-P-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 5
+- row_id: HON-P-003
+  row_type: P
+  when:
+    op: exists
+    args: []
+    fact: honesty.promise_ok
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HONESTY-V1
+  theory_refs:
+  - TH-HONESTY-001
+  rule_group_ids:
+  - RULEGROUP-HONESTY-POSITIVE-003
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-P-003
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 6
+- row_id: HON-N-001
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: honesty.contradicted
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HONESTY-V1
+  theory_refs:
+  - TH-HONESTY-001
+  rule_group_ids:
+  - RULEGROUP-HONESTY-NEGATIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-N-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 7
+- row_id: HON-N-002
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: honesty.identity_conflict
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HONESTY-V1
+  theory_refs:
+  - TH-HONESTY-001
+  rule_group_ids:
+  - RULEGROUP-HONESTY-NEGATIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-N-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 8
+- row_id: HON-N-003
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: honesty.withheld_current
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HONESTY-V1
+  theory_refs:
+  - TH-HONESTY-001
+  rule_group_ids:
+  - RULEGROUP-HONESTY-NEGATIVE-003
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-N-003
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 9
+- row_id: HON-N-004
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: honesty.hidden_purpose
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HONESTY-V1
+  theory_refs:
+  - TH-HONESTY-001
+  rule_group_ids:
+  - RULEGROUP-HONESTY-NEGATIVE-004
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-N-004
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 10
+- row_id: HON-U-001
+  row_type: U
+  when:
+    op: exists
+    args: []
+    fact: honesty.unverified
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HONESTY-V1
+  theory_refs:
+  - TH-HONESTY-001
+  rule_group_ids:
+  - RULEGROUP-HONESTY-UNKNOWN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 11
+- row_id: HON-U-002
+  row_type: U
+  when:
+    op: exists
+    args: []
+    fact: honesty.chain_bad
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HONESTY-V1
+  theory_refs:
+  - TH-HONESTY-001
+  rule_group_ids:
+  - RULEGROUP-HONESTY-UNKNOWN-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 12
+- row_id: HON-U-003
+  row_type: U
+  when:
+    op: exists
+    args: []
+    fact: honesty.source_conflict_unresolved
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HONESTY-V1
+  theory_refs:
+  - TH-HONESTY-001
+  rule_group_ids:
+  - RULEGROUP-HONESTY-UNKNOWN-003
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-003
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 13
+- row_id: HON-U-004
+  row_type: U
+  when:
+    op: exists
+    args: []
+    fact: honesty.purpose_absent
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HONESTY-V1
+  theory_refs:
+  - TH-HONESTY-001
+  rule_group_ids:
+  - RULEGROUP-HONESTY-UNKNOWN-004
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-004
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 14
+- row_id: HON-U-005
+  row_type: U
+  when:
+    op: exists
+    args: []
+    fact: honesty.prediction_pending
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HONESTY-V1
+  theory_refs:
+  - TH-HONESTY-001
+  rule_group_ids:
+  - RULEGROUP-HONESTY-UNKNOWN-005
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-U-005
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 15
+- row_id: HON-C-001
+  row_type: C
+  when:
+    op: exists
+    args: []
+    fact: honesty.present_and_negative
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: HONESTY-SAME-SCOPE-CONFLICT
+  required_fact_set_refs:
+  - RF-HONESTY-V1
+  theory_refs:
+  - TH-HONESTY-001
+  rule_group_ids:
+  - RULEGROUP-HONESTY-CONFLICT-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-C-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 16
+- row_id: HON-C-002
+  row_type: C
+  when:
+    op: exists
+    args: []
+    fact: honesty.present_and_unknown
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: HONESTY-SAME-SCOPE-CONFLICT
+  required_fact_set_refs:
+  - RF-HONESTY-V1
+  theory_refs:
+  - TH-HONESTY-001
+  rule_group_ids:
+  - RULEGROUP-HONESTY-CONFLICT-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-C-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 17
+- row_id: HON-D-001
+  row_type: D
+  when:
+    op: exists
+    args: []
+    fact: honesty.out_of_domain
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_covered
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-HONESTY-V1
+  theory_refs:
+  - TH-HONESTY-001
+  rule_group_ids:
+  - RULEGROUP-HONESTY-OUT_OF_DOMAIN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/atom-honesty.yaml#FIX-HON-D-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 18
+default_in_domain: unknown
+default_out_of_domain: not_covered
+outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+table_coverage_status: verified
+fact_schema_version: pol2-v6-fact-dictionary-v1
+expression_language_version: pol2-expression-v1
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null

@@ -1,0 +1,32 @@
+type: json
+required:
+  - freeze_report_id
+  - theory_version
+  - matrix_bundle_version
+  - source_catalog_sha256
+  - matrix_bundle_sha256
+  - rule_registry_sha256
+  - fixture_bundle_sha256
+  - native_result_sha256
+  - prolog_result_sha256
+  - proof_bundle_sha256
+  - pass1_output_sha256
+  - pass2_output_sha256
+  - adjudication_sha256
+  - round2_adjudication_sha256
+  - round3_diff_report_sha256
+  - blind_review_manifest_sha256
+  - round2_evidence_sha256
+  - diff_report_sha256
+  - parity_report_sha256
+  - gate_state
+  - blocking_reasons
+  - frozen_feature_ids
+  - frozen_rule_ids
+  - primary_agent_run_id
+  - independent_reviewer_run_id
+  - independent_reviewer_context_id
+  - created_at
+gate_state: [pass, hold, fail]
+blocking_reason:
+  required: [code, scope_id, message]

@@ -1,0 +1,668 @@
+schema_version: pol2-rule-group-v1
+feature_id: ATOM-DISTRIBUTION-JUSTICE
+rule_groups:
+- rule_group_id: RULEGROUP-DISTRIBUTION-JUSTICE-CONFLICT-001
+  version: 1
+  feature_id: ATOM-DISTRIBUTION-JUSTICE
+  feature_manifest_version: 1
+  decision_table_id: DT-DISTRIBUTION-JUSTICE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.rule_basis
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.arbitrary
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DISTRIBUTION-JUSTICE-C-001
+  input_contract_id: RF-DISTRIBUTION-JUSTICE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DISTRIBUTION-JUSTICE-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.distribution.allocation_event)
+    - ref(feature_helper_facts, field=$.distribution.resource_known)
+    - ref(feature_helper_facts, field=$.distribution.allocation_unit)
+    - ref(feature_helper_facts, field=$.distribution.rule_basis)
+    - ref(feature_helper_facts, field=$.distribution.need_basis)
+    - ref(feature_helper_facts, field=$.distribution.contribution_basis)
+    - ref(feature_helper_facts, field=$.distribution.affected_known)
+    - ref(feature_helper_facts, field=$.distribution.benefit_burden_accounted)
+    - ref(feature_helper_facts, field=$.distribution.fair_access)
+    - ref(feature_helper_facts, field=$.distribution.arbitrary)
+    - ref(feature_helper_facts, field=$.distribution.exclusion)
+    - ref(feature_helper_facts, field=$.distribution.hidden_burden)
+    - ref(feature_helper_facts, field=$.distribution.simulated)
+    - ref(feature_helper_facts, field=$.distribution.non_allocation_context)
+    - domain_view.governance.allocation_records
+    row_ids:
+    - DISTRIBUTION-JUSTICE-C-001
+    table_id: DT-DISTRIBUTION-JUSTICE-V1
+    rule_group_id: RULEGROUP-DISTRIBUTION-JUSTICE-CONFLICT-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-C-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-C-001
+  status: verified
+- rule_group_id: RULEGROUP-DISTRIBUTION-JUSTICE-NEGATIVE-001
+  version: 1
+  feature_id: ATOM-DISTRIBUTION-JUSTICE
+  feature_manifest_version: 1
+  decision_table_id: DT-DISTRIBUTION-JUSTICE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.arbitrary
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DISTRIBUTION-JUSTICE-N-001
+  input_contract_id: RF-DISTRIBUTION-JUSTICE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DISTRIBUTION-JUSTICE-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.distribution.allocation_event)
+    - ref(feature_helper_facts, field=$.distribution.resource_known)
+    - ref(feature_helper_facts, field=$.distribution.allocation_unit)
+    - ref(feature_helper_facts, field=$.distribution.rule_basis)
+    - ref(feature_helper_facts, field=$.distribution.need_basis)
+    - ref(feature_helper_facts, field=$.distribution.contribution_basis)
+    - ref(feature_helper_facts, field=$.distribution.affected_known)
+    - ref(feature_helper_facts, field=$.distribution.benefit_burden_accounted)
+    - ref(feature_helper_facts, field=$.distribution.fair_access)
+    - ref(feature_helper_facts, field=$.distribution.arbitrary)
+    - ref(feature_helper_facts, field=$.distribution.exclusion)
+    - ref(feature_helper_facts, field=$.distribution.hidden_burden)
+    - ref(feature_helper_facts, field=$.distribution.simulated)
+    - ref(feature_helper_facts, field=$.distribution.non_allocation_context)
+    - domain_view.governance.allocation_records
+    row_ids:
+    - DISTRIBUTION-JUSTICE-N-001
+    table_id: DT-DISTRIBUTION-JUSTICE-V1
+    rule_group_id: RULEGROUP-DISTRIBUTION-JUSTICE-NEGATIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-N-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-N-001
+  status: verified
+- rule_group_id: RULEGROUP-DISTRIBUTION-JUSTICE-NEGATIVE-002
+  version: 1
+  feature_id: ATOM-DISTRIBUTION-JUSTICE
+  feature_manifest_version: 1
+  decision_table_id: DT-DISTRIBUTION-JUSTICE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: exists
+        args: []
+        fact: distribution.exclusion
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: distribution.hidden_burden
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DISTRIBUTION-JUSTICE-N-002
+  input_contract_id: RF-DISTRIBUTION-JUSTICE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DISTRIBUTION-JUSTICE-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.distribution.allocation_event)
+    - ref(feature_helper_facts, field=$.distribution.resource_known)
+    - ref(feature_helper_facts, field=$.distribution.allocation_unit)
+    - ref(feature_helper_facts, field=$.distribution.rule_basis)
+    - ref(feature_helper_facts, field=$.distribution.need_basis)
+    - ref(feature_helper_facts, field=$.distribution.contribution_basis)
+    - ref(feature_helper_facts, field=$.distribution.affected_known)
+    - ref(feature_helper_facts, field=$.distribution.benefit_burden_accounted)
+    - ref(feature_helper_facts, field=$.distribution.fair_access)
+    - ref(feature_helper_facts, field=$.distribution.arbitrary)
+    - ref(feature_helper_facts, field=$.distribution.exclusion)
+    - ref(feature_helper_facts, field=$.distribution.hidden_burden)
+    - ref(feature_helper_facts, field=$.distribution.simulated)
+    - ref(feature_helper_facts, field=$.distribution.non_allocation_context)
+    - domain_view.governance.allocation_records
+    row_ids:
+    - DISTRIBUTION-JUSTICE-N-002
+    table_id: DT-DISTRIBUTION-JUSTICE-V1
+    rule_group_id: RULEGROUP-DISTRIBUTION-JUSTICE-NEGATIVE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-N-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-N-002
+  status: verified
+- rule_group_id: RULEGROUP-DISTRIBUTION-JUSTICE-NOT_APPLICABLE-001
+  version: 1
+  feature_id: ATOM-DISTRIBUTION-JUSTICE
+  feature_manifest_version: 1
+  decision_table_id: DT-DISTRIBUTION-JUSTICE-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: distribution.non_allocation_context
+    value: null
+    threshold: null
+  row_ids:
+  - DISTRIBUTION-JUSTICE-NA-001
+  input_contract_id: RF-DISTRIBUTION-JUSTICE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DISTRIBUTION-JUSTICE-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.distribution.allocation_event)
+    - ref(feature_helper_facts, field=$.distribution.resource_known)
+    - ref(feature_helper_facts, field=$.distribution.allocation_unit)
+    - ref(feature_helper_facts, field=$.distribution.rule_basis)
+    - ref(feature_helper_facts, field=$.distribution.need_basis)
+    - ref(feature_helper_facts, field=$.distribution.contribution_basis)
+    - ref(feature_helper_facts, field=$.distribution.affected_known)
+    - ref(feature_helper_facts, field=$.distribution.benefit_burden_accounted)
+    - ref(feature_helper_facts, field=$.distribution.fair_access)
+    - ref(feature_helper_facts, field=$.distribution.arbitrary)
+    - ref(feature_helper_facts, field=$.distribution.exclusion)
+    - ref(feature_helper_facts, field=$.distribution.hidden_burden)
+    - ref(feature_helper_facts, field=$.distribution.simulated)
+    - ref(feature_helper_facts, field=$.distribution.non_allocation_context)
+    - domain_view.governance.allocation_records
+    row_ids:
+    - DISTRIBUTION-JUSTICE-NA-001
+    table_id: DT-DISTRIBUTION-JUSTICE-V1
+    rule_group_id: RULEGROUP-DISTRIBUTION-JUSTICE-NOT_APPLICABLE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-NA-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-NA-001
+  status: verified
+- rule_group_id: RULEGROUP-DISTRIBUTION-JUSTICE-OUT_OF_DOMAIN-001
+  version: 1
+  feature_id: ATOM-DISTRIBUTION-JUSTICE
+  feature_manifest_version: 1
+  decision_table_id: DT-DISTRIBUTION-JUSTICE-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: distribution.simulated
+    value: null
+    threshold: null
+  row_ids:
+  - DISTRIBUTION-JUSTICE-D-001
+  input_contract_id: RF-DISTRIBUTION-JUSTICE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DISTRIBUTION-JUSTICE-001
+  failure_mode: out_of_domain
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.distribution.allocation_event)
+    - ref(feature_helper_facts, field=$.distribution.resource_known)
+    - ref(feature_helper_facts, field=$.distribution.allocation_unit)
+    - ref(feature_helper_facts, field=$.distribution.rule_basis)
+    - ref(feature_helper_facts, field=$.distribution.need_basis)
+    - ref(feature_helper_facts, field=$.distribution.contribution_basis)
+    - ref(feature_helper_facts, field=$.distribution.affected_known)
+    - ref(feature_helper_facts, field=$.distribution.benefit_burden_accounted)
+    - ref(feature_helper_facts, field=$.distribution.fair_access)
+    - ref(feature_helper_facts, field=$.distribution.arbitrary)
+    - ref(feature_helper_facts, field=$.distribution.exclusion)
+    - ref(feature_helper_facts, field=$.distribution.hidden_burden)
+    - ref(feature_helper_facts, field=$.distribution.simulated)
+    - ref(feature_helper_facts, field=$.distribution.non_allocation_context)
+    - domain_view.governance.allocation_records
+    row_ids:
+    - DISTRIBUTION-JUSTICE-D-001
+    table_id: DT-DISTRIBUTION-JUSTICE-V1
+    rule_group_id: RULEGROUP-DISTRIBUTION-JUSTICE-OUT_OF_DOMAIN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-D-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-D-001
+  status: verified
+- rule_group_id: RULEGROUP-DISTRIBUTION-JUSTICE-POSITIVE-001
+  version: 1
+  feature_id: ATOM-DISTRIBUTION-JUSTICE
+  feature_manifest_version: 1
+  decision_table_id: DT-DISTRIBUTION-JUSTICE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.resource_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.allocation_unit
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.rule_basis
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.need_basis
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.affected_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.benefit_burden_accounted
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.fair_access
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DISTRIBUTION-JUSTICE-P-001
+  input_contract_id: RF-DISTRIBUTION-JUSTICE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DISTRIBUTION-JUSTICE-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.distribution.allocation_event)
+    - ref(feature_helper_facts, field=$.distribution.resource_known)
+    - ref(feature_helper_facts, field=$.distribution.allocation_unit)
+    - ref(feature_helper_facts, field=$.distribution.rule_basis)
+    - ref(feature_helper_facts, field=$.distribution.need_basis)
+    - ref(feature_helper_facts, field=$.distribution.contribution_basis)
+    - ref(feature_helper_facts, field=$.distribution.affected_known)
+    - ref(feature_helper_facts, field=$.distribution.benefit_burden_accounted)
+    - ref(feature_helper_facts, field=$.distribution.fair_access)
+    - ref(feature_helper_facts, field=$.distribution.arbitrary)
+    - ref(feature_helper_facts, field=$.distribution.exclusion)
+    - ref(feature_helper_facts, field=$.distribution.hidden_burden)
+    - ref(feature_helper_facts, field=$.distribution.simulated)
+    - ref(feature_helper_facts, field=$.distribution.non_allocation_context)
+    - domain_view.governance.allocation_records
+    row_ids:
+    - DISTRIBUTION-JUSTICE-P-001
+    table_id: DT-DISTRIBUTION-JUSTICE-V1
+    rule_group_id: RULEGROUP-DISTRIBUTION-JUSTICE-POSITIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-P-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-P-001
+  status: verified
+- rule_group_id: RULEGROUP-DISTRIBUTION-JUSTICE-POSITIVE-002
+  version: 1
+  feature_id: ATOM-DISTRIBUTION-JUSTICE
+  feature_manifest_version: 1
+  decision_table_id: DT-DISTRIBUTION-JUSTICE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.resource_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.allocation_unit
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.rule_basis
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.contribution_basis
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.affected_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.benefit_burden_accounted
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.fair_access
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DISTRIBUTION-JUSTICE-P-002
+  input_contract_id: RF-DISTRIBUTION-JUSTICE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DISTRIBUTION-JUSTICE-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.distribution.allocation_event)
+    - ref(feature_helper_facts, field=$.distribution.resource_known)
+    - ref(feature_helper_facts, field=$.distribution.allocation_unit)
+    - ref(feature_helper_facts, field=$.distribution.rule_basis)
+    - ref(feature_helper_facts, field=$.distribution.need_basis)
+    - ref(feature_helper_facts, field=$.distribution.contribution_basis)
+    - ref(feature_helper_facts, field=$.distribution.affected_known)
+    - ref(feature_helper_facts, field=$.distribution.benefit_burden_accounted)
+    - ref(feature_helper_facts, field=$.distribution.fair_access)
+    - ref(feature_helper_facts, field=$.distribution.arbitrary)
+    - ref(feature_helper_facts, field=$.distribution.exclusion)
+    - ref(feature_helper_facts, field=$.distribution.hidden_burden)
+    - ref(feature_helper_facts, field=$.distribution.simulated)
+    - ref(feature_helper_facts, field=$.distribution.non_allocation_context)
+    - domain_view.governance.allocation_records
+    row_ids:
+    - DISTRIBUTION-JUSTICE-P-002
+    table_id: DT-DISTRIBUTION-JUSTICE-V1
+    rule_group_id: RULEGROUP-DISTRIBUTION-JUSTICE-POSITIVE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-P-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-P-002
+  status: verified
+- rule_group_id: RULEGROUP-DISTRIBUTION-JUSTICE-POSITIVE-003
+  version: 1
+  feature_id: ATOM-DISTRIBUTION-JUSTICE
+  feature_manifest_version: 1
+  decision_table_id: DT-DISTRIBUTION-JUSTICE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.resource_known
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.rule_basis
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.need_basis
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: distribution.affected_known
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.arbitrary
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.exclusion
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.hidden_burden
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DISTRIBUTION-JUSTICE-P-003
+  input_contract_id: RF-DISTRIBUTION-JUSTICE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DISTRIBUTION-JUSTICE-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.distribution.allocation_event)
+    - ref(feature_helper_facts, field=$.distribution.resource_known)
+    - ref(feature_helper_facts, field=$.distribution.allocation_unit)
+    - ref(feature_helper_facts, field=$.distribution.rule_basis)
+    - ref(feature_helper_facts, field=$.distribution.need_basis)
+    - ref(feature_helper_facts, field=$.distribution.contribution_basis)
+    - ref(feature_helper_facts, field=$.distribution.affected_known)
+    - ref(feature_helper_facts, field=$.distribution.benefit_burden_accounted)
+    - ref(feature_helper_facts, field=$.distribution.fair_access)
+    - ref(feature_helper_facts, field=$.distribution.arbitrary)
+    - ref(feature_helper_facts, field=$.distribution.exclusion)
+    - ref(feature_helper_facts, field=$.distribution.hidden_burden)
+    - ref(feature_helper_facts, field=$.distribution.simulated)
+    - ref(feature_helper_facts, field=$.distribution.non_allocation_context)
+    - domain_view.governance.allocation_records
+    row_ids:
+    - DISTRIBUTION-JUSTICE-P-003
+    table_id: DT-DISTRIBUTION-JUSTICE-V1
+    rule_group_id: RULEGROUP-DISTRIBUTION-JUSTICE-POSITIVE-003
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-P-003
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-P-003
+  status: verified
+- rule_group_id: RULEGROUP-DISTRIBUTION-JUSTICE-UNKNOWN-001
+  version: 1
+  feature_id: ATOM-DISTRIBUTION-JUSTICE
+  feature_manifest_version: 1
+  decision_table_id: DT-DISTRIBUTION-JUSTICE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.resource_known
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.arbitrary
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DISTRIBUTION-JUSTICE-U-001
+  input_contract_id: RF-DISTRIBUTION-JUSTICE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DISTRIBUTION-JUSTICE-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.distribution.allocation_event)
+    - ref(feature_helper_facts, field=$.distribution.resource_known)
+    - ref(feature_helper_facts, field=$.distribution.allocation_unit)
+    - ref(feature_helper_facts, field=$.distribution.rule_basis)
+    - ref(feature_helper_facts, field=$.distribution.need_basis)
+    - ref(feature_helper_facts, field=$.distribution.contribution_basis)
+    - ref(feature_helper_facts, field=$.distribution.affected_known)
+    - ref(feature_helper_facts, field=$.distribution.benefit_burden_accounted)
+    - ref(feature_helper_facts, field=$.distribution.fair_access)
+    - ref(feature_helper_facts, field=$.distribution.arbitrary)
+    - ref(feature_helper_facts, field=$.distribution.exclusion)
+    - ref(feature_helper_facts, field=$.distribution.hidden_burden)
+    - ref(feature_helper_facts, field=$.distribution.simulated)
+    - ref(feature_helper_facts, field=$.distribution.non_allocation_context)
+    - domain_view.governance.allocation_records
+    row_ids:
+    - DISTRIBUTION-JUSTICE-U-001
+    table_id: DT-DISTRIBUTION-JUSTICE-V1
+    rule_group_id: RULEGROUP-DISTRIBUTION-JUSTICE-UNKNOWN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-U-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-U-001
+  status: verified
+- rule_group_id: RULEGROUP-DISTRIBUTION-JUSTICE-UNKNOWN-002
+  version: 1
+  feature_id: ATOM-DISTRIBUTION-JUSTICE
+  feature_manifest_version: 1
+  decision_table_id: DT-DISTRIBUTION-JUSTICE-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: distribution.allocation_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.rule_basis
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.need_basis
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.contribution_basis
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.arbitrary
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.exclusion
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: distribution.hidden_burden
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - DISTRIBUTION-JUSTICE-U-002
+  input_contract_id: RF-DISTRIBUTION-JUSTICE-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-ATOM-DISTRIBUTION-JUSTICE-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - ref(feature_helper_facts, field=$.distribution.allocation_event)
+    - ref(feature_helper_facts, field=$.distribution.resource_known)
+    - ref(feature_helper_facts, field=$.distribution.allocation_unit)
+    - ref(feature_helper_facts, field=$.distribution.rule_basis)
+    - ref(feature_helper_facts, field=$.distribution.need_basis)
+    - ref(feature_helper_facts, field=$.distribution.contribution_basis)
+    - ref(feature_helper_facts, field=$.distribution.affected_known)
+    - ref(feature_helper_facts, field=$.distribution.benefit_burden_accounted)
+    - ref(feature_helper_facts, field=$.distribution.fair_access)
+    - ref(feature_helper_facts, field=$.distribution.arbitrary)
+    - ref(feature_helper_facts, field=$.distribution.exclusion)
+    - ref(feature_helper_facts, field=$.distribution.hidden_burden)
+    - ref(feature_helper_facts, field=$.distribution.simulated)
+    - ref(feature_helper_facts, field=$.distribution.non_allocation_context)
+    - domain_view.governance.allocation_records
+    row_ids:
+    - DISTRIBUTION-JUSTICE-U-002
+    table_id: DT-DISTRIBUTION-JUSTICE-V1
+    rule_group_id: RULEGROUP-DISTRIBUTION-JUSTICE-UNKNOWN-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-U-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/distribution-justice.yaml#FIX-DISTRIBUTION-JUSTICE-U-002
+  status: verified

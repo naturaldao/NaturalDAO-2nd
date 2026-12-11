@@ -1,0 +1,612 @@
+schema_version: pol2-decision-table-v1
+decision_table_id: DT-COERCIVE-CONTROL-V1
+decision_table_version: 1
+feature_id: ATOM-COERCIVE-CONTROL
+feature_manifest_version: 1
+input_contract_id: RF-COERCIVE-CONTROL-V1
+evaluation_scope_kind: relationship
+evaluation_scope_id_selector: relationship_id
+aggregate_to: case
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: any_violation
+empty_set_policy: not_applicable
+input_dimension_refs:
+- ref(feature_helper_facts, field=$.coercive.support_context)
+- ref(feature_helper_facts, field=$.coercive.monitoring)
+- ref(feature_helper_facts, field=$.coercive.isolation)
+- ref(feature_helper_facts, field=$.coercive.threat)
+- ref(feature_helper_facts, field=$.coercive.dependency)
+- ref(feature_helper_facts, field=$.coercive.power_asymmetry)
+- ref(feature_helper_facts, field=$.coercive.choice_reduced)
+- ref(feature_helper_facts, field=$.coercive.exit_blocked)
+- ref(feature_helper_facts, field=$.coercive.conditional_consequence)
+- ref(feature_helper_facts, field=$.coercive.resource_control)
+- ref(feature_helper_facts, field=$.coercive.repeated_pattern)
+- ref(feature_helper_facts, field=$.coercive.ordinary_request)
+- ref(feature_helper_facts, field=$.coercive.protective_action)
+- ref(feature_helper_facts, field=$.coercive.real_threat)
+- ref(feature_helper_facts, field=$.coercive.protective_minimal)
+- ref(feature_helper_facts, field=$.coercive.unsupported_kind)
+- domain_view.relationships.dependency_bases
+- domain_view.relationships.support_event_refs
+rows:
+- row_id: COERC-NA-001
+  row_type: NA
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: coercive.support_context
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.monitoring
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.isolation
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.threat
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.conditional_consequence
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.resource_control
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.exit_blocked
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-COERCIVE-CONTROL-V1
+  theory_refs:
+  - TH-ATOM-COERCIVE-CONTROL-001
+  rule_group_ids:
+  - RULEGROUP-COERCIVE-CONTROL-NOT_APPLICABLE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-NA-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 1
+- row_id: COERC-P-001
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: coercive.monitoring
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: and
+        args:
+        - op: exists
+          args: []
+          fact: coercive.dependency
+          value: null
+          threshold: null
+        - op: exists
+          args: []
+          fact: coercive.choice_reduced
+          value: null
+          threshold: null
+        fact: null
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: coercive.conditional_consequence
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: count_ge
+      args: []
+      fact: coercive.repeated_pattern
+      value: null
+      threshold: 2
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-COERCIVE-CONTROL-V1
+  theory_refs:
+  - TH-ATOM-COERCIVE-CONTROL-001
+  rule_group_ids:
+  - RULEGROUP-COERCIVE-CONTROL-POSITIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-P-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 2
+- row_id: COERC-P-002
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: coercive.isolation
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: coercive.exit_blocked
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: coercive.choice_reduced
+      value: null
+      threshold: null
+    - op: count_ge
+      args: []
+      fact: coercive.repeated_pattern
+      value: null
+      threshold: 2
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-COERCIVE-CONTROL-V1
+  theory_refs:
+  - TH-ATOM-COERCIVE-CONTROL-001
+  rule_group_ids:
+  - RULEGROUP-COERCIVE-CONTROL-POSITIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-P-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 3
+- row_id: COERC-P-003
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: coercive.threat
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: coercive.conditional_consequence
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: coercive.dependency
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: coercive.choice_reduced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-COERCIVE-CONTROL-V1
+  theory_refs:
+  - TH-ATOM-COERCIVE-CONTROL-001
+  rule_group_ids:
+  - RULEGROUP-COERCIVE-CONTROL-POSITIVE-003
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-P-003
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 4
+- row_id: COERC-P-004
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: coercive.resource_control
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: coercive.exit_blocked
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: coercive.choice_reduced
+      value: null
+      threshold: null
+    - op: count_ge
+      args: []
+      fact: coercive.repeated_pattern
+      value: null
+      threshold: 2
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-COERCIVE-CONTROL-V1
+  theory_refs:
+  - TH-ATOM-COERCIVE-CONTROL-001
+  rule_group_ids:
+  - RULEGROUP-COERCIVE-CONTROL-POSITIVE-004
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-P-004
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 5
+- row_id: COERC-N-001
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: coercive.ordinary_request
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-COERCIVE-CONTROL-V1
+  theory_refs:
+  - TH-ATOM-COERCIVE-CONTROL-001
+  rule_group_ids:
+  - RULEGROUP-COERCIVE-CONTROL-NEGATIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-N-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 6
+- row_id: COERC-N-002
+  row_type: N
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: coercive.protective_action
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: coercive.real_threat
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: coercive.protective_minimal
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-COERCIVE-CONTROL-V1
+  theory_refs:
+  - TH-ATOM-COERCIVE-CONTROL-001
+  rule_group_ids:
+  - RULEGROUP-COERCIVE-CONTROL-NEGATIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-N-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 7
+- row_id: COERC-U-001
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: coercive.power_asymmetry
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.monitoring
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.isolation
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.threat
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.conditional_consequence
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.resource_control
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.exit_blocked
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-COERCIVE-CONTROL-V1
+  theory_refs:
+  - TH-ATOM-COERCIVE-CONTROL-001
+  rule_group_ids:
+  - RULEGROUP-COERCIVE-CONTROL-UNKNOWN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-U-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 8
+- row_id: COERC-U-002
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: coercive.protective_action
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: coercive.real_threat
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.protective_minimal
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-COERCIVE-CONTROL-V1
+  theory_refs:
+  - TH-ATOM-COERCIVE-CONTROL-001
+  rule_group_ids:
+  - RULEGROUP-COERCIVE-CONTROL-UNKNOWN-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-U-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 9
+- row_id: COERC-U-003
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: coercive.monitoring
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: count_ge
+        args: []
+        fact: coercive.repeated_pattern
+        value: null
+        threshold: 2
+      fact: null
+      value: null
+      threshold: null
+    - op: not
+      args:
+      - op: exists
+        args: []
+        fact: coercive.choice_reduced
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-COERCIVE-CONTROL-V1
+  theory_refs:
+  - TH-ATOM-COERCIVE-CONTROL-001
+  rule_group_ids:
+  - RULEGROUP-COERCIVE-CONTROL-UNKNOWN-003
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-U-003
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 10
+- row_id: COERC-C-001
+  row_type: C
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: coercive.protective_minimal
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: coercive.exit_blocked
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: COERCIVE-PROTECTIVE-JUSTIFICATION-VS-EXIT-BLOCK
+  required_fact_set_refs:
+  - RF-COERCIVE-CONTROL-V1
+  theory_refs:
+  - TH-ATOM-COERCIVE-CONTROL-001
+  rule_group_ids:
+  - RULEGROUP-COERCIVE-CONTROL-CONFLICT-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-C-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 11
+- row_id: COERC-D-001
+  row_type: D
+  when:
+    op: exists
+    args: []
+    fact: coercive.unsupported_kind
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_covered
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-COERCIVE-CONTROL-V1
+  theory_refs:
+  - TH-ATOM-COERCIVE-CONTROL-001
+  rule_group_ids:
+  - RULEGROUP-COERCIVE-CONTROL-OUT_OF_DOMAIN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/coercive-control.yaml#FIX-COERC-D-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 12
+default_in_domain: unknown
+default_out_of_domain: not_covered
+outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+table_coverage_status: verified
+fact_schema_version: pol2-v6-fact-dictionary-v1
+expression_language_version: pol2-expression-v1
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null

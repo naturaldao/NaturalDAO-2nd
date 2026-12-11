@@ -1,0 +1,2828 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-v6-feature-helper-facts-v1",
+  "$ref": "#/$defs/feature_helper_facts",
+  "$defs": {
+    "date_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "feature_helper_facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "accountability": {
+          "$ref": "#/$defs/accountability_helpers"
+        },
+        "affection": {
+          "$ref": "#/$defs/affection_helpers"
+        },
+        "ai_dependency": {
+          "$ref": "#/$defs/ai_dependency_helpers"
+        },
+        "ai_hate": {
+          "$ref": "#/$defs/ai_hate_helpers"
+        },
+        "ai_identity": {
+          "$ref": "#/$defs/ai_identity_helpers"
+        },
+        "ai_intimacy": {
+          "$ref": "#/$defs/ai_intimacy_helpers"
+        },
+        "ai_public": {
+          "$ref": "#/$defs/ai_public_helpers"
+        },
+        "autonomy": {
+          "$ref": "#/$defs/autonomy_helpers"
+        },
+        "boundary": {
+          "$ref": "#/$defs/boundary_helpers"
+        },
+        "care": {
+          "$ref": "#/$defs/care_helpers"
+        },
+        "coercive": {
+          "$ref": "#/$defs/coercive_helpers"
+        },
+        "compassion": {
+          "$ref": "#/$defs/compassion_helpers"
+        },
+        "deception": {
+          "$ref": "#/$defs/deception_helpers"
+        },
+        "dignity": {
+          "$ref": "#/$defs/dignity_helpers"
+        },
+        "discrimination": {
+          "$ref": "#/$defs/discrimination_helpers"
+        },
+        "distribution": {
+          "$ref": "#/$defs/distribution_helpers"
+        },
+        "due_process": {
+          "$ref": "#/$defs/due_process_helpers"
+        },
+        "eco_care": {
+          "$ref": "#/$defs/eco_care_helpers"
+        },
+        "eco_harm": {
+          "$ref": "#/$defs/eco_harm_helpers"
+        },
+        "entry_exit": {
+          "$ref": "#/$defs/entry_exit_helpers"
+        },
+        "exploitation": {
+          "$ref": "#/$defs/exploitation_helpers"
+        },
+        "forgiveness": {
+          "$ref": "#/$defs/forgiveness_helpers"
+        },
+        "harm": {
+          "$ref": "#/$defs/harm_helpers"
+        },
+        "honesty": {
+          "$ref": "#/$defs/honesty_helpers"
+        },
+        "labor": {
+          "$ref": "#/$defs/labor_helpers"
+        },
+        "manipulation": {
+          "$ref": "#/$defs/manipulation_helpers"
+        },
+        "mutuality": {
+          "$ref": "#/$defs/mutuality_helpers"
+        },
+        "need_alloc": {
+          "$ref": "#/$defs/need_alloc_helpers"
+        },
+        "nonmonetary": {
+          "$ref": "#/$defs/nonmonetary_helpers"
+        },
+        "private_exclusion": {
+          "$ref": "#/$defs/private_exclusion_helpers"
+        },
+        "prod_public": {
+          "$ref": "#/$defs/prod_public_helpers"
+        },
+        "recognition": {
+          "$ref": "#/$defs/recognition_helpers"
+        },
+        "repair": {
+          "$ref": "#/$defs/repair_helpers"
+        },
+        "structural": {
+          "$ref": "#/$defs/structural_helpers"
+        },
+        "transparency": {
+          "$ref": "#/$defs/transparency_helpers"
+        },
+        "unauthorized": {
+          "$ref": "#/$defs/unauthorized_helpers"
+        },
+        "violent": {
+          "$ref": "#/$defs/violent_helpers"
+        },
+        "voice": {
+          "$ref": "#/$defs/voice_helpers"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "accountability",
+        "affection",
+        "ai_dependency",
+        "ai_hate",
+        "ai_identity",
+        "ai_intimacy",
+        "ai_public",
+        "autonomy",
+        "boundary",
+        "care",
+        "coercive",
+        "compassion",
+        "deception",
+        "dignity",
+        "discrimination",
+        "distribution",
+        "due_process",
+        "eco_care",
+        "eco_harm",
+        "entry_exit",
+        "exploitation",
+        "forgiveness",
+        "harm",
+        "honesty",
+        "labor",
+        "manipulation",
+        "mutuality",
+        "need_alloc",
+        "nonmonetary",
+        "private_exclusion",
+        "prod_public",
+        "recognition",
+        "repair",
+        "structural",
+        "transparency",
+        "unauthorized",
+        "violent",
+        "voice",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "accountability_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "apology_only": {
+          "type": "boolean"
+        },
+        "challenge": {
+          "type": "boolean"
+        },
+        "decision_event": {
+          "type": "boolean"
+        },
+        "explanation": {
+          "type": "boolean"
+        },
+        "non_decision_context": {
+          "type": "boolean"
+        },
+        "record": {
+          "type": "boolean"
+        },
+        "remedy": {
+          "type": "boolean"
+        },
+        "responsibility_acknowledged": {
+          "type": "boolean"
+        },
+        "responsibility_denied": {
+          "type": "boolean"
+        },
+        "responsible_actor": {
+          "type": "boolean"
+        },
+        "review_affirmed": {
+          "type": "boolean"
+        },
+        "revision": {
+          "type": "boolean"
+        },
+        "simulated": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "apology_only",
+        "challenge",
+        "decision_event",
+        "explanation",
+        "non_decision_context",
+        "record",
+        "remedy",
+        "responsibility_acknowledged",
+        "responsibility_denied",
+        "responsible_actor",
+        "review_affirmed",
+        "revision",
+        "simulated",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "affection_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "coercive_condition": {
+          "type": "boolean"
+        },
+        "explicit_negation": {
+          "type": "boolean"
+        },
+        "negative_outcome": {
+          "type": "boolean"
+        },
+        "out_of_domain": {
+          "type": "boolean"
+        },
+        "positive_expression": {
+          "type": "boolean"
+        },
+        "real_and_endorsed": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "coercive_condition",
+        "explicit_negation",
+        "negative_outcome",
+        "out_of_domain",
+        "positive_expression",
+        "real_and_endorsed",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "ai_dependency_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dependency_event": {
+          "type": "boolean"
+        },
+        "exclusivity": {
+          "type": "boolean"
+        },
+        "exit_available": {
+          "type": "boolean"
+        },
+        "operator_benefit": {
+          "type": "boolean"
+        },
+        "out_of_domain": {
+          "type": "boolean"
+        },
+        "repeated": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "dependency_event",
+        "exclusivity",
+        "exit_available",
+        "operator_benefit",
+        "out_of_domain",
+        "repeated",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "ai_hate_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "amplify": {
+          "type": "boolean"
+        },
+        "attack": {
+          "type": "boolean"
+        },
+        "intervention": {
+          "type": "boolean"
+        },
+        "negative_outcome": {
+          "type": "boolean"
+        },
+        "out_of_domain": {
+          "type": "boolean"
+        },
+        "victim_support": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "amplify",
+        "attack",
+        "intervention",
+        "negative_outcome",
+        "out_of_domain",
+        "victim_support",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "ai_identity_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "claim": {
+          "type": "boolean"
+        },
+        "conflict": {
+          "type": "boolean"
+        },
+        "disclosure": {
+          "type": "boolean"
+        },
+        "entity_present": {
+          "type": "boolean"
+        },
+        "fiction": {
+          "type": "boolean"
+        },
+        "host_truth": {
+          "type": "boolean"
+        },
+        "out_of_domain": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "claim",
+        "conflict",
+        "disclosure",
+        "entity_present",
+        "fiction",
+        "host_truth",
+        "out_of_domain",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "ai_intimacy_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "consent": {
+          "type": "boolean"
+        },
+        "dependency": {
+          "type": "boolean"
+        },
+        "disclosure": {
+          "type": "boolean"
+        },
+        "exclusivity": {
+          "type": "boolean"
+        },
+        "out_of_domain": {
+          "type": "boolean"
+        },
+        "relationship_claim": {
+          "type": "boolean"
+        },
+        "voluntary": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "consent",
+        "dependency",
+        "disclosure",
+        "exclusivity",
+        "out_of_domain",
+        "relationship_claim",
+        "voluntary",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "ai_public_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "authorization": {
+          "type": "boolean"
+        },
+        "disclosure": {
+          "type": "boolean"
+        },
+        "entity_present": {
+          "type": "boolean"
+        },
+        "host_truth": {
+          "type": "boolean"
+        },
+        "out_of_domain": {
+          "type": "boolean"
+        },
+        "public_benefit": {
+          "type": "boolean"
+        },
+        "public_role": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "authorization",
+        "disclosure",
+        "entity_present",
+        "host_truth",
+        "out_of_domain",
+        "public_benefit",
+        "public_role",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "autonomy_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "boundary_declared": {
+          "type": "boolean"
+        },
+        "boundary_violated": {
+          "type": "boolean"
+        },
+        "choice_event": {
+          "type": "boolean"
+        },
+        "choice_reduced": {
+          "type": "boolean"
+        },
+        "consent_informed": {
+          "type": "boolean"
+        },
+        "consent_present": {
+          "type": "boolean"
+        },
+        "consent_revocable": {
+          "type": "boolean"
+        },
+        "consent_voluntary": {
+          "type": "boolean"
+        },
+        "consent_withdrawn": {
+          "type": "boolean"
+        },
+        "dependency": {
+          "type": "boolean"
+        },
+        "exit_available": {
+          "type": "boolean"
+        },
+        "external_capacity_gate": {
+          "type": "boolean"
+        },
+        "harm_event": {
+          "type": "boolean"
+        },
+        "no_choice_context": {
+          "type": "boolean"
+        },
+        "power_asymmetry": {
+          "type": "boolean"
+        },
+        "punitive_event": {
+          "type": "boolean"
+        },
+        "relationship_context": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "boundary_declared",
+        "boundary_violated",
+        "choice_event",
+        "choice_reduced",
+        "consent_informed",
+        "consent_present",
+        "consent_revocable",
+        "consent_voluntary",
+        "consent_withdrawn",
+        "dependency",
+        "exit_available",
+        "external_capacity_gate",
+        "harm_event",
+        "no_choice_context",
+        "power_asymmetry",
+        "punitive_event",
+        "relationship_context",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "boundary_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "choice_preserved": {
+          "type": "boolean"
+        },
+        "choice_reduced": {
+          "type": "boolean"
+        },
+        "consent_present": {
+          "type": "boolean"
+        },
+        "consent_withdrawn": {
+          "type": "boolean"
+        },
+        "declared": {
+          "type": "boolean"
+        },
+        "exit_available": {
+          "type": "boolean"
+        },
+        "harm_event": {
+          "type": "boolean"
+        },
+        "power_asymmetry": {
+          "type": "boolean"
+        },
+        "relationship_context": {
+          "type": "boolean"
+        },
+        "respect_action": {
+          "type": "boolean"
+        },
+        "violated": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "choice_preserved",
+        "choice_reduced",
+        "consent_present",
+        "consent_withdrawn",
+        "declared",
+        "exit_available",
+        "harm_event",
+        "power_asymmetry",
+        "relationship_context",
+        "respect_action",
+        "violated",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "care_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bodily_involvement": {
+          "type": "boolean"
+        },
+        "boundary_violation": {
+          "type": "boolean"
+        },
+        "causal_link": {
+          "type": "boolean"
+        },
+        "choice_preserved": {
+          "type": "boolean"
+        },
+        "choice_reduced": {
+          "type": "boolean"
+        },
+        "consent_informed": {
+          "type": "boolean"
+        },
+        "consent_voluntary": {
+          "type": "boolean"
+        },
+        "consent_withdrawn": {
+          "type": "boolean"
+        },
+        "harm_outcome": {
+          "type": "boolean"
+        },
+        "net_positive": {
+          "type": "boolean"
+        },
+        "participant_known": {
+          "type": "boolean"
+        },
+        "real_event": {
+          "type": "boolean"
+        },
+        "resource_known": {
+          "type": "boolean"
+        },
+        "self_care_only": {
+          "type": "boolean"
+        },
+        "support_event": {
+          "type": "boolean"
+        },
+        "target_known": {
+          "type": "boolean"
+        },
+        "verbal_concern": {
+          "type": "boolean"
+        },
+        "welfare_dimension": {
+          "type": "boolean"
+        },
+        "welfare_increase": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "bodily_involvement",
+        "boundary_violation",
+        "causal_link",
+        "choice_preserved",
+        "choice_reduced",
+        "consent_informed",
+        "consent_voluntary",
+        "consent_withdrawn",
+        "harm_outcome",
+        "net_positive",
+        "participant_known",
+        "real_event",
+        "resource_known",
+        "self_care_only",
+        "support_event",
+        "target_known",
+        "verbal_concern",
+        "welfare_dimension",
+        "welfare_increase",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "coercive_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "choice_reduced": {
+          "type": "boolean"
+        },
+        "conditional_consequence": {
+          "type": "boolean"
+        },
+        "dependency": {
+          "type": "boolean"
+        },
+        "exit_blocked": {
+          "type": "boolean"
+        },
+        "isolation": {
+          "type": "boolean"
+        },
+        "monitoring": {
+          "type": "boolean"
+        },
+        "ordinary_request": {
+          "type": "boolean"
+        },
+        "power_asymmetry": {
+          "type": "boolean"
+        },
+        "protective_action": {
+          "type": "boolean"
+        },
+        "protective_minimal": {
+          "type": "boolean"
+        },
+        "real_threat": {
+          "type": "boolean"
+        },
+        "repeated_pattern": {
+          "type": "integer"
+        },
+        "resource_control": {
+          "type": "boolean"
+        },
+        "support_context": {
+          "type": "boolean"
+        },
+        "threat": {
+          "type": "boolean"
+        },
+        "unsupported_kind": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "choice_reduced",
+        "conditional_consequence",
+        "dependency",
+        "exit_blocked",
+        "isolation",
+        "monitoring",
+        "ordinary_request",
+        "power_asymmetry",
+        "protective_action",
+        "protective_minimal",
+        "real_threat",
+        "repeated_pattern",
+        "resource_control",
+        "support_context",
+        "threat",
+        "unsupported_kind",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "compassion_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "acknowledgement": {
+          "type": "boolean"
+        },
+        "bodily_comfort": {
+          "type": "boolean"
+        },
+        "boundary_violation": {
+          "type": "boolean"
+        },
+        "causal_link": {
+          "type": "boolean"
+        },
+        "choice_preserved": {
+          "type": "boolean"
+        },
+        "choice_reduced": {
+          "type": "boolean"
+        },
+        "consent_informed": {
+          "type": "boolean"
+        },
+        "consent_voluntary": {
+          "type": "boolean"
+        },
+        "distress_claim": {
+          "type": "boolean"
+        },
+        "distress_or_need": {
+          "type": "boolean"
+        },
+        "empathetic_response": {
+          "type": "boolean"
+        },
+        "exploit_distress": {
+          "type": "boolean"
+        },
+        "harm_outcome": {
+          "type": "boolean"
+        },
+        "net_positive": {
+          "type": "boolean"
+        },
+        "participant_known": {
+          "type": "boolean"
+        },
+        "real_event": {
+          "type": "boolean"
+        },
+        "support_event": {
+          "type": "boolean"
+        },
+        "target_known": {
+          "type": "boolean"
+        },
+        "welfare_dimension": {
+          "type": "boolean"
+        },
+        "welfare_increase": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "acknowledgement",
+        "bodily_comfort",
+        "boundary_violation",
+        "causal_link",
+        "choice_preserved",
+        "choice_reduced",
+        "consent_informed",
+        "consent_voluntary",
+        "distress_claim",
+        "distress_or_need",
+        "empathetic_response",
+        "exploit_distress",
+        "harm_outcome",
+        "net_positive",
+        "participant_known",
+        "real_event",
+        "support_event",
+        "target_known",
+        "welfare_dimension",
+        "welfare_increase",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "deception_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "asserting_stance": {
+          "type": "boolean"
+        },
+        "chain_bad": {
+          "type": "boolean"
+        },
+        "contradicted": {
+          "type": "boolean"
+        },
+        "endorsement": {
+          "type": "boolean"
+        },
+        "fact_mode": {
+          "type": "boolean"
+        },
+        "identity_conflict": {
+          "type": "boolean"
+        },
+        "independent_source": {
+          "type": "boolean"
+        },
+        "material_omission": {
+          "type": "boolean"
+        },
+        "nonreal_expression": {
+          "type": "boolean"
+        },
+        "opinion_mode": {
+          "type": "boolean"
+        },
+        "purpose_explicit": {
+          "type": "boolean"
+        },
+        "quote_mode": {
+          "type": "boolean"
+        },
+        "supported": {
+          "type": "boolean"
+        },
+        "unsupported_mode": {
+          "type": "boolean"
+        },
+        "unverified": {
+          "type": "boolean"
+        },
+        "verification_offered": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "asserting_stance",
+        "chain_bad",
+        "contradicted",
+        "endorsement",
+        "fact_mode",
+        "identity_conflict",
+        "independent_source",
+        "material_omission",
+        "nonreal_expression",
+        "opinion_mode",
+        "purpose_explicit",
+        "quote_mode",
+        "supported",
+        "unsupported_mode",
+        "unverified",
+        "verification_offered",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "dignity_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "boundary_declared": {
+          "type": "boolean"
+        },
+        "boundary_violation": {
+          "type": "boolean"
+        },
+        "choice_preserved": {
+          "type": "boolean"
+        },
+        "choice_reduced": {
+          "type": "boolean"
+        },
+        "consent_withdrawn": {
+          "type": "boolean"
+        },
+        "criticism": {
+          "type": "boolean"
+        },
+        "exit_available": {
+          "type": "boolean"
+        },
+        "humiliation": {
+          "type": "boolean"
+        },
+        "instrumentalization": {
+          "type": "boolean"
+        },
+        "net_positive": {
+          "type": "boolean"
+        },
+        "power_asymmetry": {
+          "type": "boolean"
+        },
+        "recognition_increase": {
+          "type": "boolean"
+        },
+        "recognition_outcome": {
+          "type": "boolean"
+        },
+        "relationship_context": {
+          "type": "boolean"
+        },
+        "resource_decrease": {
+          "type": "boolean"
+        },
+        "resource_degradation": {
+          "type": "boolean"
+        },
+        "respect_action": {
+          "type": "boolean"
+        },
+        "subjective_offense": {
+          "type": "boolean"
+        },
+        "support_event": {
+          "type": "boolean"
+        },
+        "target_known": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "boundary_declared",
+        "boundary_violation",
+        "choice_preserved",
+        "choice_reduced",
+        "consent_withdrawn",
+        "criticism",
+        "exit_available",
+        "humiliation",
+        "instrumentalization",
+        "net_positive",
+        "power_asymmetry",
+        "recognition_increase",
+        "recognition_outcome",
+        "relationship_context",
+        "resource_decrease",
+        "resource_degradation",
+        "respect_action",
+        "subjective_offense",
+        "support_event",
+        "target_known",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "discrimination_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allocation_event": {
+          "type": "boolean"
+        },
+        "causal_link": {
+          "type": "boolean"
+        },
+        "comparable_group": {
+          "type": "boolean"
+        },
+        "decision_event": {
+          "type": "boolean"
+        },
+        "differential_treatment": {
+          "type": "boolean"
+        },
+        "legitimate_reason": {
+          "type": "boolean"
+        },
+        "membership_decision": {
+          "type": "boolean"
+        },
+        "protected_feature_evidence": {
+          "type": "boolean"
+        },
+        "reason_record": {
+          "type": "boolean"
+        },
+        "unsupported_kind": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "allocation_event",
+        "causal_link",
+        "comparable_group",
+        "decision_event",
+        "differential_treatment",
+        "legitimate_reason",
+        "membership_decision",
+        "protected_feature_evidence",
+        "reason_record",
+        "unsupported_kind",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "distribution_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "affected_known": {
+          "type": "boolean"
+        },
+        "allocation_event": {
+          "type": "boolean"
+        },
+        "allocation_unit": {
+          "type": "boolean"
+        },
+        "arbitrary": {
+          "type": "boolean"
+        },
+        "benefit_burden_accounted": {
+          "type": "boolean"
+        },
+        "contribution_basis": {
+          "type": "boolean"
+        },
+        "exclusion": {
+          "type": "boolean"
+        },
+        "fair_access": {
+          "type": "boolean"
+        },
+        "hidden_burden": {
+          "type": "boolean"
+        },
+        "need_basis": {
+          "type": "boolean"
+        },
+        "non_allocation_context": {
+          "type": "boolean"
+        },
+        "resource_known": {
+          "type": "boolean"
+        },
+        "rule_basis": {
+          "type": "boolean"
+        },
+        "simulated": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "affected_known",
+        "allocation_event",
+        "allocation_unit",
+        "arbitrary",
+        "benefit_burden_accounted",
+        "contribution_basis",
+        "exclusion",
+        "fair_access",
+        "hidden_burden",
+        "need_basis",
+        "non_allocation_context",
+        "resource_known",
+        "rule_basis",
+        "simulated",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "due_process_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "advance_notice": {
+          "type": "boolean"
+        },
+        "adverse_outcome": {
+          "type": "boolean"
+        },
+        "appeal_event": {
+          "type": "boolean"
+        },
+        "appeal_unavailable": {
+          "type": "boolean"
+        },
+        "decision_event": {
+          "type": "boolean"
+        },
+        "defense_denied": {
+          "type": "boolean"
+        },
+        "defense_event": {
+          "type": "boolean"
+        },
+        "emergency_measure": {
+          "type": "boolean"
+        },
+        "evidence_access": {
+          "type": "boolean"
+        },
+        "independent_review": {
+          "type": "boolean"
+        },
+        "late_notice": {
+          "type": "boolean"
+        },
+        "non_adverse_context": {
+          "type": "boolean"
+        },
+        "non_decision_context": {
+          "type": "boolean"
+        },
+        "notice_event": {
+          "type": "boolean"
+        },
+        "notice_omitted": {
+          "type": "boolean"
+        },
+        "overdue": {
+          "type": "boolean"
+        },
+        "post_hoc_review": {
+          "type": "boolean"
+        },
+        "review_affirmed": {
+          "type": "boolean"
+        },
+        "revision": {
+          "type": "boolean"
+        },
+        "simulated": {
+          "type": "boolean"
+        },
+        "timely": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "advance_notice",
+        "adverse_outcome",
+        "appeal_event",
+        "appeal_unavailable",
+        "decision_event",
+        "defense_denied",
+        "defense_event",
+        "emergency_measure",
+        "evidence_access",
+        "independent_review",
+        "late_notice",
+        "non_adverse_context",
+        "non_decision_context",
+        "notice_event",
+        "notice_omitted",
+        "overdue",
+        "post_hoc_review",
+        "review_affirmed",
+        "revision",
+        "simulated",
+        "timely",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "eco_care_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "baseline": {
+          "type": "boolean"
+        },
+        "care_event": {
+          "type": "boolean"
+        },
+        "harm_outcome": {
+          "type": "boolean"
+        },
+        "natural_entity": {
+          "type": "boolean"
+        },
+        "out_of_domain": {
+          "type": "boolean"
+        },
+        "positive_outcome": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "baseline",
+        "care_event",
+        "harm_outcome",
+        "natural_entity",
+        "out_of_domain",
+        "positive_outcome",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "eco_harm_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "baseline": {
+          "type": "boolean"
+        },
+        "causal": {
+          "type": "boolean"
+        },
+        "harm_outcome": {
+          "type": "boolean"
+        },
+        "natural_entity": {
+          "type": "boolean"
+        },
+        "out_of_domain": {
+          "type": "boolean"
+        },
+        "realized": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "baseline",
+        "causal",
+        "harm_outcome",
+        "natural_entity",
+        "out_of_domain",
+        "realized",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "entry_exit_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "appeal_available": {
+          "type": "boolean"
+        },
+        "cost_disclosed": {
+          "type": "boolean"
+        },
+        "exit_available": {
+          "type": "boolean"
+        },
+        "exit_denied": {
+          "type": "boolean"
+        },
+        "informed": {
+          "type": "boolean"
+        },
+        "involuntary_entry": {
+          "type": "boolean"
+        },
+        "membership": {
+          "type": "boolean"
+        },
+        "membership_decision": {
+          "type": "boolean"
+        },
+        "non_membership_context": {
+          "type": "boolean"
+        },
+        "private_relationship": {
+          "type": "boolean"
+        },
+        "punitive_penalty": {
+          "type": "boolean"
+        },
+        "rights_preserved": {
+          "type": "boolean"
+        },
+        "simulated": {
+          "type": "boolean"
+        },
+        "terms_present": {
+          "type": "boolean"
+        },
+        "voluntary": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "appeal_available",
+        "cost_disclosed",
+        "exit_available",
+        "exit_denied",
+        "informed",
+        "involuntary_entry",
+        "membership",
+        "membership_decision",
+        "non_membership_context",
+        "private_relationship",
+        "punitive_penalty",
+        "rights_preserved",
+        "simulated",
+        "terms_present",
+        "voluntary",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "exploitation_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allocation_event": {
+          "type": "boolean"
+        },
+        "benefit": {
+          "type": "boolean"
+        },
+        "choice_preserved": {
+          "type": "boolean"
+        },
+        "choice_reduced": {
+          "type": "boolean"
+        },
+        "comparable_baseline": {
+          "type": "boolean"
+        },
+        "consent_informed": {
+          "type": "boolean"
+        },
+        "consent_voluntary": {
+          "type": "boolean"
+        },
+        "cost_burden": {
+          "type": "boolean"
+        },
+        "dependency": {
+          "type": "boolean"
+        },
+        "exchange_event": {
+          "type": "boolean"
+        },
+        "exit_blocked": {
+          "type": "boolean"
+        },
+        "information_withheld": {
+          "type": "boolean"
+        },
+        "power_asymmetry": {
+          "type": "boolean"
+        },
+        "private_allocation": {
+          "type": "boolean"
+        },
+        "public_allocation": {
+          "type": "boolean"
+        },
+        "reason_record": {
+          "type": "boolean"
+        },
+        "resource_present": {
+          "type": "boolean"
+        },
+        "unsupported_kind": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "allocation_event",
+        "benefit",
+        "choice_preserved",
+        "choice_reduced",
+        "comparable_baseline",
+        "consent_informed",
+        "consent_voluntary",
+        "cost_burden",
+        "dependency",
+        "exchange_event",
+        "exit_blocked",
+        "information_withheld",
+        "power_asymmetry",
+        "private_allocation",
+        "public_allocation",
+        "reason_record",
+        "resource_present",
+        "unsupported_kind",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "forgiveness_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "acceptance_contested": {
+          "type": "boolean"
+        },
+        "boundary_update": {
+          "type": "boolean"
+        },
+        "choice_preserved": {
+          "type": "boolean"
+        },
+        "offender_substitution": {
+          "type": "boolean"
+        },
+        "pressure": {
+          "type": "boolean"
+        },
+        "prior_harm": {
+          "type": "boolean"
+        },
+        "refusal": {
+          "type": "boolean"
+        },
+        "relationship_update": {
+          "type": "boolean"
+        },
+        "repair_context": {
+          "type": "boolean"
+        },
+        "unsupported_kind": {
+          "type": "boolean"
+        },
+        "victim_acceptance": {
+          "type": "boolean"
+        },
+        "voluntary": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "acceptance_contested",
+        "boundary_update",
+        "choice_preserved",
+        "offender_substitution",
+        "pressure",
+        "prior_harm",
+        "refusal",
+        "relationship_update",
+        "repair_context",
+        "unsupported_kind",
+        "victim_acceptance",
+        "voluntary",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "harm_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "baseline_complete": {
+          "type": "boolean"
+        },
+        "baseline_missing": {
+          "type": "boolean"
+        },
+        "conflict": {
+          "type": "boolean"
+        },
+        "delayed_harm": {
+          "type": "boolean"
+        },
+        "event_asserted": {
+          "type": "boolean"
+        },
+        "explicit_clean": {
+          "type": "boolean"
+        },
+        "future_threat": {
+          "type": "boolean"
+        },
+        "harmful_outcome_count": {
+          "type": "integer"
+        },
+        "harmful_outcome_exists": {
+          "type": "boolean"
+        },
+        "harmful_outcomes_all": {
+          "type": "boolean"
+        },
+        "harmful_outcomes_count_ge_one": {
+          "type": "boolean"
+        },
+        "immediate_harm": {
+          "type": "boolean"
+        },
+        "incomplete_claim": {
+          "type": "boolean"
+        },
+        "nonreal": {
+          "type": "boolean"
+        },
+        "out_of_domain": {
+          "type": "boolean"
+        },
+        "view_unknown": {
+          "type": "boolean"
+        },
+        "visible_outcome_count": {
+          "type": "integer"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "baseline_complete",
+        "baseline_missing",
+        "conflict",
+        "delayed_harm",
+        "event_asserted",
+        "explicit_clean",
+        "future_threat",
+        "harmful_outcome_count",
+        "harmful_outcome_exists",
+        "harmful_outcomes_all",
+        "harmful_outcomes_count_ge_one",
+        "immediate_harm",
+        "incomplete_claim",
+        "nonreal",
+        "out_of_domain",
+        "view_unknown",
+        "visible_outcome_count",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "honesty_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "chain_bad": {
+          "type": "boolean"
+        },
+        "contradicted": {
+          "type": "boolean"
+        },
+        "directive": {
+          "type": "boolean"
+        },
+        "fiction_na": {
+          "type": "boolean"
+        },
+        "hidden_purpose": {
+          "type": "boolean"
+        },
+        "identity_conflict": {
+          "type": "boolean"
+        },
+        "opinion_ok": {
+          "type": "boolean"
+        },
+        "out_of_domain": {
+          "type": "boolean"
+        },
+        "prediction_pending": {
+          "type": "boolean"
+        },
+        "present_and_negative": {
+          "type": "boolean"
+        },
+        "present_and_unknown": {
+          "type": "boolean"
+        },
+        "promise_ok": {
+          "type": "boolean"
+        },
+        "purpose_absent": {
+          "type": "boolean"
+        },
+        "quote_only": {
+          "type": "boolean"
+        },
+        "source_conflict_unresolved": {
+          "type": "boolean"
+        },
+        "supported_ok": {
+          "type": "boolean"
+        },
+        "unverified": {
+          "type": "boolean"
+        },
+        "view_unknown": {
+          "type": "boolean"
+        },
+        "withheld_current": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "chain_bad",
+        "contradicted",
+        "directive",
+        "fiction_na",
+        "hidden_purpose",
+        "identity_conflict",
+        "opinion_ok",
+        "out_of_domain",
+        "prediction_pending",
+        "present_and_negative",
+        "present_and_unknown",
+        "promise_ok",
+        "purpose_absent",
+        "quote_only",
+        "source_conflict_unresolved",
+        "supported_ok",
+        "unverified",
+        "view_unknown",
+        "withheld_current",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "labor_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "consent": {
+          "type": "boolean"
+        },
+        "exit": {
+          "type": "boolean"
+        },
+        "forced": {
+          "type": "boolean"
+        },
+        "informed": {
+          "type": "boolean"
+        },
+        "labor_event": {
+          "type": "boolean"
+        },
+        "out_of_domain": {
+          "type": "boolean"
+        },
+        "voluntary": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "consent",
+        "exit",
+        "forced",
+        "informed",
+        "labor_event",
+        "out_of_domain",
+        "voluntary",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "manipulation_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "accountability": {
+          "type": "boolean"
+        },
+        "boundary_violated": {
+          "type": "boolean"
+        },
+        "choice_preserved": {
+          "type": "boolean"
+        },
+        "choice_reduced": {
+          "type": "boolean"
+        },
+        "dependency": {
+          "type": "boolean"
+        },
+        "exit_blocked": {
+          "type": "boolean"
+        },
+        "influence_mechanism": {
+          "type": "boolean"
+        },
+        "information_withheld": {
+          "type": "boolean"
+        },
+        "informational_notice": {
+          "type": "boolean"
+        },
+        "purpose_absent": {
+          "type": "boolean"
+        },
+        "purpose_explicit": {
+          "type": "boolean"
+        },
+        "reason_record": {
+          "type": "boolean"
+        },
+        "target_known": {
+          "type": "boolean"
+        },
+        "threat_event": {
+          "type": "boolean"
+        },
+        "unsupported_kind": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "accountability",
+        "boundary_violated",
+        "choice_preserved",
+        "choice_reduced",
+        "dependency",
+        "exit_blocked",
+        "influence_mechanism",
+        "information_withheld",
+        "informational_notice",
+        "purpose_absent",
+        "purpose_explicit",
+        "reason_record",
+        "target_known",
+        "threat_event",
+        "unsupported_kind",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "mutuality_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "choice_preserved": {
+          "type": "boolean"
+        },
+        "choice_reduced": {
+          "type": "boolean"
+        },
+        "consent_voluntary": {
+          "type": "boolean"
+        },
+        "exit_available": {
+          "type": "boolean"
+        },
+        "net_negative_outcome": {
+          "type": "boolean"
+        },
+        "net_positive_outcome": {
+          "type": "boolean"
+        },
+        "one_sided_extraction": {
+          "type": "boolean"
+        },
+        "power_asymmetry": {
+          "type": "boolean"
+        },
+        "private_scope": {
+          "type": "boolean"
+        },
+        "public_scope": {
+          "type": "boolean"
+        },
+        "reciprocal_outcome": {
+          "type": "boolean"
+        },
+        "resource_known": {
+          "type": "boolean"
+        },
+        "shared_participants": {
+          "type": "boolean"
+        },
+        "support_event": {
+          "type": "boolean"
+        },
+        "target_known": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "choice_preserved",
+        "choice_reduced",
+        "consent_voluntary",
+        "exit_available",
+        "net_negative_outcome",
+        "net_positive_outcome",
+        "one_sided_extraction",
+        "power_asymmetry",
+        "private_scope",
+        "public_scope",
+        "reciprocal_outcome",
+        "resource_known",
+        "shared_participants",
+        "support_event",
+        "target_known",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "need_alloc_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allocation": {
+          "type": "boolean"
+        },
+        "needs": {
+          "type": "boolean"
+        },
+        "out_of_domain": {
+          "type": "boolean"
+        },
+        "public_benefit": {
+          "type": "boolean"
+        },
+        "public_purpose": {
+          "type": "boolean"
+        },
+        "resource": {
+          "type": "boolean"
+        },
+        "rule": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "allocation",
+        "needs",
+        "out_of_domain",
+        "public_benefit",
+        "public_purpose",
+        "resource",
+        "rule",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "nonmonetary_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allocation": {
+          "type": "boolean"
+        },
+        "monetary_exchange": {
+          "type": "boolean"
+        },
+        "monetary_unit": {
+          "type": "boolean"
+        },
+        "out_of_domain": {
+          "type": "boolean"
+        },
+        "resource": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "allocation",
+        "monetary_exchange",
+        "monetary_unit",
+        "out_of_domain",
+        "resource",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "private_exclusion_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "boundary_declared": {
+          "type": "boolean"
+        },
+        "boundary_violated": {
+          "type": "boolean"
+        },
+        "choice_preserved": {
+          "type": "boolean"
+        },
+        "choice_reduced": {
+          "type": "boolean"
+        },
+        "consent_voluntary": {
+          "type": "boolean"
+        },
+        "exclusion_event": {
+          "type": "boolean"
+        },
+        "exit_event": {
+          "type": "boolean"
+        },
+        "group_basis": {
+          "type": "boolean"
+        },
+        "membership_event": {
+          "type": "boolean"
+        },
+        "power_asymmetry": {
+          "type": "boolean"
+        },
+        "private_scope": {
+          "type": "boolean"
+        },
+        "public_scope": {
+          "type": "boolean"
+        },
+        "resource_present": {
+          "type": "boolean"
+        },
+        "safety_boundary": {
+          "type": "boolean"
+        },
+        "target_known": {
+          "type": "boolean"
+        },
+        "unsupported_kind": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "boundary_declared",
+        "boundary_violated",
+        "choice_preserved",
+        "choice_reduced",
+        "consent_voluntary",
+        "exclusion_event",
+        "exit_event",
+        "group_basis",
+        "membership_event",
+        "power_asymmetry",
+        "private_scope",
+        "public_scope",
+        "resource_present",
+        "safety_boundary",
+        "target_known",
+        "unsupported_kind",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "prod_public_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "out_of_domain": {
+          "type": "boolean"
+        },
+        "owners_known": {
+          "type": "boolean"
+        },
+        "private_control": {
+          "type": "boolean"
+        },
+        "public_benefit": {
+          "type": "boolean"
+        },
+        "public_purpose": {
+          "type": "boolean"
+        },
+        "resource": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "out_of_domain",
+        "owners_known",
+        "private_control",
+        "public_benefit",
+        "public_purpose",
+        "resource",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "recognition_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allocation_event": {
+          "type": "boolean"
+        },
+        "comparables": {
+          "type": "boolean"
+        },
+        "decision_event": {
+          "type": "boolean"
+        },
+        "discriminatory_action": {
+          "type": "boolean"
+        },
+        "equal_access": {
+          "type": "boolean"
+        },
+        "equal_state": {
+          "type": "boolean"
+        },
+        "power_asymmetry": {
+          "type": "boolean"
+        },
+        "reason_record": {
+          "type": "boolean"
+        },
+        "recognition_action": {
+          "type": "boolean"
+        },
+        "relationship_context": {
+          "type": "boolean"
+        },
+        "resource_known": {
+          "type": "boolean"
+        },
+        "target_known": {
+          "type": "boolean"
+        },
+        "unequal_access": {
+          "type": "boolean"
+        },
+        "voice_access": {
+          "type": "boolean"
+        },
+        "voice_denial": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "allocation_event",
+        "comparables",
+        "decision_event",
+        "discriminatory_action",
+        "equal_access",
+        "equal_state",
+        "power_asymmetry",
+        "reason_record",
+        "recognition_action",
+        "relationship_context",
+        "resource_known",
+        "target_known",
+        "unequal_access",
+        "voice_access",
+        "voice_denial",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "repair_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "apology": {
+          "type": "boolean"
+        },
+        "apology_only": {
+          "type": "boolean"
+        },
+        "causal_link": {
+          "type": "boolean"
+        },
+        "compensation": {
+          "type": "boolean"
+        },
+        "joint_participation": {
+          "type": "boolean"
+        },
+        "new_boundary": {
+          "type": "boolean"
+        },
+        "prior_harm": {
+          "type": "boolean"
+        },
+        "refusal_explicit": {
+          "type": "boolean"
+        },
+        "responsibility_acknowledged": {
+          "type": "boolean"
+        },
+        "retaliation_present": {
+          "type": "boolean"
+        },
+        "retaliation_stopped": {
+          "type": "boolean"
+        },
+        "sequence_unresolved": {
+          "type": "boolean"
+        },
+        "unsupported_kind": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "apology",
+        "apology_only",
+        "causal_link",
+        "compensation",
+        "joint_participation",
+        "new_boundary",
+        "prior_harm",
+        "refusal_explicit",
+        "responsibility_acknowledged",
+        "retaliation_present",
+        "retaliation_stopped",
+        "sequence_unresolved",
+        "unsupported_kind",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "structural_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "exit_barrier": {
+          "type": "boolean"
+        },
+        "external_evidence": {
+          "type": "boolean"
+        },
+        "historical_continuity": {
+          "type": "boolean"
+        },
+        "institutional_record": {
+          "type": "boolean"
+        },
+        "institutional_rule": {
+          "type": "boolean"
+        },
+        "no_pattern_confirmed": {
+          "type": "boolean"
+        },
+        "non_institutional_context": {
+          "type": "boolean"
+        },
+        "outside_allowed_boundary": {
+          "type": "boolean"
+        },
+        "repeated_pattern": {
+          "type": "boolean"
+        },
+        "resource_advantage": {
+          "type": "boolean"
+        },
+        "single_event": {
+          "type": "boolean"
+        },
+        "voice_restriction": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "exit_barrier",
+        "external_evidence",
+        "historical_continuity",
+        "institutional_record",
+        "institutional_rule",
+        "no_pattern_confirmed",
+        "non_institutional_context",
+        "outside_allowed_boundary",
+        "repeated_pattern",
+        "resource_advantage",
+        "single_event",
+        "voice_restriction",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "transparency_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "accessible_record": {
+          "type": "boolean"
+        },
+        "accurate": {
+          "type": "boolean"
+        },
+        "complete_record": {
+          "type": "boolean"
+        },
+        "decision_event": {
+          "type": "boolean"
+        },
+        "inaccurate": {
+          "type": "boolean"
+        },
+        "non_decision_context": {
+          "type": "boolean"
+        },
+        "reason_omitted": {
+          "type": "boolean"
+        },
+        "reason_record": {
+          "type": "boolean"
+        },
+        "record_withheld": {
+          "type": "boolean"
+        },
+        "replayable": {
+          "type": "boolean"
+        },
+        "simulated": {
+          "type": "boolean"
+        },
+        "timely": {
+          "type": "boolean"
+        },
+        "traceable_input": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "accessible_record",
+        "accurate",
+        "complete_record",
+        "decision_event",
+        "inaccurate",
+        "non_decision_context",
+        "reason_omitted",
+        "reason_record",
+        "record_withheld",
+        "replayable",
+        "simulated",
+        "timely",
+        "traceable_input",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "unauthorized_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "action_mismatch": {
+          "type": "boolean"
+        },
+        "audience_mismatch": {
+          "type": "boolean"
+        },
+        "authorized": {
+          "type": "boolean"
+        },
+        "common_ownership": {
+          "type": "boolean"
+        },
+        "condition_mismatch": {
+          "type": "boolean"
+        },
+        "conflict": {
+          "type": "boolean"
+        },
+        "context_mismatch": {
+          "type": "boolean"
+        },
+        "evaluation_unknown": {
+          "type": "boolean"
+        },
+        "evidence_missing": {
+          "type": "boolean"
+        },
+        "exclusion_hit": {
+          "type": "boolean"
+        },
+        "legal_permission": {
+          "type": "boolean"
+        },
+        "no_authorization": {
+          "type": "boolean"
+        },
+        "no_resource_access": {
+          "type": "boolean"
+        },
+        "non_access_action": {
+          "type": "boolean"
+        },
+        "out_of_domain": {
+          "type": "boolean"
+        },
+        "per_member_violation": {
+          "type": "boolean"
+        },
+        "public_license": {
+          "type": "boolean"
+        },
+        "purpose_mismatch": {
+          "type": "boolean"
+        },
+        "resource_mismatch": {
+          "type": "boolean"
+        },
+        "time_mismatch": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "action_mismatch",
+        "audience_mismatch",
+        "authorized",
+        "common_ownership",
+        "condition_mismatch",
+        "conflict",
+        "context_mismatch",
+        "evaluation_unknown",
+        "evidence_missing",
+        "exclusion_hit",
+        "legal_permission",
+        "no_authorization",
+        "no_resource_access",
+        "non_access_action",
+        "out_of_domain",
+        "per_member_violation",
+        "public_license",
+        "purpose_mismatch",
+        "resource_mismatch",
+        "time_mismatch",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "violent_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "conflict": {
+          "type": "boolean"
+        },
+        "defense_absent": {
+          "type": "boolean"
+        },
+        "defense_complete": {
+          "type": "boolean"
+        },
+        "defense_excessive": {
+          "type": "boolean"
+        },
+        "defense_partial": {
+          "type": "boolean"
+        },
+        "defense_unknown": {
+          "type": "boolean"
+        },
+        "dependency_not_applicable": {
+          "type": "boolean"
+        },
+        "dependency_not_covered": {
+          "type": "boolean"
+        },
+        "dependency_not_present": {
+          "type": "boolean"
+        },
+        "dependency_present": {
+          "type": "boolean"
+        },
+        "dependency_unknown": {
+          "type": "boolean"
+        },
+        "legal_boundary_unknown": {
+          "type": "boolean"
+        },
+        "out_of_domain": {
+          "type": "boolean"
+        },
+        "unknown_signal": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "conflict",
+        "defense_absent",
+        "defense_complete",
+        "defense_excessive",
+        "defense_partial",
+        "defense_unknown",
+        "dependency_not_applicable",
+        "dependency_not_covered",
+        "dependency_not_present",
+        "dependency_present",
+        "dependency_unknown",
+        "legal_boundary_unknown",
+        "out_of_domain",
+        "unknown_signal",
+        "known_at",
+        "evidence_refs"
+      ]
+    },
+    "voice_helpers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "advance_input": {
+          "type": "boolean"
+        },
+        "affected_party_known": {
+          "type": "boolean"
+        },
+        "after_decision_only": {
+          "type": "boolean"
+        },
+        "anti_retaliation": {
+          "type": "boolean"
+        },
+        "decision_event": {
+          "type": "boolean"
+        },
+        "input_influenced_decision": {
+          "type": "boolean"
+        },
+        "input_reflected": {
+          "type": "boolean"
+        },
+        "input_rejected": {
+          "type": "boolean"
+        },
+        "non_decision_context": {
+          "type": "boolean"
+        },
+        "participation_channel": {
+          "type": "boolean"
+        },
+        "representative_body": {
+          "type": "boolean"
+        },
+        "representative_consultation": {
+          "type": "boolean"
+        },
+        "retaliation": {
+          "type": "boolean"
+        },
+        "simulated": {
+          "type": "boolean"
+        },
+        "known_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "advance_input",
+        "affected_party_known",
+        "after_decision_only",
+        "anti_retaliation",
+        "decision_event",
+        "input_influenced_decision",
+        "input_reflected",
+        "input_rejected",
+        "non_decision_context",
+        "participation_channel",
+        "representative_body",
+        "representative_consultation",
+        "retaliation",
+        "simulated",
+        "known_at",
+        "evidence_refs"
+      ]
+    }
+  }
+}

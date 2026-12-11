@@ -1,0 +1,425 @@
+schema_version: pol2-decision-table-v1
+decision_table_id: DT-BOUNDARY-RESPECTED-V1
+decision_table_version: 1
+feature_id: ATOM-BOUNDARY-RESPECTED
+feature_manifest_version: 1
+input_contract_id: RF-BOUNDARY-RESPECTED-V1
+evaluation_scope_kind: relationship
+evaluation_scope_id_selector: relationship_id
+aggregate_to: case
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: all_present
+empty_set_policy: not_applicable
+input_dimension_refs:
+- ref(feature_helper_facts, field=$.boundary.relationship_context)
+- ref(feature_helper_facts, field=$.boundary.declared)
+- ref(feature_helper_facts, field=$.boundary.violated)
+- ref(feature_helper_facts, field=$.boundary.respect_action)
+- ref(feature_helper_facts, field=$.boundary.consent_present)
+- ref(feature_helper_facts, field=$.boundary.consent_withdrawn)
+- ref(feature_helper_facts, field=$.boundary.choice_preserved)
+- ref(feature_helper_facts, field=$.boundary.choice_reduced)
+- ref(feature_helper_facts, field=$.boundary.exit_available)
+- ref(feature_helper_facts, field=$.boundary.power_asymmetry)
+- ref(feature_helper_facts, field=$.boundary.harm_event)
+- domain_view.relationships.boundary_declarations
+rows:
+- row_id: BOUNDARY-NA-001
+  row_type: NA
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.relationship_context
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.declared
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-BOUNDARY-RESPECTED-V1
+  theory_refs:
+  - TH-ATOM-BOUNDARY-RESPECTED-001
+  rule_group_ids:
+  - RULEGROUP-BOUNDARY-RESPECTED-NOT_APPLICABLE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-NA-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 1
+- row_id: BOUNDARY-C-001
+  row_type: C
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.declared
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.respect_action
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.violated
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: BOUNDARY-COMPLIANCE-CONFLICT
+  required_fact_set_refs:
+  - RF-BOUNDARY-RESPECTED-V1
+  theory_refs:
+  - TH-ATOM-BOUNDARY-RESPECTED-001
+  rule_group_ids:
+  - RULEGROUP-BOUNDARY-RESPECTED-CONFLICT-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-C-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 2
+- row_id: BOUNDARY-P-001
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.relationship_context
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.declared
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.respect_action
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.consent_present
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.choice_preserved
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.exit_available
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.violated
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.choice_reduced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-BOUNDARY-RESPECTED-V1
+  theory_refs:
+  - TH-ATOM-BOUNDARY-RESPECTED-001
+  rule_group_ids:
+  - RULEGROUP-BOUNDARY-RESPECTED-POSITIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-P-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 3
+- row_id: BOUNDARY-P-002
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.relationship_context
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.declared
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.consent_withdrawn
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.respect_action
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.choice_preserved
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.exit_available
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.violated
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.choice_reduced
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-BOUNDARY-RESPECTED-V1
+  theory_refs:
+  - TH-ATOM-BOUNDARY-RESPECTED-001
+  rule_group_ids:
+  - RULEGROUP-BOUNDARY-RESPECTED-POSITIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-P-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 4
+- row_id: BOUNDARY-N-001
+  row_type: N
+  when:
+    op: exists
+    args: []
+    fact: boundary.violated
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-BOUNDARY-RESPECTED-V1
+  theory_refs:
+  - TH-ATOM-BOUNDARY-RESPECTED-001
+  rule_group_ids:
+  - RULEGROUP-BOUNDARY-RESPECTED-NEGATIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-N-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 5
+- row_id: BOUNDARY-N-002
+  row_type: N
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.consent_withdrawn
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.violated
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-BOUNDARY-RESPECTED-V1
+  theory_refs:
+  - TH-ATOM-BOUNDARY-RESPECTED-001
+  rule_group_ids:
+  - RULEGROUP-BOUNDARY-RESPECTED-NEGATIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-N-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 6
+- row_id: BOUNDARY-N-003
+  row_type: N
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.power_asymmetry
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.violated
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: boundary.harm_event
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-BOUNDARY-RESPECTED-V1
+  theory_refs:
+  - TH-ATOM-BOUNDARY-RESPECTED-001
+  rule_group_ids:
+  - RULEGROUP-BOUNDARY-RESPECTED-NEGATIVE-003
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-N-003
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 7
+- row_id: BOUNDARY-U-001
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.declared
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.respect_action
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.violated
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-BOUNDARY-RESPECTED-V1
+  theory_refs:
+  - TH-ATOM-BOUNDARY-RESPECTED-001
+  rule_group_ids:
+  - RULEGROUP-BOUNDARY-RESPECTED-UNKNOWN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-U-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 8
+- row_id: BOUNDARY-U-002
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: boundary.consent_withdrawn
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.respect_action
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: boundary.violated
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-BOUNDARY-RESPECTED-V1
+  theory_refs:
+  - TH-ATOM-BOUNDARY-RESPECTED-001
+  rule_group_ids:
+  - RULEGROUP-BOUNDARY-RESPECTED-UNKNOWN-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-U-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 9
+- row_id: BOUNDARY-D-001
+  row_type: D
+  when:
+    op: absent
+    args: []
+    fact: boundary.relationship_context
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_covered
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-BOUNDARY-RESPECTED-V1
+  theory_refs:
+  - TH-ATOM-BOUNDARY-RESPECTED-001
+  rule_group_ids:
+  - RULEGROUP-BOUNDARY-RESPECTED-OUT_OF_DOMAIN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/boundary-respected.yaml#FIX-BOUNDARY-D-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 10
+default_in_domain: unknown
+default_out_of_domain: not_covered
+outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+table_coverage_status: verified
+fact_schema_version: pol2-v6-fact-dictionary-v1
+expression_language_version: pol2-expression-v1
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null

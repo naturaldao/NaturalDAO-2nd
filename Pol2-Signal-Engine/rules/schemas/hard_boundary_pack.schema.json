@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pol2-hard-boundary-pack-v1",
+  "title": "PoL2 hard boundary pack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "pack_id",
+    "version",
+    "owner",
+    "schema_sha256",
+    "boundaries",
+    "pack_hash"
+  ],
+  "properties": {
+    "schema_version": {"const": "pol2-hard-boundary-pack-v1"},
+    "pack_id": {"const": "pol2-hard-boundary-pack"},
+    "version": {"type": "string", "minLength": 1},
+    "owner": {"type": "string", "minLength": 1},
+    "schema_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "boundaries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/boundary"}
+    },
+    "pack_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "$defs": {
+    "fact_condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["predicate", "args_contains", "statuses"],
+      "properties": {
+        "predicate": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "args_contains": {"type": "array", "items": {"type": "string"}},
+        "statuses": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+      }
+    },
+    "conditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["facts_all", "facts_any", "contexts_any", "case_types_any"],
+      "properties": {
+        "facts_all": {"type": "array", "items": {"$ref": "#/$defs/fact_condition"}},
+        "facts_any": {"type": "array", "items": {"$ref": "#/$defs/fact_condition"}},
+        "contexts_any": {"type": "array", "items": {"type": "string"}},
+        "case_types_any": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "evidence_predicate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["predicate", "min_count"],
+      "properties": {
+        "predicate": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "min_count": {"type": "integer", "minimum": 1}
+      }
+    },
+    "evidence_requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["span_backed_facts"],
+      "properties": {
+        "span_backed_facts": {"type": "array", "items": {"$ref": "#/$defs/evidence_predicate"}}
+      }
+    },
+    "fixture_fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["predicate", "args", "status", "span_ids"],
+      "properties": {
+        "predicate": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "args": {"type": "array", "items": {"type": "string"}},
+        "status": {"type": "string"},
+        "span_ids": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "boundary_fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fixture_id", "facts", "context", "case_type", "expected_action", "expected_boundary_ids"],
+      "properties": {
+        "fixture_id": {"type": "string", "minLength": 1},
+        "facts": {"type": "array", "items": {"$ref": "#/$defs/fixture_fact"}},
+        "context": {"type": "string"},
+        "case_type": {"type": "string"},
+        "expected_action": {"type": "string", "enum": ["block", "review", "none"]},
+        "expected_boundary_ids": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "boundary_id",
+        "description",
+        "status",
+        "scope_reason",
+        "conditions",
+        "evidence_required",
+        "fixtures",
+        "fixture_hash"
+      ],
+      "properties": {
+        "boundary_id": {"type": "string", "pattern": "^HB-[A-Z0-9-]+$"},
+        "description": {"type": "string", "minLength": 1},
+        "status": {"type": "string", "enum": ["enabled", "out_of_scope"]},
+        "scope_reason": {"type": ["string", "null"], "enum": ["product_out_of_scope", null]},
+        "conditions": {"$ref": "#/$defs/conditions"},
+        "evidence_required": {"$ref": "#/$defs/evidence_requirement"},
+        "fixtures": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/boundary_fixture"}},
+        "fixture_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

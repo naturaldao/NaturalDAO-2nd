@@ -1,0 +1,38 @@
+[Unit]
+Description=PoL2 v6 observation-to-signal demo
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=pol2demo
+Group=pol2demo
+WorkingDirectory=/opt/pol2-v6
+EnvironmentFile=/opt/pol2-v6/service.env
+EnvironmentFile=/opt/pol2-v6/model.env
+ExecStart=/opt/pol2-v6/.venv/bin/python /opt/pol2-v6/v6_demo_server.py --host 127.0.0.1 --port 18080
+Restart=always
+RestartSec=3
+TimeoutStopSec=15
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/opt/pol2-v6/logs
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+AmbientCapabilities=
+TasksMax=64
+MemoryMax=2G
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

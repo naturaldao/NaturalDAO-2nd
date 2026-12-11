@@ -1,0 +1,500 @@
+schema_version: pol2-rule-group-v1
+feature_id: ATOM-HARM-OCCURRED
+rule_groups:
+- rule_group_id: RULEGROUP-HARM-OCCURRED-CONFLICT-001
+  version: 1
+  feature_id: ATOM-HARM-OCCURRED
+  feature_manifest_version: 1
+  decision_table_id: DT-HARM-OCCURRED-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: harm.conflict
+    value: null
+    threshold: null
+  row_ids:
+  - HARM-OCC-C-001
+  input_contract_id: RF-HARM-OCCURRED-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HARM-OCCURRED-001
+  failure_mode: conflict
+  proof_requirement:
+    required_fact_ids:
+    - shared.event.event_id
+    - shared.event.occurrence_assertion
+    - shared.event.occurrence_basis
+    - shared.event.completion_status
+    - shared.event.frame
+    - shared.event.speaker_endorsement
+    - shared.event.event_time_start
+    - shared.event.outcome_refs
+    - shared.event.evidence_refs
+    - shared.outcome.outcome_id
+    - shared.outcome.effect_direction
+    - shared.outcome.effect_dimensions
+    - shared.outcome.affected_known
+    - shared.outcome.realized_status
+    - shared.outcome.observed_at
+    - shared.outcome.evidence_refs
+    - shared.edge.causal_basis
+    - shared.edge.causal_strength
+    - domain_view.harm_rights.baseline_evidence_refs
+    - domain_view.harm_rights.causal_edge_refs
+    - domain_view.harm_rights.causal_from_refs
+    - domain_view.harm_rights.causal_to_refs
+    - domain_view.harm_rights.causal_bindings
+    row_ids:
+    - HARM-OCC-C-001
+    table_id: DT-HARM-OCCURRED-V1
+    rule_group_id: RULEGROUP-HARM-OCCURRED-CONFLICT-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-C-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-C-001
+  status: verified
+- rule_group_id: RULEGROUP-HARM-OCCURRED-NEGATIVE-001
+  version: 1
+  feature_id: ATOM-HARM-OCCURRED
+  feature_manifest_version: 1
+  decision_table_id: DT-HARM-OCCURRED-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: harm.explicit_clean
+    value: null
+    threshold: null
+  row_ids:
+  - HARM-OCC-N-001
+  input_contract_id: RF-HARM-OCCURRED-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HARM-OCCURRED-001
+  failure_mode: negative_evidence_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - shared.event.event_id
+    - shared.event.occurrence_assertion
+    - shared.event.occurrence_basis
+    - shared.event.completion_status
+    - shared.event.frame
+    - shared.event.speaker_endorsement
+    - shared.event.event_time_start
+    - shared.event.outcome_refs
+    - shared.event.evidence_refs
+    - shared.outcome.outcome_id
+    - shared.outcome.effect_direction
+    - shared.outcome.effect_dimensions
+    - shared.outcome.affected_known
+    - shared.outcome.realized_status
+    - shared.outcome.observed_at
+    - shared.outcome.evidence_refs
+    - shared.edge.causal_basis
+    - shared.edge.causal_strength
+    - domain_view.harm_rights.baseline_evidence_refs
+    - domain_view.harm_rights.causal_edge_refs
+    - domain_view.harm_rights.causal_from_refs
+    - domain_view.harm_rights.causal_to_refs
+    - domain_view.harm_rights.causal_bindings
+    row_ids:
+    - HARM-OCC-N-001
+    table_id: DT-HARM-OCCURRED-V1
+    rule_group_id: RULEGROUP-HARM-OCCURRED-NEGATIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-N-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-N-001
+  status: verified
+- rule_group_id: RULEGROUP-HARM-OCCURRED-NOT_APPLICABLE-001
+  version: 1
+  feature_id: ATOM-HARM-OCCURRED
+  feature_manifest_version: 1
+  decision_table_id: DT-HARM-OCCURRED-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: harm.nonreal
+    value: null
+    threshold: null
+  row_ids:
+  - HARM-OCC-NA-001
+  input_contract_id: RF-HARM-OCCURRED-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HARM-OCCURRED-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - shared.event.event_id
+    - shared.event.occurrence_assertion
+    - shared.event.occurrence_basis
+    - shared.event.completion_status
+    - shared.event.frame
+    - shared.event.speaker_endorsement
+    - shared.event.event_time_start
+    - shared.event.outcome_refs
+    - shared.event.evidence_refs
+    - shared.outcome.outcome_id
+    - shared.outcome.effect_direction
+    - shared.outcome.effect_dimensions
+    - shared.outcome.affected_known
+    - shared.outcome.realized_status
+    - shared.outcome.observed_at
+    - shared.outcome.evidence_refs
+    - shared.edge.causal_basis
+    - shared.edge.causal_strength
+    - domain_view.harm_rights.baseline_evidence_refs
+    - domain_view.harm_rights.causal_edge_refs
+    - domain_view.harm_rights.causal_from_refs
+    - domain_view.harm_rights.causal_to_refs
+    - domain_view.harm_rights.causal_bindings
+    row_ids:
+    - HARM-OCC-NA-001
+    table_id: DT-HARM-OCCURRED-V1
+    rule_group_id: RULEGROUP-HARM-OCCURRED-NOT_APPLICABLE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-NA-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-NA-001
+  status: verified
+- rule_group_id: RULEGROUP-HARM-OCCURRED-NOT_APPLICABLE-002
+  version: 1
+  feature_id: ATOM-HARM-OCCURRED
+  feature_manifest_version: 1
+  decision_table_id: DT-HARM-OCCURRED-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: harm.future_threat
+    value: null
+    threshold: null
+  row_ids:
+  - HARM-OCC-NA-002
+  input_contract_id: RF-HARM-OCCURRED-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HARM-OCCURRED-001
+  failure_mode: not_applicable
+  proof_requirement:
+    required_fact_ids:
+    - shared.event.event_id
+    - shared.event.occurrence_assertion
+    - shared.event.occurrence_basis
+    - shared.event.completion_status
+    - shared.event.frame
+    - shared.event.speaker_endorsement
+    - shared.event.event_time_start
+    - shared.event.outcome_refs
+    - shared.event.evidence_refs
+    - shared.outcome.outcome_id
+    - shared.outcome.effect_direction
+    - shared.outcome.effect_dimensions
+    - shared.outcome.affected_known
+    - shared.outcome.realized_status
+    - shared.outcome.observed_at
+    - shared.outcome.evidence_refs
+    - shared.edge.causal_basis
+    - shared.edge.causal_strength
+    - domain_view.harm_rights.baseline_evidence_refs
+    - domain_view.harm_rights.causal_edge_refs
+    - domain_view.harm_rights.causal_from_refs
+    - domain_view.harm_rights.causal_to_refs
+    - domain_view.harm_rights.causal_bindings
+    row_ids:
+    - HARM-OCC-NA-002
+    table_id: DT-HARM-OCCURRED-V1
+    rule_group_id: RULEGROUP-HARM-OCCURRED-NOT_APPLICABLE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-NA-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-NA-002
+  status: verified
+- rule_group_id: RULEGROUP-HARM-OCCURRED-OUT_OF_DOMAIN-001
+  version: 1
+  feature_id: ATOM-HARM-OCCURRED
+  feature_manifest_version: 1
+  decision_table_id: DT-HARM-OCCURRED-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: harm.out_of_domain
+    value: null
+    threshold: null
+  row_ids:
+  - HARM-OCC-D-001
+  input_contract_id: RF-HARM-OCCURRED-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HARM-OCCURRED-001
+  failure_mode: out_of_domain
+  proof_requirement:
+    required_fact_ids:
+    - shared.event.event_id
+    - shared.event.occurrence_assertion
+    - shared.event.occurrence_basis
+    - shared.event.completion_status
+    - shared.event.frame
+    - shared.event.speaker_endorsement
+    - shared.event.event_time_start
+    - shared.event.outcome_refs
+    - shared.event.evidence_refs
+    - shared.outcome.outcome_id
+    - shared.outcome.effect_direction
+    - shared.outcome.effect_dimensions
+    - shared.outcome.affected_known
+    - shared.outcome.realized_status
+    - shared.outcome.observed_at
+    - shared.outcome.evidence_refs
+    - shared.edge.causal_basis
+    - shared.edge.causal_strength
+    - domain_view.harm_rights.baseline_evidence_refs
+    - domain_view.harm_rights.causal_edge_refs
+    - domain_view.harm_rights.causal_from_refs
+    - domain_view.harm_rights.causal_to_refs
+    - domain_view.harm_rights.causal_bindings
+    row_ids:
+    - HARM-OCC-D-001
+    table_id: DT-HARM-OCCURRED-V1
+    rule_group_id: RULEGROUP-HARM-OCCURRED-OUT_OF_DOMAIN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-D-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-D-001
+  status: verified
+- rule_group_id: RULEGROUP-HARM-OCCURRED-POSITIVE-001
+  version: 1
+  feature_id: ATOM-HARM-OCCURRED
+  feature_manifest_version: 1
+  decision_table_id: DT-HARM-OCCURRED-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: harm.immediate_harm
+    value: null
+    threshold: null
+  row_ids:
+  - HARM-OCC-P-001
+  input_contract_id: RF-HARM-OCCURRED-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HARM-OCCURRED-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - shared.event.event_id
+    - shared.event.occurrence_assertion
+    - shared.event.occurrence_basis
+    - shared.event.completion_status
+    - shared.event.frame
+    - shared.event.speaker_endorsement
+    - shared.event.event_time_start
+    - shared.event.outcome_refs
+    - shared.event.evidence_refs
+    - shared.outcome.outcome_id
+    - shared.outcome.effect_direction
+    - shared.outcome.effect_dimensions
+    - shared.outcome.affected_known
+    - shared.outcome.realized_status
+    - shared.outcome.observed_at
+    - shared.outcome.evidence_refs
+    - shared.edge.causal_basis
+    - shared.edge.causal_strength
+    - domain_view.harm_rights.baseline_evidence_refs
+    - domain_view.harm_rights.causal_edge_refs
+    - domain_view.harm_rights.causal_from_refs
+    - domain_view.harm_rights.causal_to_refs
+    - domain_view.harm_rights.causal_bindings
+    row_ids:
+    - HARM-OCC-P-001
+    table_id: DT-HARM-OCCURRED-V1
+    rule_group_id: RULEGROUP-HARM-OCCURRED-POSITIVE-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-P-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-P-001
+  status: verified
+- rule_group_id: RULEGROUP-HARM-OCCURRED-POSITIVE-002
+  version: 1
+  feature_id: ATOM-HARM-OCCURRED
+  feature_manifest_version: 1
+  decision_table_id: DT-HARM-OCCURRED-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: harm.delayed_harm
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: harm.baseline_complete
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - HARM-OCC-P-002
+  input_contract_id: RF-HARM-OCCURRED-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HARM-OCCURRED-001
+  failure_mode: required_fact_missing_or_conflict
+  proof_requirement:
+    required_fact_ids:
+    - shared.event.event_id
+    - shared.event.occurrence_assertion
+    - shared.event.occurrence_basis
+    - shared.event.completion_status
+    - shared.event.frame
+    - shared.event.speaker_endorsement
+    - shared.event.event_time_start
+    - shared.event.outcome_refs
+    - shared.event.evidence_refs
+    - shared.outcome.outcome_id
+    - shared.outcome.effect_direction
+    - shared.outcome.effect_dimensions
+    - shared.outcome.affected_known
+    - shared.outcome.realized_status
+    - shared.outcome.observed_at
+    - shared.outcome.evidence_refs
+    - shared.edge.causal_basis
+    - shared.edge.causal_strength
+    - domain_view.harm_rights.baseline_evidence_refs
+    - domain_view.harm_rights.causal_edge_refs
+    - domain_view.harm_rights.causal_from_refs
+    - domain_view.harm_rights.causal_to_refs
+    - domain_view.harm_rights.causal_bindings
+    row_ids:
+    - HARM-OCC-P-002
+    table_id: DT-HARM-OCCURRED-V1
+    rule_group_id: RULEGROUP-HARM-OCCURRED-POSITIVE-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-P-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-P-002
+  status: verified
+- rule_group_id: RULEGROUP-HARM-OCCURRED-UNKNOWN-001
+  version: 1
+  feature_id: ATOM-HARM-OCCURRED
+  feature_manifest_version: 1
+  decision_table_id: DT-HARM-OCCURRED-V1
+  decision_table_version: 1
+  row_selector:
+    op: exists
+    args: []
+    fact: harm.incomplete_claim
+    value: null
+    threshold: null
+  row_ids:
+  - HARM-OCC-U-001
+  input_contract_id: RF-HARM-OCCURRED-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HARM-OCCURRED-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - shared.event.event_id
+    - shared.event.occurrence_assertion
+    - shared.event.occurrence_basis
+    - shared.event.completion_status
+    - shared.event.frame
+    - shared.event.speaker_endorsement
+    - shared.event.event_time_start
+    - shared.event.outcome_refs
+    - shared.event.evidence_refs
+    - shared.outcome.outcome_id
+    - shared.outcome.effect_direction
+    - shared.outcome.effect_dimensions
+    - shared.outcome.affected_known
+    - shared.outcome.realized_status
+    - shared.outcome.observed_at
+    - shared.outcome.evidence_refs
+    - shared.edge.causal_basis
+    - shared.edge.causal_strength
+    - domain_view.harm_rights.baseline_evidence_refs
+    - domain_view.harm_rights.causal_edge_refs
+    - domain_view.harm_rights.causal_from_refs
+    - domain_view.harm_rights.causal_to_refs
+    - domain_view.harm_rights.causal_bindings
+    row_ids:
+    - HARM-OCC-U-001
+    table_id: DT-HARM-OCCURRED-V1
+    rule_group_id: RULEGROUP-HARM-OCCURRED-UNKNOWN-001
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-U-001
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-U-001
+  status: verified
+- rule_group_id: RULEGROUP-HARM-OCCURRED-UNKNOWN-002
+  version: 1
+  feature_id: ATOM-HARM-OCCURRED
+  feature_manifest_version: 1
+  decision_table_id: DT-HARM-OCCURRED-V1
+  decision_table_version: 1
+  row_selector:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: harm.delayed_harm
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: harm.baseline_missing
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  row_ids:
+  - HARM-OCC-U-002
+  input_contract_id: RF-HARM-OCCURRED-V1
+  feature_dependency_ids: []
+  theory_refs:
+  - TH-HARM-OCCURRED-001
+  failure_mode: unknown_path
+  proof_requirement:
+    required_fact_ids:
+    - shared.event.event_id
+    - shared.event.occurrence_assertion
+    - shared.event.occurrence_basis
+    - shared.event.completion_status
+    - shared.event.frame
+    - shared.event.speaker_endorsement
+    - shared.event.event_time_start
+    - shared.event.outcome_refs
+    - shared.event.evidence_refs
+    - shared.outcome.outcome_id
+    - shared.outcome.effect_direction
+    - shared.outcome.effect_dimensions
+    - shared.outcome.affected_known
+    - shared.outcome.realized_status
+    - shared.outcome.observed_at
+    - shared.outcome.evidence_refs
+    - shared.edge.causal_basis
+    - shared.edge.causal_strength
+    - domain_view.harm_rights.baseline_evidence_refs
+    - domain_view.harm_rights.causal_edge_refs
+    - domain_view.harm_rights.causal_from_refs
+    - domain_view.harm_rights.causal_to_refs
+    - domain_view.harm_rights.causal_bindings
+    row_ids:
+    - HARM-OCC-U-002
+    table_id: DT-HARM-OCCURRED-V1
+    rule_group_id: RULEGROUP-HARM-OCCURRED-UNKNOWN-002
+  native_test_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-U-002
+  swi_test_refs:
+  - fixtures/v6/feature_fixtures/harm-occurred.yaml#FIX-HARM-U-002
+  status: verified

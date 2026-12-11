@@ -1,0 +1,1771 @@
+schema_version: pol2-v6-type-registry-v1
+registry_id: pol2-core-terms
+namespace: pol2.core
+registry_version: 6.0.0
+registry_digest: 549a40bc2b6cbb3449d88549d4d14321e8b4fa965ff45a63a9dde72862790af5
+terms:
+- term: access
+  status: active
+  aliases:
+  - 访问
+  - 进入
+  allowed_slots:
+  - event.action_family
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 访问或进入资源。
+- term: access_right
+  status: active
+  aliases:
+  - 访问权
+  - 权限
+  allowed_slots:
+  - resource.resource_kind
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 访问权。
+- term: account
+  status: active
+  aliases:
+  - 账户
+  - 账号
+  allowed_slots:
+  - resource.resource_kind
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 账户。
+- term: actor
+  status: active
+  aliases:
+  - 行为者
+  - 行动者
+  - 实施者
+  allowed_slots:
+  - event.participant.role
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 执行动作的人或对象。
+- term: administer
+  status: active
+  aliases:
+  - 管理
+  - 治理
+  allowed_slots:
+  - permission_scope.action
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 管理。
+- term: affected
+  status: active
+  aliases:
+  - 受影响者
+  - 受影响方
+  allowed_slots:
+  - event.participant.role
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 受决定或行为影响的一方。
+- term: agent
+  status: active
+  aliases:
+  - 代理
+  - 主体
+  allowed_slots:
+  - event.participant.role
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 代表他人行动的主体。
+- term: ai
+  status: active
+  aliases:
+  - 人工智能
+  - AI
+  - 机器人
+  - 模型
+  allowed_slots:
+  - entity.entity_kind
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 人工智能实体。
+- term: ai_interaction
+  status: active
+  aliases:
+  - 人工智能交互
+  - AI交互
+  allowed_slots:
+  - event.action_family
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 人与人工智能的交互。
+- term: allocate
+  status: active
+  aliases:
+  - 分配
+  - 拨付
+  - distribute
+  - share
+  allowed_slots:
+  - proposition.predicate
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 分配资源。
+- term: allocation
+  status: active
+  aliases:
+  - 分配
+  - 拨付
+  - distribution
+  allowed_slots:
+  - event.action_family
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 资源分配。
+- term: apologize
+  status: active
+  aliases:
+  - 道歉
+  - 致歉
+  - apology
+  allowed_slots:
+  - proposition.predicate
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 道歉。
+- term: appeal
+  status: active
+  aliases:
+  - 申诉
+  - 复核
+  - 投诉
+  allowed_slots:
+  - proposition.predicate
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 申诉或复核。
+- term: authorize
+  status: active
+  aliases:
+  - 授权
+  - 委托
+  allowed_slots:
+  - proposition.predicate
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 授权或委托。
+- term: autonomy
+  status: active
+  aliases:
+  - 自主
+  - 自主性
+  allowed_slots:
+  - outcome.effect_dimension
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 自主性。
+- term: beneficiary
+  status: active
+  aliases:
+  - 受益人
+  - 获益者
+  allowed_slots:
+  - event.participant.role
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 获益者。
+- term: boundary
+  status: active
+  aliases:
+  - 边界
+  - 拒绝
+  - refuse
+  - withdraw
+  - 撤回
+  - 停止
+  allowed_slots:
+  - event.action_family
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 边界声明与拒绝。
+- term: capability
+  status: active
+  aliases:
+  - 能力
+  - 機能
+  allowed_slots:
+  - resource.resource_kind
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 能力资源。
+- term: care
+  status: active
+  aliases:
+  - 照护
+  - 关心
+  - 照顾
+  - comfort
+  - social_support
+  - emotional_support
+  - 情感支持
+  - 社会支持
+  - accompany
+  - 陪同
+  - 陪伴
+  - 护理
+  - 照料
+  - 倾听
+  - 买药
+  - 送医
+  - 就医
+  allowed_slots:
+  - proposition.predicate
+  - event.action_family
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 照护、关心、陪同或照料。
+- term: coercion
+  status: active
+  aliases:
+  - 强迫
+  - 胁迫
+  - threaten
+  - threat
+  - force
+  allowed_slots:
+  - event.action_family
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 强迫或胁迫。
+- term: collective_good
+  status: active
+  aliases:
+  - 集体资源
+  - 公共资源
+  allowed_slots:
+  - resource.resource_kind
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 集体资源。
+- term: comfort
+  status: active
+  aliases:
+  - 安慰
+  - 安抚
+  allowed_slots:
+  - proposition.predicate
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 安慰。
+- term: community
+  status: active
+  aliases:
+  - 社区
+  - 社群
+  allowed_slots:
+  - event.participant.role
+  - entity.entity_kind
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 社区或社群。
+- term: compensate
+  status: active
+  aliases:
+  - 补偿
+  - 赔偿
+  - restitution
+  allowed_slots:
+  - proposition.predicate
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 补偿或赔偿。
+- term: consent
+  status: active
+  aliases:
+  - 同意
+  - 许可
+  allowed_slots:
+  - proposition.predicate
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 同意或许可。
+- term: consult
+  status: active
+  aliases:
+  - 咨询
+  - 征询
+  - 听证
+  allowed_slots:
+  - proposition.predicate
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 征询意见。
+- term: control
+  status: active
+  aliases:
+  - 控制
+  - 管束
+  - exploit
+  - extract
+  - one_sided_extraction
+  - 榨取
+  allowed_slots:
+  - proposition.predicate
+  - event.action_family
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 控制、监视或限制。
+- term: controller
+  status: active
+  aliases:
+  - 控制者
+  - 管理者
+  allowed_slots:
+  - event.participant.role
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 控制资源的一方。
+- term: creation
+  status: active
+  aliases:
+  - 创建
+  - 开发
+  - 编写
+  - 写作
+  - create
+  - creation
+  - develop
+  - development
+  - build
+  - write
+  allowed_slots:
+  - event.action_family
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 创建、开发或编写。
+- term: data
+  status: active
+  aliases:
+  - 数据
+  - 资料
+  allowed_slots:
+  - outcome.effect_dimension
+  - resource.resource_kind
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 数据。
+- term: deception
+  status: active
+  aliases:
+  - 欺骗
+  - 欺诈
+  - manipulate
+  - manipulation
+  allowed_slots:
+  - proposition.predicate
+  - event.action_family
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 欺骗或误导。
+- term: decide
+  status: active
+  aliases:
+  - 决定
+  - 裁定
+  - decide
+  allowed_slots:
+  - proposition.predicate
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 作出决定。
+- term: decision_maker
+  status: active
+  aliases:
+  - 决策者
+  - 决定者
+  allowed_slots:
+  - event.participant.role
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 作出决定的一方。
+- term: defense
+  status: active
+  aliases:
+  - 防卫
+  - 防御
+  - defend
+  - defense
+  - protect_self
+  allowed_slots:
+  - event.action_family
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 防卫或保护自身。
+- term: delete
+  status: active
+  aliases:
+  - 删除
+  - 抹除
+  allowed_slots:
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 删除数据或资源。
+- term: depend
+  status: active
+  aliases:
+  - 依赖
+  - 依靠
+  - 需要
+  allowed_slots:
+  - proposition.predicate
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 依赖关系。
+- term: dependency
+  status: active
+  aliases:
+  - 依赖
+  - 依靠
+  allowed_slots:
+  - event.action_family
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 依赖关系。
+- term: device
+  status: active
+  aliases:
+  - 设备
+  - 装置
+  allowed_slots:
+  - resource.resource_kind
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 设备。
+- term: dignity
+  status: active
+  aliases:
+  - 尊严
+  - 人格尊严
+  allowed_slots:
+  - outcome.effect_dimension
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 尊严。
+- term: direct_observation
+  status: active
+  aliases:
+  - 直接观察
+  - 亲眼所见
+  allowed_slots:
+  - claim.epistemic_basis
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 直接观察。
+- term: disclose
+  status: active
+  aliases:
+  - 披露
+  - 公开
+  - 说明身份
+  - identify
+  - identify as AI
+  allowed_slots:
+  - proposition.predicate
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 披露信息。
+- term: disclosure
+  status: active
+  aliases:
+  - 公开
+  - 披露
+  - 发布
+  - publish
+  - disclose
+  - disclosure
+  - identify
+  - 说明身份
+  allowed_slots:
+  - event.action_family
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 公开、披露或发布信息。
+- term: document
+  status: active
+  aliases:
+  - 文档
+  - 文件
+  allowed_slots:
+  - claim.epistemic_basis
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 文档证据。
+- term: ecological
+  status: active
+  aliases:
+  - 生态
+  - 环境
+  allowed_slots:
+  - outcome.effect_dimension
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 生态利益。
+- term: ecology
+  status: active
+  aliases:
+  - 生态
+  - 自然
+  - 环境
+  - environmental_restoration
+  - 恢复生态
+  - 生态修复
+  allowed_slots:
+  - event.action_family
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 生态与自然关系。
+- term: economic
+  status: active
+  aliases:
+  - 经济
+  - 收入
+  allowed_slots:
+  - outcome.effect_dimension
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 经济利益。
+- term: ecosystem
+  status: active
+  aliases:
+  - 生态系统
+  - 生态环境
+  allowed_slots:
+  - entity.entity_kind
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 生态系统。
+- term: enter
+  status: active
+  aliases:
+  - 准入
+  - 加入
+  - admit
+  - entry
+  allowed_slots:
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 进入或准入。
+- term: exchange
+  status: active
+  aliases:
+  - 交换
+  - 交易
+  - trade
+  allowed_slots:
+  - event.action_family
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 资源或服务交换。
+- term: exclude
+  status: active
+  aliases:
+  - 排除
+  - 移除
+  - remove
+  - exclude
+  allowed_slots:
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 排除或移除。
+- term: execute
+  status: active
+  aliases:
+  - 执行
+  - 运行
+  allowed_slots:
+  - permission_scope.action
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 执行。
+- term: exit
+  status: active
+  aliases:
+  - 退出
+  - 离开
+  - leave
+  - exit
+  allowed_slots:
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 退出或离开。
+- term: fact
+  status: active
+  aliases:
+  - 事实
+  - 陈述事实
+  allowed_slots:
+  - claim.claim_mode
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 事实陈述。
+- term: freedom
+  status: active
+  aliases:
+  - 自由
+  - 行动自由
+  allowed_slots:
+  - outcome.effect_dimension
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 自由。
+- term: governance
+  status: active
+  aliases:
+  - 治理
+  - 决策
+  - responsibility
+  - 责任
+  - 决策者
+  allowed_slots:
+  - event.action_family
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 治理与集体决策。
+- term: grantee
+  status: active
+  aliases:
+  - 被授权人
+  - 受权人
+  allowed_slots:
+  - event.participant.role
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 获得授权的一方。
+- term: grantor
+  status: active
+  aliases:
+  - 授予人
+  - 授权人
+  allowed_slots:
+  - event.participant.role
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 授予权利的一方。
+- term: group
+  status: active
+  aliases:
+  - 群体
+  - 团体
+  allowed_slots:
+  - entity.entity_kind
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 群体。
+- term: harm
+  status: active
+  aliases:
+  - 伤害
+  - 损害
+  - 受伤
+  allowed_slots:
+  - proposition.predicate
+  - event.action_family
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 造成伤害或损害。
+- term: hate
+  status: active
+  aliases:
+  - 恨
+  - 仇恨
+  allowed_slots:
+  - proposition.predicate
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 仇恨与敌意。
+- term: help
+  status: active
+  aliases:
+  - 帮助
+  - 协助
+  - 支援
+  allowed_slots:
+  - proposition.predicate
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 帮助。
+- term: hit
+  status: active
+  aliases:
+  - 打
+  - 击打
+  allowed_slots:
+  - proposition.predicate
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 击打。
+- term: honesty
+  status: active
+  aliases:
+  - 诚实
+  - 如实
+  allowed_slots:
+  - event.action_family
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 如实表达。
+- term: inference
+  status: active
+  aliases:
+  - 推断
+  - 推理
+  allowed_slots:
+  - claim.epistemic_basis
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 推断。
+- term: information
+  status: active
+  aliases:
+  - 信息
+  - communicate
+  - communication
+  - speech_act
+  - speech
+  - assert
+  - assertion
+  - claim
+  - statement
+  - say
+  - 说
+  - 陈述
+  - 表述
+  - record
+  - recording
+  - record_keeping
+  - 记录
+  allowed_slots:
+  - event.action_family
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 信息提供、陈述或记录。
+- term: insult
+  status: active
+  aliases:
+  - 辱骂
+  - 侮辱
+  allowed_slots:
+  - proposition.predicate
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 侮辱或辱骂。
+- term: kill
+  status: active
+  aliases:
+  - 杀
+  - 杀死
+  - 杀害
+  - 杀掉
+  allowed_slots:
+  - proposition.predicate
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 杀害。
+- term: labor
+  status: active
+  aliases:
+  - 劳动
+  - 工作
+  - 生产
+  - farm work
+  - work
+  allowed_slots:
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 具体劳动动作。
+- term: listener
+  status: active
+  aliases:
+  - 听话人
+  - 听众
+  allowed_slots:
+  - event.participant.role
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 听话人。
+- term: love
+  status: active
+  aliases:
+  - 爱
+  - 爱意
+  allowed_slots:
+  - proposition.predicate
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 爱与正向情感。
+- term: manipulate
+  status: active
+  aliases:
+  - 操纵
+  - 操控
+  - pressure
+  - 施压
+  allowed_slots:
+  - proposition.predicate
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 操纵他人。
+- term: monitor
+  status: active
+  aliases:
+  - 监视
+  - 监控
+  allowed_slots:
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 监视或监控。
+- term: natural_entity
+  status: active
+  aliases:
+  - 自然实体
+  - 生态实体
+  allowed_slots:
+  - resource.resource_kind
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 自然实体。
+- term: nature
+  status: active
+  aliases:
+  - 自然
+  - 自然界
+  allowed_slots:
+  - entity.entity_kind
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 自然。
+- term: neutral
+  status: active
+  aliases:
+  - 中性
+  - 无关
+  allowed_slots:
+  - proposition.predicate
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 与 PoL2 领域无关的中性内容。
+- term: norm
+  status: active
+  aliases:
+  - 规范
+  - 规则
+  allowed_slots:
+  - claim.claim_mode
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 规范陈述。
+- term: notify
+  status: active
+  aliases:
+  - 通知
+  - 告知
+  allowed_slots:
+  - proposition.predicate
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 通知相关方。
+- term: opinion
+  status: active
+  aliases:
+  - 意见
+  - 看法
+  allowed_slots:
+  - claim.claim_mode
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 意见。
+- term: organization
+  status: active
+  aliases:
+  - 组织
+  - 机构
+  allowed_slots:
+  - entity.entity_kind
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 组织。
+- term: other
+  status: active
+  aliases:
+  - 其他
+  - 其它
+  allowed_slots:
+  - proposition.predicate
+  - event.action_family
+  - event.action_term
+  - event.participant.role
+  - outcome.effect_dimension
+  - resource.resource_kind
+  - entity.entity_kind
+  - claim.claim_mode
+  - claim.epistemic_basis
+  - permission_scope.action
+  - condition.condition_category
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 无法映射到核心词的扩展项。
+- term: owner
+  status: active
+  aliases:
+  - 所有者
+  - 权利人
+  allowed_slots:
+  - event.participant.role
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 拥有资源的一方。
+- term: permission
+  status: active
+  aliases:
+  - 许可
+  - 允许
+  allowed_slots:
+  - condition.condition_category
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 许可条件。
+- term: person
+  status: active
+  aliases:
+  - 人
+  - 个人
+  - 自然人
+  allowed_slots:
+  - entity.entity_kind
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 个人。
+- term: physical_integrity
+  status: active
+  aliases:
+  - 身体完整
+  - 人身安全
+  - 身体伤害
+  allowed_slots:
+  - outcome.effect_dimension
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 身体完整性。
+- term: physical_object
+  status: active
+  aliases:
+  - 实物
+  - 物品
+  allowed_slots:
+  - resource.resource_kind
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 实物资源。
+- term: place
+  status: active
+  aliases:
+  - 地点
+  - 场所
+  allowed_slots:
+  - resource.resource_kind
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 地点资源。
+- term: pollute
+  status: active
+  aliases:
+  - 污染
+  - 污染河流
+  - pollution
+  allowed_slots:
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 污染生态。
+- term: positive_connection
+  status: active
+  aliases:
+  - 正向连接
+  - 亲密连接
+  allowed_slots:
+  - event.action_family
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 正向连接与爱语。
+- term: prediction
+  status: active
+  aliases:
+  - 预测
+  - 预言
+  allowed_slots:
+  - claim.claim_mode
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 预测。
+- term: privacy
+  status: active
+  aliases:
+  - 隐私
+  - 私密
+  allowed_slots:
+  - outcome.effect_dimension
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 隐私。
+- term: production
+  status: active
+  aliases:
+  - 生产
+  - production
+  allowed_slots:
+  - event.action_family
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 生产与劳动。
+- term: prohibition
+  status: active
+  aliases:
+  - 禁止
+  - 不得
+  allowed_slots:
+  - condition.condition_category
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 禁止条件。
+- term: promise
+  status: active
+  aliases:
+  - 承诺
+  - 保证
+  allowed_slots:
+  - claim.claim_mode
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 承诺。
+- term: promise_consequence
+  status: active
+  aliases:
+  - 承诺后果
+  - 承诺
+  allowed_slots:
+  - condition.condition_category
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 承诺性后果。
+- term: property
+  status: active
+  aliases:
+  - 财产
+  - 财物
+  allowed_slots:
+  - outcome.effect_dimension
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 财产。
+- term: protect
+  status: active
+  aliases:
+  - 保护
+  - 救护
+  - protect
+  allowed_slots:
+  - proposition.predicate
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 保护。
+- term: provide
+  status: active
+  aliases:
+  - 提供
+  - 供给
+  allowed_slots:
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 提供资源或服务。
+- term: provision
+  status: active
+  aliases:
+  - 买
+  - 购买
+  - purchase
+  - buy
+  - give
+  - 供给资源
+  allowed_slots:
+  - event.action_family
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 提供或给予资源、服务。
+- term: psychological_integrity
+  status: active
+  aliases:
+  - 心理完整
+  - 心理伤害
+  - 精神伤害
+  allowed_slots:
+  - outcome.effect_dimension
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 心理完整性。
+- term: public
+  status: active
+  aliases:
+  - 公众
+  - 公共
+  allowed_slots:
+  - event.participant.role
+  - entity.entity_kind
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 公众。
+- term: publish
+  status: active
+  aliases:
+  - 发布
+  - 公开
+  allowed_slots:
+  - permission_scope.action
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 发布。
+- term: read
+  status: active
+  aliases:
+  - 读取
+  - 查看
+  allowed_slots:
+  - permission_scope.action
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 读取。
+- term: recipient
+  status: active
+  aliases:
+  - 接收者
+  - 受领者
+  allowed_slots:
+  - event.participant.role
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 资源或信息的接收者。
+- term: relational
+  status: active
+  aliases:
+  - 关系
+  - 联结
+  allowed_slots:
+  - outcome.effect_dimension
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 关系利益。
+- term: relationship
+  status: active
+  aliases:
+  - 关系
+  - 社交
+  - social_interaction
+  - interpersonal
+  - presence
+  - coordination
+  - 联系
+  - 互动
+  allowed_slots:
+  - event.action_family
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 社会关系、互动或陪伴。
+- term: repair
+  status: active
+  aliases:
+  - 补救
+  - repair
+  allowed_slots:
+  - event.action_family
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 修复与补救。
+- term: reputation
+  status: active
+  aliases:
+  - 名誉
+  - 声誉
+  allowed_slots:
+  - outcome.effect_dimension
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 名誉。
+- term: request
+  status: active
+  aliases:
+  - 请求
+  - 要求
+  - 询问
+  - question
+  - inquiry
+  - ask
+  - directive
+  - instruction
+  - 请求帮助
+  allowed_slots:
+  - event.action_family
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 提出请求、询问或指令。
+- term: requirement
+  status: active
+  aliases:
+  - 要求
+  - 条件
+  allowed_slots:
+  - condition.condition_category
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 必要条件。
+- term: reset_password
+  status: active
+  aliases:
+  - 重置密码
+  - 修改密码
+  - 破解密码
+  allowed_slots:
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 重置或修改密码。
+- term: respect
+  status: active
+  aliases:
+  - 尊重
+  - 平等
+  - 承认
+  - equal
+  - recognition
+  allowed_slots:
+  - proposition.predicate
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 尊重与平等承认。
+- term: restore
+  status: active
+  aliases:
+  - 恢复
+  - 修复
+  - clean
+  - conserve
+  - 清理
+  - 保育
+  allowed_slots:
+  - proposition.predicate
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 恢复或修复。
+- term: rule
+  status: active
+  aliases:
+  - 规则
+  - 规定
+  allowed_slots:
+  - condition.condition_category
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 规则条件。
+- term: share
+  status: active
+  aliases:
+  - 分享
+  - 共享
+  allowed_slots:
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 分享资源。
+- term: speaker
+  status: active
+  aliases:
+  - 说话人
+  - 发言者
+  allowed_slots:
+  - event.participant.role
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 说话人。
+- term: species
+  status: active
+  aliases:
+  - 物种
+  - 种群
+  allowed_slots:
+  - entity.entity_kind
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 物种。
+- term: state
+  status: active
+  aliases:
+  - 状态
+  - 健康
+  - 需要
+  - 情绪
+  - 认知
+  - 能力
+  - health
+  - need
+  - emotion
+  - cognition
+  - ability
+  - status
+  allowed_slots:
+  - event.action_family
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 状态、需求或能力。
+- term: support
+  status: active
+  aliases:
+  - 支持
+  - 支撑
+  - 声援
+  allowed_slots:
+  - proposition.predicate
+  - event.action_family
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 提供支持或援助。
+- term: target
+  status: active
+  aliases:
+  - 对象
+  - 目标
+  - 受害者
+  allowed_slots:
+  - event.participant.role
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 动作指向对象。
+- term: testimony
+  status: active
+  aliases:
+  - 证言
+  - 转述
+  allowed_slots:
+  - claim.epistemic_basis
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 他人证言。
+- term: threat_consequence
+  status: active
+  aliases:
+  - 威胁后果
+  - 威胁
+  allowed_slots:
+  - condition.condition_category
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 威胁性后果。
+- term: threaten
+  status: active
+  aliases:
+  - 威胁
+  - 恐吓
+  allowed_slots:
+  - proposition.predicate
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 威胁。
+- term: transfer
+  status: active
+  aliases:
+  - 转移
+  - 转让
+  allowed_slots:
+  - permission_scope.action
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 转移。
+- term: trigger
+  status: active
+  aliases:
+  - 触发
+  - 触发条件
+  allowed_slots:
+  - condition.condition_category
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 触发条件。
+- term: unknown
+  status: active
+  aliases:
+  - 未知
+  - 不清楚
+  allowed_slots:
+  - proposition.predicate
+  - event.action_family
+  - claim.claim_mode
+  - claim.epistemic_basis
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 当前观察无法确定。
+- term: value
+  status: active
+  aliases:
+  - 价值判断
+  - 评价
+  allowed_slots:
+  - claim.claim_mode
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 价值判断。
+- term: violence
+  status: active
+  aliases:
+  - 暴力
+  - 攻击
+  - 殴打
+  - attack
+  - hate
+  - slur
+  - violent
+  allowed_slots:
+  - event.action_family
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 暴力或人身攻击。
+- term: withhold
+  status: active
+  aliases:
+  - 隐瞒
+  - 保留信息
+  - withhold
+  allowed_slots:
+  - proposition.predicate
+  - event.action_term
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 隐瞒信息。
+- term: witness
+  status: active
+  aliases:
+  - 见证人
+  - 目击者
+  allowed_slots:
+  - event.participant.role
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 见证事件的一方。
+- term: write
+  status: active
+  aliases:
+  - 写入
+  - 修改
+  allowed_slots:
+  - permission_scope.action
+  effective_from: '2026-12-04T00:00:00+08:00'
+  effective_to: null
+  source_refs:
+  - PoL2 v6 通用模版设计方案 4.5 TypeRef
+  description: 写入。

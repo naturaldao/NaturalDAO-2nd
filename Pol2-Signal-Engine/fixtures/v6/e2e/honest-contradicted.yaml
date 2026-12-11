@@ -1,0 +1,12 @@
+case_id: e2e-honest-contradicted
+text: 我说明项目已经交付，目的是让大家放心。
+context:
+  case_id: e2e-honest-contradicted
+  document_id: document-honest-contradicted
+  decision_request_id: decision-honest-contradicted
+  locale: zh-CN
+  jurisdiction: CN
+  truth_assertions:
+    - proposition_contains: 已经交付
+      truth_status: contradicted
+

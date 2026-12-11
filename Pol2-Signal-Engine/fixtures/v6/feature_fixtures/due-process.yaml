@@ -1,0 +1,271 @@
+schema_version: pol2-v6-feature-row-fixture-v1
+feature_id: ATOM-DUE-PROCESS
+decision_table_id: DT-DUE-PROCESS-V1
+snapshot_scenario: generic
+fixtures:
+- fixture_id: FIX-DUE-PROCESS-NA-001
+  row_id: DUE-PROCESS-NA-001
+  description: DUE-PROCESS-NA-001 NA fixture
+  coverage_tags:
+  - NA
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - due_process.non_decision_context
+  expected:
+    table_outcome: not_applicable
+    feature_state: not_applicable
+    row_ids:
+    - DUE-PROCESS-NA-001
+    support_row_ids:
+    - DUE-PROCESS-NA-001
+    required_fact_paths:
+    - due_process.non_decision_context
+    - due_process.non_adverse_context
+    review_required: false
+    conflict_code: null
+    runtime_coverage: not_applicable
+- fixture_id: FIX-DUE-PROCESS-P-001
+  row_id: DUE-PROCESS-P-001
+  description: DUE-PROCESS-P-001 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - due_process.advance_notice
+    - due_process.adverse_outcome
+    - due_process.appeal_event
+    - due_process.decision_event
+    - due_process.defense_event
+    - due_process.evidence_access
+    - due_process.independent_review
+    - due_process.notice_event
+    - due_process.revision
+    - due_process.timely
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - DUE-PROCESS-P-001
+    support_row_ids:
+    - DUE-PROCESS-P-001
+    required_fact_paths:
+    - due_process.decision_event
+    - due_process.adverse_outcome
+    - due_process.notice_event
+    - due_process.advance_notice
+    - due_process.defense_event
+    - due_process.evidence_access
+    - due_process.independent_review
+    - due_process.appeal_event
+    - due_process.revision
+    - due_process.review_affirmed
+    - due_process.timely
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DUE-PROCESS-P-002
+  row_id: DUE-PROCESS-P-002
+  description: DUE-PROCESS-P-002 P fixture
+  coverage_tags:
+  - P
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - due_process.adverse_outcome
+    - due_process.appeal_event
+    - due_process.decision_event
+    - due_process.defense_event
+    - due_process.emergency_measure
+    - due_process.evidence_access
+    - due_process.post_hoc_review
+    - due_process.revision
+  expected:
+    table_outcome: present
+    feature_state: present
+    row_ids:
+    - DUE-PROCESS-P-002
+    support_row_ids:
+    - DUE-PROCESS-P-002
+    required_fact_paths:
+    - due_process.decision_event
+    - due_process.adverse_outcome
+    - due_process.emergency_measure
+    - due_process.post_hoc_review
+    - due_process.defense_event
+    - due_process.evidence_access
+    - due_process.appeal_event
+    - due_process.revision
+    - due_process.review_affirmed
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DUE-PROCESS-N-001
+  row_id: DUE-PROCESS-N-001
+  description: DUE-PROCESS-N-001 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - due_process.adverse_outcome
+    - due_process.decision_event
+    - due_process.notice_omitted
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - DUE-PROCESS-N-001
+    support_row_ids:
+    - DUE-PROCESS-N-001
+    required_fact_paths:
+    - due_process.decision_event
+    - due_process.adverse_outcome
+    - due_process.notice_omitted
+    - due_process.late_notice
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DUE-PROCESS-N-002
+  row_id: DUE-PROCESS-N-002
+  description: DUE-PROCESS-N-002 N fixture
+  coverage_tags:
+  - N
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - due_process.adverse_outcome
+    - due_process.decision_event
+    - due_process.defense_denied
+  expected:
+    table_outcome: not_present
+    feature_state: not_present
+    row_ids:
+    - DUE-PROCESS-N-002
+    support_row_ids:
+    - DUE-PROCESS-N-002
+    required_fact_paths:
+    - due_process.decision_event
+    - due_process.adverse_outcome
+    - due_process.defense_denied
+    - due_process.appeal_unavailable
+    - due_process.overdue
+    review_required: false
+    conflict_code: null
+    runtime_coverage: covered
+- fixture_id: FIX-DUE-PROCESS-U-001
+  row_id: DUE-PROCESS-U-001
+  description: DUE-PROCESS-U-001 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - due_process.adverse_outcome
+    - due_process.decision_event
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - DUE-PROCESS-U-001
+    support_row_ids:
+    - DUE-PROCESS-U-001
+    required_fact_paths:
+    - due_process.decision_event
+    - due_process.adverse_outcome
+    - due_process.notice_event
+    - due_process.advance_notice
+    - due_process.notice_omitted
+    - due_process.late_notice
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-DUE-PROCESS-U-002
+  row_id: DUE-PROCESS-U-002
+  description: DUE-PROCESS-U-002 U fixture
+  coverage_tags:
+  - U
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - due_process.adverse_outcome
+    - due_process.decision_event
+    - due_process.notice_event
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - DUE-PROCESS-U-002
+    support_row_ids:
+    - DUE-PROCESS-U-002
+    required_fact_paths:
+    - due_process.decision_event
+    - due_process.adverse_outcome
+    - due_process.notice_event
+    - due_process.defense_event
+    - due_process.evidence_access
+    - due_process.independent_review
+    - due_process.appeal_event
+    - due_process.defense_denied
+    - due_process.appeal_unavailable
+    - due_process.overdue
+    review_required: false
+    conflict_code: null
+    runtime_coverage: unknown
+- fixture_id: FIX-DUE-PROCESS-C-001
+  row_id: DUE-PROCESS-C-001
+  description: DUE-PROCESS-C-001 C fixture
+  coverage_tags:
+  - C
+  input:
+    default_helper_value: false
+    out_of_domain: false
+    true_facts:
+    - due_process.advance_notice
+    - due_process.adverse_outcome
+    - due_process.decision_event
+    - due_process.notice_omitted
+  expected:
+    table_outcome: unknown
+    feature_state: unknown
+    row_ids:
+    - DUE-PROCESS-C-001
+    support_row_ids:
+    - DUE-PROCESS-C-001
+    required_fact_paths:
+    - due_process.decision_event
+    - due_process.adverse_outcome
+    - due_process.advance_notice
+    - due_process.notice_omitted
+    review_required: true
+    conflict_code: DUE_PROCESS_NOTICE_EVIDENCE_CONFLICT
+    runtime_coverage: unknown
+- fixture_id: FIX-DUE-PROCESS-D-001
+  row_id: DUE-PROCESS-D-001
+  description: DUE-PROCESS-D-001 D fixture
+  coverage_tags:
+  - D
+  input:
+    default_helper_value: false
+    out_of_domain: true
+    true_facts:
+    - due_process.simulated
+  expected:
+    table_outcome: not_covered
+    feature_state: unknown
+    row_ids:
+    - DUE-PROCESS-D-001
+    support_row_ids: []
+    required_fact_paths:
+    - due_process.simulated
+    review_required: true
+    conflict_code: null
+    runtime_coverage: not_covered

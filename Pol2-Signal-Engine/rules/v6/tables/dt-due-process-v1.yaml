@@ -1,0 +1,535 @@
+schema_version: pol2-decision-table-v1
+decision_table_id: DT-DUE-PROCESS-V1
+decision_table_version: 1
+feature_id: ATOM-DUE-PROCESS
+feature_manifest_version: 1
+input_contract_id: RF-DUE-PROCESS-V1
+evaluation_scope_kind: decision
+evaluation_scope_id_selector: event_id
+aggregate_to: case
+intra_scope_conflict_policy: fixed-v1
+cross_scope_aggregation_mode: all_present
+empty_set_policy: not_applicable
+input_dimension_refs:
+- ref(feature_helper_facts, field=$.due_process.decision_event)
+- ref(feature_helper_facts, field=$.due_process.adverse_outcome)
+- ref(feature_helper_facts, field=$.due_process.non_adverse_context)
+- ref(feature_helper_facts, field=$.due_process.emergency_measure)
+- ref(feature_helper_facts, field=$.due_process.notice_event)
+- ref(feature_helper_facts, field=$.due_process.advance_notice)
+- ref(feature_helper_facts, field=$.due_process.defense_event)
+- ref(feature_helper_facts, field=$.due_process.evidence_access)
+- ref(feature_helper_facts, field=$.due_process.independent_review)
+- ref(feature_helper_facts, field=$.due_process.appeal_event)
+- ref(feature_helper_facts, field=$.due_process.revision)
+- ref(feature_helper_facts, field=$.due_process.review_affirmed)
+- ref(feature_helper_facts, field=$.due_process.timely)
+- ref(feature_helper_facts, field=$.due_process.post_hoc_review)
+- ref(feature_helper_facts, field=$.due_process.notice_omitted)
+- ref(feature_helper_facts, field=$.due_process.late_notice)
+- ref(feature_helper_facts, field=$.due_process.defense_denied)
+- ref(feature_helper_facts, field=$.due_process.appeal_unavailable)
+- ref(feature_helper_facts, field=$.due_process.overdue)
+- ref(feature_helper_facts, field=$.due_process.simulated)
+- ref(feature_helper_facts, field=$.due_process.non_decision_context)
+- domain_view.governance.appeal_event_refs
+- domain_view.governance.consultation_event_refs
+- domain_view.governance.decision_event_refs
+- domain_view.governance.notice_event_refs
+rows:
+- row_id: DUE-PROCESS-NA-001
+  row_type: NA
+  when:
+    op: or
+    args:
+    - op: exists
+      args: []
+      fact: due_process.non_decision_context
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.non_adverse_context
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_applicable
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DUE-PROCESS-V1
+  theory_refs:
+  - TH-ATOM-DUE-PROCESS-001
+  rule_group_ids:
+  - RULEGROUP-DUE-PROCESS-NOT_APPLICABLE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-NA-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 1
+- row_id: DUE-PROCESS-P-001
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: due_process.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.adverse_outcome
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.notice_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.advance_notice
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.defense_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.evidence_access
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.independent_review
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.appeal_event
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: exists
+        args: []
+        fact: due_process.revision
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: due_process.review_affirmed
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.timely
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DUE-PROCESS-V1
+  theory_refs:
+  - TH-ATOM-DUE-PROCESS-001
+  rule_group_ids:
+  - RULEGROUP-DUE-PROCESS-POSITIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-P-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 2
+- row_id: DUE-PROCESS-P-002
+  row_type: P
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: due_process.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.adverse_outcome
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.emergency_measure
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.post_hoc_review
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.defense_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.evidence_access
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.appeal_event
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: exists
+        args: []
+        fact: due_process.revision
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: due_process.review_affirmed
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DUE-PROCESS-V1
+  theory_refs:
+  - TH-ATOM-DUE-PROCESS-001
+  rule_group_ids:
+  - RULEGROUP-DUE-PROCESS-POSITIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-P-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 3
+- row_id: DUE-PROCESS-N-001
+  row_type: N
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: due_process.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.adverse_outcome
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: exists
+        args: []
+        fact: due_process.notice_omitted
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: due_process.late_notice
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DUE-PROCESS-V1
+  theory_refs:
+  - TH-ATOM-DUE-PROCESS-001
+  rule_group_ids:
+  - RULEGROUP-DUE-PROCESS-NEGATIVE-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-N-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 4
+- row_id: DUE-PROCESS-N-002
+  row_type: N
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: due_process.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.adverse_outcome
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: exists
+        args: []
+        fact: due_process.defense_denied
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: due_process.appeal_unavailable
+        value: null
+        threshold: null
+      - op: exists
+        args: []
+        fact: due_process.overdue
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_present
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DUE-PROCESS-V1
+  theory_refs:
+  - TH-ATOM-DUE-PROCESS-001
+  rule_group_ids:
+  - RULEGROUP-DUE-PROCESS-NEGATIVE-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-N-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 5
+- row_id: DUE-PROCESS-U-001
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: due_process.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.adverse_outcome
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: due_process.notice_event
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: due_process.advance_notice
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: due_process.notice_omitted
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: due_process.late_notice
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DUE-PROCESS-V1
+  theory_refs:
+  - TH-ATOM-DUE-PROCESS-001
+  rule_group_ids:
+  - RULEGROUP-DUE-PROCESS-UNKNOWN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-U-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 6
+- row_id: DUE-PROCESS-U-002
+  row_type: U
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: due_process.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.adverse_outcome
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.notice_event
+      value: null
+      threshold: null
+    - op: or
+      args:
+      - op: absent
+        args: []
+        fact: due_process.defense_event
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: due_process.evidence_access
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: due_process.independent_review
+        value: null
+        threshold: null
+      - op: absent
+        args: []
+        fact: due_process.appeal_event
+        value: null
+        threshold: null
+      fact: null
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: due_process.defense_denied
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: due_process.appeal_unavailable
+      value: null
+      threshold: null
+    - op: absent
+      args: []
+      fact: due_process.overdue
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: false
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DUE-PROCESS-V1
+  theory_refs:
+  - TH-ATOM-DUE-PROCESS-001
+  rule_group_ids:
+  - RULEGROUP-DUE-PROCESS-UNKNOWN-002
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-U-002
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 7
+- row_id: DUE-PROCESS-C-001
+  row_type: C
+  when:
+    op: and
+    args:
+    - op: exists
+      args: []
+      fact: due_process.decision_event
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.adverse_outcome
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.advance_notice
+      value: null
+      threshold: null
+    - op: exists
+      args: []
+      fact: due_process.notice_omitted
+      value: null
+      threshold: null
+    fact: null
+    value: null
+    threshold: null
+  result:
+    table_outcome: unknown
+    review_required: true
+    conflict_code: DUE_PROCESS_NOTICE_EVIDENCE_CONFLICT
+  required_fact_set_refs:
+  - RF-DUE-PROCESS-V1
+  theory_refs:
+  - TH-ATOM-DUE-PROCESS-001
+  rule_group_ids:
+  - RULEGROUP-DUE-PROCESS-CONFLICT-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-C-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 8
+- row_id: DUE-PROCESS-D-001
+  row_type: D
+  when:
+    op: exists
+    args: []
+    fact: due_process.simulated
+    value: null
+    threshold: null
+  result:
+    table_outcome: not_covered
+    review_required: true
+    conflict_code: null
+  required_fact_set_refs:
+  - RF-DUE-PROCESS-V1
+  theory_refs:
+  - TH-ATOM-DUE-PROCESS-001
+  rule_group_ids:
+  - RULEGROUP-DUE-PROCESS-OUT_OF_DOMAIN-001
+  fixture_refs:
+  - fixtures/v6/feature_fixtures/due-process.yaml#FIX-DUE-PROCESS-D-001
+  row_binding_status: verified
+  priority: null
+  evaluation_order_hint: 9
+default_in_domain: unknown
+default_out_of_domain: not_covered
+outcome_mapping_ref: OUTCOME-MAPPING-FIXED-V1
+table_coverage_status: verified
+fact_schema_version: pol2-v6-fact-dictionary-v1
+expression_language_version: pol2-expression-v1
+effective_from: '2026-12-04T00:00:00+08:00'
+effective_to: null
+supersedes: null
