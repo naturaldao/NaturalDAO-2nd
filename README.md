@@ -69,8 +69,9 @@ Main branch updates from the past seven days, grouped by contributor and day (UT
 
 | 序号<br>No. | 时间（UTC+8）<br>Time (UTC+8) | 更新人<br>Contributor | 更新详情<br>Update details |
 | ---: | --- | --- | --- |
-| 1 | 12-11 23:33 | [@w609641894](https://github.com/w609641894) | <strong>23:33 · Add Pol2-Signal-Engine public project</strong><br>　　[engine.py](https://github.com/naturaldao/NaturalDAO-2nd/blob/15ec2c6f167b5bf9af0fc0acee926b2df4f9969f/Pol2-Signal-Engine/src/pol2_ir/engine.py) · [详情 / Details](https://github.com/naturaldao/NaturalDAO-2nd/commit/15ec2c6f167b5bf9af0fc0acee926b2df4f9969f) |
-| 2 | 12-07 13:53 | [@naturaldao](https://github.com/naturaldao) | <strong>13:53 · 新增：电脑静态壁纸（12张图片）</strong><br>　　[README.md](https://github.com/naturaldao/NaturalDAO-2nd/blob/19b9905a8099e70af07926158f215cbe129f83d9/README.md) · [详情 / Details](https://github.com/naturaldao/NaturalDAO-2nd/commit/19b9905a8099e70af07926158f215cbe129f83d9) |
+| 1 | 12-12 07:52 | [@shentonyan](https://github.com/shentonyan) | <strong>07:52 · 研究材料：汉娜·阿伦特的“平庸之恶”</strong><br>　　[cases.md](https://github.com/naturaldao/NaturalDAO-2nd/blob/766bdae801581d184c8a2d815524a50581aad549/Research/Research-Collection/2026-12-10-arendt-banality-of-evil/cases.md) · [详情 / Details](https://github.com/naturaldao/NaturalDAO-2nd/commit/766bdae801581d184c8a2d815524a50581aad549) |
+| 2 | 12-11 23:33 | [@w609641894](https://github.com/w609641894) | <strong>23:33 · Add Pol2-Signal-Engine public project</strong><br>　　[engine.py](https://github.com/naturaldao/NaturalDAO-2nd/blob/15ec2c6f167b5bf9af0fc0acee926b2df4f9969f/Pol2-Signal-Engine/src/pol2_ir/engine.py) · [详情 / Details](https://github.com/naturaldao/NaturalDAO-2nd/commit/15ec2c6f167b5bf9af0fc0acee926b2df4f9969f) |
+| 3 | 12-07 13:53 | [@naturaldao](https://github.com/naturaldao) | <strong>13:53 · 新增：电脑静态壁纸（12张图片）</strong><br>　　[README.md](https://github.com/naturaldao/NaturalDAO-2nd/blob/19b9905a8099e70af07926158f215cbe129f83d9/README.md) · [详情 / Details](https://github.com/naturaldao/NaturalDAO-2nd/commit/19b9905a8099e70af07926158f215cbe129f83d9) |
 
 <!-- readme-activity:end -->
 
