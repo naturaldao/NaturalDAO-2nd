@@ -2,6 +2,10 @@
 
 这里按研究问题收录外部论文和配套调研。专题日期对应资料的采集时间，方便后续追踪引用、复现与代码发布情况。
 
+## 2026-12-10 · 汉娜·阿伦特所说的“平庸之恶”指什么？
+
+[阅读专题材料](2026-12-10-arendt-banality-of-evil/README.md)。从艾希曼案出发，梳理阿伦特原作、法庭档案、中外研究及历史案例。专题附[原始资料](2026-12-10-arendt-banality-of-evil/primary-sources.md)、[案例比较](2026-12-10-arendt-banality-of-evil/cases.md)和[可筛选的 DOI 书目](2026-12-10-arendt-banality-of-evil/crossref-title-index.csv)。材料由 AI 辅助整理。
+
 ## 2026-12-02 · 语言模型的初始权重能由程序生成吗？
 
 Youngseong Kim 在预印本 *A Language Model Architecture Whose Initial Weights an LLM Can Write as Code* 中，让大语言模型编写一个编译器，将语料中的统计量写入冻结表，再训练一个读取这些表的 Transformer。论文另设编辑层，用于在训练后更新个别事实。[论文原文（PDF）](2026-12-02-weights-as-code/paper-original.pdf) · [预印本 v1](https://doi.org/10.20944/preprints202611.3172.v1)
