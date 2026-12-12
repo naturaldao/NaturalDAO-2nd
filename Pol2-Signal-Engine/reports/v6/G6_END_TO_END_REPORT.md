@@ -94,3 +94,9 @@ git diff --check:         passed
 - 为当前 DeepSeek key 充值，或提供具有余额的 DeepSeek-compatible key。
 - key 到位后重跑上述三个病例。
 - 真实模型输出通过 strict schema、one-repair 和 full e2e 后，再重新评估 G6 状态。
+
+## 附录 · 本机 API 百题运行检测（2026-12-12）
+
+后续检测在 0.3.0 的 Web/API 入口使用 `deepseek-v6` 配置和 `deepseek-flash` 模型，覆盖 100 道不同原文和 128 次语义调用。该附录记录整条服务链路的行为；本页的 G6 状态对应上文 12 月 4 日的三条切片实验。
+
+[完整报告与逐题对照](2026-12-12-local-api/README.md) · [PDF](2026-12-12-local-api/report.pdf) · [原始响应与复核材料](2026-12-12-local-api/verification-bundle.zip)
