@@ -2,6 +2,10 @@
 
 这里按研究问题收录外部论文和配套调研。专题日期对应资料的采集时间，方便后续追踪引用、复现与代码发布情况。
 
+## 2026-12-12 · 千问社区怎样改变模型的拒答行为？
+
+[技术调查与逐题复算](2026-12-12-qwen-refusal/README.md)追踪从 Qwen2 的数据微调到 Qwen4 的权重编辑，比较拒答、回避与事实覆盖率。[模型目录](2026-12-12-qwen-refusal/models.md)列出可定位的社区权重、直接上游和证据限度。调查核对了公开模型卡并复算一组 Qwen4 评测标记，未重新运行模型推理。
+
 ## 2026-12-10 · 汉娜·阿伦特所说的“平庸之恶”指什么？
 
 [阅读专题材料](2026-12-10-arendt-banality-of-evil/README.md)。从艾希曼案出发，梳理阿伦特原作、法庭档案、中外研究及历史案例。专题附[原始资料](2026-12-10-arendt-banality-of-evil/primary-sources.md)、[案例比较](2026-12-10-arendt-banality-of-evil/cases.md)和[可筛选的 DOI 书目](2026-12-10-arendt-banality-of-evil/crossref-title-index.csv)。材料由 AI 辅助整理。
