@@ -1,6 +1,6 @@
 # 千问社区怎样改变模型的拒答行为？
 
-**技术调查 · 2026 年 12 月 12 日**　[已发布模型、直接上游与固定版本](models.md)
+**技术调查 · 2026 年 12 月 12 日**　[PoL2 能不能训练自己的“无审查”模型？四条技术路线与首轮方案](pol2-training-routes.md) · [已发布模型、直接上游与固定版本](models.md)
 
 在能取得权重的千问模型上，社区已经用两种相当不同的办法减少了拒答。Dolphin 团队从 Qwen2-7B 出发，重选对话示范，重新训练模型怎样回答。到了 Qwen4，OpenUncensored 保留现成指令模型，在一次发布中只改了 78 个张量。两者都被发布者称作 *uncensored*。前者提供的是一套重新学得的应答习惯，后者则可以查到具体改动和同题对照。在独立于 OpenUncensored 的另一团队所做的 396 题评测中，计入委婉拒绝后，关闭思考的 Qwen4 原版拒答 385 次，OpenUncensored 版 3 次，OpenferenceLabs 版 68 次。下文给出逐题标记的复算办法。[Dolphin 模型卡](https://huggingface.co/dphn/dolphin-2.9.2-qwen2-7b) · [Qwen4 编辑说明](https://huggingface.co/blog/OpenUncensored/qwen4-35b-a3b-uncensored) · [跨模型评测](https://huggingface.co/OpenferenceLabs/Qwen4-35B-A3B-Uncensored)
 
