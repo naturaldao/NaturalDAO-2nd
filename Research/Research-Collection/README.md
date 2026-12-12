@@ -2,6 +2,10 @@
 
 这里按研究问题收录外部论文和配套调研。专题日期对应资料的采集时间，方便后续追踪引用、复现与代码发布情况。
 
+## 2026-12-12 · 无审查大模型是怎样训练出来的？
+
+[阅读完整调查《无审查大模型是怎样训练出来的》](2026-12-12-qwen-refusal/README.md)。以千问为重点，对照 Llama、Mistral、DeepSeek 与开放训练社区，沿数据源、预训练、SFT、偏好与强化学习、蒸馏、隐藏空间、发布和部署核查双向干预。含训练配方、换料实验、16 个固定模型版本及 PoL2 对照方案。
+
 ## 2026-12-10 · 汉娜·阿伦特所说的“平庸之恶”指什么？
 
 [阅读专题材料](2026-12-10-arendt-banality-of-evil/README.md)。从艾希曼案出发，梳理阿伦特原作、法庭档案、中外研究及历史案例。专题附[原始资料](2026-12-10-arendt-banality-of-evil/primary-sources.md)、[案例比较](2026-12-10-arendt-banality-of-evil/cases.md)和[可筛选的 DOI 书目](2026-12-10-arendt-banality-of-evil/crossref-title-index.csv)。材料由 AI 辅助整理。
