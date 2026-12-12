@@ -6,6 +6,8 @@
 
 [阅读专题材料](2026-12-10-arendt-banality-of-evil/README.md)。从艾希曼案出发，梳理阿伦特原作、法庭档案、中外研究及历史案例。专题附[原始资料](2026-12-10-arendt-banality-of-evil/primary-sources.md)、[案例比较](2026-12-10-arendt-banality-of-evil/cases.md)和[可筛选的 DOI 书目](2026-12-10-arendt-banality-of-evil/crossref-title-index.csv)。材料由 AI 辅助整理。
 
+12 月 12 日增补的文献研究考察排斥如何在动机各异的执行者之间成为一种可以交接的职责。报告结合档案、对照实验以及 PoL2 对“恨2”的定义，考察这个问题的证据和边界。[平庸之恶与恨的再生产](2026-12-10-arendt-banality-of-evil/banality-and-hate2.md)
+
 ## 2026-12-02 · 语言模型的初始权重能由程序生成吗？
 
 Youngseong Kim 在预印本 *A Language Model Architecture Whose Initial Weights an LLM Can Write as Code* 中，让大语言模型编写一个编译器，将语料中的统计量写入冻结表，再训练一个读取这些表的 Transformer。论文另设编辑层，用于在训练后更新个别事实。[论文原文（PDF）](2026-12-02-weights-as-code/paper-original.pdf) · [预印本 v1](https://doi.org/10.20944/preprints202611.3172.v1)
