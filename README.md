@@ -69,9 +69,7 @@ Main branch updates from the past seven days, grouped by contributor and day (UT
 
 | 序号<br>No. | 时间（UTC+8）<br>Time (UTC+8) | 更新人<br>Contributor | 更新详情<br>Update details |
 | ---: | --- | --- | --- |
-| 1 | 12-23 13:39 | [@QUEENATUNG](https://github.com/QUEENATUNG) | <strong>13:39 · 新增：手机电脑唯美壁纸10张（水晶爱心系列）</strong><br>　　[桃粉手机9比16壁纸.png](https://github.com/naturaldao/NaturalDAO-2nd/blob/d8b5b7080c0978a4b64df7ff1900fe6c9864e65e/media/%E6%89%8B%E6%9C%BA%E7%94%B5%E8%84%91%E5%A3%81%E7%BA%B8/%E6%A1%83%E7%B2%89%E6%89%8B%E6%9C%BA9%E6%AF%9416%E5%A3%81%E7%BA%B8.png) · [详情 / Details](https://github.com/naturaldao/NaturalDAO-2nd/commit/d8b5b7080c0978a4b64df7ff1900fe6c9864e65e) |
-| 2 | 12-21 17:50 | [@Aranna-0572](https://github.com/Aranna-0572) | <strong>17:50 · docs&#58; add AI short drama script and production references</strong><br>　　[01-resources.md](https://github.com/naturaldao/NaturalDAO-2nd/blob/f9c155eaaf5aac70be2b299fa76f9ed4022cba73/short-video-production/01-resources.md) |
-| 3 | 12-21 13:58 | [@QUEENATUNG](https://github.com/QUEENATUNG) | <strong>13:58 · 新增：触碰光中文版及英文版MV（歌曲-触碰光）</strong><br>　　[中文歌曲-触碰光MV.mp4](https://github.com/naturaldao/NaturalDAO-2nd/blob/e65418de79663caa8997add1659eca9b291ce510/media/%E6%AD%8C%E6%9B%B2-%E8%A7%A6%E7%A2%B0%E5%85%89/%E4%B8%AD%E6%96%87%E6%AD%8C%E6%9B%B2-%E8%A7%A6%E7%A2%B0%E5%85%89MV.mp4) · [详情 / Details](https://github.com/naturaldao/NaturalDAO-2nd/commit/e65418de79663caa8997add1659eca9b291ce510) |
+| 1 | 12-23 13:42 | [@QUEENATUNG](https://github.com/QUEENATUNG) | <strong>13:42 · 新增：手机电脑唯美壁纸10张</strong><br>　　[1](https://github.com/naturaldao/NaturalDAO-2nd/blob/86e14d070c0b00f78c5a0f97a17a71512d68efb6/media/%E5%A3%81%E7%BA%B8/1) · [详情 / Details](https://github.com/naturaldao/NaturalDAO-2nd/commit/86e14d070c0b00f78c5a0f97a17a71512d68efb6) |
 
 <!-- readme-activity:end -->
 
