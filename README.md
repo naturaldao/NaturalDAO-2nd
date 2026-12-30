@@ -67,9 +67,7 @@ Main branch updates from the past seven days, grouped by contributor and day (UT
 
 <!-- readme-activity:start -->
 
-| 序号<br>No. | 时间（UTC+8）<br>Time (UTC+8) | 更新人<br>Contributor | 更新详情<br>Update details |
-| ---: | --- | --- | --- |
-| 1 | 12-23 13:39 | [@QUEENATUNG](https://github.com/QUEENATUNG) | <strong>13:39 · 新增：手机电脑唯美壁纸10张</strong><br>　　[桃粉手机9比16壁纸.png](https://github.com/naturaldao/NaturalDAO-2nd/blob/0d518e901f73560a2ed1157eef221ef7ac7be791/media/%E6%89%8B%E6%9C%BA%E7%94%B5%E8%84%91%E5%A3%81%E7%BA%B8/%E6%A1%83%E7%B2%89%E6%89%8B%E6%9C%BA9%E6%AF%9416%E5%A3%81%E7%BA%B8.png) · [详情 / Details](https://github.com/naturaldao/NaturalDAO-2nd/commit/0d518e901f73560a2ed1157eef221ef7ac7be791) |
+过去 7 天暂无主分支更新。 / No updates to the main branch in the past 7 days.
 
 <!-- readme-activity:end -->
 
