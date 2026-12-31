@@ -6,6 +6,7 @@
 
 | 研究方向与问题 | 报告或阅读入口 | 材料状态 | 复现或核查入口 |
 |---|---|---|---|
+| 富爱文明游戏 · 玩家会主动比较制度吗？ | [立项评审](PoL-Civilization-Game/README.md) | 案例调研与先导提案 | [手算样例与验收](PoL-Civilization-Game/03-proposal.md) |
 | 外部论文专题调研 · 从论文结果到技术谱系、复现与应用 | [研究资料汇总](Research-Collection/README.md) | 预印本原文与按日期归档的调研报告 | [权重空间编程专题的引用与复现记录](Research-Collection/2026-12-02-weights-as-code/followups.md) |
 | 具身智能与治理 · 如何把授权、撤权与恢复落实到行动 | [具身研究索引](Embodied/README.md) | 框架草案与探索性仿真 | [具身评测代码与运行说明](../PoL-Governance/benchmark/embodied_reasoning/README.md) |
 | 小生物动作决策与神经状态 · 小系统如何行动，目标撤销后如何干预状态 | [从生物的动作选择到果蝇模型的执行控制](Brain/README.md) | 生物学文献调研、合成情境评测、果蝇视觉与全脑模型仿真 | [机制调查证据](Brain/Small-Organism-Decision-Making/EVIDENCE.md) · [合成评估代码与结果](../PoL-Governance/benchmark/fly_brain/README.md) |
@@ -21,6 +22,7 @@
 ```text
 Research/
 ├── README.md
+├── PoL-Civilization-Game/  # 富爱文明游戏研究与先导提案
 ├── Research-Collection/  # 外部论文与专题调研资料
 ├── Embodied/       # 具身智能与治理
 ├── Brain/          # 小生物动作决策、连接模板与动态治理
