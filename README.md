@@ -69,7 +69,7 @@ Main branch updates from the past seven days, grouped by contributor and day (UT
 
 | 序号<br>No. | 时间（UTC+8）<br>Time (UTC+8) | 更新人<br>Contributor | 更新详情<br>Update details |
 | ---: | --- | --- | --- |
-| 1 | 12-31 12:17 | [@QUEENATUNG](https://github.com/QUEENATUNG) | <strong>12:17 · 新增：零点有光中文版及英文版MV（歌曲-零点有光）</strong><br>　　[中文歌曲-零点有光MV.mp4](https://github.com/naturaldao/NaturalDAO-2nd/blob/f40343cc65f0fd0d896d44b2efeab7f963cff90a/media/%E6%AD%8C%E6%9B%B2-%E9%9B%B6%E7%82%B9%E6%9C%89%E5%85%89/%E4%B8%AD%E6%96%87%E6%AD%8C%E6%9B%B2-%E9%9B%B6%E7%82%B9%E6%9C%89%E5%85%89MV.mp4) · [详情 / Details](https://github.com/naturaldao/NaturalDAO-2nd/commit/f40343cc65f0fd0d896d44b2efeab7f963cff90a) |
+| 1 | 12-31 12:17 | [@QUEENATUNG](https://github.com/QUEENATUNG) | <strong>12:17 · 新增：零点有光英文版MV</strong><br>　　[英文歌曲-Light at Midnight.mp4](https://github.com/naturaldao/NaturalDAO-2nd/blob/1a3977861df2dfc214fe69ec40a57ba5f2b155e3/media/%E8%8B%B1%E6%96%87%E6%AD%8C%E6%9B%B2-Light%20at%20Midnight/%E8%8B%B1%E6%96%87%E6%AD%8C%E6%9B%B2-Light%20at%20Midnight.mp4)<br><br><strong>12:17 · 新增：零点有光中文版MV</strong><br>　　[中文歌曲-零点有光MV.mp4](https://github.com/naturaldao/NaturalDAO-2nd/blob/07a63a0838899b697e1636e26cc0edaaffc997e0/media/%E4%B8%AD%E6%96%87%E6%AD%8C%E6%9B%B2-%E9%9B%B6%E7%82%B9%E6%9C%89%E5%85%89MV/%E4%B8%AD%E6%96%87%E6%AD%8C%E6%9B%B2-%E9%9B%B6%E7%82%B9%E6%9C%89%E5%85%89MV.mp4) |
 
 <!-- readme-activity:end -->
 
