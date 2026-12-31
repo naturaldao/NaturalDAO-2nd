@@ -67,7 +67,9 @@ Main branch updates from the past seven days, grouped by contributor and day (UT
 
 <!-- readme-activity:start -->
 
-过去 7 天暂无主分支更新。 / No updates to the main branch in the past 7 days.
+| 序号<br>No. | 时间（UTC+8）<br>Time (UTC+8) | 更新人<br>Contributor | 更新详情<br>Update details |
+| ---: | --- | --- | --- |
+| 1 | 12-31 12:17 | [@QUEENATUNG](https://github.com/QUEENATUNG) | <strong>12:17 · 新增：零点有光中文版及英文版MV（歌曲-零点有光）</strong><br>　　[中文歌曲-零点有光MV.mp4](https://github.com/naturaldao/NaturalDAO-2nd/blob/f40343cc65f0fd0d896d44b2efeab7f963cff90a/media/%E6%AD%8C%E6%9B%B2-%E9%9B%B6%E7%82%B9%E6%9C%89%E5%85%89/%E4%B8%AD%E6%96%87%E6%AD%8C%E6%9B%B2-%E9%9B%B6%E7%82%B9%E6%9C%89%E5%85%89MV.mp4) · [详情 / Details](https://github.com/naturaldao/NaturalDAO-2nd/commit/f40343cc65f0fd0d896d44b2efeab7f963cff90a) |
 
 <!-- readme-activity:end -->
 
